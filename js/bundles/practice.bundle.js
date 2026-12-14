@@ -3334,6 +3334,14 @@ window.MarkdownExporter = MarkdownExporter;
 
 
 /* ===== js/components/practiceRecordModal.js ===== */
+function prmT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 class PracticeRecordModal {
     constructor() {
         this.modalId = 'practice-record-modal';
@@ -3359,7 +3367,7 @@ class PracticeRecordModal {
             if (window.DataConsistencyManager) {
                 const manager = new window.DataConsistencyManager();
                 processedRecord = manager.ensureConsistency(record);
-                console.log('[PracticeRecordModal] \u6570\u636e\u4e00\u81f4\u6027\u68c0\u67e5\u5b8c\u6210');
+                console.log('[PracticeRecordModal] 数据一致性检查完成');
             }
 
             const modalHtml = this.createModalHtml(processedRecord);
@@ -3379,9 +3387,9 @@ class PracticeRecordModal {
                 }
             }, 10);
         } catch (error) {
-            console.error('[PracticeRecordModal] \u663e\u793a\u5931\u8d25:', error);
+            console.error('[PracticeRecordModal] 显示失败:', error);
             if (typeof window.showMessage === 'function') {
-                window.showMessage('\u65e0\u6cd5\u663e\u793a\u7ec3\u4e60\u8bb0\u5f55', 'error');
+                window.showMessage(prmT('record.showFailed', null, '无法显示练习记录'), 'error');
             }
         }
     }
@@ -3473,13 +3481,13 @@ class PracticeRecordModal {
                     || null;
                 if (!recordId && !this.currentRecord) {
                     if (typeof window.showMessage === 'function') {
-                        window.showMessage('未找到可回放记录', 'error');
+                        window.showMessage(prmT('record.replayMissing', null, '未找到可回放记录'), 'error');
                     }
                     return;
                 }
                 if (!window.app || typeof window.app.openPracticeRecordReplay !== 'function') {
                     if (typeof window.showMessage === 'function') {
-                        window.showMessage('当前版本不支持记录回放', 'error');
+                        window.showMessage(prmT('record.replayUnsupported', null, '当前版本不支持记录回放'), 'error');
                     }
                     return;
                 }
@@ -3520,7 +3528,7 @@ class PracticeRecordModal {
                         replayRecord = snapshotRecord;
                     }
                     if (!replayRecord) {
-                        throw new Error('无法加载完整记录用于回顾');
+                        throw new Error(prmT('record.fullLoadFailed', null, '无法加载完整记录用于回顾'));
                     }
                     const replayOptions = reservedWindow
                         ? { reuseWindow: reservedWindow, ownsReservedWindow: true }
@@ -3530,7 +3538,7 @@ class PracticeRecordModal {
                     closeReservedWindow();
                     console.error('[PracticeRecordModal] 启动回放失败:', error);
                     if (typeof window.showMessage === 'function') {
-                        window.showMessage(`无法回放该记录：${error.message || '未知错误'}`, 'error');
+                        window.showMessage(prmT('record.replayFailed', { message: error.message || prmT('common.unknownError', null, '未知错误') }, '无法回放该记录：{message}'), 'error');
                     }
                 }
             };
@@ -3574,8 +3582,8 @@ class PracticeRecordModal {
 
     buildModalHtml(record) {
         const metadata = record.metadata || {};
-        const examTitle = metadata.examTitle || record.title || record.examId || '\u672a\u77e5\u9898\u76ee';
-        const category = record.category || metadata.category || '\u672a\u77e5\u5206\u7c7b';
+        const examTitle = metadata.examTitle || record.title || record.examId || prmT('md.unknownTitle', null, '未知题目');
+        const category = record.category || metadata.category || prmT('record.unknownCategory', null, '未知分类');
         const frequencyLabel = this.getFrequencyLabel(record);
         const startTimestamp = record.startTime || record.date;
         const formattedStart = this.formatDate(startTimestamp);
@@ -3587,10 +3595,10 @@ class PracticeRecordModal {
         const accuracy = summaryCounts.correct !== null && summaryCounts.total > 0
             ? summaryCounts.correct / summaryCounts.total : null;
         const accuracyPercent = accuracy != null ? Math.round(accuracy * 100) : null;
-        const missedCount = summaryCounts.missed ?? '未知';
+        const missedCount = summaryCounts.missed ?? prmT('record.unknown', null, '未知');
         const countNote = summaryCounts.detailStatus === 'conflict'
-            ? '明细与保存成绩不一致；统计以保存成绩为准。'
-            : '按计分题数统计；未得分包含答错、未答或明细未知的题目。';
+            ? prmT('record.countConflict', null, '明细与保存成绩不一致；统计以保存成绩为准。')
+            : prmT('record.countNote', null, '按计分题数统计；未得分包含答错、未答或明细未知的题目。');
 
         // 多套题模式的额外信息
         let multiSuiteInfo = '';
@@ -3599,7 +3607,7 @@ class PracticeRecordModal {
             const expectedCount = record.metadata?.expectedSuiteCount || suiteCount;
             multiSuiteInfo = `
                 <div class="meta-item">
-                    <span class="meta-label">\u5b8c\u6210\u5957\u9898\uff1a</span>
+                    <span class="meta-label">${prmT('record.suitesDone', null, '完成套题：')}</span>
                     <span class="meta-value">${suiteCount}/${expectedCount}</span>
                 </div>
             `;
@@ -3611,52 +3619,52 @@ class PracticeRecordModal {
             <div id="${this.modalId}" class="modal-overlay">
                 <div class="modal-container">
                     <div class="modal-header">
-                        <h3 class="modal-title">\u7ec3\u4e60\u8bb0\u5f55\u8be6\u60c5</h3>
-                        <button class="modal-close" aria-label="\u5173\u95ed\u5f39\u7a97">
+                        <h3 class="modal-title">${prmT('record.title', null, '练习记录详情')}</h3>
+                        <button class="modal-close" aria-label="${prmT('record.closeDialog', null, '关闭弹窗')}">
                             <i class="fas fa-times"></i>
                         </button>
                     </div>
                     <div class="modal-body">
                         <div class="record-summary">
                             <div class="record-summary-header">
-                                <h4 class="record-summary-replay-trigger" role="button" tabindex="0" aria-label="打开该练习记录回放" title="点击打开原卷复盘（保留本次对错答案）">
+                                <h4 class="record-summary-replay-trigger" role="button" tabindex="0" aria-label="${prmT('record.replayAria', null, '打开该练习记录回放')}" title="${prmT('record.replayTitle', null, '点击打开原卷复盘（保留本次对错答案）')}">
                                     ${this.escapeHtml(category)} - ${this.escapeHtml(frequencyLabel)} - ${this.escapeHtml(examTitle)}
                                 </h4>
-                                <button type="button" class="record-replay-cta-btn" data-action="modal-replay" title="打开与考试一致的原卷页面，对照查看本次对错答案">
-                                    📖 打开原卷复盘
+                                <button type="button" class="record-replay-cta-btn" data-action="modal-replay" title="${prmT('record.replayCtaTitle', null, '打开与考试一致的原卷页面，对照查看本次对错答案')}">
+                                    📖 ${prmT('record.replayCta', null, '打开原卷复盘')}
                                 </button>
                             </div>
                             <div class="record-meta">
                                 <div class="meta-item">
-                                    <span class="meta-label">\u7ec3\u4e60\u65f6\u95f4\uff1a</span>
+                                    <span class="meta-label">${prmT('record.meta.time', null, '练习时间：')}</span>
                                     <span class="meta-value">${this.escapeHtml(formattedStart)}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">\u7528\u65f6\uff1a</span>
+                                    <span class="meta-label">${prmT('record.meta.duration', null, '用时：')}</span>
                                     <span class="meta-value">${this.escapeHtml(formattedDuration)}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">\u5f97\u5206\uff1a</span>
+                                    <span class="meta-label">${prmT('record.meta.score', null, '得分：')}</span>
                                     <span class="meta-value score-highlight">${this.escapeHtml(score)}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">\u51c6\u786e\u7387\uff1a</span>
-                                    <span class="meta-value">${accuracyPercent != null ? `${accuracyPercent}%` : '\u672a\u77e5'}</span>
+                                    <span class="meta-label">${prmT('record.meta.accuracy', null, '准确率：')}</span>
+                                    <span class="meta-value">${accuracyPercent != null ? `${accuracyPercent}%` : prmT('record.unknown', null, '未知')}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">未得分：</span>
+                                    <span class="meta-label">${prmT('record.meta.missed', null, '未得分：')}</span>
                                     <span class="meta-value error-count">${missedCount}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">已知答错：</span>
+                                    <span class="meta-label">${prmT('record.meta.incorrect', null, '已知答错：')}</span>
                                     <span class="meta-value incorrect-count">${summaryCounts.incorrect}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">已知未答：</span>
+                                    <span class="meta-label">${prmT('record.meta.unanswered', null, '已知未答：')}</span>
                                     <span class="meta-value unanswered-count">${summaryCounts.unanswered}</span>
                                 </div>
                                 <div class="meta-item">
-                                    <span class="meta-label">明细未知：</span>
+                                    <span class="meta-label">${prmT('record.meta.unknown', null, '明细未知：')}</span>
                                     <span class="meta-value unknown-count">${summaryCounts.unknown}</span>
                                 </div>
                                 ${multiSuiteInfo}
@@ -3665,7 +3673,7 @@ class PracticeRecordModal {
                         </div>
                         <div class="answer-details">
                             ${record.type === 'reading' || record.type === 'reading-suite' ? (window.ReadingTimingView?.render(record) || '') : ''}
-                            <h5>\u7b54\u9898\u8be6\u60c5</h5>
+                            <h5>${prmT('record.answers', null, '答题详情')}</h5>
                             ${answerSection}
                         </div>
                     </div>
@@ -3703,11 +3711,11 @@ class PracticeRecordModal {
         if (record.multiSuite === true) {
             const source = metadata.source || 'listening';
             const sourceLabel = source.toUpperCase();
-            return `${sourceLabel} 多套题练习`;
+            return prmT('record.multiSuite', { source: sourceLabel }, '{source} 多套题练习');
         }
 
         if (suiteEntries.length > 0) {
-            return '\u5957\u9898\u7ec3\u4e60';
+            return prmT('record.suitePractice', null, '套题练习');
         }
         return this.formatFrequencyLabel(frequency);
     }
@@ -3729,7 +3737,7 @@ class PracticeRecordModal {
     }
 
     resolveScore(record, counts = window.AnswerComparisonUtils.resolveRecordCounts(record)) {
-        return counts.total === null ? '未知' : `${counts.correct ?? '未知'}/${counts.total}`;
+        return counts.total === null ? prmT('record.unknown', null, '未知') : `${counts.correct ?? prmT('record.unknown', null, '未知')}/${counts.total}`;
     }
 
     resolveAccuracy(record) {
@@ -3747,7 +3755,7 @@ class PracticeRecordModal {
 
     formatDate(value, format = 'YYYY-MM-DD HH:mm:ss') {
         if (!value) {
-            return '\u672a\u77e5';
+            return prmT('record.unknown', null, '未知');
         }
         try {
             if (window.Utils && typeof window.Utils.formatDate === 'function') {
@@ -3758,21 +3766,21 @@ class PracticeRecordModal {
                 return parsed.toLocaleString();
             }
         } catch (error) {
-            console.warn('[PracticeRecordModal] \u65e5\u671f\u683c\u5f0f\u5316\u5931\u8d25:', error);
+            console.warn('[PracticeRecordModal] 日期格式化失败:', error);
         }
-        return '\u672a\u77e5';
+        return prmT('record.unknown', null, '未知');
     }
 
     formatDuration(seconds) {
         if (!Number.isFinite(seconds) || seconds < 0) {
-            return '\u672a\u77e5';
+            return prmT('record.unknown', null, '未知');
         }
         const mins = Math.floor(seconds / 60);
         const remainingSeconds = seconds % 60;
         if (mins > 0) {
-            return `${mins}\u5206${remainingSeconds}\u79d2`;
+            return prmT('record.duration.minSec', { m: mins, s: remainingSeconds }, '{m}分{s}秒');
         }
-        return `${remainingSeconds}\u79d2`;
+        return prmT('record.duration.sec', { s: remainingSeconds }, '{s}秒');
     }
 
     getSuiteEntries(record) {
@@ -3784,40 +3792,40 @@ class PracticeRecordModal {
 
     formatSuiteEntryTitle(entry, index) {
         if (!entry) {
-            return `\u5957\u9898\u7b2c${index + 1}\u7bc7`;
+            return prmT('record.suitePassage', { n: index + 1 }, '套题第{n}篇');
         }
 
         // 优先使用 suiteId 作为标题（对于多套题模式）
         if (entry.suiteId) {
             const suiteId = String(entry.suiteId).replace(/^(set|suite)/i, '');
-            return `套题 ${suiteId}`;
+            return prmT('record.suiteId', { id: suiteId }, '套题 {id}');
         }
 
         const metadata = entry.metadata || {};
-        return metadata.examTitle || entry.title || entry.examTitle || `\u5957\u9898\u7b2c${index + 1}\u7bc7`;
+        return metadata.examTitle || entry.title || entry.examTitle || prmT('record.suitePassage', { n: index + 1 }, '套题第{n}篇');
     }
 
     formatFrequencyLabel(frequency) {
         const normalized = typeof frequency === 'string' ? frequency.trim().toLowerCase() : '';
         if (normalized === 'suite') {
-            return '\u5957\u9898\u7ec3\u4e60';
+            return prmT('record.suitePractice', null, '套题练习');
         }
-        if (normalized === 'high' || normalized === '\u9ad8\u9891') {
-            return '\u9ad8\u9891';
+        if (normalized === 'high' || normalized === '高频') {
+            return prmT('frequency.high', null, '高频');
         }
-        if (normalized === 'mid' || normalized === 'medium' || normalized === '\u4e2d\u9891') {
-            return '\u4e2d\u9891';
+        if (normalized === 'mid' || normalized === 'medium' || normalized === '中频') {
+            return prmT('frequency.medium', null, '中频');
         }
-        if (normalized === 'low' || normalized === '\u4f4e\u9891') {
-            return '\u4f4e\u9891';
+        if (normalized === 'low' || normalized === '低频') {
+            return prmT('frequency.low', null, '低频');
         }
-        if (normalized === '\u6b21\u9ad8\u9891') {
-            return '\u6b21\u9ad8\u9891';
+        if (normalized === '次高频') {
+            return prmT('frequency.veryHigh', null, '次高频');
         }
-        if (normalized === '\u672a\u77e5\u9891\u7387') {
-            return '\u672a\u77e5\u9891\u7387';
+        if (normalized === '未知频率') {
+            return prmT('exam.frequency.unknown', null, '未知频率');
         }
-        return '\u672a\u77e5\u9891\u7387';
+        return prmT('exam.frequency.unknown', null, '未知频率');
     }
 
     generateAnswerTable(record) {
@@ -3839,7 +3847,7 @@ class PracticeRecordModal {
                         const percentage = Number.isFinite(rawPercentage)
                             ? (Math.round(rawPercentage * 10) / 10).toFixed(1)
                             : '0.0';
-                        scoreInfo = `<div class="suite-score-info">得分: ${correct}/${total} (${percentage}%)</div>`;
+                        scoreInfo = `<div class="suite-score-info">${prmT('record.suiteScore', { correct, total, percentage }, '得分: {correct}/{total} ({percentage}%)')}</div>`;
                     }
 
                     const normalizedEntries = this.getNormalizedEntries(entryRecord);
@@ -3852,7 +3860,7 @@ class PracticeRecordModal {
                     }
 
                     if (!content || !String(content).trim()) {
-                        content = '<div class="no-answers-message"><p>\u6682\u65e0\u8be6\u7ec6\u7b54\u9898\u6570\u636e</p></div>';
+                        content = '<div class="no-answers-message"><p>' + prmT('record.noDetailedAnswers', null, '暂无详细答题数据') + '</p></div>';
                     }
 
                     return `
@@ -3919,7 +3927,7 @@ class PracticeRecordModal {
     renderAnswersSection(entries, options = {}) {
         const normalizedEntries = Array.isArray(entries) ? entries : [];
         if (normalizedEntries.length === 0) {
-            return '<div class="no-answers-message"><p>\u6682\u65e0\u7b54\u9898\u6570\u636e</p></div>';
+            return '<div class="no-answers-message"><p>' + prmT('record.noAnswers', null, '暂无答题数据') + '</p></div>';
         }
 
         const tableHtml = this.renderEntriesTable(normalizedEntries);
@@ -3941,23 +3949,23 @@ class PracticeRecordModal {
 
     renderEntriesTable(entries) {
         if (!Array.isArray(entries) || entries.length === 0) {
-            return '<div class="answers-table-container"><p class="no-details">\u6682\u65e0\u7b54\u9898\u6570\u636e</p></div>';
+            return '<div class="answers-table-container"><p class="no-details">' + prmT('record.noAnswers', null, '暂无答题数据') + '</p></div>';
         }
 
         const rows = entries
             .map((entry) => {
                 const questionLabel = this.escapeHtml(entry.displayNumber || '');
-                const userDisplay = this.escapeHtml(entry.userAnswer || '\u672a\u4f5c\u7b54');
-                const correctDisplay = this.escapeHtml(entry.correctAnswer || '\u65e0');
+                const userDisplay = this.escapeHtml(entry.userAnswer || prmT('practice.unanswered', null, '未作答'));
+                const correctDisplay = this.escapeHtml(entry.correctAnswer || prmT('record.none', null, '无'));
 
                 let resultIcon = '\u2753';
                 let resultClass = 'unknown';
 
                 if (entry.partialCorrectCount > 0 && (entry.partialCorrectCount < entry.weight || entry.isCorrect === false)) {
-                    resultIcon = `部分得分 ${entry.partialCorrectCount}/${entry.weight}`;
+                    resultIcon = prmT('record.partial', { got: entry.partialCorrectCount, max: entry.weight }, '部分得分 {got}/{max}');
                     resultClass = 'partial';
                 } else if (!entry.hasUserAnswer) {
-                    resultIcon = '未作答';
+                    resultIcon = prmT('practice.unanswered', null, '未作答');
                     resultClass = 'unanswered';
                 } else if (entry.isCorrect === true) {
                     resultIcon = '\u2705';
@@ -3983,10 +3991,10 @@ class PracticeRecordModal {
                 <table class="answer-table">
                     <thead>
                         <tr>
-                            <th>\u9898\u53f7</th>
-                            <th>\u6b63\u786e\u7b54\u6848</th>
-                            <th>\u6211\u7684\u7b54\u6848</th>
-                            <th>\u5bf9\u9519</th>
+                            <th>${prmT('reading.result.col.number', null, '题号')}</th>
+                            <th>${prmT('reading.result.col.correct', null, '正确答案')}</th>
+                            <th>${prmT('record.col.mine', null, '我的答案')}</th>
+                            <th>${prmT('record.col.result', null, '对错')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -3999,7 +4007,7 @@ class PracticeRecordModal {
 
     generateLegacyAnswerTableForSingle(record) {
         if (!record) {
-            return '<div class="no-answers-message"><p>\u6682\u65e0\u7b54\u9898\u6570\u636e</p></div>';
+            return '<div class="no-answers-message"><p>' + prmT('record.noAnswers', null, '暂无答题数据') + '</p></div>';
         }
 
         if (record.answerComparison && Object.keys(record.answerComparison).length > 0) {
@@ -4012,7 +4020,7 @@ class PracticeRecordModal {
         const questionNumbers = this.extractLegacyQuestionNumbers(answers, correctAnswers);
 
         if (questionNumbers.length === 0) {
-            return '<div class="no-answers-message"><p>\u6682\u65e0\u7b54\u9898\u6570\u636e</p></div>';
+            return '<div class="no-answers-message"><p>' + prmT('record.noAnswers', null, '暂无答题数据') + '</p></div>';
         }
 
         const rows = questionNumbers
@@ -4022,8 +4030,8 @@ class PracticeRecordModal {
                 const isCorrect = this.compareLegacyAnswers(userAnswer, correctAnswer);
                 const resultClass = isCorrect ? 'correct' : 'incorrect';
                 const resultIcon = isCorrect ? '&#10003;' : '&#10005;';
-                const safeUser = userAnswer != null ? this.truncateAnswer(userAnswer) : '\u672a\u4f5c\u7b54';
-                const safeCorrect = correctAnswer != null ? this.truncateAnswer(correctAnswer) : '\u65e0';
+                const safeUser = userAnswer != null ? this.truncateAnswer(userAnswer) : prmT('practice.unanswered', null, '未作答');
+                const safeCorrect = correctAnswer != null ? this.truncateAnswer(correctAnswer) : prmT('record.none', null, '无');
 
                 return `
                     <tr class="answer-row ${resultClass}">
@@ -4045,10 +4053,10 @@ class PracticeRecordModal {
                 <table class="answer-table">
                     <thead>
                         <tr>
-                            <th>\u9898\u53f7</th>
-                            <th>\u6b63\u786e\u7b54\u6848</th>
-                            <th>\u6211\u7684\u7b54\u6848</th>
-                            <th>\u5bf9\u9519</th>
+                            <th>${prmT('reading.result.col.number', null, '题号')}</th>
+                            <th>${prmT('reading.result.col.correct', null, '正确答案')}</th>
+                            <th>${prmT('record.col.mine', null, '我的答案')}</th>
+                            <th>${prmT('record.col.result', null, '对错')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -4061,7 +4069,7 @@ class PracticeRecordModal {
 
     generateLegacyTableFromComparison(answerComparison) {
         if (!answerComparison || Object.keys(answerComparison).length === 0) {
-            return '<div class="no-answers-message"><p>\u6682\u65e0\u7b54\u9898\u6570\u636e</p></div>';
+            return '<div class="no-answers-message"><p>' + prmT('record.noAnswers', null, '暂无答题数据') + '</p></div>';
         }
 
         const cloneDeep = (data) => JSON.parse(JSON.stringify(data || {}));
@@ -4157,7 +4165,7 @@ class PracticeRecordModal {
             .filter(Boolean);
 
         if (sanitizedRows.length === 0) {
-            return '<div class="no-answers-message"><p>\u6682\u65e0\u7b54\u9898\u6570\u636e</p></div>';
+            return '<div class="no-answers-message"><p>' + prmT('record.noAnswers', null, '暂无答题数据') + '</p></div>';
         }
 
         const rows = sanitizedRows
@@ -4169,10 +4177,10 @@ class PracticeRecordModal {
 
                 const userDisplay = entry.userAnswer
                     ? this.truncateAnswer(entry.userAnswer)
-                    : '\u672a\u4f5c\u7b54';
+                    : prmT('practice.unanswered', null, '未作答');
                 const correctDisplay = entry.correctAnswer
                     ? this.truncateAnswer(entry.correctAnswer)
-                    : '\u65e0';
+                    : prmT('record.none', null, '无');
 
                 return `
                     <tr class="answer-row ${resultClass}">
@@ -4194,10 +4202,10 @@ class PracticeRecordModal {
                 <table class="answer-table">
                     <thead>
                         <tr>
-                            <th>\u9898\u53f7</th>
-                            <th>\u6b63\u786e\u7b54\u6848</th>
-                            <th>\u6211\u7684\u7b54\u6848</th>
-                            <th>\u5bf9\u9519</th>
+                            <th>${prmT('reading.result.col.number', null, '题号')}</th>
+                            <th>${prmT('reading.result.col.correct', null, '正确答案')}</th>
+                            <th>${prmT('record.col.mine', null, '我的答案')}</th>
+                            <th>${prmT('record.col.result', null, '对错')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -4538,7 +4546,7 @@ class PracticeRecordModal {
             record = await window.AppData.practice.get(targetId, { projection: 'full' });
 
             if (!record) {
-                throw new Error('\u8bb0\u5f55\u4e0d\u5b58\u5728');
+                throw new Error(prmT('record.notFound', null, '记录不存在'));
             }
 
             const exporter = new MarkdownExporter();
@@ -4549,9 +4557,9 @@ class PracticeRecordModal {
             const enrichedRecord = this.prepareRecordForDisplay({
                 ...record,
                 examInfo: exam || {},
-                title: record.title || record.metadata?.examTitle || exam?.title || record.examId || '\u672a\u77e5\u9898\u76ee',
-                category: record.category || record.metadata?.category || exam?.category || '\u672a\u77e5\u5206\u7c7b',
-                frequency: record.frequency || record.metadata?.frequency || exam?.frequency || '\u672a\u77e5\u9891\u7387'
+                title: record.title || record.metadata?.examTitle || exam?.title || record.examId || '未知题目',
+                category: record.category || record.metadata?.category || exam?.category || '未知分类',
+                frequency: record.frequency || record.metadata?.frequency || exam?.frequency || '未知频率'
             }, exam);
 
             const markdown = exporter.generateRecordMarkdown(enrichedRecord);
@@ -4567,12 +4575,12 @@ class PracticeRecordModal {
             URL.revokeObjectURL(url);
 
             if (typeof window.showMessage === 'function') {
-                window.showMessage('\u7ec3\u4e60\u8bb0\u5f55\u5df2\u5bfc\u51fa', 'success');
+                window.showMessage(prmT('record.exported', null, '练习记录已导出'), 'success');
             }
         } catch (error) {
-            console.error('[PracticeRecordModal] \u5bfc\u51fa\u5931\u8d25:', error);
+            console.error('[PracticeRecordModal] 导出失败:', error);
             if (typeof window.showMessage === 'function') {
-                window.showMessage(`\u5bfc\u51fa\u5931\u8d25\uff1a${error.message}`, 'error');
+                window.showMessage(prmT('record.exportFailed', { message: error.message }, '导出失败：{message}'), 'error');
             }
         }
     }
@@ -4590,14 +4598,14 @@ if (!window.practiceRecordModal.showById) {
             record = await window.AppData.practice.get(targetId, { projection: 'detail' });
 
             if (!record) {
-                throw new Error('\u8bb0\u5f55\u4e0d\u5b58\u5728');
+                throw new Error(prmT('record.notFound', null, '记录不存在'));
             }
 
             this.show(record);
         } catch (error) {
-            console.error('[PracticeRecordModal] showById \u5931\u8d25:', error);
+            console.error('[PracticeRecordModal] showById 失败:', error);
             if (typeof window.showMessage === 'function') {
-                window.showMessage(`\u65e0\u6cd5\u663e\u793a\u7ec3\u4e60\u8bb0\u5f55\uff1a${error.message}`, 'error');
+                window.showMessage(prmT('record.showFailedDetail', { message: error.message }, '无法显示练习记录：{message}'), 'error');
             }
         }
     };
@@ -4605,6 +4613,14 @@ if (!window.practiceRecordModal.showById) {
 
 
 /* ===== js/components/practiceHistoryEnhancer.js ===== */
+function pheT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 /**
  * 练习历史增强器
  * 为练习历史组件添加 Markdown 导出和详情弹窗功能
@@ -4725,7 +4741,7 @@ class PracticeHistoryEnhancer {
                         }
                         return String(html).replace(
                             /<h4([^>]*\bclass=(["'])(?=[^"']*\brecord-title\b)[^"']*\2[^>]*)>([\s\S]*?)<\/h4>/i,
-                            `<h4$1 data-record-id="${safeId}" onclick="window.practiceHistoryEnhancer.showRecordDetails(this.dataset.recordId)" title="点击查看详情">$3</h4>`
+                            `<h4$1 data-record-id="${safeId}" onclick="window.practiceHistoryEnhancer.showRecordDetails(this.dataset.recordId)" title="${pheT('history.viewDetails', null, '点击查看详情')}">$3</h4>`
                         );
                     };
                 }
@@ -4789,7 +4805,7 @@ class PracticeHistoryEnhancer {
             <div id="export-dialog" class="modal-overlay">
                 <div class="modal-container" style="max-width: 500px;">
                     <div class="modal-header">
-                        <h3 class="modal-title">导出练习记录</h3>
+                        <h3 class="modal-title">${pheT('history.export.title', null, '导出练习记录')}</h3>
                         <button class="modal-close" onclick="document.getElementById('export-dialog').remove()">
                             <i class="fas fa-times"></i>
                         </button>
@@ -4797,20 +4813,20 @@ class PracticeHistoryEnhancer {
 
                     <div class="modal-body">
                         <div class="export-options">
-                            <h4>选择导出格式：</h4>
+                            <h4>${pheT('history.export.choose', null, '选择导出格式：')}</h4>
                             <div class="format-options">
                                 <label class="format-option">
                                     <input type="radio" name="export-format" value="json" checked>
                                     <div class="option-content">
-                                        <strong>JSON 格式</strong>
-                                        <p>完整的数据格式，可用于备份和导入</p>
+                                        <strong>${pheT('history.export.json', null, 'JSON 格式')}</strong>
+                                        <p>${pheT('history.export.jsonDesc', null, '完整的数据格式，可用于备份和导入')}</p>
                                     </div>
                                 </label>
                                 <label class="format-option">
                                     <input type="radio" name="export-format" value="markdown">
                                     <div class="option-content">
-                                        <strong>Markdown 格式</strong>
-                                        <p>易读的文档格式，包含详细的答题表格</p>
+                                        <strong>${pheT('history.export.md', null, 'Markdown 格式')}</strong>
+                                        <p>${pheT('history.export.mdDesc', null, '易读的文档格式，包含详细的答题表格')}</p>
                                     </div>
                                 </label>
                             </div>
@@ -4819,10 +4835,10 @@ class PracticeHistoryEnhancer {
 
                     <div class="modal-footer">
                         <button class="btn btn-secondary" onclick="document.getElementById('export-dialog').remove()">
-                            取消
+                            ${pheT('common.cancel', null, '取消')}
                         </button>
                         <button class="btn btn-primary" onclick="window.practiceHistoryEnhancer.performExport()">
-                            <i class="fas fa-download"></i> 导出
+                            <i class="fas fa-download"></i> ${pheT('shelf.action.export', null, '导出')}
                         </button>
                     </div>
                 </div>
@@ -4849,7 +4865,7 @@ class PracticeHistoryEnhancer {
 
         } catch (error) {
             console.error('导出失败:', error);
-            window.showMessage('导出失败: ' + error.message, 'error');
+            window.showMessage(pheT('history.export.failed', { message: error.message }, '导出失败: {message}'), 'error');
         }
     }
 
@@ -4858,13 +4874,13 @@ class PracticeHistoryEnhancer {
      */
     async exportAsMarkdown() {
         if (!window.MarkdownExporter) {
-            throw new Error('MarkdownExporter 未加载');
+            throw new Error(pheT('history.export.noMd', null, 'MarkdownExporter 未加载'));
         }
 
         const exporter = new MarkdownExporter();
         await exporter.exportToMarkdown();
 
-        window.showMessage('Markdown 格式导出成功', 'success');
+        window.showMessage(pheT('history.export.mdDone', null, 'Markdown 格式导出成功'), 'success');
     }
 
     /**
@@ -4874,7 +4890,7 @@ class PracticeHistoryEnhancer {
         try {
             const practiceRecords = await window.AppData.practice.list({ projection: 'light' });
             if (!Array.isArray(practiceRecords) || practiceRecords.length === 0) {
-                throw new Error('没有练习记录可导出');
+                throw new Error(pheT('history.export.none', null, '没有练习记录可导出'));
             }
             const data = await window.AppData.backups.export({ domains: ['practice'] });
 
@@ -4889,7 +4905,7 @@ class PracticeHistoryEnhancer {
             URL.revokeObjectURL(url);
 
             if (window.showMessage) {
-                window.showMessage('JSON 格式导出成功', 'success');
+                window.showMessage(pheT('history.export.jsonDone', null, 'JSON 格式导出成功'), 'success');
             }
 
         } catch (error) {
@@ -4919,22 +4935,22 @@ class PracticeHistoryEnhancer {
             const record = await this.fetchRecordById(recordId);
 
             if (!record) {
-                throw new Error('记录不存在');
+                throw new Error(pheT('record.notFound', null, '记录不存在'));
             }
 
             // 使用练习记录弹窗组件显示详情
             if (window.practiceRecordModal) {
                 window.practiceRecordModal.show(record);
             } else {
-                throw new Error('PracticeRecordModal 组件未加载');
+                throw new Error(pheT('history.noModal', null, 'PracticeRecordModal 组件未加载'));
             }
 
         } catch (error) {
             console.error('显示记录详情失败:', error);
             if (window.showMessage) {
-                window.showMessage('无法显示记录详情: ' + error.message, 'error');
+                window.showMessage(pheT('history.detailFailed', { message: error.message }, '无法显示记录详情: {message}'), 'error');
             } else {
-                alert('无法显示记录详情: ' + error.message);
+                alert(pheT('history.detailFailed', { message: error.message }, '无法显示记录详情: {message}'));
             }
         }
     }

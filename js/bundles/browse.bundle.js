@@ -16483,14 +16483,23 @@ class VirtualScroller {
 (function initPracticeReviewFlow(global) {
     'use strict';
 
+    function prfT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     if (global.PracticeReviewFlow && global.PracticeReviewFlow.__v1 === true) return;
 
     const BAR_ID = 'practice-review-pending-bar';
     const BANNER_STACK_ID = 'app-global-banner-stack';
     const QUALITY_OPTIONS = Object.freeze([
-        { quality: 'hard', label: '仍不熟', title: '明天再复盘一次' },
-        { quality: 'good', label: '基本掌握', title: '按计划推进间隔' },
-        { quality: 'easy', label: '已掌握', title: '拉长复盘间隔' }
+        { quality: 'hard', get label() { return prfT('review.quality.hard', null, '仍不熟'); }, get title() { return prfT('review.quality.hard.hint', null, '明天再复盘一次'); } },
+        { quality: 'good', get label() { return prfT('review.quality.good', null, '基本掌握'); }, get title() { return prfT('review.quality.good.hint', null, '按计划推进间隔'); } },
+        { quality: 'easy', get label() { return prfT('review.quality.easy', null, '已掌握'); }, get title() { return prfT('review.quality.easy.hint', null, '拉长复盘间隔'); } }
     ]);
 
     const state = {
@@ -16537,24 +16546,24 @@ class VirtualScroller {
 
     async function loadFullRecord(recordId) {
         if (!global.AppData || !global.AppData.practice || typeof global.AppData.practice.get !== 'function') {
-            throw new Error('数据层不可用');
+            throw new Error(prfT('review.noData', null, '数据层不可用'));
         }
         // 回放必须 full：缺少 highlights/notes 的投影会让复盘退化成"只看答案"。
         const record = await global.AppData.practice.get(String(recordId), { projection: 'full' });
-        if (!record) throw new Error('未找到该练习记录');
+        if (!record) throw new Error(prfT('review.recordMissing', null, '未找到该练习记录'));
         return record;
     }
 
     async function start(recordId) {
         const id = String(recordId || '').trim();
         if (!id) {
-            notify('缺少练习记录标识，无法开始复盘', 'error');
+            notify(prfT('review.noRecordId', null, '缺少练习记录标识，无法开始复盘'), 'error');
             return null;
         }
         if (state.launching) return null;
         const app = global.app;
         if (!app || typeof app.openPracticeRecordReplay !== 'function') {
-            notify('当前版本不支持复盘回放', 'error');
+            notify(prfT('review.unsupported', null, '当前版本不支持复盘回放'), 'error');
             return null;
         }
         state.launching = true;
@@ -16565,13 +16574,13 @@ class VirtualScroller {
                 ? await global.AppData.practice.getReviewState(id)
                 : null;
             if (!reviewState) {
-                notify('该记录未加入复盘计划', 'warning');
+                notify(prfT('review.notPlanned', null, '该记录未加入复盘计划'), 'warning');
                 return null;
             }
             let record = await loadFullRecord(task ? task.recordId : id);
             if (task && task.unit === 'article' && task.entryIndex !== null) {
                 const entry = record.suiteEntries && record.suiteEntries[task.entryIndex];
-                if (!entry || String(entry.examId) !== task.examId) throw new Error('复盘文章与最新记录不匹配');
+                if (!entry || String(entry.examId) !== task.examId) throw new Error(prfT('review.mismatch', null, '复盘文章与最新记录不匹配'));
                 record = Object.assign({}, entry, {
                     id: record.id, examId: task.examId, type: 'reading', mode: 'single',
                     metadata: Object.assign({}, record.metadata, entry.metadata, {
@@ -16593,7 +16602,7 @@ class VirtualScroller {
             return { reviewAttemptId, reviewSessionId: session && session.sessionId ? String(session.sessionId) : '' };
         } catch (error) {
             console.error('[ReviewFlow] 启动复盘失败:', error);
-            notify('无法开始复盘：' + ((error && error.message) || '未知错误'), 'error');
+            notify(prfT('review.startFailed', { message: (error && error.message) || prfT('common.unknownError', null, '未知错误') }, '无法开始复盘：{message}'), 'error');
             return null;
         } finally {
             state.launching = false;
@@ -16633,7 +16642,7 @@ class VirtualScroller {
         const normalized = String(quality || '').toLowerCase();
         if (!pending || state.submitting) return null;
         if (!QUALITY_OPTIONS.some((option) => option.quality === normalized)) {
-            notify('未知的复盘评分', 'error');
+            notify(prfT('review.unknownQuality', null, '未知的复盘评分'), 'error');
             return null;
         }
         state.submitting = true;
@@ -16650,15 +16659,15 @@ class VirtualScroller {
             if (state.pending === pending) state.pending = null;
             const nextReview = receipt && receipt.reviewState ? receipt.reviewState.nextReview : null;
             notify(nextReview
-                ? '已记录复盘，下次复盘：' + new Date(nextReview).toLocaleDateString()
-                : '已记录复盘', 'success');
+                ? prfT('review.recordedNext', { date: new Date(nextReview).toLocaleDateString(global.AppI18n && typeof global.AppI18n.getLocale === 'function' ? global.AppI18n.getLocale() : undefined) }, '已记录复盘，下次复盘：{date}')
+                : prfT('review.recorded', null, '已记录复盘'), 'success');
             if (typeof global.refreshPracticeReviewQueue === 'function') {
                 global.refreshPracticeReviewQueue('review-outcome', { forceRender: true });
             }
             return receipt;
         } catch (error) {
             console.error('[ReviewFlow] 记录复盘结果失败:', error);
-            notify('复盘结果保存失败：' + ((error && error.message) || '未知错误'), 'error');
+            notify(prfT('review.saveFailed', { message: (error && error.message) || prfT('common.unknownError', null, '未知错误') }, '复盘结果保存失败：{message}'), 'error');
             return null;
         } finally {
             state.submitting = false;
@@ -16698,7 +16707,7 @@ class VirtualScroller {
             bar.className = 'app-global-banner app-global-banner--review';
             bar.setAttribute('role', 'region');
             bar.setAttribute('aria-live', 'polite');
-            bar.setAttribute('aria-label', '复盘评分');
+            bar.setAttribute('aria-label', prfT('review.barLabel', null, '复盘评分'));
             getGlobalBannerStack().appendChild(bar);
             bar.addEventListener('click', (event) => {
                 const target = event.target && event.target.closest ? event.target.closest('[data-review-quality]') : null;
@@ -16710,7 +16719,7 @@ class VirtualScroller {
                 const dismiss = event.target && event.target.closest ? event.target.closest('[data-review-dismiss]') : null;
                 if (dismiss) {
                     event.preventDefault();
-                    discard('本轮复盘未评分，稍后可重新进入复盘');
+                    discard(prfT('review.discarded', null, '本轮复盘未评分，稍后可重新进入复盘'));
                 }
             });
         }
@@ -16720,11 +16729,11 @@ class VirtualScroller {
         info.className = 'app-global-banner__body';
         const title = doc.createElement('strong');
         title.className = 'app-global-banner__title';
-        title.textContent = '复盘完成，请评分';
+        title.textContent = prfT('review.doneRate', null, '复盘完成，请评分');
         const detail = doc.createElement('span');
         detail.className = 'app-global-banner__detail';
-        const suffix = state.pending.entryCount > 1 ? '（' + state.pending.entryCount + ' 篇）' : '';
-        detail.textContent = (state.pending.title || '本次复盘') + suffix;
+        const suffix = state.pending.entryCount > 1 ? prfT('review.passageCount', { count: state.pending.entryCount }, '（{count} 篇）') : '';
+        detail.textContent = (state.pending.title || prfT('review.thisReview', null, '本次复盘')) + suffix;
         info.appendChild(title);
         info.appendChild(detail);
         bar.appendChild(info);
@@ -16745,8 +16754,8 @@ class VirtualScroller {
         dismiss.type = 'button';
         dismiss.className = 'app-global-banner__close';
         dismiss.dataset.reviewDismiss = 'true';
-        dismiss.setAttribute('aria-label', '暂不评分');
-        dismiss.title = '暂不评分（本轮不计入复盘）';
+        dismiss.setAttribute('aria-label', prfT('review.skip', null, '暂不评分'));
+        dismiss.title = prfT('review.skipHint', null, '暂不评分（本轮不计入复盘）');
         dismiss.textContent = '×';
         dismiss.disabled = state.submitting;
         actions.appendChild(dismiss);
@@ -16781,6 +16790,15 @@ class VirtualScroller {
 (function (global) {
     'use strict';
 
+    function bcT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     // ============================================================================
     // 数据结构定义
     // ============================================================================
@@ -16797,9 +16815,9 @@ class VirtualScroller {
         'default': {
             id: 'default',
             filters: [
-                { id: 'all', label: '全部', type: 'all' },
-                { id: 'reading', label: '阅读', type: 'reading' },
-                { id: 'listening', label: '听力', type: 'listening' }
+                { id: 'all', get label() { return bcT('common.all', null, '全部'); }, type: 'all' },
+                { id: 'reading', get label() { return bcT('common.reading', null, '阅读'); }, type: 'reading' },
+                { id: 'listening', get label() { return bcT('common.listening', null, '听力'); }, type: 'listening' }
             ],
             filterLogic: 'type-based'
         },
@@ -16809,9 +16827,9 @@ class VirtualScroller {
             id: 'frequency-p1',
             basePath: 'ListeningPractice/100 P1',
             filters: [
-                { id: 'ultra-high', label: '超高频', folder: 'P1 超高频（43）' },
-                { id: 'high', label: '高频', folder: 'P1 高频（35）' },
-                { id: 'medium', label: '中频', folder: 'P1 中频(48)' }
+                { id: 'ultra-high', get label() { return bcT('browse.freq.ultra', null, '超高频'); }, folder: 'P1 超高频（43）' },
+                { id: 'high', get label() { return bcT('browse.freq.high', null, '高频'); }, folder: 'P1 高频（35）' },
+                { id: 'medium', get label() { return bcT('browse.freq.mid', null, '中频'); }, folder: 'P1 中频(48)' }
             ],
             filterLogic: 'folder-based',
             folderMap: {
@@ -16826,10 +16844,10 @@ class VirtualScroller {
             id: 'frequency-p4',
             basePath: 'ListeningPractice/100 P4',
             filters: [
-                { id: 'all', label: '全部', folder: 'numbered' },
-                { id: 'ultra-high', label: '超高频', folder: 'P4 超高频(51)' },
-                { id: 'high', label: '高频', folder: 'P4 高频(52)' },
-                { id: 'medium', label: '中频', folder: 'P4 中频(64)' }
+                { id: 'all', get label() { return bcT('common.all', null, '全部'); }, folder: 'numbered' },
+                { id: 'ultra-high', get label() { return bcT('browse.freq.ultra', null, '超高频'); }, folder: 'P4 超高频(51)' },
+                { id: 'high', get label() { return bcT('browse.freq.high', null, '高频'); }, folder: 'P4 高频(52)' },
+                { id: 'medium', get label() { return bcT('browse.freq.mid', null, '中频'); }, folder: 'P4 中频(64)' }
             ],
             filterLogic: 'folder-based',
             folderMap: {
@@ -17293,27 +17311,27 @@ class VirtualScroller {
             }
 
             if (isReadingMemorizeBrowseMode()) {
-                titleElement.textContent = '阅读背题选题';
+                titleElement.textContent = bcT('browse.title.recite', null, '阅读背题选题');
                 return;
             }
 
             const category = this.getCurrentCategory();
             const mode = this.currentMode;
 
-            let title = '题库列表';
+            let title = bcT('browse.title.library', null, '题库列表');
 
             if (mode === 'frequency-p1') {
-                title = 'P1 频率模式';
+                title = bcT('browse.title.p1Freq', null, 'P1 频率模式');
             } else if (mode === 'frequency-p4') {
-                title = 'P4 频率模式';
+                title = bcT('browse.title.p4Freq', null, 'P4 频率模式');
             } else {
                 // 默认模式
                 const map = {
-                    'all': '全部题目',
-                    'reading': '阅读理解',
-                    'listening': '听力训练'
+                    'all': bcT('browse.title.allExams', null, '全部题目'),
+                    'reading': bcT('browse.title.readingExams', null, '阅读理解'),
+                    'listening': bcT('browse.title.listeningExams', null, '听力训练')
                 };
-                title = map[category] || '题库列表';
+                title = map[category] || bcT('browse.title.library', null, '题库列表');
             }
 
             titleElement.textContent = title;
@@ -19953,6 +19971,15 @@ window.BrowseStateManager = BrowseStateManager;
 (function (global) {
     'use strict';
 
+    function iphT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     const renderGenerations = new WeakMap();
 
     function scalarText(value) {
@@ -20000,13 +20027,13 @@ window.BrowseStateManager = BrowseStateManager;
     function createDetails(document, recordId, expanded, onLoadDetails, isCurrentRender) {
         const details = create(document, 'details', 'interrupted-history__details');
         details.dataset.interruptedId = scalarText(recordId);
-        const summary = create(document, 'summary', '', '查看已保存答案');
+        const summary = create(document, 'summary', '', iphT('interrupted.viewAnswers', null, '查看已保存答案'));
         const content = create(document, 'div', 'interrupted-history__detail-content');
         let requestGeneration = 0;
 
         function clearDetails() {
             requestGeneration += 1;
-            summary.textContent = '查看已保存答案';
+            summary.textContent = iphT('interrupted.viewAnswers', null, '查看已保存答案');
             content.replaceChildren();
             content.setAttribute('aria-busy', 'false');
         }
@@ -20016,7 +20043,7 @@ window.BrowseStateManager = BrowseStateManager;
             clearDetails();
             const request = requestGeneration;
             const isCurrentRequest = () => request === requestGeneration && details.open && isCurrentRender();
-            const loading = create(document, 'p', 'interrupted-history__message', '正在读取已保存答案…');
+            const loading = create(document, 'p', 'interrupted-history__message', iphT('interrupted.loadingAnswers', null, '正在读取已保存答案…'));
             loading.setAttribute('role', 'status');
             content.appendChild(loading);
             content.setAttribute('aria-busy', 'true');
@@ -20031,20 +20058,20 @@ window.BrowseStateManager = BrowseStateManager;
                 content.setAttribute('aria-busy', 'false');
                 if (currentRecord == null) {
                     const missing = create(document, 'p', 'interrupted-history__message',
-                        '此中断记录已删除或超过保留期限，无法查看已保存答案。');
+                        iphT('interrupted.recordGone', null, '此中断记录已删除或超过保留期限，无法查看已保存答案。'));
                     missing.setAttribute('role', 'status');
                     content.appendChild(missing);
                     return;
                 }
                 const answers = savedAnswers(currentRecord);
-                summary.textContent = `查看已保存答案（${answers.length}）`;
+                summary.textContent = iphT('interrupted.viewAnswersCount', { count: answers.length }, '查看已保存答案（{count}）');
                 if (!answers.length) {
                     content.appendChild(create(document, 'p', 'interrupted-history__empty-answers',
-                        '此记录没有保存的答案。阅读草稿单独保存，重新打开同一篇阅读可尝试恢复草稿。'));
+                        iphT('interrupted.noAnswers', null, '此记录没有保存的答案。阅读草稿单独保存，重新打开同一篇阅读可尝试恢复草稿。')));
                 } else {
                     const answerList = create(document, 'dl', 'interrupted-history__answers');
                     answers.forEach(answer => {
-                        answerList.appendChild(create(document, 'dt', '', `题号 ${answer.questionId}`));
+                        answerList.appendChild(create(document, 'dt', '', iphT('interrupted.questionNo', { id: answer.questionId }, '题号 {id}')));
                         answerList.appendChild(create(document, 'dd', '', answer.userAnswer));
                     });
                     content.appendChild(answerList);
@@ -20053,10 +20080,10 @@ window.BrowseStateManager = BrowseStateManager;
                 if (!isCurrentRequest()) return;
                 content.replaceChildren();
                 content.setAttribute('aria-busy', 'false');
-                const failure = create(document, 'p', 'interrupted-history__message', '未完成记录详情读取失败，请重试。');
+                const failure = create(document, 'p', 'interrupted-history__message', iphT('interrupted.detailFailed', null, '未完成记录详情读取失败，请重试。'));
                 failure.setAttribute('role', 'alert');
                 content.appendChild(failure);
-                const retry = create(document, 'button', 'btn btn-secondary interrupted-history__detail-retry', '重试读取答案');
+                const retry = create(document, 'button', 'btn btn-secondary interrupted-history__detail-retry', iphT('interrupted.retryAnswers', null, '重试读取答案'));
                 retry.type = 'button';
                 retry.addEventListener('click', loadDetails);
                 content.appendChild(retry);
@@ -20089,29 +20116,29 @@ window.BrowseStateManager = BrowseStateManager;
             .filter(details => details.open).map(details => details.dataset.interruptedId));
         const fragment = document.createDocumentFragment();
         const heading = create(document, 'div', 'hero-panel__header');
-        const title = create(document, 'h3', 'hero-panel__title', '未完成 / 中断');
+        const title = create(document, 'h3', 'hero-panel__title', iphT('interrupted.title', null, '未完成 / 中断'));
         title.id = 'interrupted-practice-history-title';
         container.setAttribute('aria-labelledby', title.id);
         heading.appendChild(title);
-        heading.appendChild(create(document, 'span', 'interrupted-history__count', error ? '读取失败' : `${records.length} 条`));
+        heading.appendChild(create(document, 'span', 'interrupted-history__count', error ? iphT('interrupted.loadFailedShort', null, '读取失败') : iphT('interrupted.count', { count: records.length }, '{count} 条')));
         fragment.appendChild(heading);
         fragment.appendChild(create(document, 'p', 'hero-panel__muted interrupted-history__note',
-            '中断记录保留 30 天；保存新记录时最多保留 100 条。未提交成绩，不计入正式练习统计。'));
+            iphT('interrupted.note', null, '中断记录保留 30 天；保存新记录时最多保留 100 条。未提交成绩，不计入正式练习统计。')));
 
         if (error) {
             const failure = create(document, 'div', 'interrupted-history__message');
-            const message = create(document, 'p', '', '未完成记录读取失败，请重试。');
+            const message = create(document, 'p', '', iphT('interrupted.listFailed', null, '未完成记录读取失败，请重试。'));
             message.setAttribute('role', 'alert');
             failure.appendChild(message);
             if (typeof onRetry === 'function') {
-                const retry = create(document, 'button', 'btn btn-secondary', '重试');
+                const retry = create(document, 'button', 'btn btn-secondary', iphT('interrupted.retry', null, '重试'));
                 retry.type = 'button';
                 retry.addEventListener('click', () => onRetry());
                 failure.appendChild(retry);
             }
             fragment.appendChild(failure);
         } else if (!records.length) {
-            const empty = create(document, 'p', 'interrupted-history__message', '暂无未完成 / 中断记录');
+            const empty = create(document, 'p', 'interrupted-history__message', iphT('interrupted.empty', null, '暂无未完成 / 中断记录'));
             empty.setAttribute('role', 'status');
             fragment.appendChild(empty);
         } else {
@@ -20120,29 +20147,29 @@ window.BrowseStateManager = BrowseStateManager;
                 const item = create(document, 'li', 'interrupted-history__item');
                 const metadata = record.metadata || {};
                 const recordTitle = scalarText(record.title) || scalarText(metadata.examTitle)
-                    || scalarText(metadata.title) || scalarText(record.examId) || '未知练习';
+                    || scalarText(metadata.title) || scalarText(record.examId) || iphT('interrupted.unknownExam', null, '未知练习');
                 const rowHeader = create(document, 'div', 'interrupted-history__row-header');
                 rowHeader.appendChild(create(document, 'h4', 'interrupted-history__title', recordTitle));
-                rowHeader.appendChild(create(document, 'span', 'interrupted-history__status', '中断'));
+                rowHeader.appendChild(create(document, 'span', 'interrupted-history__status', iphT('interrupted.status', null, '中断')));
                 item.appendChild(rowHeader);
 
                 const date = new Date(record.endTime || record.createdAt || record.startTime || NaN);
                 const time = create(document, 'time', 'interrupted-history__meta',
-                    Number.isFinite(date.getTime()) ? date.toLocaleString('zh-CN') : '时间未知');
+                    Number.isFinite(date.getTime()) ? date.toLocaleString(global.AppI18n && typeof global.AppI18n.getLocale === 'function' ? global.AppI18n.getLocale() : 'zh-CN') : iphT('interrupted.unknownTime', null, '时间未知'));
                 if (Number.isFinite(date.getTime())) time.dateTime = date.toISOString();
                 item.appendChild(time);
-                const reasons = { timeout: '会话超时', window_closed: '练习窗口已关闭',
-                    user_closed: '练习窗口已关闭', page_unload: '练习页面已离开' };
+                const reasons = { timeout: iphT('interrupted.reason.timeout', null, '会话超时'), window_closed: iphT('interrupted.reason.windowClosed', null, '练习窗口已关闭'),
+                    user_closed: iphT('interrupted.reason.windowClosed', null, '练习窗口已关闭'), page_unload: iphT('interrupted.reason.pageLeft', null, '练习页面已离开') };
                 const reason = scalarText(record.reason);
                 item.appendChild(create(document, 'p', 'interrupted-history__meta',
-                    `中断原因：${Object.prototype.hasOwnProperty.call(reasons, reason) ? reasons[reason] : (reason || '未记录')}`));
+                    iphT('interrupted.reason', { reason: Object.prototype.hasOwnProperty.call(reasons, reason) ? reasons[reason] : (reason || iphT('interrupted.reason.none', null, '未记录')) }, '中断原因：{reason}')));
 
                 item.appendChild(createDetails(document, record.id, expanded.has(scalarText(record.id)),
                     onLoadDetails, isCurrentRender));
                 if (typeof onDelete === 'function' && scalarText(record.id)) {
-                    const remove = create(document, 'button', 'btn btn-secondary interrupted-history__delete', '删除中断记录');
+                    const remove = create(document, 'button', 'btn btn-secondary interrupted-history__delete', iphT('interrupted.delete', null, '删除中断记录'));
                     remove.type = 'button';
-                    remove.setAttribute('aria-label', `删除中断记录：${recordTitle}`);
+                    remove.setAttribute('aria-label', iphT('interrupted.deleteAria', { title: recordTitle }, '删除中断记录：{title}'));
                     remove.addEventListener('click', () => onDelete(record.id));
                     item.appendChild(remove);
                 }

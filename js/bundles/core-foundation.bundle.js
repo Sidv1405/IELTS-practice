@@ -1,4 +1,4 @@
-globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"sha256:07ea7db1d262f1a39b3552fee30c45b8d7d0f742644a83a88910c9a4161221f0","mappingPath":"assets/generated/diagnostics/build-manifest.json","readingResources":["assets/generated/reading-exams/p1-high-01.js","assets/generated/reading-exams/p1-high-05.js","assets/generated/reading-exams/p1-high-101.js","assets/generated/reading-exams/p1-high-105.js","assets/generated/reading-exams/p1-high-110.js","assets/generated/reading-exams/p1-high-118.js","assets/generated/reading-exams/p1-high-171.js","assets/generated/reading-exams/p1-high-194.js","assets/generated/reading-exams/p1-high-200.js","assets/generated/reading-exams/p1-high-211.js","assets/generated/reading-exams/p1-high-216.js","assets/generated/reading-exams/p1-high-227.js","assets/generated/reading-exams/p1-high-229.js","assets/generated/reading-exams/p1-high-230.js","assets/generated/reading-exams/p1-high-231.js","assets/generated/reading-exams/p1-high-24.js","assets/generated/reading-exams/p1-high-240.js","assets/generated/reading-exams/p1-high-254.js","assets/generated/reading-exams/p1-high-257.js","assets/generated/reading-exams/p1-high-27.js","assets/generated/reading-exams/p1-high-31.js","assets/generated/reading-exams/p1-high-79.js","assets/generated/reading-exams/p1-high-82.js","assets/generated/reading-exams/p1-high-90.js","assets/generated/reading-exams/p1-high-92.js","assets/generated/reading-exams/p1-low-02.js","assets/generated/reading-exams/p1-low-106.js","assets/generated/reading-exams/p1-low-107.js","assets/generated/reading-exams/p1-low-108.js","assets/generated/reading-exams/p1-low-109.js","assets/generated/reading-exams/p1-low-11.js","assets/generated/reading-exams/p1-low-111.js","assets/generated/reading-exams/p1-low-112.js","assets/generated/reading-exams/p1-low-113.js","assets/generated/reading-exams/p1-low-114.js","assets/generated/reading-exams/p1-low-116.js","assets/generated/reading-exams/p1-low-127.js","assets/generated/reading-exams/p1-low-13.js","assets/generated/reading-exams/p1-low-138.js","assets/generated/reading-exams/p1-low-149.js","assets/generated/reading-exams/p1-low-160.js","assets/generated/reading-exams/p1-low-223.js","assets/generated/reading-exams/p1-low-30.js","assets/generated/reading-exams/p1-low-34.js","assets/generated/reading-exams/p1-low-35.js","assets/generated/reading-exams/p1-low-40.js","assets/generated/reading-exams/p1-low-45.js","assets/generated/reading-exams/p1-low-46.js","assets/generated/reading-exams/p1-low-47.js","assets/generated/reading-exams/p1-low-48.js","assets/generated/reading-exams/p1-low-52.js","assets/generated/reading-exams/p1-low-53.js","assets/generated/reading-exams/p1-low-61.js","assets/generated/reading-exams/p1-low-67.js","assets/generated/reading-exams/p1-low-68.js","assets/generated/reading-exams/p1-low-69.js","assets/generated/reading-exams/p1-low-70.js","assets/generated/reading-exams/p1-low-72.js","assets/generated/reading-exams/p1-low-80.js","assets/generated/reading-exams/p1-low-81.js","assets/generated/reading-exams/p1-low-84.js","assets/generated/reading-exams/p1-low-99.js","assets/generated/reading-exams/p1-medium-115.js","assets/generated/reading-exams/p1-medium-117.js","assets/generated/reading-exams/p1-medium-119.js","assets/generated/reading-exams/p1-medium-182.js","assets/generated/reading-exams/p1-medium-20.js","assets/generated/reading-exams/p1-medium-246.js","assets/generated/reading-exams/p1-medium-247.js","assets/generated/reading-exams/p1-medium-249.js","assets/generated/reading-exams/p1-medium-251.js","assets/generated/reading-exams/p1-medium-29.js","assets/generated/reading-exams/p1-medium-33.js","assets/generated/reading-exams/p1-medium-57.js","assets/generated/reading-exams/p1-medium-60.js","assets/generated/reading-exams/p1-medium-63.js","assets/generated/reading-exams/p2-high-09.js","assets/generated/reading-exams/p2-high-120.js","assets/generated/reading-exams/p2-high-123.js","assets/generated/reading-exams/p2-high-124.js","assets/generated/reading-exams/p2-high-128.js","assets/generated/reading-exams/p2-high-130.js","assets/generated/reading-exams/p2-high-131.js","assets/generated/reading-exams/p2-high-133.js","assets/generated/reading-exams/p2-high-134.js","assets/generated/reading-exams/p2-high-136.js","assets/generated/reading-exams/p2-high-137.js","assets/generated/reading-exams/p2-high-139.js","assets/generated/reading-exams/p2-high-14.js","assets/generated/reading-exams/p2-high-141.js","assets/generated/reading-exams/p2-high-145.js","assets/generated/reading-exams/p2-high-16.js","assets/generated/reading-exams/p2-high-17.js","assets/generated/reading-exams/p2-high-19.js","assets/generated/reading-exams/p2-high-201.js","assets/generated/reading-exams/p2-high-21.js","assets/generated/reading-exams/p2-high-225.js","assets/generated/reading-exams/p2-high-23.js","assets/generated/reading-exams/p2-high-232.js","assets/generated/reading-exams/p2-high-233.js","assets/generated/reading-exams/p2-high-234.js","assets/generated/reading-exams/p2-high-235.js","assets/generated/reading-exams/p2-high-236.js","assets/generated/reading-exams/p2-high-239.js","assets/generated/reading-exams/p2-high-25.js","assets/generated/reading-exams/p2-high-250.js","assets/generated/reading-exams/p2-high-91.js","assets/generated/reading-exams/p2-low-06.js","assets/generated/reading-exams/p2-low-08.js","assets/generated/reading-exams/p2-low-102.js","assets/generated/reading-exams/p2-low-103.js","assets/generated/reading-exams/p2-low-104.js","assets/generated/reading-exams/p2-low-122.js","assets/generated/reading-exams/p2-low-125.js","assets/generated/reading-exams/p2-low-132.js","assets/generated/reading-exams/p2-low-135.js","assets/generated/reading-exams/p2-low-140.js","assets/generated/reading-exams/p2-low-142.js","assets/generated/reading-exams/p2-low-143.js","assets/generated/reading-exams/p2-low-147.js","assets/generated/reading-exams/p2-low-148.js","assets/generated/reading-exams/p2-low-222.js","assets/generated/reading-exams/p2-low-240.js","assets/generated/reading-exams/p2-low-242.js","assets/generated/reading-exams/p2-low-252.js","assets/generated/reading-exams/p2-low-253.js","assets/generated/reading-exams/p2-low-37.js","assets/generated/reading-exams/p2-low-39.js","assets/generated/reading-exams/p2-low-41.js","assets/generated/reading-exams/p2-low-49.js","assets/generated/reading-exams/p2-low-50.js","assets/generated/reading-exams/p2-low-51.js","assets/generated/reading-exams/p2-low-62.js","assets/generated/reading-exams/p2-low-64.js","assets/generated/reading-exams/p2-low-65.js","assets/generated/reading-exams/p2-low-73.js","assets/generated/reading-exams/p2-low-75.js","assets/generated/reading-exams/p2-low-77.js","assets/generated/reading-exams/p2-low-87.js","assets/generated/reading-exams/p2-low-94.js","assets/generated/reading-exams/p2-low-96.js","assets/generated/reading-exams/p2-medium-10.js","assets/generated/reading-exams/p2-medium-121.js","assets/generated/reading-exams/p2-medium-126.js","assets/generated/reading-exams/p2-medium-129.js","assets/generated/reading-exams/p2-medium-144.js","assets/generated/reading-exams/p2-medium-146.js","assets/generated/reading-exams/p2-medium-209.js","assets/generated/reading-exams/p2-medium-213.js","assets/generated/reading-exams/p2-medium-217.js","assets/generated/reading-exams/p2-medium-243.js","assets/generated/reading-exams/p2-medium-245.js","assets/generated/reading-exams/p2-medium-248.js","assets/generated/reading-exams/p2-medium-58.js","assets/generated/reading-exams/p2-medium-86.js","assets/generated/reading-exams/p2-medium-93.js","assets/generated/reading-exams/p3-high-03.js","assets/generated/reading-exams/p3-high-04.js","assets/generated/reading-exams/p3-high-15.js","assets/generated/reading-exams/p3-high-150.js","assets/generated/reading-exams/p3-high-156.js","assets/generated/reading-exams/p3-high-157.js","assets/generated/reading-exams/p3-high-159.js","assets/generated/reading-exams/p3-high-161.js","assets/generated/reading-exams/p3-high-164.js","assets/generated/reading-exams/p3-high-167.js","assets/generated/reading-exams/p3-high-170.js","assets/generated/reading-exams/p3-high-173.js","assets/generated/reading-exams/p3-high-174.js","assets/generated/reading-exams/p3-high-178.js","assets/generated/reading-exams/p3-high-180.js","assets/generated/reading-exams/p3-high-181.js","assets/generated/reading-exams/p3-high-184.js","assets/generated/reading-exams/p3-high-189.js","assets/generated/reading-exams/p3-high-192.js","assets/generated/reading-exams/p3-high-204.js","assets/generated/reading-exams/p3-high-206.js","assets/generated/reading-exams/p3-high-212.js","assets/generated/reading-exams/p3-high-218.js","assets/generated/reading-exams/p3-high-221.js","assets/generated/reading-exams/p3-high-228.js","assets/generated/reading-exams/p3-high-229.js","assets/generated/reading-exams/p3-high-255.js","assets/generated/reading-exams/p3-high-256.js","assets/generated/reading-exams/p3-high-32.js","assets/generated/reading-exams/p3-high-89.js","assets/generated/reading-exams/p3-low-07.js","assets/generated/reading-exams/p3-low-078.js","assets/generated/reading-exams/p3-low-100.js","assets/generated/reading-exams/p3-low-12.js","assets/generated/reading-exams/p3-low-151.js","assets/generated/reading-exams/p3-low-153.js","assets/generated/reading-exams/p3-low-158.js","assets/generated/reading-exams/p3-low-163.js","assets/generated/reading-exams/p3-low-165.js","assets/generated/reading-exams/p3-low-166.js","assets/generated/reading-exams/p3-low-172.js","assets/generated/reading-exams/p3-low-175.js","assets/generated/reading-exams/p3-low-186.js","assets/generated/reading-exams/p3-low-187.js","assets/generated/reading-exams/p3-low-190.js","assets/generated/reading-exams/p3-low-198.js","assets/generated/reading-exams/p3-low-219.js","assets/generated/reading-exams/p3-low-240.js","assets/generated/reading-exams/p3-low-28.js","assets/generated/reading-exams/p3-low-36.js","assets/generated/reading-exams/p3-low-38.js","assets/generated/reading-exams/p3-low-42.js","assets/generated/reading-exams/p3-low-43.js","assets/generated/reading-exams/p3-low-44.js","assets/generated/reading-exams/p3-low-54.js","assets/generated/reading-exams/p3-low-55.js","assets/generated/reading-exams/p3-low-56.js","assets/generated/reading-exams/p3-low-59.js","assets/generated/reading-exams/p3-low-71.js","assets/generated/reading-exams/p3-low-74.js","assets/generated/reading-exams/p3-low-76.js","assets/generated/reading-exams/p3-low-78.js","assets/generated/reading-exams/p3-low-83.js","assets/generated/reading-exams/p3-low-85.js","assets/generated/reading-exams/p3-low-88.js","assets/generated/reading-exams/p3-low-95.js","assets/generated/reading-exams/p3-low-97.js","assets/generated/reading-exams/p3-low-98.js","assets/generated/reading-exams/p3-low-999.js","assets/generated/reading-exams/p3-medium-152.js","assets/generated/reading-exams/p3-medium-154.js","assets/generated/reading-exams/p3-medium-155.js","assets/generated/reading-exams/p3-medium-162.js","assets/generated/reading-exams/p3-medium-168.js","assets/generated/reading-exams/p3-medium-169.js","assets/generated/reading-exams/p3-medium-176.js","assets/generated/reading-exams/p3-medium-177.js","assets/generated/reading-exams/p3-medium-179.js","assets/generated/reading-exams/p3-medium-18.js","assets/generated/reading-exams/p3-medium-183.js","assets/generated/reading-exams/p3-medium-185.js","assets/generated/reading-exams/p3-medium-188.js","assets/generated/reading-exams/p3-medium-191.js","assets/generated/reading-exams/p3-medium-197.js","assets/generated/reading-exams/p3-medium-22.js","assets/generated/reading-exams/p3-medium-241.js","assets/generated/reading-exams/p3-medium-244.js","assets/generated/reading-exams/p3-medium-248.js","assets/generated/reading-exams/p3-medium-66.js","assets/generated/reading-explanations/p1-high-01.js","assets/generated/reading-explanations/p1-high-05.js","assets/generated/reading-explanations/p1-high-101.js","assets/generated/reading-explanations/p1-high-105.js","assets/generated/reading-explanations/p1-high-110.js","assets/generated/reading-explanations/p1-high-118.js","assets/generated/reading-explanations/p1-high-171.js","assets/generated/reading-explanations/p1-high-194.js","assets/generated/reading-explanations/p1-high-200.js","assets/generated/reading-explanations/p1-high-211.js","assets/generated/reading-explanations/p1-high-216.js","assets/generated/reading-explanations/p1-high-227.js","assets/generated/reading-explanations/p1-high-229.js","assets/generated/reading-explanations/p1-high-230.js","assets/generated/reading-explanations/p1-high-231.js","assets/generated/reading-explanations/p1-high-24.js","assets/generated/reading-explanations/p1-high-240.js","assets/generated/reading-explanations/p1-high-254.js","assets/generated/reading-explanations/p1-high-257.js","assets/generated/reading-explanations/p1-high-27.js","assets/generated/reading-explanations/p1-high-31.js","assets/generated/reading-explanations/p1-high-79.js","assets/generated/reading-explanations/p1-high-82.js","assets/generated/reading-explanations/p1-high-90.js","assets/generated/reading-explanations/p1-high-92.js","assets/generated/reading-explanations/p1-low-02.js","assets/generated/reading-explanations/p1-low-106.js","assets/generated/reading-explanations/p1-low-107.js","assets/generated/reading-explanations/p1-low-108.js","assets/generated/reading-explanations/p1-low-109.js","assets/generated/reading-explanations/p1-low-11.js","assets/generated/reading-explanations/p1-low-111.js","assets/generated/reading-explanations/p1-low-112.js","assets/generated/reading-explanations/p1-low-113.js","assets/generated/reading-explanations/p1-low-114.js","assets/generated/reading-explanations/p1-low-116.js","assets/generated/reading-explanations/p1-low-127.js","assets/generated/reading-explanations/p1-low-13.js","assets/generated/reading-explanations/p1-low-138.js","assets/generated/reading-explanations/p1-low-149.js","assets/generated/reading-explanations/p1-low-160.js","assets/generated/reading-explanations/p1-low-223.js","assets/generated/reading-explanations/p1-low-30.js","assets/generated/reading-explanations/p1-low-34.js","assets/generated/reading-explanations/p1-low-35.js","assets/generated/reading-explanations/p1-low-40.js","assets/generated/reading-explanations/p1-low-45.js","assets/generated/reading-explanations/p1-low-46.js","assets/generated/reading-explanations/p1-low-47.js","assets/generated/reading-explanations/p1-low-48.js","assets/generated/reading-explanations/p1-low-52.js","assets/generated/reading-explanations/p1-low-53.js","assets/generated/reading-explanations/p1-low-61.js","assets/generated/reading-explanations/p1-low-67.js","assets/generated/reading-explanations/p1-low-68.js","assets/generated/reading-explanations/p1-low-69.js","assets/generated/reading-explanations/p1-low-70.js","assets/generated/reading-explanations/p1-low-72.js","assets/generated/reading-explanations/p1-low-80.js","assets/generated/reading-explanations/p1-low-81.js","assets/generated/reading-explanations/p1-low-84.js","assets/generated/reading-explanations/p1-low-99.js","assets/generated/reading-explanations/p1-medium-115.js","assets/generated/reading-explanations/p1-medium-117.js","assets/generated/reading-explanations/p1-medium-119.js","assets/generated/reading-explanations/p1-medium-182.js","assets/generated/reading-explanations/p1-medium-20.js","assets/generated/reading-explanations/p1-medium-246.js","assets/generated/reading-explanations/p1-medium-247.js","assets/generated/reading-explanations/p1-medium-249.js","assets/generated/reading-explanations/p1-medium-251.js","assets/generated/reading-explanations/p1-medium-29.js","assets/generated/reading-explanations/p1-medium-33.js","assets/generated/reading-explanations/p1-medium-57.js","assets/generated/reading-explanations/p1-medium-60.js","assets/generated/reading-explanations/p1-medium-63.js","assets/generated/reading-explanations/p2-high-09.js","assets/generated/reading-explanations/p2-high-120.js","assets/generated/reading-explanations/p2-high-123.js","assets/generated/reading-explanations/p2-high-124.js","assets/generated/reading-explanations/p2-high-128.js","assets/generated/reading-explanations/p2-high-130.js","assets/generated/reading-explanations/p2-high-131.js","assets/generated/reading-explanations/p2-high-133.js","assets/generated/reading-explanations/p2-high-134.js","assets/generated/reading-explanations/p2-high-136.js","assets/generated/reading-explanations/p2-high-137.js","assets/generated/reading-explanations/p2-high-139.js","assets/generated/reading-explanations/p2-high-14.js","assets/generated/reading-explanations/p2-high-141.js","assets/generated/reading-explanations/p2-high-145.js","assets/generated/reading-explanations/p2-high-16.js","assets/generated/reading-explanations/p2-high-17.js","assets/generated/reading-explanations/p2-high-19.js","assets/generated/reading-explanations/p2-high-201.js","assets/generated/reading-explanations/p2-high-21.js","assets/generated/reading-explanations/p2-high-225.js","assets/generated/reading-explanations/p2-high-23.js","assets/generated/reading-explanations/p2-high-232.js","assets/generated/reading-explanations/p2-high-233.js","assets/generated/reading-explanations/p2-high-234.js","assets/generated/reading-explanations/p2-high-235.js","assets/generated/reading-explanations/p2-high-236.js","assets/generated/reading-explanations/p2-high-239.js","assets/generated/reading-explanations/p2-high-25.js","assets/generated/reading-explanations/p2-high-250.js","assets/generated/reading-explanations/p2-high-91.js","assets/generated/reading-explanations/p2-low-06.js","assets/generated/reading-explanations/p2-low-08.js","assets/generated/reading-explanations/p2-low-102.js","assets/generated/reading-explanations/p2-low-103.js","assets/generated/reading-explanations/p2-low-104.js","assets/generated/reading-explanations/p2-low-122.js","assets/generated/reading-explanations/p2-low-125.js","assets/generated/reading-explanations/p2-low-132.js","assets/generated/reading-explanations/p2-low-135.js","assets/generated/reading-explanations/p2-low-140.js","assets/generated/reading-explanations/p2-low-142.js","assets/generated/reading-explanations/p2-low-143.js","assets/generated/reading-explanations/p2-low-147.js","assets/generated/reading-explanations/p2-low-148.js","assets/generated/reading-explanations/p2-low-222.js","assets/generated/reading-explanations/p2-low-240.js","assets/generated/reading-explanations/p2-low-242.js","assets/generated/reading-explanations/p2-low-252.js","assets/generated/reading-explanations/p2-low-253.js","assets/generated/reading-explanations/p2-low-37.js","assets/generated/reading-explanations/p2-low-39.js","assets/generated/reading-explanations/p2-low-41.js","assets/generated/reading-explanations/p2-low-49.js","assets/generated/reading-explanations/p2-low-50.js","assets/generated/reading-explanations/p2-low-51.js","assets/generated/reading-explanations/p2-low-62.js","assets/generated/reading-explanations/p2-low-64.js","assets/generated/reading-explanations/p2-low-65.js","assets/generated/reading-explanations/p2-low-73.js","assets/generated/reading-explanations/p2-low-75.js","assets/generated/reading-explanations/p2-low-77.js","assets/generated/reading-explanations/p2-low-87.js","assets/generated/reading-explanations/p2-low-94.js","assets/generated/reading-explanations/p2-low-96.js","assets/generated/reading-explanations/p2-medium-10.js","assets/generated/reading-explanations/p2-medium-121.js","assets/generated/reading-explanations/p2-medium-126.js","assets/generated/reading-explanations/p2-medium-129.js","assets/generated/reading-explanations/p2-medium-144.js","assets/generated/reading-explanations/p2-medium-146.js","assets/generated/reading-explanations/p2-medium-209.js","assets/generated/reading-explanations/p2-medium-213.js","assets/generated/reading-explanations/p2-medium-217.js","assets/generated/reading-explanations/p2-medium-243.js","assets/generated/reading-explanations/p2-medium-245.js","assets/generated/reading-explanations/p2-medium-248.js","assets/generated/reading-explanations/p2-medium-58.js","assets/generated/reading-explanations/p2-medium-86.js","assets/generated/reading-explanations/p2-medium-93.js","assets/generated/reading-explanations/p3-high-03.js","assets/generated/reading-explanations/p3-high-04.js","assets/generated/reading-explanations/p3-high-15.js","assets/generated/reading-explanations/p3-high-150.js","assets/generated/reading-explanations/p3-high-156.js","assets/generated/reading-explanations/p3-high-157.js","assets/generated/reading-explanations/p3-high-159.js","assets/generated/reading-explanations/p3-high-161.js","assets/generated/reading-explanations/p3-high-164.js","assets/generated/reading-explanations/p3-high-167.js","assets/generated/reading-explanations/p3-high-170.js","assets/generated/reading-explanations/p3-high-173.js","assets/generated/reading-explanations/p3-high-174.js","assets/generated/reading-explanations/p3-high-178.js","assets/generated/reading-explanations/p3-high-180.js","assets/generated/reading-explanations/p3-high-181.js","assets/generated/reading-explanations/p3-high-184.js","assets/generated/reading-explanations/p3-high-189.js","assets/generated/reading-explanations/p3-high-192.js","assets/generated/reading-explanations/p3-high-204.js","assets/generated/reading-explanations/p3-high-206.js","assets/generated/reading-explanations/p3-high-212.js","assets/generated/reading-explanations/p3-high-218.js","assets/generated/reading-explanations/p3-high-221.js","assets/generated/reading-explanations/p3-high-228.js","assets/generated/reading-explanations/p3-high-229.js","assets/generated/reading-explanations/p3-high-255.js","assets/generated/reading-explanations/p3-high-256.js","assets/generated/reading-explanations/p3-high-32.js","assets/generated/reading-explanations/p3-high-89.js","assets/generated/reading-explanations/p3-low-07.js","assets/generated/reading-explanations/p3-low-078.js","assets/generated/reading-explanations/p3-low-100.js","assets/generated/reading-explanations/p3-low-12.js","assets/generated/reading-explanations/p3-low-151.js","assets/generated/reading-explanations/p3-low-153.js","assets/generated/reading-explanations/p3-low-158.js","assets/generated/reading-explanations/p3-low-163.js","assets/generated/reading-explanations/p3-low-165.js","assets/generated/reading-explanations/p3-low-166.js","assets/generated/reading-explanations/p3-low-172.js","assets/generated/reading-explanations/p3-low-175.js","assets/generated/reading-explanations/p3-low-186.js","assets/generated/reading-explanations/p3-low-187.js","assets/generated/reading-explanations/p3-low-190.js","assets/generated/reading-explanations/p3-low-198.js","assets/generated/reading-explanations/p3-low-219.js","assets/generated/reading-explanations/p3-low-28.js","assets/generated/reading-explanations/p3-low-36.js","assets/generated/reading-explanations/p3-low-38.js","assets/generated/reading-explanations/p3-low-42.js","assets/generated/reading-explanations/p3-low-43.js","assets/generated/reading-explanations/p3-low-44.js","assets/generated/reading-explanations/p3-low-54.js","assets/generated/reading-explanations/p3-low-55.js","assets/generated/reading-explanations/p3-low-56.js","assets/generated/reading-explanations/p3-low-59.js","assets/generated/reading-explanations/p3-low-71.js","assets/generated/reading-explanations/p3-low-74.js","assets/generated/reading-explanations/p3-low-76.js","assets/generated/reading-explanations/p3-low-78.js","assets/generated/reading-explanations/p3-low-83.js","assets/generated/reading-explanations/p3-low-85.js","assets/generated/reading-explanations/p3-low-88.js","assets/generated/reading-explanations/p3-low-95.js","assets/generated/reading-explanations/p3-low-97.js","assets/generated/reading-explanations/p3-low-98.js","assets/generated/reading-explanations/p3-low-999.js","assets/generated/reading-explanations/p3-medium-152.js","assets/generated/reading-explanations/p3-medium-154.js","assets/generated/reading-explanations/p3-medium-155.js","assets/generated/reading-explanations/p3-medium-162.js","assets/generated/reading-explanations/p3-medium-168.js","assets/generated/reading-explanations/p3-medium-169.js","assets/generated/reading-explanations/p3-medium-176.js","assets/generated/reading-explanations/p3-medium-177.js","assets/generated/reading-explanations/p3-medium-179.js","assets/generated/reading-explanations/p3-medium-18.js","assets/generated/reading-explanations/p3-medium-183.js","assets/generated/reading-explanations/p3-medium-185.js","assets/generated/reading-explanations/p3-medium-188.js","assets/generated/reading-explanations/p3-medium-191.js","assets/generated/reading-explanations/p3-medium-197.js","assets/generated/reading-explanations/p3-medium-22.js","assets/generated/reading-explanations/p3-medium-241.js","assets/generated/reading-explanations/p3-medium-244.js","assets/generated/reading-explanations/p3-medium-248.js","assets/generated/reading-explanations/p3-medium-66.js"]});
+globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"sha256:5352eef9eb9e70b0d033b9a018e026ea17a5338822b86a430579b5950deed63e","mappingPath":"assets/generated/diagnostics/build-manifest.json","readingResources":["assets/generated/reading-exams/p1-high-01.js","assets/generated/reading-exams/p1-high-05.js","assets/generated/reading-exams/p1-high-101.js","assets/generated/reading-exams/p1-high-105.js","assets/generated/reading-exams/p1-high-110.js","assets/generated/reading-exams/p1-high-118.js","assets/generated/reading-exams/p1-high-171.js","assets/generated/reading-exams/p1-high-194.js","assets/generated/reading-exams/p1-high-200.js","assets/generated/reading-exams/p1-high-211.js","assets/generated/reading-exams/p1-high-216.js","assets/generated/reading-exams/p1-high-227.js","assets/generated/reading-exams/p1-high-229.js","assets/generated/reading-exams/p1-high-230.js","assets/generated/reading-exams/p1-high-231.js","assets/generated/reading-exams/p1-high-24.js","assets/generated/reading-exams/p1-high-240.js","assets/generated/reading-exams/p1-high-254.js","assets/generated/reading-exams/p1-high-257.js","assets/generated/reading-exams/p1-high-27.js","assets/generated/reading-exams/p1-high-31.js","assets/generated/reading-exams/p1-high-79.js","assets/generated/reading-exams/p1-high-82.js","assets/generated/reading-exams/p1-high-90.js","assets/generated/reading-exams/p1-high-92.js","assets/generated/reading-exams/p1-low-02.js","assets/generated/reading-exams/p1-low-106.js","assets/generated/reading-exams/p1-low-107.js","assets/generated/reading-exams/p1-low-108.js","assets/generated/reading-exams/p1-low-109.js","assets/generated/reading-exams/p1-low-11.js","assets/generated/reading-exams/p1-low-111.js","assets/generated/reading-exams/p1-low-112.js","assets/generated/reading-exams/p1-low-113.js","assets/generated/reading-exams/p1-low-114.js","assets/generated/reading-exams/p1-low-116.js","assets/generated/reading-exams/p1-low-127.js","assets/generated/reading-exams/p1-low-13.js","assets/generated/reading-exams/p1-low-138.js","assets/generated/reading-exams/p1-low-149.js","assets/generated/reading-exams/p1-low-160.js","assets/generated/reading-exams/p1-low-223.js","assets/generated/reading-exams/p1-low-30.js","assets/generated/reading-exams/p1-low-34.js","assets/generated/reading-exams/p1-low-35.js","assets/generated/reading-exams/p1-low-40.js","assets/generated/reading-exams/p1-low-45.js","assets/generated/reading-exams/p1-low-46.js","assets/generated/reading-exams/p1-low-47.js","assets/generated/reading-exams/p1-low-48.js","assets/generated/reading-exams/p1-low-52.js","assets/generated/reading-exams/p1-low-53.js","assets/generated/reading-exams/p1-low-61.js","assets/generated/reading-exams/p1-low-67.js","assets/generated/reading-exams/p1-low-68.js","assets/generated/reading-exams/p1-low-69.js","assets/generated/reading-exams/p1-low-70.js","assets/generated/reading-exams/p1-low-72.js","assets/generated/reading-exams/p1-low-80.js","assets/generated/reading-exams/p1-low-81.js","assets/generated/reading-exams/p1-low-84.js","assets/generated/reading-exams/p1-low-99.js","assets/generated/reading-exams/p1-medium-115.js","assets/generated/reading-exams/p1-medium-117.js","assets/generated/reading-exams/p1-medium-119.js","assets/generated/reading-exams/p1-medium-182.js","assets/generated/reading-exams/p1-medium-20.js","assets/generated/reading-exams/p1-medium-246.js","assets/generated/reading-exams/p1-medium-247.js","assets/generated/reading-exams/p1-medium-249.js","assets/generated/reading-exams/p1-medium-251.js","assets/generated/reading-exams/p1-medium-29.js","assets/generated/reading-exams/p1-medium-33.js","assets/generated/reading-exams/p1-medium-57.js","assets/generated/reading-exams/p1-medium-60.js","assets/generated/reading-exams/p1-medium-63.js","assets/generated/reading-exams/p2-high-09.js","assets/generated/reading-exams/p2-high-120.js","assets/generated/reading-exams/p2-high-123.js","assets/generated/reading-exams/p2-high-124.js","assets/generated/reading-exams/p2-high-128.js","assets/generated/reading-exams/p2-high-130.js","assets/generated/reading-exams/p2-high-131.js","assets/generated/reading-exams/p2-high-133.js","assets/generated/reading-exams/p2-high-134.js","assets/generated/reading-exams/p2-high-136.js","assets/generated/reading-exams/p2-high-137.js","assets/generated/reading-exams/p2-high-139.js","assets/generated/reading-exams/p2-high-14.js","assets/generated/reading-exams/p2-high-141.js","assets/generated/reading-exams/p2-high-145.js","assets/generated/reading-exams/p2-high-16.js","assets/generated/reading-exams/p2-high-17.js","assets/generated/reading-exams/p2-high-19.js","assets/generated/reading-exams/p2-high-201.js","assets/generated/reading-exams/p2-high-21.js","assets/generated/reading-exams/p2-high-225.js","assets/generated/reading-exams/p2-high-23.js","assets/generated/reading-exams/p2-high-232.js","assets/generated/reading-exams/p2-high-233.js","assets/generated/reading-exams/p2-high-234.js","assets/generated/reading-exams/p2-high-235.js","assets/generated/reading-exams/p2-high-236.js","assets/generated/reading-exams/p2-high-239.js","assets/generated/reading-exams/p2-high-25.js","assets/generated/reading-exams/p2-high-250.js","assets/generated/reading-exams/p2-high-91.js","assets/generated/reading-exams/p2-low-06.js","assets/generated/reading-exams/p2-low-08.js","assets/generated/reading-exams/p2-low-102.js","assets/generated/reading-exams/p2-low-103.js","assets/generated/reading-exams/p2-low-104.js","assets/generated/reading-exams/p2-low-122.js","assets/generated/reading-exams/p2-low-125.js","assets/generated/reading-exams/p2-low-132.js","assets/generated/reading-exams/p2-low-135.js","assets/generated/reading-exams/p2-low-140.js","assets/generated/reading-exams/p2-low-142.js","assets/generated/reading-exams/p2-low-143.js","assets/generated/reading-exams/p2-low-147.js","assets/generated/reading-exams/p2-low-148.js","assets/generated/reading-exams/p2-low-222.js","assets/generated/reading-exams/p2-low-240.js","assets/generated/reading-exams/p2-low-242.js","assets/generated/reading-exams/p2-low-252.js","assets/generated/reading-exams/p2-low-253.js","assets/generated/reading-exams/p2-low-37.js","assets/generated/reading-exams/p2-low-39.js","assets/generated/reading-exams/p2-low-41.js","assets/generated/reading-exams/p2-low-49.js","assets/generated/reading-exams/p2-low-50.js","assets/generated/reading-exams/p2-low-51.js","assets/generated/reading-exams/p2-low-62.js","assets/generated/reading-exams/p2-low-64.js","assets/generated/reading-exams/p2-low-65.js","assets/generated/reading-exams/p2-low-73.js","assets/generated/reading-exams/p2-low-75.js","assets/generated/reading-exams/p2-low-77.js","assets/generated/reading-exams/p2-low-87.js","assets/generated/reading-exams/p2-low-94.js","assets/generated/reading-exams/p2-low-96.js","assets/generated/reading-exams/p2-medium-10.js","assets/generated/reading-exams/p2-medium-121.js","assets/generated/reading-exams/p2-medium-126.js","assets/generated/reading-exams/p2-medium-129.js","assets/generated/reading-exams/p2-medium-144.js","assets/generated/reading-exams/p2-medium-146.js","assets/generated/reading-exams/p2-medium-209.js","assets/generated/reading-exams/p2-medium-213.js","assets/generated/reading-exams/p2-medium-217.js","assets/generated/reading-exams/p2-medium-243.js","assets/generated/reading-exams/p2-medium-245.js","assets/generated/reading-exams/p2-medium-248.js","assets/generated/reading-exams/p2-medium-58.js","assets/generated/reading-exams/p2-medium-86.js","assets/generated/reading-exams/p2-medium-93.js","assets/generated/reading-exams/p3-high-03.js","assets/generated/reading-exams/p3-high-04.js","assets/generated/reading-exams/p3-high-15.js","assets/generated/reading-exams/p3-high-150.js","assets/generated/reading-exams/p3-high-156.js","assets/generated/reading-exams/p3-high-157.js","assets/generated/reading-exams/p3-high-159.js","assets/generated/reading-exams/p3-high-161.js","assets/generated/reading-exams/p3-high-164.js","assets/generated/reading-exams/p3-high-167.js","assets/generated/reading-exams/p3-high-170.js","assets/generated/reading-exams/p3-high-173.js","assets/generated/reading-exams/p3-high-174.js","assets/generated/reading-exams/p3-high-178.js","assets/generated/reading-exams/p3-high-180.js","assets/generated/reading-exams/p3-high-181.js","assets/generated/reading-exams/p3-high-184.js","assets/generated/reading-exams/p3-high-189.js","assets/generated/reading-exams/p3-high-192.js","assets/generated/reading-exams/p3-high-204.js","assets/generated/reading-exams/p3-high-206.js","assets/generated/reading-exams/p3-high-212.js","assets/generated/reading-exams/p3-high-218.js","assets/generated/reading-exams/p3-high-221.js","assets/generated/reading-exams/p3-high-228.js","assets/generated/reading-exams/p3-high-229.js","assets/generated/reading-exams/p3-high-255.js","assets/generated/reading-exams/p3-high-256.js","assets/generated/reading-exams/p3-high-32.js","assets/generated/reading-exams/p3-high-89.js","assets/generated/reading-exams/p3-low-07.js","assets/generated/reading-exams/p3-low-078.js","assets/generated/reading-exams/p3-low-100.js","assets/generated/reading-exams/p3-low-12.js","assets/generated/reading-exams/p3-low-151.js","assets/generated/reading-exams/p3-low-153.js","assets/generated/reading-exams/p3-low-158.js","assets/generated/reading-exams/p3-low-163.js","assets/generated/reading-exams/p3-low-165.js","assets/generated/reading-exams/p3-low-166.js","assets/generated/reading-exams/p3-low-172.js","assets/generated/reading-exams/p3-low-175.js","assets/generated/reading-exams/p3-low-186.js","assets/generated/reading-exams/p3-low-187.js","assets/generated/reading-exams/p3-low-190.js","assets/generated/reading-exams/p3-low-198.js","assets/generated/reading-exams/p3-low-219.js","assets/generated/reading-exams/p3-low-240.js","assets/generated/reading-exams/p3-low-28.js","assets/generated/reading-exams/p3-low-36.js","assets/generated/reading-exams/p3-low-38.js","assets/generated/reading-exams/p3-low-42.js","assets/generated/reading-exams/p3-low-43.js","assets/generated/reading-exams/p3-low-44.js","assets/generated/reading-exams/p3-low-54.js","assets/generated/reading-exams/p3-low-55.js","assets/generated/reading-exams/p3-low-56.js","assets/generated/reading-exams/p3-low-59.js","assets/generated/reading-exams/p3-low-71.js","assets/generated/reading-exams/p3-low-74.js","assets/generated/reading-exams/p3-low-76.js","assets/generated/reading-exams/p3-low-78.js","assets/generated/reading-exams/p3-low-83.js","assets/generated/reading-exams/p3-low-85.js","assets/generated/reading-exams/p3-low-88.js","assets/generated/reading-exams/p3-low-95.js","assets/generated/reading-exams/p3-low-97.js","assets/generated/reading-exams/p3-low-98.js","assets/generated/reading-exams/p3-low-999.js","assets/generated/reading-exams/p3-medium-152.js","assets/generated/reading-exams/p3-medium-154.js","assets/generated/reading-exams/p3-medium-155.js","assets/generated/reading-exams/p3-medium-162.js","assets/generated/reading-exams/p3-medium-168.js","assets/generated/reading-exams/p3-medium-169.js","assets/generated/reading-exams/p3-medium-176.js","assets/generated/reading-exams/p3-medium-177.js","assets/generated/reading-exams/p3-medium-179.js","assets/generated/reading-exams/p3-medium-18.js","assets/generated/reading-exams/p3-medium-183.js","assets/generated/reading-exams/p3-medium-185.js","assets/generated/reading-exams/p3-medium-188.js","assets/generated/reading-exams/p3-medium-191.js","assets/generated/reading-exams/p3-medium-197.js","assets/generated/reading-exams/p3-medium-22.js","assets/generated/reading-exams/p3-medium-241.js","assets/generated/reading-exams/p3-medium-244.js","assets/generated/reading-exams/p3-medium-248.js","assets/generated/reading-exams/p3-medium-66.js","assets/generated/reading-explanations/p1-high-01.js","assets/generated/reading-explanations/p1-high-05.js","assets/generated/reading-explanations/p1-high-101.js","assets/generated/reading-explanations/p1-high-105.js","assets/generated/reading-explanations/p1-high-110.js","assets/generated/reading-explanations/p1-high-118.js","assets/generated/reading-explanations/p1-high-171.js","assets/generated/reading-explanations/p1-high-194.js","assets/generated/reading-explanations/p1-high-200.js","assets/generated/reading-explanations/p1-high-211.js","assets/generated/reading-explanations/p1-high-216.js","assets/generated/reading-explanations/p1-high-227.js","assets/generated/reading-explanations/p1-high-229.js","assets/generated/reading-explanations/p1-high-230.js","assets/generated/reading-explanations/p1-high-231.js","assets/generated/reading-explanations/p1-high-24.js","assets/generated/reading-explanations/p1-high-240.js","assets/generated/reading-explanations/p1-high-254.js","assets/generated/reading-explanations/p1-high-257.js","assets/generated/reading-explanations/p1-high-27.js","assets/generated/reading-explanations/p1-high-31.js","assets/generated/reading-explanations/p1-high-79.js","assets/generated/reading-explanations/p1-high-82.js","assets/generated/reading-explanations/p1-high-90.js","assets/generated/reading-explanations/p1-high-92.js","assets/generated/reading-explanations/p1-low-02.js","assets/generated/reading-explanations/p1-low-106.js","assets/generated/reading-explanations/p1-low-107.js","assets/generated/reading-explanations/p1-low-108.js","assets/generated/reading-explanations/p1-low-109.js","assets/generated/reading-explanations/p1-low-11.js","assets/generated/reading-explanations/p1-low-111.js","assets/generated/reading-explanations/p1-low-112.js","assets/generated/reading-explanations/p1-low-113.js","assets/generated/reading-explanations/p1-low-114.js","assets/generated/reading-explanations/p1-low-116.js","assets/generated/reading-explanations/p1-low-127.js","assets/generated/reading-explanations/p1-low-13.js","assets/generated/reading-explanations/p1-low-138.js","assets/generated/reading-explanations/p1-low-149.js","assets/generated/reading-explanations/p1-low-160.js","assets/generated/reading-explanations/p1-low-223.js","assets/generated/reading-explanations/p1-low-30.js","assets/generated/reading-explanations/p1-low-34.js","assets/generated/reading-explanations/p1-low-35.js","assets/generated/reading-explanations/p1-low-40.js","assets/generated/reading-explanations/p1-low-45.js","assets/generated/reading-explanations/p1-low-46.js","assets/generated/reading-explanations/p1-low-47.js","assets/generated/reading-explanations/p1-low-48.js","assets/generated/reading-explanations/p1-low-52.js","assets/generated/reading-explanations/p1-low-53.js","assets/generated/reading-explanations/p1-low-61.js","assets/generated/reading-explanations/p1-low-67.js","assets/generated/reading-explanations/p1-low-68.js","assets/generated/reading-explanations/p1-low-69.js","assets/generated/reading-explanations/p1-low-70.js","assets/generated/reading-explanations/p1-low-72.js","assets/generated/reading-explanations/p1-low-80.js","assets/generated/reading-explanations/p1-low-81.js","assets/generated/reading-explanations/p1-low-84.js","assets/generated/reading-explanations/p1-low-99.js","assets/generated/reading-explanations/p1-medium-115.js","assets/generated/reading-explanations/p1-medium-117.js","assets/generated/reading-explanations/p1-medium-119.js","assets/generated/reading-explanations/p1-medium-182.js","assets/generated/reading-explanations/p1-medium-20.js","assets/generated/reading-explanations/p1-medium-246.js","assets/generated/reading-explanations/p1-medium-247.js","assets/generated/reading-explanations/p1-medium-249.js","assets/generated/reading-explanations/p1-medium-251.js","assets/generated/reading-explanations/p1-medium-29.js","assets/generated/reading-explanations/p1-medium-33.js","assets/generated/reading-explanations/p1-medium-57.js","assets/generated/reading-explanations/p1-medium-60.js","assets/generated/reading-explanations/p1-medium-63.js","assets/generated/reading-explanations/p2-high-09.js","assets/generated/reading-explanations/p2-high-120.js","assets/generated/reading-explanations/p2-high-123.js","assets/generated/reading-explanations/p2-high-124.js","assets/generated/reading-explanations/p2-high-128.js","assets/generated/reading-explanations/p2-high-130.js","assets/generated/reading-explanations/p2-high-131.js","assets/generated/reading-explanations/p2-high-133.js","assets/generated/reading-explanations/p2-high-134.js","assets/generated/reading-explanations/p2-high-136.js","assets/generated/reading-explanations/p2-high-137.js","assets/generated/reading-explanations/p2-high-139.js","assets/generated/reading-explanations/p2-high-14.js","assets/generated/reading-explanations/p2-high-141.js","assets/generated/reading-explanations/p2-high-145.js","assets/generated/reading-explanations/p2-high-16.js","assets/generated/reading-explanations/p2-high-17.js","assets/generated/reading-explanations/p2-high-19.js","assets/generated/reading-explanations/p2-high-201.js","assets/generated/reading-explanations/p2-high-21.js","assets/generated/reading-explanations/p2-high-225.js","assets/generated/reading-explanations/p2-high-23.js","assets/generated/reading-explanations/p2-high-232.js","assets/generated/reading-explanations/p2-high-233.js","assets/generated/reading-explanations/p2-high-234.js","assets/generated/reading-explanations/p2-high-235.js","assets/generated/reading-explanations/p2-high-236.js","assets/generated/reading-explanations/p2-high-239.js","assets/generated/reading-explanations/p2-high-25.js","assets/generated/reading-explanations/p2-high-250.js","assets/generated/reading-explanations/p2-high-91.js","assets/generated/reading-explanations/p2-low-06.js","assets/generated/reading-explanations/p2-low-08.js","assets/generated/reading-explanations/p2-low-102.js","assets/generated/reading-explanations/p2-low-103.js","assets/generated/reading-explanations/p2-low-104.js","assets/generated/reading-explanations/p2-low-122.js","assets/generated/reading-explanations/p2-low-125.js","assets/generated/reading-explanations/p2-low-132.js","assets/generated/reading-explanations/p2-low-135.js","assets/generated/reading-explanations/p2-low-140.js","assets/generated/reading-explanations/p2-low-142.js","assets/generated/reading-explanations/p2-low-143.js","assets/generated/reading-explanations/p2-low-147.js","assets/generated/reading-explanations/p2-low-148.js","assets/generated/reading-explanations/p2-low-222.js","assets/generated/reading-explanations/p2-low-240.js","assets/generated/reading-explanations/p2-low-242.js","assets/generated/reading-explanations/p2-low-252.js","assets/generated/reading-explanations/p2-low-253.js","assets/generated/reading-explanations/p2-low-37.js","assets/generated/reading-explanations/p2-low-39.js","assets/generated/reading-explanations/p2-low-41.js","assets/generated/reading-explanations/p2-low-49.js","assets/generated/reading-explanations/p2-low-50.js","assets/generated/reading-explanations/p2-low-51.js","assets/generated/reading-explanations/p2-low-62.js","assets/generated/reading-explanations/p2-low-64.js","assets/generated/reading-explanations/p2-low-65.js","assets/generated/reading-explanations/p2-low-73.js","assets/generated/reading-explanations/p2-low-75.js","assets/generated/reading-explanations/p2-low-77.js","assets/generated/reading-explanations/p2-low-87.js","assets/generated/reading-explanations/p2-low-94.js","assets/generated/reading-explanations/p2-low-96.js","assets/generated/reading-explanations/p2-medium-10.js","assets/generated/reading-explanations/p2-medium-121.js","assets/generated/reading-explanations/p2-medium-126.js","assets/generated/reading-explanations/p2-medium-129.js","assets/generated/reading-explanations/p2-medium-144.js","assets/generated/reading-explanations/p2-medium-146.js","assets/generated/reading-explanations/p2-medium-209.js","assets/generated/reading-explanations/p2-medium-213.js","assets/generated/reading-explanations/p2-medium-217.js","assets/generated/reading-explanations/p2-medium-243.js","assets/generated/reading-explanations/p2-medium-245.js","assets/generated/reading-explanations/p2-medium-248.js","assets/generated/reading-explanations/p2-medium-58.js","assets/generated/reading-explanations/p2-medium-86.js","assets/generated/reading-explanations/p2-medium-93.js","assets/generated/reading-explanations/p3-high-03.js","assets/generated/reading-explanations/p3-high-04.js","assets/generated/reading-explanations/p3-high-15.js","assets/generated/reading-explanations/p3-high-150.js","assets/generated/reading-explanations/p3-high-156.js","assets/generated/reading-explanations/p3-high-157.js","assets/generated/reading-explanations/p3-high-159.js","assets/generated/reading-explanations/p3-high-161.js","assets/generated/reading-explanations/p3-high-164.js","assets/generated/reading-explanations/p3-high-167.js","assets/generated/reading-explanations/p3-high-170.js","assets/generated/reading-explanations/p3-high-173.js","assets/generated/reading-explanations/p3-high-174.js","assets/generated/reading-explanations/p3-high-178.js","assets/generated/reading-explanations/p3-high-180.js","assets/generated/reading-explanations/p3-high-181.js","assets/generated/reading-explanations/p3-high-184.js","assets/generated/reading-explanations/p3-high-189.js","assets/generated/reading-explanations/p3-high-192.js","assets/generated/reading-explanations/p3-high-204.js","assets/generated/reading-explanations/p3-high-206.js","assets/generated/reading-explanations/p3-high-212.js","assets/generated/reading-explanations/p3-high-218.js","assets/generated/reading-explanations/p3-high-221.js","assets/generated/reading-explanations/p3-high-228.js","assets/generated/reading-explanations/p3-high-229.js","assets/generated/reading-explanations/p3-high-255.js","assets/generated/reading-explanations/p3-high-256.js","assets/generated/reading-explanations/p3-high-32.js","assets/generated/reading-explanations/p3-high-89.js","assets/generated/reading-explanations/p3-low-07.js","assets/generated/reading-explanations/p3-low-078.js","assets/generated/reading-explanations/p3-low-100.js","assets/generated/reading-explanations/p3-low-12.js","assets/generated/reading-explanations/p3-low-151.js","assets/generated/reading-explanations/p3-low-153.js","assets/generated/reading-explanations/p3-low-158.js","assets/generated/reading-explanations/p3-low-163.js","assets/generated/reading-explanations/p3-low-165.js","assets/generated/reading-explanations/p3-low-166.js","assets/generated/reading-explanations/p3-low-172.js","assets/generated/reading-explanations/p3-low-175.js","assets/generated/reading-explanations/p3-low-186.js","assets/generated/reading-explanations/p3-low-187.js","assets/generated/reading-explanations/p3-low-190.js","assets/generated/reading-explanations/p3-low-198.js","assets/generated/reading-explanations/p3-low-219.js","assets/generated/reading-explanations/p3-low-28.js","assets/generated/reading-explanations/p3-low-36.js","assets/generated/reading-explanations/p3-low-38.js","assets/generated/reading-explanations/p3-low-42.js","assets/generated/reading-explanations/p3-low-43.js","assets/generated/reading-explanations/p3-low-44.js","assets/generated/reading-explanations/p3-low-54.js","assets/generated/reading-explanations/p3-low-55.js","assets/generated/reading-explanations/p3-low-56.js","assets/generated/reading-explanations/p3-low-59.js","assets/generated/reading-explanations/p3-low-71.js","assets/generated/reading-explanations/p3-low-74.js","assets/generated/reading-explanations/p3-low-76.js","assets/generated/reading-explanations/p3-low-78.js","assets/generated/reading-explanations/p3-low-83.js","assets/generated/reading-explanations/p3-low-85.js","assets/generated/reading-explanations/p3-low-88.js","assets/generated/reading-explanations/p3-low-95.js","assets/generated/reading-explanations/p3-low-97.js","assets/generated/reading-explanations/p3-low-98.js","assets/generated/reading-explanations/p3-low-999.js","assets/generated/reading-explanations/p3-medium-152.js","assets/generated/reading-explanations/p3-medium-154.js","assets/generated/reading-explanations/p3-medium-155.js","assets/generated/reading-explanations/p3-medium-162.js","assets/generated/reading-explanations/p3-medium-168.js","assets/generated/reading-explanations/p3-medium-169.js","assets/generated/reading-explanations/p3-medium-176.js","assets/generated/reading-explanations/p3-medium-177.js","assets/generated/reading-explanations/p3-medium-179.js","assets/generated/reading-explanations/p3-medium-18.js","assets/generated/reading-explanations/p3-medium-183.js","assets/generated/reading-explanations/p3-medium-185.js","assets/generated/reading-explanations/p3-medium-188.js","assets/generated/reading-explanations/p3-medium-191.js","assets/generated/reading-explanations/p3-medium-197.js","assets/generated/reading-explanations/p3-medium-22.js","assets/generated/reading-explanations/p3-medium-241.js","assets/generated/reading-explanations/p3-medium-244.js","assets/generated/reading-explanations/p3-medium-248.js","assets/generated/reading-explanations/p3-medium-66.js"]});
 /* Generated by scripts/build-bundles.mjs. Do not edit by hand. */
 
 /* ===== js/diagnostics/diagnosticContract.js ===== */
@@ -3272,6 +3272,13 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     const plain = value => !!value && typeof value === 'object' && !Array.isArray(value);
     const absent = () => ({ exists: false });
     const present = value => ({ exists: true, value: copy(value) });
+    function smT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
     function fail(message) { const error = new Error(message); error.code = 'VALIDATION'; throw error; }
     function stable(value) {
         if (value === null || typeof value !== 'object') return JSON.stringify(value);
@@ -3280,18 +3287,18 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     }
     const equal = (left, right) => left === right || stable(left) === stable(right);
     function safeJson(value, depth = 0) {
-        if (depth > 90) fail('同步数据嵌套过深');
+        if (depth > 90) fail(smT('sync.err.tooDeep', null, '同步数据嵌套过深'));
         if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
         if (typeof value === 'number' && Number.isFinite(value)) return;
-        if (!value || typeof value !== 'object') fail('同步数据不是有效 JSON');
+        if (!value || typeof value !== 'object') fail(smT('sync.err.notJson', null, '同步数据不是有效 JSON'));
         for (const key of Object.keys(value)) {
-            if (['__proto__', 'prototype', 'constructor'].includes(key)) fail('同步数据包含不安全的属性');
+            if (['__proto__', 'prototype', 'constructor'].includes(key)) fail(smT('sync.err.unsafeKey', null, '同步数据包含不安全的属性'));
             safeJson(value[key], depth + 1);
         }
     }
     function identifier(value) { return typeof value === 'string' && /^[a-zA-Z0-9_-]{8,100}$/.test(value); }
     function uuid() {
-        if (!global.crypto || typeof global.crypto.randomUUID !== 'function') fail('当前环境不支持安全的同步身份生成，请使用 Chrome / Edge 或 localhost');
+        if (!global.crypto || typeof global.crypto.randomUUID !== 'function') fail(smT('sync.err.noCrypto', null, '当前环境不支持安全的同步身份生成，请使用 Chrome / Edge 或 localhost'));
         return global.crypto.randomUUID();
     }
     // SHA-256 over canonical UTF-8 JSON, synchronous so it can run inside IDB transactions.
@@ -3494,14 +3501,14 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         for (const [id, summary] of layers.practiceSummaries) {
             const bundle = { practiceSummaries: summary };
             for (const store of STORES.slice(1)) {
-                if (!layers[store].has(id)) fail('练习记录实体层不完整，无法同步：' + id);
+                if (!layers[store].has(id)) fail(smT('sync.err.practiceLayer', { id }, '练习记录实体层不完整，无法同步：{id}'));
                 bundle[store] = layers[store].get(id);
             }
             result['practice/' + id] = present(practiceLayer(bundle));
         }
         for (const key of ['practice.reviewPlans', 'goals.items']) for (const row of docs[key] || []) {
             const id = row.id || row.goalId;
-            if (!id) fail('同步集合缺少稳定 ID：' + key);
+            if (!id) fail(smT('sync.err.noStableId', { key }, '同步集合缺少稳定 ID：{key}'));
             result[key + '/' + id] = present(row);
         }
         Object.assign(result, splitVocabulary(vocabValue(docs)));
@@ -3527,29 +3534,29 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             || /^(practice|practice\.reviewPlans|goals\.items)\/.{1,2000}$/.test(key);
     }
     function validateUnit(key, wrapped) {
-        if (!validUnitKey(key) || !plain(wrapped) || typeof wrapped.exists !== 'boolean') fail('不支持的同步实体');
+        if (!validUnitKey(key) || !plain(wrapped) || typeof wrapped.exists !== 'boolean') fail(smT('sync.err.unsupportedUnit', null, '不支持的同步实体'));
         if (!wrapped.exists) return;
-        if (!own(wrapped, 'value')) fail('同步实体缺少内容');
+        if (!own(wrapped, 'value')) fail(smT('sync.err.noValue', null, '同步实体缺少内容'));
         const value = wrapped.value;
         if (key.startsWith('practice/')) {
             const id = key.slice(9);
             if (!plain(value) || STORES.some(store => !plain(value[store])
-                || value[store][store === 'practiceSummaries' ? 'id' : 'recordId'] !== id)) fail('同步练习身份或实体层不匹配');
-            if (!equal(value, practiceLayer(value))) fail('同步练习包含本机文件路径或地址');
+                || value[store][store === 'practiceSummaries' ? 'id' : 'recordId'] !== id)) fail(smT('sync.err.practiceMismatch', null, '同步练习身份或实体层不匹配'));
+            if (!equal(value, practiceLayer(value))) fail(smT('sync.err.practiceLocalPath', null, '同步练习包含本机文件路径或地址'));
         } else if (key === 'vocabulary') {
             if (!plain(value) || !Array.isArray(value.words) || !plain(value.lists) || !plain(value.state)
-                || (own(value, 'config') && !plain(value.config))) fail('同步词汇格式无效');
+                || (own(value, 'config') && !plain(value.config))) fail(smT('sync.err.vocabFormat', null, '同步词汇格式无效'));
             if (global.ReadingVocabularyModel) global.ReadingVocabularyModel.createSnapshot({
                 words: value.words, lists: value.lists, ...(value.state.reading ? { reading: value.state.reading } : {})
             });
         } else {
-            if (!plain(value)) fail('同步实体格式无效');
+            if (!plain(value)) fail(smT('sync.err.unitFormat', null, '同步实体格式无效'));
             if (key.startsWith(PROGRESS_PREFIX) && Object.keys(value).some(field => field !== 'updatedAt' && !own(REVIEW_DEFAULTS, field))) {
-                fail('同步复习进度格式无效');
+                fail(smT('sync.err.reviewFormat', null, '同步复习进度格式无效'));
             }
             if (key.startsWith('practice.reviewPlans/') && (!value.recordId || key !== 'practice.reviewPlans/' + value.id)
                 || key.startsWith('goals.items/') && key !== 'goals.items/' + (value.id || value.goalId)) {
-                fail('同步集合实体身份不匹配');
+                fail(smT('sync.err.collectionMismatch', null, '同步集合实体身份不匹配'));
             }
         }
     }
@@ -3579,14 +3586,14 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         state.units[change.key] = unit;
     }
     function newState(spaceId, preferences = false) {
-        if (!identifier(spaceId)) fail('数据空间 ID 无效');
+        if (!identifier(spaceId)) fail(smT('sync.err.badSpaceId', null, '数据空间 ID 无效'));
         return { format: FORMAT, version: VERSION, vocabLayout: OPERATION_VERSION, enabled: true, spaceId, writerId: uuid(), seq: 0, preferences,
             units: {}, materialized: {}, pending: [], seen: {}, blocked: {} };
     }
     function assertState(state) {
         if (!state || state.format !== FORMAT || state.version !== VERSION || !identifier(state.spaceId) || !identifier(state.writerId)
             || !Number.isSafeInteger(state.seq) || !plain(state.units) || !plain(state.materialized)
-            || !Array.isArray(state.pending) || !plain(state.seen)) fail('同步状态版本无效，请升级所有电脑上的网页');
+            || !Array.isArray(state.pending) || !plain(state.seen)) fail(smT('sync.err.stateVersion', null, '同步状态版本无效，请升级所有电脑上的网页'));
     }
     function splitLegacyChange(change, retainUnchanged) {
         if (change.key !== 'vocabulary') return [change];
@@ -3679,7 +3686,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             return;
         }
         state.seq++;
-        if (!Number.isSafeInteger(state.seq)) fail('同步序号已超出范围');
+        if (!Number.isSafeInteger(state.seq)) fail(smT('sync.err.seqRange', null, '同步序号已超出范围'));
         const id = state.writerId + '-' + String(state.seq).padStart(12, '0');
         const changes = entries.map(([key, value]) => {
             const unit = state.units[key];
@@ -3732,31 +3739,31 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             || !identifier(operation.spaceId) || !identifier(operation.writerId)
             || !Number.isSafeInteger(operation.seq) || operation.seq < 1
             || operation.id !== operation.writerId + '-' + String(operation.seq).padStart(12, '0')
-            || !Array.isArray(operation.changes) || !operation.changes.length || operation.changes.length > 20000) fail('不支持或损坏的同步日志');
+            || !Array.isArray(operation.changes) || !operation.changes.length || operation.changes.length > 20000) fail(smT('sync.err.badLog', null, '不支持或损坏的同步日志'));
         const keys = new Set();
         for (const change of operation.changes) {
             if (operation.version === VERSION && (change.key === 'vocabConfig'
                 || (typeof change.key === 'string' && change.key.startsWith(PROGRESS_PREFIX)))) {
-                fail('同步日志版本与词汇实体不匹配');
+                fail(smT('sync.err.logVocabMismatch', null, '同步日志版本与词汇实体不匹配'));
             }
-            if (keys.has(change.key)) fail('同步日志包含重复实体'); keys.add(change.key);
+            if (keys.has(change.key)) fail(smT('sync.err.duplicateUnit', null, '同步日志包含重复实体')); keys.add(change.key);
             validateUnit(change.key, change.value); validateUnit(change.key, change.base);
             if (!plain(change.clock) || Object.keys(change.clock).length > 1000 || change.clock[operation.writerId] !== operation.seq
-                || Object.entries(change.clock).some(([writer, n]) => !identifier(writer) || !Number.isSafeInteger(n) || n < 1)) fail('同步因果版本无效');
+                || Object.entries(change.clock).some(([writer, n]) => !identifier(writer) || !Number.isSafeInteger(n) || n < 1)) fail(smT('sync.err.badClock', null, '同步因果版本无效'));
         }
         return operation;
     }
     function receive(state, operation, allowLargeDelete = false) {
         assertState(state); validateOperation(operation);
-        if (operation.spaceId !== state.spaceId) fail('日志不属于当前数据空间');
+        if (operation.spaceId !== state.spaceId) fail(smT('sync.err.foreignLog', null, '日志不属于当前数据空间'));
         const hash = digest(operation);
         if (own(state.seen, operation.id)) {
-            if (state.seen[operation.id] !== hash) fail('相同同步操作 ID 对应不同内容，已停止应用该文件');
+            if (state.seen[operation.id] !== hash) fail(smT('sync.err.idReused', null, '相同同步操作 ID 对应不同内容，已停止应用该文件'));
             return { state, duplicate: true };
         }
         if (retiredReview(state, operation.writerId, operation.seq)) return { state, duplicate: true };
         state.blocked = state.blocked || {};
-        if (state.blocked[operation.id] && digest(state.blocked[operation.id]) !== hash) fail('待确认日志的内容发生变化');
+        if (state.blocked[operation.id] && digest(state.blocked[operation.id]) !== hash) fail(smT('sync.err.pendingChanged', null, '待确认日志的内容发生变化'));
         const deleting = operation.changes.filter(change => change.key.startsWith('practice/')
             && !change.value.exists && state.units[change.key]?.value.exists);
         const count = Object.entries(state.units).filter(([key, unit]) => key.startsWith('practice/') && unit.value.exists).length;
@@ -3774,7 +3781,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         upgradeVocabulary(state);
         const unit = state.units[key];
         const head = unit?.heads.find(item => item.id === headId);
-        if (!unit?.conflict || !head) fail('冲突已经变化，请刷新后重新选择');
+        if (!unit?.conflict || !head) fail(smT('sync.err.conflictChanged', null, '冲突已经变化，请刷新后重新选择'));
         publish(state, [[key, head.value]], 'conflict-resolution', true);
     }
     function toSnapshot(state, original) {
@@ -11853,6 +11860,15 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
 /* Local directory transport. OneDrive itself transports these files between computers. */
 (function installSyncFolderAdapter(global) {
     'use strict';
+
+    function sfaT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     const model = global.FolderSyncModel;
     const DB = 'IELTSAtlasExternalBackupV2', STORE = 'binding', KEY = 'onedrive-static-sync-binding-v1';
     const MAX_BYTES = 32 * 1024 * 1024;
@@ -11863,7 +11879,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     const remember = (path, signature) => cache.set(path, { signature, readAt: Date.now() });
     function supported() { return global.isSecureContext !== false && typeof global.showDirectoryPicker === 'function' && !!global.navigator?.locks; }
     function pick() {
-        if (!supported()) throw new Error('请使用桌面 Chrome / Edge；若直接打开文件不支持，请通过固定 localhost 地址打开');
+        if (!supported()) throw new Error(sfaT('sync.folder.unsupported', null, '请使用桌面 Chrome / Edge；若直接打开文件不支持，请通过固定 localhost 地址打开'));
         // Invoke before awaiting anything: directory selection needs the original click activation.
         return global.showDirectoryPicker({ id: 'ielts-atlas-onedrive-sync', mode: 'readwrite', startIn: 'documents' });
     }
@@ -11881,7 +11897,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 const store = tx.objectStore(STORE);
                 const request = write ? (value === null ? store.delete(KEY) : store.put(value, KEY)) : store.get(KEY);
                 tx.oncomplete = () => resolve(write ? value : request.result || null);
-                tx.onerror = tx.onabort = () => reject(tx.error || new Error('同步文件夹绑定保存失败'));
+                tx.onerror = tx.onabort = () => reject(tx.error || new Error(sfaT('sync.folder.bindSaveFailed', null, '同步文件夹绑定保存失败')));
             });
         } finally { db.close(); }
     }
@@ -11915,7 +11931,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                     }
                     catch (error) { reject(error); }
                 };
-                tx.onabort = tx.onerror = () => reject(tx.error || new Error('无法建立数据清理屏障'));
+                tx.onabort = tx.onerror = () => reject(tx.error || new Error(sfaT('sync.folder.barrierFailed', null, '无法建立数据清理屏障')));
             });
         } finally { db.close(); }
     }
@@ -11928,10 +11944,10 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         return handle.queryPermission({ mode: 'readwrite' });
     }
     async function parseFile(file) {
-        if (!file.size || file.size > MAX_BYTES) throw new Error('同步文件为空或超过 32 MB，请保留文件并检查');
+        if (!file.size || file.size > MAX_BYTES) throw new Error(sfaT('sync.folder.badSize', null, '同步文件为空或超过 32 MB，请保留文件并检查'));
         const text = await file.text();
         let value;
-        try { value = JSON.parse(text); } catch (_) { throw new Error('同步文件尚未完整下载或 JSON 损坏，将自动重试'); }
+        try { value = JSON.parse(text); } catch (_) { throw new Error(sfaT('sync.folder.incomplete', null, '同步文件尚未完整下载或 JSON 损坏，将自动重试')); }
         model.safeJson(value);
         return value;
     }
@@ -11942,44 +11958,44 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     async function readOperationFile(file) {
         const envelope = await parseFile(file);
         if (envelope.format !== model.FORMAT + '-file' || envelope.version !== envelope.operation?.version) {
-            throw new Error('同步日志格式不兼容，请更新两台电脑上的项目');
+            throw new Error(sfaT('sync.folder.logIncompatible', null, '同步日志格式不兼容，请更新两台电脑上的项目'));
         }
         model.validateOperation(envelope.operation);
-        if (envelope.sha256 !== model.digest(envelope.operation)) throw new Error('同步日志摘要校验失败');
+        if (envelope.sha256 !== model.digest(envelope.operation)) throw new Error(sfaT('sync.folder.digestFailed', null, '同步日志摘要校验失败'));
         return envelope;
     }
     async function writeJson(dir, name, value, expectedHash) {
         const text = JSON.stringify(value);
-        if (new TextEncoder().encode(text).length > MAX_BYTES) throw new Error('单条同步操作超过 32 MB，已保留待发送队列');
+        if (new TextEncoder().encode(text).length > MAX_BYTES) throw new Error(sfaT('sync.folder.opTooLarge', null, '单条同步操作超过 32 MB，已保留待发送队列'));
         const marker = name === 'workspace.json';
         if (marker) {
             try {
                 await dir.getFileHandle(name);
-                throw new Error('同步空间已出现，请重新连接；不会覆盖原有空间');
+                throw new Error(sfaT('sync.folder.spaceAppeared', null, '同步空间已出现，请重新连接；不会覆盖原有空间'));
             } catch (error) { if (error.name !== 'NotFoundError') throw error; }
         }
         const file = await dir.getFileHandle(name, { create: true });
         const writer = await file.createWritable({ mode: 'exclusive' });
         try {
-            if (marker && (await file.getFile()).size) throw new Error('同步空间已出现，请重新连接；不会覆盖原有空间');
+            if (marker && (await file.getFile()).size) throw new Error(sfaT('sync.folder.spaceAppeared', null, '同步空间已出现，请重新连接；不会覆盖原有空间'));
             if (expectedHash !== undefined) {
                 const current = await file.getFile();
                 const actual = current.size ? (await readOperationFile(current)).sha256 : null;
-                if (actual !== expectedHash) throw new Error('同步文件已变化，稍后会重试');
+                if (actual !== expectedHash) throw new Error(sfaT('sync.folder.fileChanged', null, '同步文件已变化，稍后会重试'));
             }
             await writer.write(text); await writer.close();
         }
         catch (error) { try { await writer.abort(); } catch (_) { /* already closed */ } throw error; }
         const storedFile = await file.getFile();
         const stored = await parseFile(storedFile);
-        if (!model.equal(stored, value)) throw new Error('同步文件回读校验失败，稍后会重试');
+        if (!model.equal(stored, value)) throw new Error(sfaT('sync.folder.readbackFailed', null, '同步文件回读校验失败，稍后会重试'));
         return fileSignature(storedFile);
     }
     function assertWorkspace(value, expected) {
         if (!value || value.format !== model.FORMAT || value.version !== model.VERSION || !model.identifier(value.spaceId)) {
-            throw new Error('空间标记不完整或格式不兼容，请等待下载并确认所有电脑使用同版本静态版。原有空间会保留。');
+            throw new Error(sfaT('sync.folder.markerBad', null, '空间标记不完整或格式不兼容，请等待下载并确认所有电脑使用同版本静态版。原有空间会保留。'));
         }
-        if (expected && value.spaceId !== expected) throw new Error('文件夹的数据空间标识已改变，请重新连接；本机记录仍然保留');
+        if (expected && value.spaceId !== expected) throw new Error(sfaT('sync.folder.spaceChanged', null, '文件夹的数据空间标识已改变，请重新连接；本机记录仍然保留'));
         return value;
     }
     async function openWorkspace(selected, confirmCreate = () => false) {
@@ -11995,15 +12011,15 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         if (child) {
             const existing = await found(child);
             if (existing) return { directory: child, spaceId: existing.spaceId, name: child.name, existing: true };
-            throw new Error('未找到 user-data 的空间标记。已有空间请等待 OneDrive 下载完成，首次使用请直接选择空的专用目录。');
+            throw new Error(sfaT('sync.folder.noMarker', null, '未找到 user-data 的空间标记。已有空间请等待 OneDrive 下载完成，首次使用请直接选择空的专用目录。'));
         }
         async function requireEmpty() {
             for await (const entry of selected.values()) {
-                throw new Error('文件夹已有内容或尚未完整下载。请直接选择空的专用目录，或等待已有空间下载完成。');
+                throw new Error(sfaT('sync.folder.notEmpty', null, '文件夹已有内容或尚未完整下载。请直接选择空的专用目录，或等待已有空间下载完成。'));
             }
         }
         await requireEmpty();
-        if (typeof confirmCreate !== 'function' || !await confirmCreate()) throw new Error('已取消初始化，本机学习记录仍保留');
+        if (typeof confirmCreate !== 'function' || !await confirmCreate()) throw new Error(sfaT('sync.folder.initCancelled', null, '已取消初始化，本机学习记录仍保留'));
         // OneDrive may have downloaded the existing marker while confirmation was open.
         const late = await found(selected);
         if (late) return { directory: selected, spaceId: late.spaceId, name: selected.name, existing: true };
@@ -12023,7 +12039,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         const withinSync = saved?.directory && await saved.directory.resolve(directory) !== null;
         const marker = await readJson(directory, 'workspace.json').catch(() => null);
         if (withinSync || marker?.format === model.FORMAT) {
-            throw new Error('请为本地磁盘备份选择另一个文件夹，避免将整份备份写进 OneDrive 同步空间');
+            throw new Error(sfaT('sync.folder.separateBackup', null, '请为本地磁盘备份选择另一个文件夹，避免将整份备份写进 OneDrive 同步空间'));
         }
     }
     async function publishReview(folder, envelope, change) {
@@ -12046,7 +12062,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             try { previous = await readOperationFile(file); }
             catch (_) { continue; } // Leave incomplete or damaged files intact.
             if (previous.operation.id === operation.id) {
-                if (!model.equal(previous, envelope)) throw new Error('同一复习日志 ID 对应不同内容，已保留队列');
+                if (!model.equal(previous, envelope)) throw new Error(sfaT('sync.folder.reviewIdReused', null, '同一复习日志 ID 对应不同内容，已保留队列'));
                 remember(path, fileSignature(file));
                 return;
             }
@@ -12078,7 +12094,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 return;
             }
             if (existing?.format === model.FORMAT + '-file' && existing.sha256 === model.digest(existing.operation)) {
-                throw new Error('日志文件名已存在但内容不同，已保留队列：' + name);
+                throw new Error(sfaT('sync.folder.nameClash', { name }, '日志文件名已存在但内容不同，已保留队列：{name}'));
             }
             // Only an own pending filename is repaired, preserving the incomplete bytes for recovery.
             const recovery = await folder.getFileHandle(name + '.incomplete-' + model.uuid() + '.txt', { create: true });
@@ -14420,6 +14436,14 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     ]);
     let resetPromise = null;
 
+    function resetT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     function notify(message, type = 'info') {
         if (typeof global.showMessage === 'function') global.showMessage(message, type);
         else if (global.console && typeof global.console.log === 'function') {
@@ -14442,7 +14466,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             request.onsuccess = () => resolve({ name, deleted: true });
             request.onerror = () => reject(request.error || new Error(`删除数据库失败：${name}`));
             request.onblocked = () => notify(
-                `数据库 ${name} 正被其他 IELTS Atlas 标签页占用。请关闭其他标签页，清理会自动继续。`,
+                resetT('reset.dbBlocked', { name }, '数据库 {name} 正被其他 IELTS Atlas 标签页占用。请关闭其他标签页，清理会自动继续。'),
                 'warning'
             );
         });
@@ -14562,7 +14586,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             const rollbackErrors = await rollbackFullResetPreparation(service);
             const result = externalBackupFailure(
                 error,
-                '外部备份未能安全落盘，本次清理已取消。'
+                resetT('reset.backupNotFlushed', null, '外部备份未能安全落盘，本次清理已取消。')
             );
             if (rollbackErrors.length) result.errors = rollbackErrors;
             return result;
@@ -14572,7 +14596,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             const rollbackErrors = await rollbackFullResetPreparation(service);
             const result = externalBackupFailure(
                 resultError(preparation, '外部备份未能在清理前完成写盘'),
-                '外部备份未能安全落盘，本次清理已取消。'
+                resetT('reset.backupNotFlushed', null, '外部备份未能安全落盘，本次清理已取消。')
             );
             if (rollbackErrors.length) result.errors = rollbackErrors;
             return result;
@@ -14586,7 +14610,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             return await diagnostics.withFullReset(() => deleteAndCommit(service));
         } catch (error) {
             const rollbackErrors = await rollbackFullResetPreparation(service);
-            notify('诊断存储未能安全停止写入，本次清理需要重试。', 'error');
+            notify(resetT('reset.diagnosticsBusy', null, '诊断存储未能安全停止写入，本次清理需要重试。'), 'error');
             return { success: false, reason: 'diagnostic_reset_failed', terminal: false, retryable: true,
                 errors: [{ stage: 'diagnostic-reset', error }].concat(rollbackErrors),
                 databases: DATABASE_NAMES.slice(), externalBackupFilesPreserved: true };
@@ -14643,8 +14667,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         if (errors.length) {
             const rollbackErrors = await rollbackFullResetPreparation(service);
             notify(
-                '本地数据仅部分清除（数据库删除失败或被跳过，或 web storage 清理失败），'
-                + '请关闭其他标签页后重试。',
+                resetT('reset.partial', null, '本地数据仅部分清除（数据库删除失败或被跳过，或 web storage 清理失败），请关闭其他标签页后重试。'),
                 'error'
             );
             return {
@@ -14665,7 +14688,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             }
         } catch (error) {
             const rollbackErrors = await rollbackFullResetPreparation(service);
-            notify('外部备份清理提交失败，本次清理需要重试。', 'error');
+            notify(resetT('reset.commitFailed', null, '外部备份清理提交失败，本次清理需要重试。'), 'error');
             return {
                 success: false,
                 reason: 'partial_reset',
@@ -14692,7 +14715,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             if (!serviceInfo.service) {
                 return externalBackupFailure(
                     serviceInfo.error,
-                    '外部备份服务或跨标签安全锁不可用，本次清理已取消。'
+                    resetT('reset.serviceUnavailable', null, '外部备份服务或跨标签安全锁不可用，本次清理已取消。')
                 );
             }
 
@@ -14705,20 +14728,20 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                     if (!global.FolderSyncService) return clear();
                     try { return await global.FolderSyncService.withReset(clear); }
                     catch (error) {
-                        return externalBackupFailure(error, 'OneDrive 同步未能安全落盘，本次清理已取消。' + (error.message || ''));
+                        return externalBackupFailure(error, resetT('reset.syncNotFlushed', null, 'OneDrive 同步未能安全落盘，本次清理已取消。') + (error.message || ''));
                     }
                 });
             } catch (error) {
                 return externalBackupFailure(
                     error,
-                    '外部备份跨标签安全锁不可用，本次清理已取消。'
+                    resetT('reset.lockUnavailable', null, '外部备份跨标签安全锁不可用，本次清理已取消。')
                 );
             }
 
             if (!callbackEntered || typeof result === 'undefined') {
                 return externalBackupFailure(
                     new Error('外部备份服务未能提供跨标签安全锁'),
-                    '外部备份跨标签安全锁不可用，本次清理已取消。'
+                    resetT('reset.lockUnavailable', null, '外部备份跨标签安全锁不可用，本次清理已取消。')
                 );
             }
 
@@ -14738,21 +14761,19 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         if (!confirmed) {
             try {
                 confirmed = global.confirm(
-                    '确定要清除全部浏览器本地数据并返回首次启动状态吗？\n\n'
-                    + '练习记录、题库、词汇、设置、应用内备份和本地文件夹绑定都会清除；'
-                    + '外部文件夹中的 JSON 备份不会删除。'
+                    resetT('reset.confirm', null, '确定要清除全部浏览器本地数据并返回首次启动状态吗？\n\n练习记录、题库、词汇、设置、应用内备份和本地文件夹绑定都会清除；外部文件夹中的 JSON 备份不会删除。')
                 );
             } catch (_) { confirmed = false; }
         }
         if (!confirmed) return { success: false, reason: 'cancelled', terminal: false };
 
-        notify('正在清除全部本地数据...', 'info');
+        notify(resetT('reset.inProgress', null, '正在清除全部本地数据...'), 'info');
         try { return await perform(options); }
         catch (error) {
             if (global.console && typeof global.console.error === 'function') {
                 global.console.error('[SiteDataReset] full reset failed:', error);
             }
-            notify(`清除失败：${error && error.message ? error.message : '浏览器存储不可用'}`, 'error');
+            notify(resetT('reset.failed', { message: error && error.message ? error.message : resetT('reset.storageUnavailable', null, '浏览器存储不可用') }, '清除失败：{message}'), 'error');
             return { success: false, reason: 'reset_failed', terminal: false, error };
         }
     }
@@ -26523,6 +26544,15 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
 (function (global) {
     'use strict';
 
+    function lmT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     function getResourceCore() {
         return global.ResourceCore || null;
     }
@@ -26811,7 +26841,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
 
         async getLibraryConfigurations() {
             const configurations = await global.AppData.library.listConfigurations();
-            return [{ name: '默认题库', key: '', id: null, builtIn: true, sourceType: 'built-in-manifest' }]
+            return [{ name: lmT('library.defaultName', null, '默认题库'), key: '', id: null, builtIn: true, sourceType: 'built-in-manifest' }]
                 .concat(Array.isArray(configurations) ? configurations : []);
         }
 
@@ -26971,7 +27001,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             if (!isCurrent()) return 0;
             const loadTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() - startTime : 0;
             if (typeof global.reportBootStage === 'function') {
-                try { global.reportBootStage('题库装载完成', 75); } catch (_) { }
+                try { global.reportBootStage(lmT('boot.libraryLoaded', null, '题库装载完成'), 75); } catch (_) { }
             }
             if (!isCurrent()) return loadTime;
             try { global.updateOverview && global.updateOverview(index); } catch (_) { }
@@ -27085,7 +27115,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         async prepareActiveLibraryForIntent(forceReload, intentGeneration) {
             const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
             if (typeof global.reportBootStage === 'function') {
-                global.reportBootStage('加载题库索引', 35);
+                global.reportBootStage(lmT('boot.loadingIndex', null, '加载题库索引'), 35);
             }
             if (!this.canPrepareLibraryIntent(intentGeneration)) return [];
 
@@ -27224,11 +27254,11 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                         this.clearDurablyActivatedLibraryState();
                         if (!this.isLibraryIntentCurrent(intentGeneration)) return [];
                         if (typeof global.showMessage === 'function') {
-                            global.showMessage('当前题库配置没有数据，已自动切换至默认题库。', 'warning');
+                            global.showMessage(lmT('library.emptyFallback', null, '当前题库配置没有数据，已自动切换至默认题库。'), 'warning');
                         }
                     }
                     if (typeof global.reportBootStage === 'function') {
-                        global.reportBootStage('解析题库数据', 55);
+                        global.reportBootStage(lmT('boot.parsingLibrary', null, '解析题库数据'), 55);
                     }
                     if (!this.isLibraryIntentCurrent(intentGeneration)) return [];
                     try { global.examIndexMetadata = metadata; } catch (_) { }
@@ -27254,7 +27284,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 }
                 console.error('[LibraryManager] 加载默认题库失败:', error);
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('题库刷新失败: ' + (error && error.message ? error.message : error), 'error');
+                    global.showMessage(lmT('library.refreshFailed', { message: error && error.message ? error.message : error }, '题库刷新失败: {message}'), 'error');
                 }
                 return [];
             }
@@ -27509,12 +27539,12 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         }
 
         buildImportedConfigName(type, mode, label) {
-            const typeLabel = type === 'reading' ? '阅读' : '听力';
-            const modeLabel = mode === 'incremental' ? '增量' : '全量';
+            const typeLabel = type === 'reading' ? lmT('common.reading', null, '阅读') : lmT('common.listening', null, '听力');
+            const modeLabel = mode === 'incremental' ? lmT('library.import.incremental', null, '增量') : lmT('library.import.full', null, '全量');
             const suffix = label && String(label).trim()
                 ? ` · ${String(label).trim()}`
                 : '';
-            return `${typeLabel}${modeLabel}${suffix}-${new Date().toLocaleString()}`;
+            return `${typeLabel}${modeLabel}${suffix}-${new Date().toLocaleString(global.AppI18n && typeof global.AppI18n.getLocale === 'function' ? global.AppI18n.getLocale() : undefined)}`;
         }
 
         mergeLibraryEntries(currentIndex, additions, type, mode) {
@@ -27560,10 +27590,10 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             const mode = options.mode === 'incremental' ? 'incremental' : 'full';
             const additions = Array.isArray(options.additions) ? options.additions.slice() : [];
             if (!type) {
-                throw new Error('未知的题库类型');
+                throw new Error(lmT('library.unknownType', null, '未知的题库类型'));
             }
             if (!additions.length) {
-                throw new Error('没有可导入的题源');
+                throw new Error(lmT('library.noSources', null, '没有可导入的题源'));
             }
 
             const shouldActivate = options.activate !== false;
@@ -27669,14 +27699,14 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                     await this.loadActiveLibraryForIntent(true, intentGeneration);
                 }
                 if (this.canPrepareLibraryIntent(intentGeneration) && typeof global.showMessage === 'function') {
-                    global.showMessage('当前题库已激活', 'info');
+                    global.showMessage(lmT('library.alreadyActive', null, '当前题库已激活'), 'info');
                 }
                 return false;
             }
 
             if (nextKey === null) {
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('正在切换题库配置...', 'info');
+                    global.showMessage(lmT('library.switching', null, '正在切换题库配置...'), 'info');
                 }
                 const loaded = await this.loadDefaultLibraryForIntent(intentGeneration, {
                     asConfigurationSwitch: true,
@@ -27684,7 +27714,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 });
                 const applied = Array.isArray(loaded) && loaded.length > 0;
                 if (applied && this.isLibraryIntentCurrent(intentGeneration) && typeof global.showMessage === 'function') {
-                    global.showMessage('题库配置已切换', 'success');
+                    global.showMessage(lmT('library.switched', null, '题库配置已切换'), 'success');
                 }
                 return applied;
             }
@@ -27696,13 +27726,13 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                     await this.loadActiveLibraryForIntent(true, intentGeneration);
                 }
                 if (this.canPrepareLibraryIntent(intentGeneration) && typeof global.showMessage === 'function') {
-                    global.showMessage('目标题库没有题目，请先加载该题库数据', 'warning');
+                    global.showMessage(lmT('library.targetEmpty', null, '目标题库没有题目，请先加载该题库数据'), 'warning');
                 }
                 return false;
             }
 
             if (typeof global.showMessage === 'function') {
-                global.showMessage('正在切换题库配置...', 'info');
+                global.showMessage(lmT('library.switching', null, '正在切换题库配置...'), 'info');
             }
             const applied = await this.applyLibraryConfigurationForIntent(
                 nextKey,
@@ -27711,7 +27741,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 intentGeneration
             );
             if (applied && this.isLibraryIntentCurrent(intentGeneration) && typeof global.showMessage === 'function') {
-                global.showMessage('题库配置已切换', 'success');
+                global.showMessage(lmT('library.switched', null, '题库配置已切换'), 'success');
             }
             return applied;
         }
@@ -27820,7 +27850,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             if (!canContinuePreparing()) return false;
             if (!Array.isArray(exams) || exams.length === 0) {
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('目标题库没有题目，请先加载数据', 'warning');
+                    global.showMessage(lmT('library.targetEmptyShort', null, '目标题库没有题目，请先加载数据'), 'warning');
                 }
                 return false;
             }
