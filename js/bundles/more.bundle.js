@@ -1137,26 +1137,26 @@
     }
 
     var DEFAULT_VOCAB_SPARK_WORDS = [
-        { word: 'meticulous', meaning: '一丝不苟的' },
-        { word: 'resilient', meaning: '有韧性的' },
-        { word: 'articulate', meaning: '善于表达的' },
-        { word: 'pragmatic', meaning: '务实的' },
-        { word: 'immerse', meaning: '沉浸' },
-        { word: 'synthesize', meaning: '综合' },
-        { word: 'discern', meaning: '辨别' },
-        { word: 'alleviate', meaning: '缓解' },
-        { word: 'coherent', meaning: '连贯的' },
-        { word: 'scrutinize', meaning: '仔细审查' },
-        { word: 'fortify', meaning: '强化' },
-        { word: 'contemplate', meaning: '深思' },
-        { word: 'mitigate', meaning: '减轻' },
-        { word: 'propel', meaning: '推动' },
-        { word: 'elaborate', meaning: '详尽阐述' },
-        { word: 'culminate', meaning: '达到顶点' },
-        { word: 'bolster', meaning: '支撑' },
-        { word: 'artistry', meaning: '艺术技巧' },
-        { word: 'vigilant', meaning: '警觉的' },
-        { word: 'versatile', meaning: '多才多艺的' }
+        { word: 'meticulous', get meaning() { return miniT('mini.word.meticulous', null, '一丝不苟的'); } },
+        { word: 'resilient', get meaning() { return miniT('mini.word.resilient', null, '有韧性的'); } },
+        { word: 'articulate', get meaning() { return miniT('mini.word.articulate', null, '善于表达的'); } },
+        { word: 'pragmatic', get meaning() { return miniT('mini.word.pragmatic', null, '务实的'); } },
+        { word: 'immerse', get meaning() { return miniT('mini.word.immerse', null, '沉浸'); } },
+        { word: 'synthesize', get meaning() { return miniT('mini.word.synthesize', null, '综合'); } },
+        { word: 'discern', get meaning() { return miniT('mini.word.discern', null, '辨别'); } },
+        { word: 'alleviate', get meaning() { return miniT('mini.word.alleviate', null, '缓解'); } },
+        { word: 'coherent', get meaning() { return miniT('mini.word.coherent', null, '连贯的'); } },
+        { word: 'scrutinize', get meaning() { return miniT('mini.word.scrutinize', null, '仔细审查'); } },
+        { word: 'fortify', get meaning() { return miniT('mini.word.fortify', null, '强化'); } },
+        { word: 'contemplate', get meaning() { return miniT('mini.word.contemplate', null, '深思'); } },
+        { word: 'mitigate', get meaning() { return miniT('mini.word.mitigate', null, '减轻'); } },
+        { word: 'propel', get meaning() { return miniT('mini.word.propel', null, '推动'); } },
+        { word: 'elaborate', get meaning() { return miniT('mini.word.elaborate', null, '详尽阐述'); } },
+        { word: 'culminate', get meaning() { return miniT('mini.word.culminate', null, '达到顶点'); } },
+        { word: 'bolster', get meaning() { return miniT('mini.word.bolster', null, '支撑'); } },
+        { word: 'artistry', get meaning() { return miniT('mini.word.artistry', null, '艺术技巧'); } },
+        { word: 'vigilant', get meaning() { return miniT('mini.word.vigilant', null, '警觉的'); } },
+        { word: 'versatile', get meaning() { return miniT('mini.word.versatile', null, '多才多艺的'); } }
     ];
 
     var vocabSparkLexicon = null;
@@ -1253,7 +1253,7 @@
                     : [];
 
                 if (!normalized.length) {
-                    throw new Error('词汇表为空');
+                    throw new Error(miniT('mini.lexicon.empty', null, '词汇表为空'));
                 }
 
                 vocabSparkLexicon = normalized;
@@ -1373,12 +1373,12 @@
         try {
             var lexicon = await ensureVocabSparkLexicon();
             if (!lexicon.length) {
-                throw new Error('词汇表为空');
+                throw new Error(miniT('mini.lexicon.empty', null, '词汇表为空'));
             }
 
             var queue = drawVocabSparkQueue(lexicon, 10);
             if (!queue.length) {
-                throw new Error('词汇表为空');
+                throw new Error(miniT('mini.lexicon.empty', null, '词汇表为空'));
             }
 
             vocabSparkState = {

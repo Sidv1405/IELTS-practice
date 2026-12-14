@@ -1666,11 +1666,11 @@ function vioT(key, params, fallback) {
 
     async function replaceProgress(words, config, listId, checkpoint) {
         if (!config || typeof config !== 'object' || Array.isArray(config)) {
-            throw new Error('进度备份缺少有效配置');
+            throw new Error(vocabListT('vocab.err.backupNoConfig', null, '进度备份缺少有效配置'));
         }
         const requestedListId = typeof listId === 'string' ? listId.trim() : '';
         if (!requestedListId || !VOCAB_LISTS[requestedListId]) {
-            throw new Error('进度备份包含未知词表');
+            throw new Error(vocabListT('vocab.err.backupUnknownList', null, '进度备份包含未知词表'));
         }
         const normalized = Array.isArray(words)
             ? words.map((word) => normalizeMutationInputWord(word, requestedListId)).filter(Boolean)
@@ -4846,7 +4846,7 @@ function vdcT(key, params, fallback) {
             try {
                 const committedWord = await state.store.updateWord(word.id, reviewPatch(patch), session.listId);
                 if (!committedWord) {
-                    throw new Error('词汇记录不存在');
+                    throw new Error(vocabT('vocab.err.recordMissing', null, '词汇记录不存在'));
                 }
                 session.currentWord = committedWord;
                 session.lastAnswer.quality = quality;
@@ -4897,7 +4897,7 @@ function vdcT(key, params, fallback) {
         try {
             committedWord = await state.store.updateWord(word.id, { note }, session.listId);
             if (!committedWord) {
-                throw new Error('词汇记录不存在');
+                throw new Error(vocabT('vocab.err.recordMissing', null, '词汇记录不存在'));
             }
         } catch (error) {
             if (state.elements.noteStatus) {
