@@ -225,6 +225,7 @@
         "nav.records": "练习记录",
         "nav.settings": "设置",
         "overview.title": "学习总览",
+        "practice.unanswered": "未作答",
         "questionType.diagram-labelling": "图表标注",
         "questionType.flow-chart": "流程图",
         "questionType.heading-matching": "段落小标题",

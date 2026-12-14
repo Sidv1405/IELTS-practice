@@ -225,6 +225,7 @@
         "nav.records": "Practice records",
         "nav.settings": "Settings",
         "overview.title": "Learning overview",
+        "practice.unanswered": "Not answered",
         "questionType.diagram-labelling": "Diagram labelling",
         "questionType.flow-chart": "Flow chart",
         "questionType.heading-matching": "Matching headings",

@@ -1628,7 +1628,7 @@
 
             const rows = Object.values(results.answerComparison).map((entry) => {
                 const label = this.normalizeQuestionId(entry.questionId) || entry.questionId;
-                const userAnswer = Array.isArray(entry.userAnswer) ? entry.userAnswer.join(', ') : (entry.userAnswer || '未作答');
+                const userAnswer = Array.isArray(entry.userAnswer) ? entry.userAnswer.join(', ') : (entry.userAnswer || (window.AppI18n && typeof window.AppI18n.t === 'function' ? window.AppI18n.t('practice.unanswered', null, '未作答') : '未作答'));
                 const correctAnswer = Array.isArray(entry.correctAnswer) ? entry.correctAnswer.join(', ') : (entry.correctAnswer || '');
                 const status = entry.isCorrect ? '✓' : '✗';
                 const statusClass = entry.isCorrect ? 'result-correct' : 'result-incorrect';

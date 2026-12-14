@@ -225,6 +225,7 @@
         "nav.records": "Lịch sử luyện tập",
         "nav.settings": "Cài đặt",
         "overview.title": "Tổng quan học tập",
+        "practice.unanswered": "Chưa trả lời",
         "questionType.diagram-labelling": "Điền chú thích sơ đồ",
         "questionType.flow-chart": "Lưu đồ",
         "questionType.heading-matching": "Nối tiêu đề đoạn",
