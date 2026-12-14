@@ -1,6 +1,14 @@
 (function (window) {
     'use strict';
 
+    function achT(key, params, fallback) {
+        const i18n = window && window.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     /**
      * Presentation catalog + notifier for achievements.
      *
@@ -100,29 +108,29 @@
                 // --- Practice Count Milestones ---
                 {
                     id: 'practice_bronze',
-                    title: '初出茅庐',
-                    description: '累计完成 10 次练习',
+                    get title() { return achT('achievement.practice_bronze.title', null, '初出茅庐'); },
+                    get description() { return achT('achievement.practice_bronze.desc', null, '累计完成 10 次练习'); },
                     icon: '🥉',
                     tier: 1
                 },
                 {
                     id: 'practice_silver',
-                    title: '渐入佳境',
-                    description: '累计完成 50 次练习',
+                    get title() { return achT('achievement.practice_silver.title', null, '渐入佳境'); },
+                    get description() { return achT('achievement.practice_silver.desc', null, '累计完成 50 次练习'); },
                     icon: '🥈',
                     tier: 2
                 },
                 {
                     id: 'practice_gold',
-                    title: '百炼成钢',
-                    description: '累计完成 100 次练习',
+                    get title() { return achT('achievement.practice_gold.title', null, '百炼成钢'); },
+                    get description() { return achT('achievement.practice_gold.desc', null, '累计完成 100 次练习'); },
                     icon: '🥇',
                     tier: 3
                 },
                 {
                     id: 'practice_platinum',
-                    title: '千锤百炼',
-                    description: '累计完成 200 次练习',
+                    get title() { return achT('achievement.practice_platinum.title', null, '千锤百炼'); },
+                    get description() { return achT('achievement.practice_platinum.desc', null, '累计完成 200 次练习'); },
                     icon: '🏅',
                     tier: 3
                 },
@@ -130,29 +138,29 @@
                 // --- Streak Milestones ---
                 {
                     id: 'streak_bronze',
-                    title: '持之以恒',
-                    description: '连续学习 3 天',
+                    get title() { return achT('achievement.streak_bronze.title', null, '持之以恒'); },
+                    get description() { return achT('achievement.streak_bronze.desc', null, '连续学习 3 天'); },
                     icon: '🔥',
                     tier: 1
                 },
                 {
                     id: 'streak_silver',
-                    title: '习惯养成',
-                    description: '连续学习 7 天',
+                    get title() { return achT('achievement.streak_silver.title', null, '习惯养成'); },
+                    get description() { return achT('achievement.streak_silver.desc', null, '连续学习 7 天'); },
                     icon: '🔥',
                     tier: 2
                 },
                 {
                     id: 'streak_gold',
-                    title: '意志如铁',
-                    description: '连续学习 30 天',
+                    get title() { return achT('achievement.streak_gold.title', null, '意志如铁'); },
+                    get description() { return achT('achievement.streak_gold.desc', null, '连续学习 30 天'); },
                     icon: '🔥',
                     tier: 3
                 },
                 {
                     id: 'streak_platinum',
-                    title: '长期主义',
-                    description: '连续学习 60 天',
+                    get title() { return achT('achievement.streak_platinum.title', null, '长期主义'); },
+                    get description() { return achT('achievement.streak_platinum.desc', null, '连续学习 60 天'); },
                     icon: '🗓️',
                     tier: 3
                 },
@@ -160,29 +168,29 @@
                 // --- Category Mastery: Listening ---
                 {
                     id: 'listening_first',
-                    title: '开耳第一篇',
-                    description: '完成 1 篇听力练习',
+                    get title() { return achT('achievement.listening_first.title', null, '开耳第一篇'); },
+                    get description() { return achT('achievement.listening_first.desc', null, '完成 1 篇听力练习'); },
                     icon: '🎧',
                     tier: 1
                 },
                 {
                     id: 'listening_bronze',
-                    title: '顺风耳 (铜)',
-                    description: '累计完成 10 篇听力练习',
+                    get title() { return achT('achievement.listening_bronze.title', null, '顺风耳 (铜)'); },
+                    get description() { return achT('achievement.listening_bronze.desc', null, '累计完成 10 篇听力练习'); },
                     icon: '👂',
                     tier: 1
                 },
                 {
                     id: 'listening_silver',
-                    title: '顺风耳 (银)',
-                    description: '累计完成 50 篇听力练习',
+                    get title() { return achT('achievement.listening_silver.title', null, '顺风耳 (银)'); },
+                    get description() { return achT('achievement.listening_silver.desc', null, '累计完成 50 篇听力练习'); },
                     icon: '👂',
                     tier: 2
                 },
                 {
                     id: 'listening_gold',
-                    title: '顺风耳 (金)',
-                    description: '累计完成 100 篇听力练习',
+                    get title() { return achT('achievement.listening_gold.title', null, '顺风耳 (金)'); },
+                    get description() { return achT('achievement.listening_gold.desc', null, '累计完成 100 篇听力练习'); },
                     icon: '👂',
                     tier: 3
                 },
@@ -190,29 +198,29 @@
                 // --- Category Mastery: Reading ---
                 {
                     id: 'reading_first',
-                    title: '开卷第一篇',
-                    description: '完成 1 篇阅读练习',
+                    get title() { return achT('achievement.reading_first.title', null, '开卷第一篇'); },
+                    get description() { return achT('achievement.reading_first.desc', null, '完成 1 篇阅读练习'); },
                     icon: '📖',
                     tier: 1
                 },
                 {
                     id: 'reading_bronze',
-                    title: '火眼金睛 (铜)',
-                    description: '累计完成 10 篇阅读练习',
+                    get title() { return achT('achievement.reading_bronze.title', null, '火眼金睛 (铜)'); },
+                    get description() { return achT('achievement.reading_bronze.desc', null, '累计完成 10 篇阅读练习'); },
                     icon: '👁️',
                     tier: 1
                 },
                 {
                     id: 'reading_silver',
-                    title: '火眼金睛 (银)',
-                    description: '累计完成 50 篇阅读练习',
+                    get title() { return achT('achievement.reading_silver.title', null, '火眼金睛 (银)'); },
+                    get description() { return achT('achievement.reading_silver.desc', null, '累计完成 50 篇阅读练习'); },
                     icon: '👁️',
                     tier: 2
                 },
                 {
                     id: 'reading_gold',
-                    title: '火眼金睛 (金)',
-                    description: '累计完成 100 篇阅读练习',
+                    get title() { return achT('achievement.reading_gold.title', null, '火眼金睛 (金)'); },
+                    get description() { return achT('achievement.reading_gold.desc', null, '累计完成 100 篇阅读练习'); },
                     icon: '👁️',
                     tier: 3
                 },
@@ -220,15 +228,15 @@
                 // --- Balanced Practice ---
                 {
                     id: 'balanced_foundation',
-                    title: '双线推进',
-                    description: '阅读与听力各完成 10 篇',
+                    get title() { return achT('achievement.balanced_foundation.title', null, '双线推进'); },
+                    get description() { return achT('achievement.balanced_foundation.desc', null, '阅读与听力各完成 10 篇'); },
                     icon: '⚖️',
                     tier: 2
                 },
                 {
                     id: 'balanced_advanced',
-                    title: '均衡进阶',
-                    description: '阅读与听力各完成 30 篇',
+                    get title() { return achT('achievement.balanced_advanced.title', null, '均衡进阶'); },
+                    get description() { return achT('achievement.balanced_advanced.desc', null, '阅读与听力各完成 30 篇'); },
                     icon: '🧭',
                     tier: 3
                 },
@@ -236,22 +244,22 @@
                 // --- Focus Time ---
                 {
                     id: 'time_focus_60',
-                    title: '专注一小时',
-                    description: '累计学习 60 分钟',
+                    get title() { return achT('achievement.time_focus_60.title', null, '专注一小时'); },
+                    get description() { return achT('achievement.time_focus_60.desc', null, '累计学习 60 分钟'); },
                     icon: '⏱️',
                     tier: 1
                 },
                 {
                     id: 'time_focus_300',
-                    title: '沉浸五小时',
-                    description: '累计学习 300 分钟',
+                    get title() { return achT('achievement.time_focus_300.title', null, '沉浸五小时'); },
+                    get description() { return achT('achievement.time_focus_300.desc', null, '累计学习 300 分钟'); },
                     icon: '⏳',
                     tier: 2
                 },
                 {
                     id: 'time_focus_1000',
-                    title: '深度备考',
-                    description: '累计学习 1000 分钟',
+                    get title() { return achT('achievement.time_focus_1000.title', null, '深度备考'); },
+                    get description() { return achT('achievement.time_focus_1000.desc', null, '累计学习 1000 分钟'); },
                     icon: '⌛',
                     tier: 3
                 },
@@ -259,43 +267,43 @@
                 // --- Accuracy Milestones ---
                 {
                     id: 'accuracy_stable',
-                    title: '稳中有进',
-                    description: '10 次练习后平均正确率 70%+',
+                    get title() { return achT('achievement.accuracy_stable.title', null, '稳中有进'); },
+                    get description() { return achT('achievement.accuracy_stable.desc', null, '10 次练习后平均正确率 70%+'); },
                     icon: '📈',
                     tier: 2
                 },
                 {
                     id: 'accuracy_elite',
-                    title: '高分稳定',
-                    description: '20 次练习后平均正确率 85%+',
+                    get title() { return achT('achievement.accuracy_elite.title', null, '高分稳定'); },
+                    get description() { return achT('achievement.accuracy_elite.desc', null, '20 次练习后平均正确率 85%+'); },
                     icon: '💎',
                     tier: 3
                 },
                 {
                     id: 'perfect_three',
-                    title: '三次满分',
-                    description: '累计 3 次练习获得满分',
+                    get title() { return achT('achievement.perfect_three.title', null, '三次满分'); },
+                    get description() { return achT('achievement.perfect_three.desc', null, '累计 3 次练习获得满分'); },
                     icon: '🎯',
                     tier: 2
                 },
                 {
                     id: 'perfect_ten',
-                    title: '十全十美',
-                    description: '累计 10 次练习获得满分',
+                    get title() { return achT('achievement.perfect_ten.title', null, '十全十美'); },
+                    get description() { return achT('achievement.perfect_ten.desc', null, '累计 10 次练习获得满分'); },
                     icon: '🏆',
                     tier: 3
                 },
                 {
                     id: 'speed_three',
-                    title: '快速稳定',
-                    description: '3 次 5 分钟内完成高分练习',
+                    get title() { return achT('achievement.speed_three.title', null, '快速稳定'); },
+                    get description() { return achT('achievement.speed_three.desc', null, '3 次 5 分钟内完成高分练习'); },
                     icon: '⚡',
                     tier: 2
                 },
                 {
                     id: 'speed_ten',
-                    title: '闪电节奏',
-                    description: '10 次 5 分钟内完成高分练习',
+                    get title() { return achT('achievement.speed_ten.title', null, '闪电节奏'); },
+                    get description() { return achT('achievement.speed_ten.desc', null, '10 次 5 分钟内完成高分练习'); },
                     icon: '🌩️',
                     tier: 3
                 },
@@ -303,22 +311,22 @@
                 // --- Special Achievements ---
                 {
                     id: 'first_step',
-                    title: '迈出第一步',
-                    description: '完成第一次练习',
+                    get title() { return achT('achievement.first_step.title', null, '迈出第一步'); },
+                    get description() { return achT('achievement.first_step.desc', null, '完成第一次练习'); },
                     icon: '🌱',
                     tier: 1
                 },
                 {
                     id: 'accuracy_perfect',
-                    title: '神射手',
-                    description: '单次练习获得 100% 正确率',
+                    get title() { return achT('achievement.accuracy_perfect.title', null, '神射手'); },
+                    get description() { return achT('achievement.accuracy_perfect.desc', null, '单次练习获得 100% 正确率'); },
                     icon: '🎯',
                     tier: 3
                 },
                 {
                     id: 'speed_demon',
-                    title: '唯快不破',
-                    description: '5分钟内完成高分练习',
+                    get title() { return achT('achievement.speed_demon.title', null, '唯快不破'); },
+                    get description() { return achT('achievement.speed_demon.desc', null, '5分钟内完成高分练习'); },
                     icon: '⚡',
                     tier: 3
                 }
@@ -534,7 +542,7 @@
 
             if (window.showMessage) {
                 newAchievements.forEach(a => {
-                    const msg = `🏆 解锁成就：${a.title} - ${a.description}`;
+                    const msg = '🏆 ' + achT('achievement.unlockedToast', { title: a.title, description: a.description }, '解锁成就：{title} - {description}');
                     window.showMessage(msg, 'success', 5000);
                 });
             }
@@ -584,7 +592,7 @@
                 <span class="achievement-icon">${a.icon}</span>
                 <div class="achievement-title">${a.title}</div>
                 <div class="achievement-desc">${a.description}</div>
-                ${a.isUnlocked ? `<div style="font-size:0.7em; margin-top:5px; color:#10b981; font-weight:bold;">已解锁</div>` : ''}
+                ${a.isUnlocked ? `<div style="font-size:0.7em; margin-top:5px; color:#10b981; font-weight:bold;">${achT('achievement.unlocked', null, '已解锁')}</div>` : ''}
                 ${a.isUnlocked && a.unlockedAt ? `<div style="font-size:0.65em; color:#9ca3af; margin-top:2px;">${new Date(a.unlockedAt).toLocaleDateString()}</div>` : ''}
             </div>
         `).join('');
