@@ -4,6 +4,14 @@
 (function initBookshelfView(global) {
     'use strict';
 
+    function shelfT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     function isPdfAvailable(exam) {
         return !!(global.ResourceCore
             && typeof global.ResourceCore.isPdfAvailable === 'function'
@@ -299,11 +307,11 @@
 
         async exportExamTxt(examId, examTitle, source, articleId) {
             const id = await this._articleId(examId, source, articleId);
-            return this._exportTxt(id, examTitle || examId || '阅读生词本');
+            return this._exportTxt(id, examTitle || examId || shelfT('shelf.export.defaultTitle', null, '阅读生词本'));
         },
 
         async exportAllBookshelfTxt() {
-            return this._exportTxt(null, '全部精读生词');
+            return this._exportTxt(null, shelfT('rv.tab.all', null, '全部精读生词'));
         },
 
         async _exportTxt(articleId, title) {
@@ -441,19 +449,19 @@
 
             const visible = filtered.slice(0, this.state.cardLimit);
             const isFromOverview = this.state.fromView === 'overview';
-            const backBtnTitle = isFromOverview ? '返回学习总览' : '返回更多工具';
-            const backBtnText = isFromOverview ? '返回总览' : '返回更多';
+            const backBtnTitle = isFromOverview ? shelfT('shelf.back.overviewTitle', null, '返回学习总览') : shelfT('shelf.back.moreTitle', null, '返回更多工具');
+            const backBtnText = isFromOverview ? shelfT('shelf.back.overview', null, '返回总览') : shelfT('shelf.back.more', null, '返回更多');
 
             root.innerHTML = `
                 <div class="bookshelf-layout">
                     ${ReadingBookshelfStore._loadError ? (needsPageReload(ReadingBookshelfStore._loadError)
-                        ? '<p role="alert">书架加载失败，请刷新页面后重试。<button type="button" class="btn btn-secondary shui-glass-btn" data-action="reload-page">刷新页面</button></p>'
-                        : '<p role="alert">书架加载失败，已显示的数据保持不变。<button type="button" class="btn btn-secondary shui-glass-btn" data-action="retry-load">重试加载</button></p>') : ''}
-                    ${this.state.readerLoading ? '<p role="status">正在打开生词本…</p>' : ''}
+                        ? '<p role="alert">' + shelfT('shelf.load.failedReload', null, '书架加载失败，请刷新页面后重试。') + '<button type="button" class="btn btn-secondary shui-glass-btn" data-action="reload-page">' + shelfT('shelf.reloadPage', null, '刷新页面') + '</button></p>'
+                        : '<p role="alert">' + shelfT('shelf.load.failedKeep', null, '书架加载失败，已显示的数据保持不变。') + '<button type="button" class="btn btn-secondary shui-glass-btn" data-action="retry-load">' + shelfT('shelf.load.retry', null, '重试加载') + '</button></p>') : ''}
+                    ${this.state.readerLoading ? '<p role="status">' + shelfT('shelf.reader.opening', null, '正在打开生词本…') + '</p>' : ''}
                     ${this.state.readerError ? (needsPageReload(this.state.readerError)
-                        ? '<p role="alert">生词本打开失败，请刷新页面后重试。<button type="button" class="btn btn-secondary shui-glass-btn" data-action="reload-page">刷新页面</button></p>'
-                        : '<p role="alert">生词本打开失败，请重试。<button type="button" class="btn btn-secondary shui-glass-btn" data-action="retry-reader">重试打开</button></p>') : ''}
-                    ${ReadingBookshelfStore._snapshot && ReadingBookshelfStore._loading ? '<p role="status">正在更新书架…</p>' : ''}
+                        ? '<p role="alert">' + shelfT('shelf.reader.failedReload', null, '生词本打开失败，请刷新页面后重试。') + '<button type="button" class="btn btn-secondary shui-glass-btn" data-action="reload-page">' + shelfT('shelf.reloadPage', null, '刷新页面') + '</button></p>'
+                        : '<p role="alert">' + shelfT('shelf.reader.failed', null, '生词本打开失败，请重试。') + '<button type="button" class="btn btn-secondary shui-glass-btn" data-action="retry-reader">' + shelfT('shelf.reader.retry', null, '重试打开') + '</button></p>') : ''}
+                    ${ReadingBookshelfStore._snapshot && ReadingBookshelfStore._loading ? '<p role="status">' + shelfT('shelf.updating', null, '正在更新书架…') + '</p>' : ''}
                     <!-- 顶部标题栏与导航 -->
                     <div class="bookshelf-topbar">
                         <div class="bookshelf-topbar__left">
@@ -462,16 +470,16 @@
                                 <span>${backBtnText}</span>
                             </button>
                             <div class="bookshelf-heading-group">
-                                <h2 class="bookshelf-title">📚 阅读书架</h2>
-                                <p class="bookshelf-subtitle">收录打开过的精读篇目与生词，随时继续阅读与复习</p>
+                                <h2 class="bookshelf-title">📚 ${shelfT('shelf.title', null, '阅读书架')}</h2>
+                                <p class="bookshelf-subtitle">${shelfT('shelf.subtitle', null, '收录打开过的精读篇目与生词，随时继续阅读与复习')}</p>
                             </div>
                         </div>
                         <div class="bookshelf-topbar__right">
-                            <button type="button" class="btn btn-secondary shui-glass-btn bookshelf-export-all-btn" data-action="export-all-bookshelf" ${totalWords === 0 ? 'disabled' : ''} title="导出全部精读生词 TXT，包含所有文章，不受当前搜索和筛选影响">
-                                📥 导出全部精读生词
+                            <button type="button" class="btn btn-secondary shui-glass-btn bookshelf-export-all-btn" data-action="export-all-bookshelf" ${totalWords === 0 ? 'disabled' : ''} title="${shelfT('shelf.exportAll.title', null, '导出全部精读生词 TXT，包含所有文章，不受当前搜索和筛选影响')}">
+                                📥 ${shelfT('shelf.exportAll', null, '导出全部精读生词')}
                             </button>
-                            <button type="button" class="btn btn-primary shui-glass-btn bookshelf-notebook-btn" data-action="open-global-notebook" title="打开我的生词本">
-                                📖 我的生词本
+                            <button type="button" class="btn btn-primary shui-glass-btn bookshelf-notebook-btn" data-action="open-global-notebook" title="${shelfT('shelf.notebook.title', null, '打开我的生词本')}">
+                                📖 ${shelfT('shelf.notebook', null, '我的生词本')}
                             </button>
                         </div>
                     </div>
@@ -482,21 +490,21 @@
                             <span class="bookshelf-stat-icon">📖</span>
                             <div class="bookshelf-stat-content">
                                 <span class="bookshelf-stat-value">${allExams.length}</span>
-                                <span class="bookshelf-stat-label">收录篇目</span>
+                                <span class="bookshelf-stat-label">${shelfT('shelf.stat.articles', null, '收录篇目')}</span>
                             </div>
                         </div>
                         <div class="bookshelf-stat-card">
                             <span class="bookshelf-stat-icon">🔤</span>
                             <div class="bookshelf-stat-content">
                                 <span class="bookshelf-stat-value">${totalWords}</span>
-                                <span class="bookshelf-stat-label">不重复生词</span>
+                                <span class="bookshelf-stat-label">${shelfT('shelf.stat.uniqueWords', null, '不重复生词')}</span>
                             </div>
                         </div>
                         <div class="bookshelf-stat-card">
                             <span class="bookshelf-stat-icon">🕒</span>
                             <div class="bookshelf-stat-content">
                                 <span class="bookshelf-stat-value">${this.formatLatestTime(allExams[0]?.lastActivityAt)}</span>
-                                <span class="bookshelf-stat-label">最近精读</span>
+                                <span class="bookshelf-stat-label">${shelfT('shelf.stat.latest', null, '最近精读')}</span>
                             </div>
                         </div>
                     </div>
@@ -508,28 +516,28 @@
                             <input
                                 type="text"
                                 class="bookshelf-search-input"
-                                placeholder="搜索篇目名称、分类、来源或单词..."
+                                placeholder="${shelfT('shelf.search.placeholder', null, '搜索篇目名称、分类、来源或单词...')}"
                                 value="${this.escapeHtml(this.state.searchQuery)}"
                                 data-action="search-input"
                             />
-                            ${this.state.searchQuery ? '<button type="button" class="bookshelf-search-clear" data-action="clear-search" title="清空搜索">×</button>' : ''}
+                            ${this.state.searchQuery ? '<button type="button" class="bookshelf-search-clear" data-action="clear-search" title="' + shelfT('shelf.search.clear', null, '清空搜索') + '">×</button>' : ''}
                         </div>
 
                         <div class="bookshelf-filter-group">
                             <div class="bookshelf-segmented">
                                 <button type="button" class="bookshelf-segment-btn ${this.state.filterMode === 'all' ? 'active' : ''}" data-action="set-filter" data-mode="all">
-                                    全部 (${allExams.length})
+                                    ${shelfT('shelf.filter.all', { count: allExams.length }, '全部 ({count})')}
                                 </button>
                                 <button type="button" class="bookshelf-segment-btn ${this.state.filterMode === 'has-words' ? 'active' : ''}" data-action="set-filter" data-mode="has-words">
-                                    有生词 (${allExams.filter(e => e.wordCount > 0).length})
+                                    ${shelfT('shelf.filter.withWords', { count: allExams.filter(e => e.wordCount > 0).length }, '有生词 ({count})')}
                                 </button>
                             </div>
 
                             <div class="bookshelf-sort-select-wrapper">
                                 <select class="bookshelf-sort-select" data-action="change-sort">
-                                    <option value="recent" ${this.state.sortBy === 'recent' ? 'selected' : ''}>🕒 最近学习</option>
-                                    <option value="words" ${this.state.sortBy === 'words' ? 'selected' : ''}>🔥 生词最多</option>
-                                    <option value="title" ${this.state.sortBy === 'title' ? 'selected' : ''}>🔤 篇目名称</option>
+                                    <option value="recent" ${this.state.sortBy === 'recent' ? 'selected' : ''}>🕒 ${shelfT('shelf.sort.recent', null, '最近学习')}</option>
+                                    <option value="words" ${this.state.sortBy === 'words' ? 'selected' : ''}>🔥 ${shelfT('shelf.sort.words', null, '生词最多')}</option>
+                                    <option value="title" ${this.state.sortBy === 'title' ? 'selected' : ''}>🔤 ${shelfT('shelf.sort.title', null, '篇目名称')}</option>
                                 </select>
                             </div>
                         </div>
@@ -537,10 +545,10 @@
 
                     <!-- 篇目卡片网格 -->
                     <div class="bookshelf-content-area">
-                        ${this.state.searchLoading ? '<p role="status">正在搜索全部生词…</p>' : ''}
-                        ${this.state.searchError ? '<p role="alert">生词搜索失败，请稍后重试。<button data-action="retry-search">重试</button></p>' : ''}
-                        ${!ReadingBookshelfStore._snapshot ? (ReadingBookshelfStore._loadError ? '' : '<p role="status">正在加载书架…</p>') : filtered.length > 0 ? this.renderCardGrid(visible) : this.renderEmptyState(allExams.length === 0)}
-                        ${filtered.length > visible.length ? '<button type="button" class="btn btn-secondary" data-action="load-more-cards">加载更多篇目</button>' : ''}
+                        ${this.state.searchLoading ? '<p role="status">' + shelfT('shelf.search.loading', null, '正在搜索全部生词…') + '</p>' : ''}
+                        ${this.state.searchError ? '<p role="alert">' + shelfT('shelf.search.failed', null, '生词搜索失败，请稍后重试。') + '<button data-action="retry-search">' + shelfT('shelf.retry', null, '重试') + '</button></p>' : ''}
+                        ${!ReadingBookshelfStore._snapshot ? (ReadingBookshelfStore._loadError ? '' : '<p role="status">' + shelfT('shelf.loading', null, '正在加载书架…') + '</p>') : filtered.length > 0 ? this.renderCardGrid(visible) : this.renderEmptyState(allExams.length === 0)}
+                        ${filtered.length > visible.length ? '<button type="button" class="btn btn-secondary" data-action="load-more-cards">' + shelfT('shelf.loadMore', null, '加载更多篇目') + '</button>' : ''}
                     </div>
                 </div>
 
@@ -575,25 +583,25 @@
                 <div class="bookshelf-card" data-exam-id="${this.escapeHtml(exam.examId)}" data-article-id="${this.escapeHtml(exam.articleId)}">
                     <div class="bookshelf-card__header">
                         <div class="bookshelf-card__tags">
-                            <span class="bookshelf-card__badge bookshelf-card__badge--category">${this.escapeHtml(exam.category || '雅思阅读')}</span>
+                            <span class="bookshelf-card__badge bookshelf-card__badge--category">${this.escapeHtml(!exam.category || exam.category === '雅思阅读' ? shelfT('shelf.category.reading', null, '雅思阅读') : exam.category)}</span>
                             ${exam.wordCount > 0
-                                ? `<span class="bookshelf-card__badge bookshelf-card__badge--vocab">🔥 ${exam.wordCount} 个生词</span>`
-                                : `<span class="bookshelf-card__badge bookshelf-card__badge--read">📖 已入精读</span>`
+                                ? `<span class="bookshelf-card__badge bookshelf-card__badge--vocab">🔥 ${shelfT('shelf.card.wordCount', { count: exam.wordCount }, '{count} 个生词')}</span>`
+                                : `<span class="bookshelf-card__badge bookshelf-card__badge--read">📖 ${shelfT('shelf.card.read', null, '已入精读')}</span>`
                             }
                         </div>
-                        <button type="button" class="bookshelf-card__remove-btn" data-action="remove-exam" data-exam-id="${this.escapeHtml(exam.examId)}" data-exam-title="${this.escapeHtml(exam.title)}" title="从书架移除（仅移出生词本，保留做题练习数据）">
+                        <button type="button" class="bookshelf-card__remove-btn" data-action="remove-exam" data-exam-id="${this.escapeHtml(exam.examId)}" data-exam-title="${this.escapeHtml(exam.title)}" title="${shelfT('shelf.card.removeTitle', null, '从书架移除（仅移出生词本，保留做题练习数据）')}">
                             🗑️
                         </button>
                     </div>
 
                     <div class="bookshelf-card__body">
-                        <h3 class="bookshelf-card__title" data-action="open-reading-vocab" data-exam-id="${this.escapeHtml(exam.examId)}" title="点击进入全文精读与生词本">
+                        <h3 class="bookshelf-card__title" data-action="open-reading-vocab" data-exam-id="${this.escapeHtml(exam.examId)}" title="${shelfT('shelf.card.openTitle', null, '点击进入全文精读与生词本')}">
                             ${this.escapeHtml(exam.title)}
                         </h3>
                         <div class="bookshelf-card__meta">
                             <span class="bookshelf-card__time">🕒 ${formattedTime}</span>
                             <span class="bookshelf-card__source">${this.escapeHtml(exam.sourceLabel)}</span>
-                            ${exam.sourceUnavailable ? '<span class="bookshelf-card__source-state">原题库内容不可用 · 可查看与导出生词</span>' : ''}
+                            ${exam.sourceUnavailable ? '<span class="bookshelf-card__source-state">' + shelfT('shelf.card.sourceUnavailable', null, '原题库内容不可用 · 可查看与导出生词') + '</span>' : ''}
                         </div>
 
                         <!-- 生词预览药丸标签 -->
@@ -601,7 +609,7 @@
                             ${wordsList.length > 0 ? `
                                 <div class="bookshelf-vocab-chips">
                                     ${wordsList.map(w => `
-                                        <button type="button" class="bookshelf-vocab-chip" data-action="speak-word" data-word="${this.escapeHtml(w)}" title="点击朗读发音">
+                                        <button type="button" class="bookshelf-vocab-chip" data-action="speak-word" data-word="${this.escapeHtml(w)}" title="${shelfT('shelf.card.speak', null, '点击朗读发音')}">
                                             <span>${this.escapeHtml(w)}</span>
                                             <span class="bookshelf-chip-audio">🔊</span>
                                         </button>
@@ -609,33 +617,33 @@
                                     ${!ReadingBookshelfStore._index && exam.wordCount > wordsList.length ? `<span class="bookshelf-vocab-chip-more">+${exam.wordCount - wordsList.length}</span>` : ''}
                                 </div>
                             ` : `
-                                <p class="bookshelf-vocab-empty-hint">${exam.wordCount > 0 ? (exam.previewError ? '预览加载失败，请重试' : '正在加载生词预览…') : '暂未划词收录，可在全文中自由选词加入生词本'}</p>
+                                <p class="bookshelf-vocab-empty-hint">${exam.wordCount > 0 ? (exam.previewError ? shelfT('shelf.preview.failed', null, '预览加载失败，请重试') : shelfT('shelf.preview.loading', null, '正在加载生词预览…')) : shelfT('shelf.preview.empty', null, '暂未划词收录，可在全文中自由选词加入生词本')}</p>
                             `}
                             ${ReadingBookshelfStore._index && exam.wordCount > 0 ? `
                                 <div class="bookshelf-word-pages">
-                                    <button type="button" data-action="word-page" data-page="${Math.max(0, exam.previewPage - 1)}" ${exam.previewPage === 0 ? 'disabled' : ''}>上一页</button>
-                                    <span>第 ${exam.previewPage + 1} / ${Math.ceil(exam.wordCount / 10)} 页</span>
-                                    <button type="button" data-action="word-page" data-page="${exam.previewPage + 1}" ${(exam.previewPage + 1) * 10 >= exam.wordCount ? 'disabled' : ''}>下一页</button>
-                                    ${exam.previewError ? '<button type="button" data-action="word-page" data-page="0">重试</button>' : ''}
+                                    <button type="button" data-action="word-page" data-page="${Math.max(0, exam.previewPage - 1)}" ${exam.previewPage === 0 ? 'disabled' : ''}>${shelfT('common.prevPage', null, '上一页')}</button>
+                                    <span>${shelfT('common.pageOf', { page: exam.previewPage + 1, total: Math.ceil(exam.wordCount / 10) }, '第 {page} / {total} 页')}</span>
+                                    <button type="button" data-action="word-page" data-page="${exam.previewPage + 1}" ${(exam.previewPage + 1) * 10 >= exam.wordCount ? 'disabled' : ''}>${shelfT('common.nextPage', null, '下一页')}</button>
+                                    ${exam.previewError ? '<button type="button" data-action="word-page" data-page="0">' + shelfT('shelf.retry', null, '重试') + '</button>' : ''}
                                 </div>` : ''}
                         </div>
                     </div>
 
                     <!-- 卡片操作底栏 -->
                     <div class="bookshelf-card__footer">
-                        <button type="button" class="btn btn-primary shui-glass-btn bookshelf-action-btn bookshelf-action-btn--main" data-action="open-reading-vocab" data-exam-id="${this.escapeHtml(exam.examId)}" title="进入划词与生词本">
-                            📖 划词
+                        <button type="button" class="btn btn-primary shui-glass-btn bookshelf-action-btn bookshelf-action-btn--main" data-action="open-reading-vocab" data-exam-id="${this.escapeHtml(exam.examId)}" title="${shelfT('shelf.action.readTitle', null, '进入划词与生词本')}">
+                            📖 ${shelfT('shelf.action.read', null, '划词')}
                         </button>
                         <button type="button" class="btn btn-secondary shui-glass-btn bookshelf-action-btn" data-action="open-exam-practice" data-exam-id="${this.escapeHtml(exam.examId)}">
-                            📝 做题
+                            📝 ${shelfT('shelf.action.practice', null, '做题')}
                         </button>
                         ${pdfAvailable ? `
                             <button type="button" class="btn btn-secondary shui-glass-btn bookshelf-action-btn" data-action="open-exam-pdf" data-exam-id="${this.escapeHtml(exam.examId)}">
                                 📄 PDF
                             </button>
-                        ` : '<span class="pdf-unavailable-state bookshelf-pdf-unavailable">此PDF不存在</span>'}
-                        <button type="button" class="btn btn-secondary shui-glass-btn bookshelf-action-btn" data-action="export-exam-txt" data-exam-id="${this.escapeHtml(exam.examId)}" data-exam-title="${this.escapeHtml(exam.title)}" ${exam.wordCount === 0 ? 'disabled' : ''} title="导出本篇生词 TXT">
-                            📥 导出
+                        ` : '<span class="pdf-unavailable-state bookshelf-pdf-unavailable">' + shelfT('exam.pdfMissing', null, '此PDF不存在') + '</span>'}
+                        <button type="button" class="btn btn-secondary shui-glass-btn bookshelf-action-btn" data-action="export-exam-txt" data-exam-id="${this.escapeHtml(exam.examId)}" data-exam-title="${this.escapeHtml(exam.title)}" ${exam.wordCount === 0 ? 'disabled' : ''} title="${shelfT('shelf.action.exportTitle', null, '导出本篇生词 TXT')}">
+                            📥 ${shelfT('shelf.action.export', null, '导出')}
                         </button>
                     </div>
                 </div>
@@ -647,13 +655,13 @@
                 return `
                     <div class="bookshelf-empty-state">
                         <div class="bookshelf-empty-icon">📚</div>
-                        <h3 class="bookshelf-empty-title">书架尚未收录篇目</h3>
+                        <h3 class="bookshelf-empty-title">${shelfT('shelf.empty.title', null, '书架尚未收录篇目')}</h3>
                         <p class="bookshelf-empty-desc">
-                            在「题库浏览」中点击任意阅读题目的「精读」，或在阅读过程中划词收录生词，篇目将自动收录至此，方便您随时集中精读与复习。
+                            ${shelfT('shelf.empty.desc', null, '在「题库浏览」中点击任意阅读题目的「精读」，或在阅读过程中划词收录生词，篇目将自动收录至此，方便您随时集中精读与复习。')}
                         </p>
                         <div class="bookshelf-empty-actions">
                             <button type="button" class="btn btn-primary shui-glass-btn" data-action="go-to-browse">
-                                📚 前往题库浏览
+                                📚 ${shelfT('shelf.empty.browse', null, '前往题库浏览')}
                             </button>
                         </div>
                     </div>
@@ -663,11 +671,11 @@
             return `
                 <div class="bookshelf-empty-state">
                     <div class="bookshelf-empty-icon">🔍</div>
-                    <h3 class="bookshelf-empty-title">未找到匹配的篇目</h3>
-                    <p class="bookshelf-empty-desc">请尝试调整搜索关键词或重置筛选条件。</p>
+                    <h3 class="bookshelf-empty-title">${shelfT('shelf.noMatch.title', null, '未找到匹配的篇目')}</h3>
+                    <p class="bookshelf-empty-desc">${shelfT('shelf.noMatch.desc', null, '请尝试调整搜索关键词或重置筛选条件。')}</p>
                     <div class="bookshelf-empty-actions">
                         <button type="button" class="btn btn-secondary shui-glass-btn" data-action="reset-search">
-                            重置搜索与筛选
+                            ${shelfT('shelf.noMatch.reset', null, '重置搜索与筛选')}
                         </button>
                     </div>
                 </div>
@@ -742,9 +750,9 @@
                 exportAllBtn.addEventListener('click', async () => {
                     try {
                         const res = await ReadingBookshelfStore.exportAllBookshelfTxt();
-                        this.showToast(res ? `✅ 已导出 ${res.count} 个生词（${res.filename}）` : '⚠️ 暂无精读生词可导出');
+                        this.showToast(res ? '✅ ' + shelfT('shelf.toast.exportedAll', { count: res.count, filename: res.filename }, '已导出 {count} 个生词（{filename}）') : '⚠️ ' + shelfT('shelf.toast.nothingToExport', null, '暂无精读生词可导出'));
                     } catch (error) {
-                        this.showToast(needsPageReload(error) ? '⚠️ 生词读取失败，请刷新页面后重试导出' : '⚠️ 生词读取失败，请重试导出');
+                        this.showToast(needsPageReload(error) ? '⚠️ ' + shelfT('shelf.toast.readFailedReload', null, '生词读取失败，请刷新页面后重试导出') : '⚠️ ' + shelfT('shelf.toast.readFailed', null, '生词读取失败，请重试导出'));
                     }
                 });
             }
@@ -861,9 +869,9 @@
                     const examTitle = exportTxtTrigger.dataset.examTitle || '';
                     try {
                         const res = await ReadingBookshelfStore.exportExamTxt(examId, examTitle, article && article.source, articleId);
-                        this.showToast(res ? `✅ 已导出：${res.filename}` : '⚠️ 该篇目暂无可导出的生词');
+                        this.showToast(res ? '✅ ' + shelfT('shelf.toast.exported', { filename: res.filename }, '已导出：{filename}') : '⚠️ ' + shelfT('shelf.toast.examNothing', null, '该篇目暂无可导出的生词'));
                     } catch (error) {
-                        this.showToast(needsPageReload(error) ? '⚠️ 生词读取失败，请刷新页面后重试导出' : '⚠️ 生词读取失败，请重试导出');
+                        this.showToast(needsPageReload(error) ? '⚠️ ' + shelfT('shelf.toast.readFailedReload', null, '生词读取失败，请刷新页面后重试导出') : '⚠️ ' + shelfT('shelf.toast.readFailed', null, '生词读取失败，请重试导出'));
                     }
                     return;
                 }
@@ -903,21 +911,21 @@
                     <div class="theme-modal-content shui-secondary-modal__content bookshelf-confirm-box" role="dialog" aria-modal="true" aria-labelledby="bookshelf-confirm-title">
                         <div class="theme-modal-header shui-secondary-modal__header bookshelf-confirm-header">
                             <span class="bookshelf-confirm-icon">🗑️</span>
-                            <h3 class="bookshelf-confirm-title" id="bookshelf-confirm-title">从书架移除篇目</h3>
-                            <button type="button" class="theme-modal-close bookshelf-confirm-close" aria-label="关闭">&times;</button>
+                            <h3 class="bookshelf-confirm-title" id="bookshelf-confirm-title">${shelfT('shelf.remove.title', null, '从书架移除篇目')}</h3>
+                            <button type="button" class="theme-modal-close bookshelf-confirm-close" aria-label="${shelfT('common.close', null, '关闭')}">&times;</button>
                         </div>
                         <div class="theme-modal-body shui-secondary-modal__body bookshelf-confirm-body">
                             <p class="bookshelf-confirm-msg" id="bookshelf-confirm-text"></p>
                             <div class="bookshelf-confirm-notice">
-                                <span class="bookshelf-notice-badge">数据安全隔离</span>
+                                <span class="bookshelf-notice-badge">${shelfT('shelf.remove.badge', null, '数据安全隔离')}</span>
                                 <p class="bookshelf-notice-text">
-                                    此操作仅从<strong>书架与生词本</strong>中移除该篇收录。<br/>
-                                    <strong>您的做题练习记录、答题历史与解析数据完整保留</strong>，不受任何影响。
+                                    ${shelfT('shelf.remove.notice1', null, '此操作仅从<strong>书架与生词本</strong>中移除该篇收录。')}<br/>
+                                    ${shelfT('shelf.remove.notice2', null, '<strong>您的做题练习记录、答题历史与解析数据完整保留</strong>，不受任何影响。')}
                                 </p>
                             </div>
                             <div class="bookshelf-confirm-actions">
-                                <button type="button" class="btn btn-secondary shui-glass-btn bookshelf-confirm-btn" id="bookshelf-confirm-cancel">取消</button>
-                                <button type="button" class="btn btn-danger bookshelf-confirm-btn" id="bookshelf-confirm-ok">确认移除</button>
+                                <button type="button" class="btn btn-secondary shui-glass-btn bookshelf-confirm-btn" id="bookshelf-confirm-cancel">${shelfT('common.cancel', null, '取消')}</button>
+                                <button type="button" class="btn btn-danger bookshelf-confirm-btn" id="bookshelf-confirm-ok">${shelfT('shelf.remove.confirm', null, '确认移除')}</button>
                             </div>
                         </div>
                     </div>
@@ -927,7 +935,7 @@
 
             const textEl = overlay.querySelector('#bookshelf-confirm-text');
             if (textEl) {
-                textEl.textContent = `确定要从书架移除《${examTitle || examId}》吗？`;
+                textEl.textContent = shelfT('shelf.remove.question', { title: examTitle || examId }, '确定要从书架移除《{title}》吗？');
             }
 
             const okBtn = overlay.querySelector('#bookshelf-confirm-ok');
@@ -937,7 +945,7 @@
             let reloadRequired = false;
             okBtn.disabled = false;
             cancelBtn.disabled = false;
-            okBtn.textContent = '确认移除';
+            okBtn.textContent = shelfT('shelf.remove.confirm', null, '确认移除');
 
             const closeDialog = () => {
                 if (!pending) {
@@ -955,20 +963,20 @@
                 pending = true;
                 okBtn.disabled = true;
                 cancelBtn.disabled = true;
-                okBtn.textContent = '正在移除…';
+                okBtn.textContent = shelfT('shelf.remove.pending', null, '正在移除…');
                 try {
                     const result = await ReadingBookshelfStore.removeExam(examId, true, source, articleId);
                     if (!result || result.saved !== true) throw new Error('Removal was not acknowledged');
                     pending = false;
                     closeDialog();
                     this.render();
-                    this.showToast(`已从书架移除《${examTitle}》（做题练习记录已保留）`);
+                    this.showToast(shelfT('shelf.remove.done', { title: examTitle }, '已从书架移除《{title}》（做题练习记录已保留）'));
                 } catch (error) {
                     reloadRequired = needsPageReload(error);
                     if (textEl) textEl.textContent = reloadRequired
-                        ? `《${examTitle || examId}》移除失败，请刷新页面后重试。`
-                        : `《${examTitle || examId}》移除失败，原有数据已保留，请重试。`;
-                    okBtn.textContent = reloadRequired ? '刷新页面' : '重试移除';
+                        ? shelfT('shelf.remove.failedReload', { title: examTitle || examId }, '《{title}》移除失败，请刷新页面后重试。')
+                        : shelfT('shelf.remove.failed', { title: examTitle || examId }, '《{title}》移除失败，原有数据已保留，请重试。');
+                    okBtn.textContent = reloadRequired ? shelfT('shelf.reloadPage', null, '刷新页面') : shelfT('shelf.remove.retry', null, '重试移除');
                 } finally {
                     pending = false;
                     okBtn.disabled = false;
@@ -1060,13 +1068,13 @@
             try {
                 const activeSource = await ReadingBookshelfStore.resolveSource();
                 if (activeSource.kind !== article.source.kind || activeSource.id !== article.source.id) {
-                    this.showToast(`请先切换至原题库「${article.sourceLabel}」，或打开本篇精读查看生词`);
+                    this.showToast(shelfT('shelf.source.switchFirst', { source: article.sourceLabel }, '请先切换至原题库「{source}」，或打开本篇精读查看生词'));
                     return false;
                 }
                 if (article.source.kind === 'imported') {
                     const index = await global.AppData.library.getIndex(article.source.id);
                     if (!index.some((row) => String(row.id || row.examId) === article.examId)) {
-                        this.showToast('⚠️ 原题库内容已不可用，已保存的生词仍可在精读中查看或导出');
+                        this.showToast('⚠️ ' + shelfT('shelf.source.gone', null, '原题库内容已不可用，已保存的生词仍可在精读中查看或导出'));
                         return false;
                     }
                 }
@@ -1080,12 +1088,12 @@
                         : { kind: 'imported', id: String(currentExam.libraryConfigurationId) }) : null;
                 if (currentSource.kind !== article.source.kind || currentSource.id !== article.source.id
                     || (indexSource && (indexSource.kind !== article.source.kind || indexSource.id !== article.source.id))) {
-                    this.showToast('题库已切换或正在更新，请等待原题库加载完成后重试');
+                    this.showToast(shelfT('shelf.source.switching', null, '题库已切换或正在更新，请等待原题库加载完成后重试'));
                     return false;
                 }
                 return true;
             } catch (error) {
-                this.showToast('⚠️ 原题库加载失败，请重试');
+                this.showToast('⚠️ ' + shelfT('shelf.source.loadFailed', null, '原题库加载失败，请重试'));
                 return false;
             }
         },
@@ -1153,7 +1161,7 @@
         },
 
         formatFriendlyDate(timestamp) {
-            if (!timestamp) return '未记录';
+            if (!timestamp) return shelfT('shelf.date.none', null, '未记录');
             const date = new Date(timestamp);
             const now = new Date();
             const diffMs = now - date;
@@ -1161,10 +1169,10 @@
             const diffHours = Math.floor(diffMin / 60);
             const diffDays = Math.floor(diffHours / 24);
 
-            if (diffMin < 2) return '刚刚';
-            if (diffMin < 60) return `${diffMin} 分钟前`;
-            if (diffHours < 24) return `${diffHours} 小时前`;
-            if (diffDays < 7) return `${diffDays} 天前`;
+            if (diffMin < 2) return shelfT('shelf.date.justNow', null, '刚刚');
+            if (diffMin < 60) return shelfT('shelf.date.minutesAgo', { n: diffMin }, '{n} 分钟前');
+            if (diffHours < 24) return shelfT('shelf.date.hoursAgo', { n: diffHours }, '{n} 小时前');
+            if (diffDays < 7) return shelfT('shelf.date.daysAgo', { n: diffDays }, '{n} 天前');
 
             const y = date.getFullYear();
             const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -1173,7 +1181,7 @@
         },
 
         formatLatestTime(timestamp) {
-            if (!timestamp) return '暂无';
+            if (!timestamp) return shelfT('shelf.date.never', null, '暂无');
             return this.formatFriendlyDate(timestamp);
         },
 
