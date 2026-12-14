@@ -17,6 +17,14 @@
     ]);
     let resetPromise = null;
 
+    function resetT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     function notify(message, type = 'info') {
         if (typeof global.showMessage === 'function') global.showMessage(message, type);
         else if (global.console && typeof global.console.log === 'function') {
@@ -39,7 +47,7 @@
             request.onsuccess = () => resolve({ name, deleted: true });
             request.onerror = () => reject(request.error || new Error(`删除数据库失败：${name}`));
             request.onblocked = () => notify(
-                `数据库 ${name} 正被其他 IELTS Atlas 标签页占用。请关闭其他标签页，清理会自动继续。`,
+                resetT('reset.dbBlocked', { name }, '数据库 {name} 正被其他 IELTS Atlas 标签页占用。请关闭其他标签页，清理会自动继续。'),
                 'warning'
             );
         });
@@ -159,7 +167,7 @@
             const rollbackErrors = await rollbackFullResetPreparation(service);
             const result = externalBackupFailure(
                 error,
-                '外部备份未能安全落盘，本次清理已取消。'
+                resetT('reset.backupNotFlushed', null, '外部备份未能安全落盘，本次清理已取消。')
             );
             if (rollbackErrors.length) result.errors = rollbackErrors;
             return result;
@@ -169,7 +177,7 @@
             const rollbackErrors = await rollbackFullResetPreparation(service);
             const result = externalBackupFailure(
                 resultError(preparation, '外部备份未能在清理前完成写盘'),
-                '外部备份未能安全落盘，本次清理已取消。'
+                resetT('reset.backupNotFlushed', null, '外部备份未能安全落盘，本次清理已取消。')
             );
             if (rollbackErrors.length) result.errors = rollbackErrors;
             return result;
@@ -183,7 +191,7 @@
             return await diagnostics.withFullReset(() => deleteAndCommit(service));
         } catch (error) {
             const rollbackErrors = await rollbackFullResetPreparation(service);
-            notify('诊断存储未能安全停止写入，本次清理需要重试。', 'error');
+            notify(resetT('reset.diagnosticsBusy', null, '诊断存储未能安全停止写入，本次清理需要重试。'), 'error');
             return { success: false, reason: 'diagnostic_reset_failed', terminal: false, retryable: true,
                 errors: [{ stage: 'diagnostic-reset', error }].concat(rollbackErrors),
                 databases: DATABASE_NAMES.slice(), externalBackupFilesPreserved: true };
@@ -240,8 +248,7 @@
         if (errors.length) {
             const rollbackErrors = await rollbackFullResetPreparation(service);
             notify(
-                '本地数据仅部分清除（数据库删除失败或被跳过，或 web storage 清理失败），'
-                + '请关闭其他标签页后重试。',
+                resetT('reset.partial', null, '本地数据仅部分清除（数据库删除失败或被跳过，或 web storage 清理失败），请关闭其他标签页后重试。'),
                 'error'
             );
             return {
@@ -262,7 +269,7 @@
             }
         } catch (error) {
             const rollbackErrors = await rollbackFullResetPreparation(service);
-            notify('外部备份清理提交失败，本次清理需要重试。', 'error');
+            notify(resetT('reset.commitFailed', null, '外部备份清理提交失败，本次清理需要重试。'), 'error');
             return {
                 success: false,
                 reason: 'partial_reset',
@@ -289,7 +296,7 @@
             if (!serviceInfo.service) {
                 return externalBackupFailure(
                     serviceInfo.error,
-                    '外部备份服务或跨标签安全锁不可用，本次清理已取消。'
+                    resetT('reset.serviceUnavailable', null, '外部备份服务或跨标签安全锁不可用，本次清理已取消。')
                 );
             }
 
@@ -302,20 +309,20 @@
                     if (!global.FolderSyncService) return clear();
                     try { return await global.FolderSyncService.withReset(clear); }
                     catch (error) {
-                        return externalBackupFailure(error, 'OneDrive 同步未能安全落盘，本次清理已取消。' + (error.message || ''));
+                        return externalBackupFailure(error, resetT('reset.syncNotFlushed', null, 'OneDrive 同步未能安全落盘，本次清理已取消。') + (error.message || ''));
                     }
                 });
             } catch (error) {
                 return externalBackupFailure(
                     error,
-                    '外部备份跨标签安全锁不可用，本次清理已取消。'
+                    resetT('reset.lockUnavailable', null, '外部备份跨标签安全锁不可用，本次清理已取消。')
                 );
             }
 
             if (!callbackEntered || typeof result === 'undefined') {
                 return externalBackupFailure(
                     new Error('外部备份服务未能提供跨标签安全锁'),
-                    '外部备份跨标签安全锁不可用，本次清理已取消。'
+                    resetT('reset.lockUnavailable', null, '外部备份跨标签安全锁不可用，本次清理已取消。')
                 );
             }
 
@@ -335,21 +342,19 @@
         if (!confirmed) {
             try {
                 confirmed = global.confirm(
-                    '确定要清除全部浏览器本地数据并返回首次启动状态吗？\n\n'
-                    + '练习记录、题库、词汇、设置、应用内备份和本地文件夹绑定都会清除；'
-                    + '外部文件夹中的 JSON 备份不会删除。'
+                    resetT('reset.confirm', null, '确定要清除全部浏览器本地数据并返回首次启动状态吗？\n\n练习记录、题库、词汇、设置、应用内备份和本地文件夹绑定都会清除；外部文件夹中的 JSON 备份不会删除。')
                 );
             } catch (_) { confirmed = false; }
         }
         if (!confirmed) return { success: false, reason: 'cancelled', terminal: false };
 
-        notify('正在清除全部本地数据...', 'info');
+        notify(resetT('reset.inProgress', null, '正在清除全部本地数据...'), 'info');
         try { return await perform(options); }
         catch (error) {
             if (global.console && typeof global.console.error === 'function') {
                 global.console.error('[SiteDataReset] full reset failed:', error);
             }
-            notify(`清除失败：${error && error.message ? error.message : '浏览器存储不可用'}`, 'error');
+            notify(resetT('reset.failed', { message: error && error.message ? error.message : resetT('reset.storageUnavailable', null, '浏览器存储不可用') }, '清除失败：{message}'), 'error');
             return { success: false, reason: 'reset_failed', terminal: false, error };
         }
     }
