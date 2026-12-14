@@ -804,6 +804,43 @@ class VirtualScroller {
 
     var domAdapter = global.DOMAdapter || null;
 
+    // UI text goes through AppI18n (js/i18n); the Chinese argument is the fallback
+    // used when the i18n runtime is not loaded.
+    function viewT(key, params, fallback) {
+        var i18n = global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') {
+            return i18n.t(key, params, fallback);
+        }
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') {
+            return template;
+        }
+        return template.replace(/\{(\w+)\}/g, function (match, name) {
+            return params[name] !== undefined && params[name] !== null ? String(params[name]) : match;
+        });
+    }
+
+    var WEEKDAY_SHORT_FALLBACK = ['日', '一', '二', '三', '四', '五', '六'];
+
+    function getWeekdayShortLabels() {
+        return WEEKDAY_SHORT_FALLBACK.map(function (label, index) {
+            return viewT('common.weekdayShort.' + index, null, label);
+        });
+    }
+
+    var FREQUENCY_LABEL_KEYS = {
+        '超高频': 'frequency.ultraHigh',
+        '次高频': 'frequency.veryHigh',
+        '高频': 'frequency.high',
+        '中频': 'frequency.medium',
+        '低频': 'frequency.low',
+        '标准': 'frequency.standard'
+    };
+
+    function translateFrequencyLabel(label) {
+        return FREQUENCY_LABEL_KEYS[label] ? viewT(FREQUENCY_LABEL_KEYS[label], null, label) : label;
+    }
+
     // --- Practice statistics service ---
     function ensureArray(value) {
         return Array.isArray(value) ? value : [];
@@ -1150,7 +1187,7 @@ class VirtualScroller {
                     }
                     if (button) {
                         button.setAttribute('aria-expanded', next.summaryCollapsed === true ? 'false' : 'true');
-                        button.setAttribute('aria-label', next.summaryCollapsed === true ? '展开练习统计卡片' : '折叠练习统计卡片');
+                        button.setAttribute('aria-label', next.summaryCollapsed === true ? viewT('stats.summary.expand', null, '展开练习统计卡片') : viewT('stats.summary.collapse', null, '折叠练习统计卡片'));
                     }
                 }
                 self._renderAccuracy();
@@ -1177,24 +1214,24 @@ class VirtualScroller {
         var card = document.getElementById(this.ids.accuracyCard);
         if (!label || !meta || !value) return;
         if (this.accuracyMode === 'average') {
-            label.textContent = '平均正确率';
-            meta.textContent = '全部正式记录';
+            label.textContent = viewT('stats.accuracy.average', null, '平均正确率');
+            meta.textContent = viewT('stats.accuracy.allRecords', null, '全部正式记录');
             value.textContent = formatPercentage(this.summary && this.summary.averageScore);
         } else {
-            label.textContent = '加权平均正确率';
+            label.textContent = viewT('stats.accuracy.weighted', null, '加权平均正确率');
             if (this.accuracyExamType === 'listening') {
                 value.textContent = '—';
-                meta.textContent = '仅适用于阅读';
+                meta.textContent = viewT('stats.accuracy.readingOnly', null, '仅适用于阅读');
             } else {
                 var result = global.ReadingAnalytics && typeof global.ReadingAnalytics.aggregate === 'function'
                     ? global.ReadingAnalytics.aggregate(this.accuracyRecords, { recordType: 'all' }) : null;
                 value.textContent = result && result.total && result.total.accuracy != null
                     ? (Math.round(result.total.accuracy * 1000) / 10) + '%' : '—';
-                meta.textContent = result && result.total && result.total.accuracy != null ? '总得分 ÷ 总分' : '暂无成绩';
+                meta.textContent = result && result.total && result.total.accuracy != null ? viewT('stats.accuracy.formula', null, '总得分 ÷ 总分') : viewT('stats.noScore', null, '暂无成绩');
             }
         }
         if (card) {
-            card.setAttribute('aria-label', this.accuracyMode === 'weighted' ? '加权平均正确率，点击设置' : '平均正确率，点击设置');
+            card.setAttribute('aria-label', this.accuracyMode === 'weighted' ? viewT('stats.accuracy.weightedAria', null, '加权平均正确率，点击设置') : viewT('stats.accuracy.averageAria', null, '平均正确率，点击设置'));
             card.querySelectorAll('[data-practice-accuracy-mode]').forEach(function (option) {
                 var active = option.dataset.practiceAccuracyMode === this.accuracyMode;
                 option.classList.toggle('active', active);
@@ -1267,10 +1304,10 @@ class VirtualScroller {
 
     // --- Practice trend renderer ---
     var practiceTrendRanges = [
-        { key: 'recent10', label: '最近十次', mode: 'count', value: 10 },
-        { key: 'last7d', label: '最近七天', mode: 'days', value: 7 },
-        { key: 'last30d', label: '最近一月', mode: 'days', value: 30 },
-        { key: 'recent20', label: '最近20次', mode: 'count', value: 20 }
+        { key: 'recent10', label: '最近十次', labelKey: 'stats.trend.recent10', mode: 'count', value: 10 },
+        { key: 'last7d', label: '最近七天', labelKey: 'stats.trend.last7d', mode: 'days', value: 7 },
+        { key: 'last30d', label: '最近一月', labelKey: 'stats.trend.last30d', mode: 'days', value: 30 },
+        { key: 'recent20', label: '最近20次', labelKey: 'stats.trend.recent20', mode: 'count', value: 20 }
     ];
     var practiceTrendRangeByKey = practiceTrendRanges.reduce(function buildRangeMap(map, range) {
         map[range.key] = range;
@@ -1313,7 +1350,7 @@ class VirtualScroller {
 
         var range = practiceTrendRangeByKey[this.rangeKey] || practiceTrendRangeByKey.recent10;
         var points = this._selectPoints(range);
-        this._setText('rangeLabel', range.label);
+        this._setText('rangeLabel', viewT(range.labelKey, null, range.label));
         this._setText('count', String(points.length));
         this._setText('average', this._formatAverage(points));
         this._syncOptionState();
@@ -1334,7 +1371,7 @@ class VirtualScroller {
         }
         card.classList.add('is-flipped');
         card.setAttribute('aria-pressed', 'true');
-        card.setAttribute('aria-label', '关闭练习趋势筛选范围');
+        card.setAttribute('aria-label', viewT('stats.trend.closeRange', null, '关闭练习趋势筛选范围'));
     };
 
     PracticeTrendRenderer.prototype.flipToFront = function flipToFront() {
@@ -1344,7 +1381,7 @@ class VirtualScroller {
         }
         card.classList.remove('is-flipped');
         card.setAttribute('aria-pressed', 'false');
-        card.setAttribute('aria-label', '打开练习趋势筛选范围');
+        card.setAttribute('aria-label', viewT('stats.trend.openRange', null, '打开练习趋势筛选范围'));
         this.render();
     };
 
@@ -1641,7 +1678,9 @@ class VirtualScroller {
     };
 
     function formatQuestionTypeStr(type) {
-        return questionTypeNames[type] || type || '其他题型';
+        return questionTypeNames[type]
+            ? viewT('questionType.' + type, null, questionTypeNames[type])
+            : (type || viewT('questionType.other', null, '其他题型'));
     }
 
     function normalizeQuestionTypeToken(value) {
@@ -2173,7 +2212,8 @@ class VirtualScroller {
         }
         var titleElem = document.getElementById('practice-custom-card-title');
         if (titleElem) {
-            titleElem.textContent = PRACTICE_WIDGET_TITLES[this.activeWidget] || PRACTICE_WIDGET_TITLES.heatmap;
+            var widgetKey = PRACTICE_WIDGET_TITLES[this.activeWidget] ? this.activeWidget : 'heatmap';
+            titleElem.textContent = viewT('stats.widget.' + widgetKey, null, PRACTICE_WIDGET_TITLES[widgetKey]);
         }
 
         var contents = card.querySelectorAll('.practice-custom-widget-content');
@@ -2234,7 +2274,7 @@ class VirtualScroller {
         body.className = 'practice-heatmap__body';
         var weekdays = document.createElement('div');
         weekdays.className = 'practice-heatmap__weekdays';
-        ['日', '一', '二', '三', '四', '五', '六'].forEach(function addWeekday(label) {
+        getWeekdayShortLabels().forEach(function addWeekday(label) {
             var weekday = document.createElement('span');
             weekday.className = 'practice-heatmap__weekday';
             weekday.textContent = label;
@@ -2244,7 +2284,7 @@ class VirtualScroller {
         var grid = document.createElement('div');
         grid.className = 'practice-heatmap__grid';
         grid.setAttribute('role', 'grid');
-        grid.setAttribute('aria-label', formatPracticeHeatmapMonthLabel(heatmapData.monthStart) + '练习热力图');
+        grid.setAttribute('aria-label', viewT('stats.heatmap.aria', { month: formatPracticeHeatmapMonthLabel(heatmapData.monthStart) }, '{month}练习热力图'));
 
         heatmapData.cells.forEach(function appendCell(cell) {
             var button = document.createElement('button');
@@ -2255,7 +2295,7 @@ class VirtualScroller {
             button.dataset.date = cell.dateKey;
             button.dataset.count = String(cell.count);
             button.dataset.level = String(cell.level);
-            button.dataset.tooltip = cell.label + '，做题 ' + cell.count + ' 套';
+            button.dataset.tooltip = viewT('stats.heatmap.cell', { date: cell.label, count: cell.count }, '{date}，做题 {count} 套');
             button.setAttribute('aria-label', button.dataset.tooltip);
             button.setAttribute('title', button.dataset.tooltip);
             grid.appendChild(button);
@@ -2269,8 +2309,8 @@ class VirtualScroller {
         this._setText(
             'heatmapSummary',
             heatmapData.total > 0
-                ? formatPracticeHeatmapMonthLabel(heatmapData.monthStart) + ' 共做题 ' + heatmapData.total + ' 套，活跃 ' + heatmapData.activeDays + ' 天'
-                : formatPracticeHeatmapMonthLabel(heatmapData.monthStart) + ' 暂无练习记录'
+                ? viewT('stats.heatmap.summary', { month: formatPracticeHeatmapMonthLabel(heatmapData.monthStart), total: heatmapData.total, days: heatmapData.activeDays }, '{month} 共做题 {total} 套，活跃 {days} 天')
+                : viewT('stats.heatmap.monthEmpty', { month: formatPracticeHeatmapMonthLabel(heatmapData.monthStart) }, '{month} 暂无练习记录')
         );
     };
 
@@ -2292,8 +2332,8 @@ class VirtualScroller {
         this._setText(
             'radarSummary',
             hasData
-                ? '最近' + radarData.recordCount + '次阅读共 ' + radarData.totalErrors + ' 道错题'
-                : '最近10次阅读暂无可分类错题'
+                ? viewT('stats.radar.summary', { records: radarData.recordCount, errors: radarData.totalErrors }, '最近{records}次阅读共 {errors} 道错题')
+                : viewT('stats.radar.recentEmpty', null, '最近10次阅读暂无可分类错题')
         );
 
         drawRadarChart(canvas, dataPoints);
@@ -2318,8 +2358,8 @@ class VirtualScroller {
             var accuracy = value.accuracy == null ? '—' : Math.round(Number(value.accuracy) * 1000) / 10 + '%';
             this._setText('parts' + category + 'Accuracy', accuracy);
             this._setText('parts' + category + 'Score', possible > 0
-                ? (Math.round(earned * 10) / 10) + ' / ' + (Math.round(possible * 10) / 10) + ' 分'
-                : '暂无成绩');
+                ? viewT('stats.parts.score', { earned: Math.round(earned * 10) / 10, possible: Math.round(possible * 10) / 10 }, '{earned} / {possible} 分')
+                : viewT('stats.noScore', null, '暂无成绩'));
         }, this);
     };
 
@@ -2377,13 +2417,13 @@ class VirtualScroller {
             if (buckets.length === 0) {
                 var empty = document.createElement('p');
                 empty.className = 'practice-trend-empty';
-                empty.textContent = '暂无复盘计划';
+                empty.textContent = viewT('stats.review.empty', null, '暂无复盘计划');
                 container.appendChild(empty);
             } else {
                 var peak = buckets.reduce(function maxCount(max, bucket) {
                     return Math.max(max, Number(bucket && bucket.count) || 0);
                 }, 0);
-                var weekdayLabels = ['日', '一', '二', '三', '四', '五', '六'];
+                var weekdayLabels = getWeekdayShortLabels();
                 buckets.forEach(function renderBucket(bucket, index) {
                     var count = Number(bucket && bucket.count) || 0;
                     var date = new Date(bucket && bucket.date);
@@ -2391,10 +2431,10 @@ class VirtualScroller {
                     column.className = 'practice-review-load__column';
                     if (index === 0) column.classList.add('practice-review-load__column--today');
                     column.title = (isNaN(date.getTime())
-                        ? '第 ' + (index + 1) + ' 天'
-                        : (date.getMonth() + 1) + '月' + date.getDate() + '日')
-                        + '：' + count + ' 条'
-                        + (bucket && bucket.includesOverdue && overdue > 0 ? '（含逾期 ' + overdue + ' 条）' : '');
+                        ? viewT('stats.review.dayN', { n: index + 1 }, '第 {n} 天')
+                        : formatPracticeHeatmapDateLabel(date))
+                        + viewT('stats.review.countSuffix', { count: count }, '：{count} 条')
+                        + (bucket && bucket.includesOverdue && overdue > 0 ? viewT('stats.review.overdueSuffix', { count: overdue }, '（含逾期 {count} 条）') : '');
                     var bar = document.createElement('span');
                     bar.className = 'practice-review-load__bar';
                     var ratio = peak > 0 ? Math.max(count > 0 ? 8 : 2, Math.round((count / peak) * 100)) : 2;
@@ -2406,7 +2446,7 @@ class VirtualScroller {
                     var label = document.createElement('small');
                     label.className = 'practice-review-load__label';
                     label.textContent = index === 0
-                        ? '今天'
+                        ? viewT('common.today', null, '今天')
                         : (isNaN(date.getTime()) ? String(index) : weekdayLabels[date.getDay()]);
                     column.appendChild(value);
                     column.appendChild(bar);
@@ -2418,8 +2458,8 @@ class VirtualScroller {
 
         var total = stats ? Number(stats.futureSevenDayTotal) || 0 : 0;
         this._setText('reviewSummary', total > 0
-            ? '未来 7 天共 ' + total + ' 条复盘计划'
-            : '未来 7 天暂无复盘计划');
+            ? viewT('stats.review.summary', { count: total }, '未来 7 天共 {count} 条复盘计划')
+            : viewT('stats.review.summaryEmpty', null, '未来 7 天暂无复盘计划'));
     };
 
     PracticePriorityRenderer.prototype._ensureInteractions = function _ensureInteractions() {
@@ -2773,11 +2813,11 @@ class VirtualScroller {
     }
 
     function formatPracticeHeatmapMonthLabel(date) {
-        return date.getFullYear() + '年' + (date.getMonth() + 1) + '月';
+        return viewT('common.yearMonth', { year: date.getFullYear(), month: date.getMonth() + 1 }, '{year}年{month}月');
     }
 
     function formatPracticeHeatmapDateLabel(date) {
-        return (date.getMonth() + 1) + '月' + date.getDate() + '日';
+        return viewT('common.monthDay', { month: date.getMonth() + 1, day: date.getDate() }, '{month}月{day}日');
     }
 
     function calculatePriorityPracticeStats(records, exams, examType) {
@@ -3282,12 +3322,12 @@ class VirtualScroller {
 
     historyRenderer.helpers.formatDurationShort = function (seconds) {
         var s = Math.max(0, Math.floor(Number(seconds) || 0));
-        if (s < 60) return s + '秒';
+        if (s < 60) return viewT('common.duration.seconds', { s: s }, '{s}秒');
         var m = Math.floor(s / 60);
-        if (m < 60) return m + '分钟';
+        if (m < 60) return viewT('common.duration.minutes', { m: m }, '{m}分钟');
         var h = Math.floor(m / 60);
         var mm = m % 60;
-        return h + '小时' + mm + '分钟';
+        return viewT('common.duration.hoursMinutes', { h: h, m: mm }, '{h}小时{m}分钟');
     };
 
     historyRenderer.helpers.getDurationColor = function (seconds) {
@@ -3427,15 +3467,15 @@ class VirtualScroller {
         }
         var nextStart = new Date(next.getFullYear(), next.getMonth(), next.getDate());
         if (nextStart.getTime() < todayStart.getTime()) {
-            return { state: 'overdue', label: '已逾期', title: '原定 ' + next.toLocaleDateString() + ' 复盘' };
+            return { state: 'overdue', label: viewT('records.review.overdue', null, '已逾期'), title: viewT('records.review.overdueTitle', { date: next.toLocaleDateString() }, '原定 {date} 复盘') };
         }
         if (next.getTime() <= reference.getTime()) {
-            return { state: 'due', label: '待复盘', title: '今天需要复盘' };
+            return { state: 'due', label: viewT('records.review.due', null, '待复盘'), title: viewT('records.review.dueTitle', null, '今天需要复盘') };
         }
         return {
             state: 'scheduled',
-            label: '下次复盘 ' + (next.getMonth() + 1) + '/' + next.getDate(),
-            title: '下次复盘时间 ' + next.toLocaleString()
+            label: viewT('records.review.next', { date: (next.getMonth() + 1) + '/' + next.getDate() }, '下次复盘 {date}'),
+            title: viewT('records.review.nextTitle', { time: next.toLocaleString() }, '下次复盘时间 {time}')
         };
     };
 
@@ -3476,7 +3516,7 @@ class VirtualScroller {
         if (record && record.recordId) recordId = String(record.recordId);
         var item = createNode('div', {
             className: 'history-item history-record-item',
-            title: bulkDeleteMode ? null : '双击打开原卷复盘（保留本次对错答案）',
+            title: bulkDeleteMode ? null : viewT('records.item.doubleClickHint', null, '双击打开原卷复盘（保留本次对错答案）'),
             dataset: { recordId: recordId }
         });
 
@@ -3489,7 +3529,7 @@ class VirtualScroller {
                 checked: isSelected ? 'checked' : null,
                 dataset: { recordId: recordId },
                 tabindex: bulkDeleteMode ? '0' : '-1',
-                'aria-label': '选择练习记录'
+                'aria-label': viewT('records.item.select', null, '选择练习记录')
             })
         ]);
         var checkboxNode = selection && selection.querySelector ? selection.querySelector('input[type="checkbox"]') : null;
@@ -3514,12 +3554,12 @@ class VirtualScroller {
                 className: 'practice-record-title',
                 dataset: { recordAction: 'details', recordId: recordId }
             }, [
-                createNode('strong', null, record && record.title ? record.title : '无标题')
+                createNode('strong', null, record && record.title ? record.title : viewT('records.item.untitled', null, '无标题'))
             ]),
             createNode('div', { className: 'record-meta-line' }, [
-                createNode('small', { className: 'record-date' }, record && record.date ? new Date(record.date).toLocaleString() : '未知时间'),
+                createNode('small', { className: 'record-date' }, record && record.date ? new Date(record.date).toLocaleString() : viewT('main.library.unknownTime', null, '未知时间')),
                 createNode('small', { className: 'record-duration-value' }, [
-                    createNode('strong', null, '用时'),
+                    createNode('strong', null, viewT('records.item.duration', null, '用时')),
                     createNode('strong', {
                         className: 'duration-time',
                         style: { color: helpers.getDurationColor(durationInSeconds) }
@@ -3561,8 +3601,8 @@ class VirtualScroller {
             actionChildren.push(createNode('button', {
                 type: 'button',
                 className: 'replay-record-btn',
-                title: '打开原卷复盘（查看当时对错答案）',
-                'aria-label': '打开原卷复盘',
+                title: viewT('records.item.replayTitle', null, '打开原卷复盘（查看当时对错答案）'),
+                'aria-label': viewT('records.item.replay', null, '打开原卷复盘'),
                 dataset: { recordAction: 'replay', recordId: recordId }
             }, '📄'));
             // 复盘入口只对确实有复盘计划的记录出现（首版仅阅读），听力历史保持原样。
@@ -3570,14 +3610,14 @@ class VirtualScroller {
                 actionChildren.push(createNode('button', {
                     type: 'button',
                     className: 'review-record-btn',
-                    title: reviewBadge.state === 'scheduled' ? '提前复盘这条记录' : '开始复盘',
+                    title: reviewBadge.state === 'scheduled' ? viewT('records.item.reviewEarly', null, '提前复盘这条记录') : viewT('records.item.reviewStart', null, '开始复盘'),
                     dataset: { recordAction: 'review', recordId: recordId, reviewTaskId: reviewEntry.id }
                 }, '🔁'));
             }
             actionChildren.push(createNode('button', {
                 type: 'button',
                 className: 'delete-record-btn',
-                title: '删除此记录',
+                title: viewT('records.item.delete', null, '删除此记录'),
                 dataset: { recordAction: 'delete', recordId: recordId }
             }, '🗑️'));
             actions = createNode('div', { className: 'record-actions-container' }, actionChildren);
@@ -3597,10 +3637,10 @@ class VirtualScroller {
         replaceContent(container, createNode('div', { className: 'practice-history-empty' }, [
             createNode('div', { className: 'practice-history-empty-icon' }, reviewMode ? '✅' : '📂'),
             createNode('p', { className: 'practice-history-empty-text' }, reviewMode
-                ? '暂无待复盘的阅读记录'
-                : '暂无任何练习记录'),
+                ? viewT('records.empty.review', null, '暂无待复盘的阅读记录')
+                : viewT('records.empty.all', null, '暂无任何练习记录')),
             reviewMode
-                ? createNode('p', { className: 'practice-history-empty-note' }, '完成新的阅读练习并出现错题后，会自动加入复盘计划')
+                ? createNode('p', { className: 'practice-history-empty-note' }, viewT('records.empty.reviewNote', null, '完成新的阅读练习并出现错题后，会自动加入复盘计划'))
                 : null
         ]));
     };
@@ -4051,11 +4091,11 @@ class VirtualScroller {
                     '中频': '中频',
                     '低频': '低频'
                 };
-                var label = frequencyLabels[exam.frequency] || exam.frequency;
+                var label = frequencyLabels[exam.frequency] ? translateFrequencyLabel(frequencyLabels[exam.frequency]) : exam.frequency;
                 fallbackParts.push(label);
             }
             if (exam && exam.type === 'reading' && typeof exam.difficultyScore === 'number' && isFinite(exam.difficultyScore)) {
-                fallbackParts.push('难度 ' + exam.difficultyScore);
+                fallbackParts.push(viewT('main.exam.difficulty', { value: exam.difficultyScore }, '难度 {value}'));
             }
 
             metaText = fallbackParts.join(' | ');
@@ -4069,7 +4109,7 @@ class VirtualScroller {
             info.appendChild(this._createElement('div', { className: 'suite-custom-selection-badge' }, currentCategory + ' Pending'));
         }
         if (isMemorizeSelecting) {
-            info.appendChild(this._createElement('div', { className: 'suite-custom-selection-badge' }, '背题模式'));
+            info.appendChild(this._createElement('div', { className: 'suite-custom-selection-badge' }, viewT('main.memorize.badge', null, '背题模式')));
         }
 
         var actions = this._createElement('div', { className: 'exam-actions' });
@@ -4104,8 +4144,8 @@ class VirtualScroller {
                 className: 'btn btn-outline exam-item-action-btn',
                 dataset: { action: 'browse-review', examId: exam.id, reviewTaskId: reviewTask.id },
                 type: 'button',
-                title: reviewTask.isDue ? '开始复盘这篇文章' : '提前复盘这篇文章'
-            }, '复盘'));
+                title: reviewTask.isDue ? viewT('browse.item.reviewStart', null, '开始复盘这篇文章') : viewT('browse.item.reviewEarly', null, '提前复盘这篇文章')
+            }, viewT('browse.item.review', null, '复盘')));
         }
 
         if (actionConfig.includePdfButton) {
@@ -4114,8 +4154,8 @@ class VirtualScroller {
                     className: 'btn btn-secondary exam-item-action-btn',
                     dataset: { action: 'pdf', examId: exam.id },
                     type: 'button',
-                    title: '查看PDF版本'
-                }, '查看PDF');
+                    title: viewT('browse.item.pdfTitle', null, '查看PDF版本')
+                }, viewT('browse.item.pdf', null, '查看PDF'));
                 if (isSelecting) {
                     pdfBtn.disabled = true;
                     pdfBtn.setAttribute('aria-disabled', 'true');
@@ -4124,7 +4164,7 @@ class VirtualScroller {
             } else {
                 actions.appendChild(this._createElement('span', {
                     className: 'pdf-unavailable-state exam-item-pdf-unavailable'
-                }, '此PDF不存在'));
+                }, viewT('main.pdf.missing', null, '此PDF不存在')));
             }
         }
 
@@ -4134,8 +4174,8 @@ class VirtualScroller {
                 className: 'btn btn-outline exam-item-action-btn exam-item-vocab-btn',
                 dataset: { action: 'vocab-book', examId: exam.id },
                 type: 'button',
-                title: '打开该题全文精读与生词本'
-            }, '精读');
+                title: viewT('main.exam.closeReadingHint', null, '打开该题全文精读与生词本')
+            }, viewT('main.exam.closeReading', null, '精读'));
             vocabBtn.dataset.examTitle = exam.title || exam.name || '';
             if (Object.prototype.hasOwnProperty.call(exam, 'libraryConfigurationId')) {
                 vocabBtn.dataset.libraryConfigurationId = exam.libraryConfigurationId || '';
@@ -4156,8 +4196,8 @@ class VirtualScroller {
                 className: 'btn btn-info exam-item-action-btn',
                 dataset: { action: 'generate', examId: exam.id },
                 type: 'button',
-                title: '为此题目生成HTML版本'
-            }, '生成HTML');
+                title: viewT('browse.item.generateTitle', null, '为此题目生成HTML版本')
+            }, viewT('browse.item.generate', null, '生成HTML'));
             if (isSelecting) {
                 generateBtn.disabled = true;
                 generateBtn.setAttribute('aria-disabled', 'true');
@@ -4175,14 +4215,14 @@ class VirtualScroller {
         var selectionMode = options && options.selectionMode ? String(options.selectionMode) : '';
         var config = {
             startAction: 'start',
-            startLabel: hasHtml ? '开始练习' : '查看PDF',
+            startLabel: hasHtml ? viewT('main.exam.start', null, '开始练习') : viewT('browse.item.pdf', null, '查看PDF'),
             startClass: hasHtml ? 'btn exam-item-action-btn' : 'btn btn-secondary exam-item-action-btn',
             includePdfButton: true
         };
         if (selectionMode === 'reading-memorize') {
             config = {
                 startAction: 'reading-memorize-select',
-                startLabel: '选择背题',
+                startLabel: viewT('main.memorize.pick', null, '选择背题'),
                 startClass: 'btn exam-item-action-btn',
                 includePdfButton: false
             };
@@ -4244,7 +4284,7 @@ class VirtualScroller {
             className: className,
             ariaHidden: 'true'
         });
-        dot.title = '最近正确率 ' + Number(percentage.toFixed(2)) + '%';
+        dot.title = viewT('browse.item.recentAccuracy', { pct: Number(percentage.toFixed(2)) }, '最近正确率 {pct}%');
         return dot;
     };
 
@@ -4261,16 +4301,16 @@ class VirtualScroller {
     LegacyExamListView.prototype._renderEmptyState = function _renderEmptyState(container, config) {
         var safeConfig = config || {};
         var icon = safeConfig.icon || '🔍';
-        var title = safeConfig.title || '未找到匹配的题目';
-        var description = safeConfig.description || '请调整筛选条件或搜索词后再试';
+        var title = safeConfig.title || viewT('main.list.noMatch', null, '未找到匹配的题目');
+        var description = safeConfig.description || viewT('browse.empty.hint', null, '请调整筛选条件或搜索词后再试');
         var actions = Array.isArray(safeConfig.actions) ? safeConfig.actions.slice() : [];
 
         if (!actions.length && safeConfig.disableDefaultActions !== true) {
             actions.push({
                 action: 'load-library',
-                label: safeConfig.defaultActionLabel || '📂 加载题库',
+                label: safeConfig.defaultActionLabel || viewT('browse.empty.loadLibraryButton', null, '📂 加载题库'),
                 variant: 'primary',
-                ariaLabel: safeConfig.defaultActionAriaLabel || '加载题库'
+                ariaLabel: safeConfig.defaultActionAriaLabel || viewT('browse.empty.loadLibrary', null, '加载题库')
             });
         }
 
@@ -4287,7 +4327,7 @@ class VirtualScroller {
             var actionContainer = this._createElement('div', {
                 className: 'exam-list-empty-actions',
                 role: 'group',
-                ariaLabel: safeConfig.actionGroupLabel || '题库操作'
+                ariaLabel: safeConfig.actionGroupLabel || viewT('browse.empty.actions', null, '题库操作')
             });
 
             for (var i = 0; i < actions.length; i += 1) {
@@ -4980,7 +5020,7 @@ class VirtualScroller {
         var panel = this._createElement('div', {
             className: this.classNames.panel,
             role: 'dialog',
-            ariaLabel: '题库配置列表'
+            ariaLabel: viewT('library.config.listAria', null, '题库配置列表')
         });
 
         panel.appendChild(this._renderHeader());
@@ -4999,14 +5039,14 @@ class VirtualScroller {
         var header = this._createElement('div', { className: this.classNames.header });
         header.appendChild(this._createElement('h3', {
             className: this.classNames.title
-        }, ['📚', this._createElement('span', null, ' 题库配置列表')]));
+        }, ['📚', this._createElement('span', null, ' ' + viewT('library.config.listAria', null, '题库配置列表'))]));
         return header;
     };
 
     LibraryConfigView.prototype._renderEmptyState = function _renderEmptyState(customMessage) {
         var message = typeof customMessage === 'string' && customMessage.trim().length
             ? customMessage
-            : '暂无题库配置记录';
+            : viewT('main.library.empty', null, '暂无题库配置记录');
 
         return this._createElement('div', { className: this.classNames.empty }, [
             this._createElement('span', { className: this.classNames.emptyIcon, ariaHidden: 'true' }, '🗂️'),
@@ -5044,12 +5084,12 @@ class VirtualScroller {
         });
 
         var info = this._createElement('div', { className: this.classNames.info });
-        var titleChildren = [config.name || config.key || '未命名题库'];
+        var titleChildren = [config.name || config.key || viewT('main.library.unnamed', null, '未命名题库')];
         if (isDefault) {
-            titleChildren.push(this._createElement('span', { className: this.classNames.badge }, '默认'));
+            titleChildren.push(this._createElement('span', { className: this.classNames.badge }, viewT('library.config.default', null, '默认')));
         }
         if (isActive) {
-            titleChildren.push(this._createElement('span', { className: this.classNames.badge }, '当前'));
+            titleChildren.push(this._createElement('span', { className: this.classNames.badge }, viewT('library.config.current', null, '当前')));
         }
 
         info.appendChild(this._createElement('div', null, titleChildren));
@@ -5066,7 +5106,7 @@ class VirtualScroller {
                 configKey: config.key || '',
                 configActive: isActive ? '1' : '0'
             }
-        }, '切换');
+        }, viewT('main.library.switch', null, '切换'));
         if (typeof switchButton.addEventListener === 'function') {
             (function (button, key) {
                 button.addEventListener('click', function (event) {
@@ -5093,7 +5133,7 @@ class VirtualScroller {
                     configKey: config.key || '',
                     configActive: isActive ? '1' : '0'
                 }
-            }, '删除');
+            }, viewT('common.delete', null, '删除'));
             if (typeof deleteButton.addEventListener === 'function') {
                 (function (button, key) {
                     button.addEventListener('click', function (event) {
@@ -5123,7 +5163,7 @@ class VirtualScroller {
             className: 'btn btn-secondary ' + this.classNames.closeButton,
             type: 'button',
             dataset: { configAction: 'close' }
-        }, '关闭'));
+        }, viewT('common.close', null, '关闭')));
         return footer;
     };
 
@@ -5257,12 +5297,12 @@ class VirtualScroller {
 
     LibraryConfigView.prototype._formatTimestamp = function _formatTimestamp(timestamp) {
         if (!timestamp) {
-            return '未知时间';
+            return viewT('main.library.unknownTime', null, '未知时间');
         }
         try {
             return new Date(timestamp).toLocaleString();
         } catch (error) {
-            return '未知时间';
+            return viewT('main.library.unknownTime', null, '未知时间');
         }
     };
 
@@ -5270,16 +5310,16 @@ class VirtualScroller {
         config = config || {};
         var counts = config.counts && typeof config.counts === 'object' ? config.counts : {};
         var total = Number.isFinite(Number(config.examCount)) ? Number(config.examCount) : (Number(counts.total) || 0);
-        var parts = [this._formatTimestamp(config.timestamp), total + ' 个题目'];
+        var parts = [this._formatTimestamp(config.timestamp), viewT('main.library.examCount', { count: total }, '{count} 个题目')];
         if (Number.isFinite(Number(counts.reading)) || Number.isFinite(Number(counts.listening))) {
-            parts.push('阅读 ' + (Number(counts.reading) || 0));
-            parts.push('听力 ' + (Number(counts.listening) || 0));
+            parts.push(viewT('main.library.readingCount', { count: Number(counts.reading) || 0 }, '阅读 {count}'));
+            parts.push(viewT('main.library.listeningCount', { count: Number(counts.listening) || 0 }, '听力 {count}'));
         }
         var lastImport = config.lastImport && typeof config.lastImport === 'object' ? config.lastImport : null;
         if (lastImport && (lastImport.type || lastImport.mode)) {
-            var typeLabel = lastImport.type === 'reading' ? '阅读' : (lastImport.type === 'listening' ? '听力' : '题库');
-            var modeLabel = lastImport.mode === 'incremental' ? '增量' : (lastImport.mode === 'full' ? '全量' : '导入');
-            parts.push(typeLabel + modeLabel);
+            var typeLabel = lastImport.type === 'reading' ? viewT('common.reading', null, '阅读') : (lastImport.type === 'listening' ? viewT('common.listening', null, '听力') : viewT('main.library.bank', null, '题库'));
+            var modeLabel = lastImport.mode === 'incremental' ? viewT('main.library.importIncremental', null, '增量') : (lastImport.mode === 'full' ? viewT('main.library.importFull', null, '全量') : viewT('main.library.import', null, '导入'));
+            parts.push(viewT('main.library.importLabel', { type: typeLabel, mode: modeLabel }, '{type}{mode}'));
         }
         return parts.join(' · ');
     };
@@ -19601,6 +19641,17 @@ window.BrowseStateManager = BrowseStateManager;
 (function (global) {
     'use strict';
 
+    // UI text goes through AppI18n (js/i18n); the Chinese argument is the fallback.
+    function browseT(key, params, fallback) {
+        const i18n = global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (
+            params[name] !== undefined && params[name] !== null ? String(params[name]) : match
+        ));
+    }
+
     let selection = { learningState: 'all', favoritesOnly: false, sortMode: 'default' };
     let favorites = new Set();
     let readyPromise = null;
@@ -19615,7 +19666,12 @@ window.BrowseStateManager = BrowseStateManager;
     let sortSelectionRevision = 0;
     let bound = false;
     let favoriteIcon = null;
-    const labels = { all: '全部状态', unattempted: '未完成', completed: '已完成', wrong: '需复习' };
+    const labels = {
+        get all() { return browseT('browse.status.all', null, '全部状态'); },
+        get unattempted() { return browseT('browse.status.incomplete', null, '未完成'); },
+        get completed() { return browseT('browse.status.done', null, '已完成'); },
+        get wrong() { return browseT('browse.status.reviewShort', null, '需复习'); }
+    };
     const sortModes = new Set(['default', 'frequency-desc', 'difficulty-desc']);
     const normalizeSortMode = (value) => sortModes.has(String(value || '').trim()) ? String(value).trim() : 'default';
     const byId = (id) => document.getElementById(id);
@@ -19694,12 +19750,12 @@ window.BrowseStateManager = BrowseStateManager;
         });
         byId('browse-favorites-only').checked = selection.favoritesOnly;
         const active = selection.learningState !== 'all' || selection.favoritesOnly || selection.sortMode !== 'default';
-        const text = [selection.sortMode !== 'default' ? (selection.sortMode === 'frequency-desc' ? '频率高→低' : '难度高→低') : '',
+        const text = [selection.sortMode !== 'default' ? (selection.sortMode === 'frequency-desc' ? browseT('browse.sort.frequency', null, '频率高→低') : browseT('browse.sort.difficulty', null, '难度高→低')) : '',
             selection.learningState !== 'all' ? labels[selection.learningState] : '',
-            selection.favoritesOnly ? '收藏' : ''].filter(Boolean).join(' · ');
+            selection.favoritesOnly ? browseT('browse.favorite', null, '收藏') : ''].filter(Boolean).join(' · ');
         trigger.classList.toggle('active', active);
-        byId('browse-learning-label').textContent = '排序筛选';
-        trigger.setAttribute('aria-label', active ? `排序筛选：${text}` : '排序筛选');
+        byId('browse-learning-label').textContent = browseT('browse.sortFilter', null, '排序筛选');
+        trigger.setAttribute('aria-label', active ? browseT('browse.sortFilterActive', { text }, '排序筛选：{text}') : browseT('browse.sortFilter', null, '排序筛选'));
     }
 
     function close(restoreFocus = false) {
@@ -19717,7 +19773,7 @@ window.BrowseStateManager = BrowseStateManager;
 
     function report(error) {
         console.warn('[Browse] Learning preferences could not be saved:', error);
-        if (global.showMessage) global.showMessage('筛选或收藏未能保存，请重试。', 'error');
+        if (global.showMessage) global.showMessage(browseT('browse.prefsSaveFailed', null, '筛选或收藏未能保存，请重试。'), 'error');
     }
 
     function persistSelection(patch) {
@@ -19820,8 +19876,8 @@ window.BrowseStateManager = BrowseStateManager;
         button.dataset.browseFavorite = key;
         const selected = favorites.has(key);
         button.setAttribute('aria-pressed', selected ? 'true' : 'false');
-        button.setAttribute('aria-label', `${selected ? '取消收藏' : '收藏'}《${exam.title || exam.id}》`);
-        button.title = selected ? '取消收藏' : '收藏';
+        button.setAttribute('aria-label', browseT(selected ? 'browse.unfavoriteExam' : 'browse.favoriteExam', { title: exam.title || exam.id }, selected ? '取消收藏《{title}》' : '收藏《{title}》'));
+        button.title = selected ? browseT('browse.unfavorite', null, '取消收藏') : browseT('browse.favorite', null, '收藏');
         if (!favoriteIcon) {
             const template = document.createElement('template');
             template.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"'

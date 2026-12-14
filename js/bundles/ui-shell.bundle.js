@@ -4,7 +4,8 @@
 /*
  * Language selector in Settings -> System management.
  * Fills #language-select from AppI18n.SUPPORTED and switches the locale on change.
- * The selection is persisted by AppI18n.setLocale() through AppData.preferences.
+ * The selection is persisted by AppI18n.setLocale() through AppData.preferences,
+ * then the page reloads so script-rendered views pick up the new language.
  */
 (function installLanguageSelector(global) {
     'use strict';
@@ -35,7 +36,15 @@
         select.dataset.languageSelectorReady = '1';
         render(select);
         select.addEventListener('change', () => {
-            i18n.setLocale(select.value);
+            const previous = i18n.getLocale();
+            i18n.setLocale(select.value).then(() => {
+                // Static markup is re-translated in place, but views rendered by
+                // scripts keep the old language until they render again. Reload once
+                // the choice is saved so every screen uses the new language.
+                if (i18n.getLocale() !== previous && global.location && typeof global.location.reload === 'function') {
+                    global.location.reload();
+                }
+            });
         });
         i18n.onChange(() => {
             if (select.value !== i18n.getLocale()) select.value = i18n.getLocale();
