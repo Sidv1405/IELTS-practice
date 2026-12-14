@@ -1,5 +1,14 @@
 (function installSeasonalEvent(global) {
     'use strict';
+
+    function seasonT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     if (global.AtlasSeasonalEvent) return;
 
     const config = Object.freeze({
@@ -49,9 +58,9 @@
             }
             const { label, action } = themeControls;
             const ordinary = status === 'ordinary';
-            label.textContent = ordinary ? '圣诞活动仍在进行，当前使用普通主题。'
-                : status === 'loading' ? '正在加载圣诞皮肤。' : '正在使用圣诞皮肤。选择任意普通主题可立即切换。';
-            action.textContent = ordinary ? '使用圣诞皮肤' : '恢复我的主题';
+            label.textContent = ordinary ? seasonT('season.xmas.ordinary', null, '圣诞活动仍在进行，当前使用普通主题。')
+                : status === 'loading' ? seasonT('season.xmas.loading', null, '正在加载圣诞皮肤。') : seasonT('season.xmas.active', null, '正在使用圣诞皮肤。选择任意普通主题可立即切换。');
+            action.textContent = ordinary ? seasonT('season.xmas.use', null, '使用圣诞皮肤') : seasonT('season.xmas.restore', null, '恢复我的主题');
             action.onclick = () => {
                 if (!ordinary) useOrdinaryTheme();
                 else {

@@ -1,6 +1,15 @@
 (function installAppData(global) {
     'use strict';
 
+    function adT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     const internals = global.__AppDataV2Internals;
     if (!internals || typeof internals.DataKernel !== 'function') {
         throw new Error('AppData v2 requires DataKernel');
@@ -3199,7 +3208,7 @@
         const sessions = asObject(current.data);
         const currentId = sessions[listId]?.id ?? null;
         if (hasOwn(update, 'previousId') && currentId !== update.previousId && currentId !== id) {
-            throw new AppDataError('CONFLICT', '学习进度已在其他页面更新');
+            throw new AppDataError('CONFLICT', adT('data.err.progressUpdatedElsewhere', null, '学习进度已在其他页面更新'));
         }
         if (update.checkpoint !== null) assertObject(update.checkpoint, 'Vocabulary checkpoint must be an object');
         return {
@@ -3213,7 +3222,7 @@
     function checkStudyWord(word, observed) {
         if (!word || String(word.word || '').trim() !== observed.word
             || global.VocabScheduler.reviewVersion(word) !== observed.reviewVersion) {
-            throw new AppDataError('CONFLICT', '这个单词的复习进度已更新');
+            throw new AppDataError('CONFLICT', adT('data.err.wordProgressUpdated', null, '这个单词的复习进度已更新'));
         }
     }
 

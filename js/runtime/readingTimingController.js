@@ -1,5 +1,14 @@
 (function installReadingTimingController(global) {
     'use strict';
+
+    function rtcT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     const timing = global.ReadingTiming;
     if (!timing) return;
     const now = () => global.performance.now();
@@ -117,7 +126,7 @@
         async createEntry(ctx, draft) {
             const key = this.key(ctx);
             const previous = timing.normalize(draft?.readingTiming);
-            if (draft?.readingTiming && (!previous || !timing.sameSource(previous, ctx))) throw new Error('草稿计时与题库来源不一致');
+            if (draft?.readingTiming && (!previous || !timing.sameSource(previous, ctx))) throw new Error(rtcT('timing.err.sourceMismatch', null, '草稿计时与题库来源不一致'));
             const identity = { attemptId: previous?.attemptId || key, examId: ctx.examId,
                 libraryConfigurationId: ctx.libraryConfigurationId, writer: this.writer,
                 parentAttemptId: ctx.parentAttemptId || null, sequenceIndex: ctx.sequenceIndex ?? null };
@@ -182,7 +191,7 @@
             } catch (error) {
                 if (generation !== this.generation || this.key(this.context()) !== key || !this.context().editable) return;
                 this.failedActivation = { key, draft };
-                this.error = error.code === 'TIMING_FINALIZED' ? '该次计时已经提交' : `计时不可用：${error.message}`;
+                this.error = error.code === 'TIMING_FINALIZED' ? rtcT('timing.err.finalized', null, '该次计时已经提交') : rtcT('timing.err.unavailable', { message: error.message }, '计时不可用：{message}');
                 if (isRetryableAcquisitionError(error)) this.scheduleAcquisitionRetry(key, draft);
                 this.render();
             }
@@ -229,7 +238,7 @@
                             entry.meter.eligibility(false, now());
                         }
                         if (this.attemptKey(entry.context) === this.attemptKey(this.context())) {
-                            this.error = entry.owned ? '计时保存失败，未保存的尾段可能丢失；可重试保存。' : '计时已由另一窗口接管或提交。';
+                            this.error = entry.owned ? rtcT('timing.err.saveFailed', null, '计时保存失败，未保存的尾段可能丢失；可重试保存。') : rtcT('timing.err.takenOver', null, '计时已由另一窗口接管或提交。');
                         }
                         throw error;
                     } finally { this.render(); }
