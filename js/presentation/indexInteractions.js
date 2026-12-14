@@ -1,6 +1,15 @@
 (function initIndexInteractions(global) {
     'use strict';
 
+    function iiT(key, params, fallback) {
+        var i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) { return params[name] !== undefined && params[name] !== null ? String(params[name]) : match; });
+    }
+
+
     var settingsPrefetched = false;
     var settingsPrefetchPromise = null;
     var indexInteractionsInitialized = false;
@@ -29,14 +38,14 @@
         var listeningExams = Array.isArray(list) ? list.filter(function (exam) { return exam && exam.type === 'listening'; }) : [];
         if (!listeningExams.length) {
             if (typeof global.showMessage === 'function') {
-                global.showMessage('听力题库尚未加载', 'error');
+                global.showMessage(iiT('index.listeningNotLoaded', null, '听力题库尚未加载'), 'error');
             }
             return;
         }
 
         var selected = listeningExams[Math.floor(Math.random() * listeningExams.length)];
         if (typeof global.showMessage === 'function') {
-            global.showMessage('听力随机冲刺: ' + selected.title, 'info');
+            global.showMessage(iiT('index.listeningRandom', { title: selected.title }, '听力随机冲刺: {title}'), 'info');
         }
 
         if (typeof global.openExamWithFallback === 'function') {
@@ -48,7 +57,7 @@
         var list = await global.resolveActiveLibraryIndex();
         if (!Array.isArray(list) || !list.length) {
             if (typeof global.showMessage === 'function') {
-                global.showMessage('题库尚未加载', 'error');
+                global.showMessage(iiT('index.libraryNotLoaded', null, '题库尚未加载'), 'error');
             }
             return;
         }
@@ -58,7 +67,7 @@
         var selected = pool[Math.floor(Math.random() * pool.length)];
 
         if (typeof global.showMessage === 'function') {
-            global.showMessage('即刻开局: ' + selected.title, 'info');
+            global.showMessage(iiT('index.quickStart', { title: selected.title }, '即刻开局: {title}'), 'info');
         }
 
         if (typeof global.openExamWithFallback === 'function') {
@@ -110,7 +119,7 @@
                 if (typeof global.loadLibrary === 'function') {
                     global.loadLibrary();
                 } else if (typeof global.showMessage === 'function') {
-                    global.showMessage('题库加载模块未就绪', 'error');
+                    global.showMessage(iiT('index.loaderNotReady', null, '题库加载模块未就绪'), 'error');
                 }
                 break;
             case 'vocab-spark':
@@ -174,7 +183,7 @@
                     }
                 };
 
-                notify('info', '正在强制刷新题库...');
+                notify('info', iiT('index.forceRefreshing', null, '正在强制刷新题库...'));
 
                 if (typeof global.loadLibrary === 'function') {
                     try {
@@ -183,23 +192,23 @@
                         if (result && typeof result.then === 'function') {
                             result.then(function () {
                                 if (global.__forceLibraryRefreshInProgress) {
-                                    notify('success', '题库刷新完成');
+                                    notify('success', iiT('index.refreshDone', null, '题库刷新完成'));
                                     global.__forceLibraryRefreshInProgress = false;
                                 }
                             }).catch(function (error) {
-                                notify('error', '题库刷新失败: ' + (error && error.message || error));
+                                notify('error', iiT('library.refreshFailed', { message: error && error.message || error }, '题库刷新失败: {message}'));
                                 global.__forceLibraryRefreshInProgress = false;
                             });
                         } else {
                             setTimeout(function () {
                                 if (global.__forceLibraryRefreshInProgress) {
-                                    notify('success', '题库刷新完成');
+                                    notify('success', iiT('index.refreshDone', null, '题库刷新完成'));
                                     global.__forceLibraryRefreshInProgress = false;
                                 }
                             }, 800);
                         }
                     } catch (error) {
-                        notify('error', '题库刷新失败: ' + (error && error.message || error));
+                        notify('error', iiT('library.refreshFailed', { message: error && error.message || error }, '题库刷新失败: {message}'));
                         global.__forceLibraryRefreshInProgress = false;
                     }
                 }
@@ -271,7 +280,7 @@
         var collapsed = !practiceView.classList.contains('is-practice-summary-collapsed');
         practiceView.classList.toggle('is-practice-summary-collapsed', collapsed);
         button.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        button.setAttribute('aria-label', collapsed ? '展开练习统计卡片' : '折叠练习统计卡片');
+        button.setAttribute('aria-label', collapsed ? iiT('index.statsExpand', null, '展开练习统计卡片') : iiT('index.statsCollapse', null, '折叠练习统计卡片'));
         region.setAttribute('aria-hidden', collapsed ? 'true' : 'false');
         region.inert = collapsed;
         if (collapsed && region.contains(global.document.activeElement)) {
