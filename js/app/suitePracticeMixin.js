@@ -1,4 +1,18 @@
 (function(global) {
+    function suiteT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') {
+            return i18n.t(key, params, fallback);
+        }
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') {
+            return template;
+        }
+        return template.replace(/\{(\w+)\}/g, (match, name) => (
+            params[name] !== undefined && params[name] !== null ? String(params[name]) : match
+        ));
+    }
+
     const suiteFailures = new WeakMap();
     const suiteDiagnosticContexts = new WeakMap();
     function bindSuiteDiagnostics(session, data) {
@@ -237,7 +251,7 @@
                 const state = await global.AppData.practice.getSuiteCommitState(session.id, `practice-suite:${session.id}:finalize`);
                 if (state.operation !== 'not-committed') {
                     if (state.operation === 'committed') return this._finalizeSuiteRecordWithGate(session, { fromRecovery: true });
-                    window.showMessage && window.showMessage('保存结果仍未确认，请先恢复并核对提交。作答已保留。', 'warning');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.saveUnconfirmedRecover', null, '保存结果仍未确认，请先恢复并核对提交。作答已保留。'), 'warning');
                     return false;
                 }
                 session._discardRequiresNonCommit = true;
@@ -297,13 +311,13 @@
                 }
 
                 if (typeof this.openExam !== 'function') {
-                    window.showMessage && window.showMessage('当前版本暂不支持套题练习自动打开题目。', 'error');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.autoOpenUnsupported', null, '当前版本暂不支持套题练习自动打开题目。'), 'error');
                     return;
                 }
 
                 const examIndex = await this._fetchSuiteExamIndex();
                 if (!examIndex.length) {
-                    window.showMessage && window.showMessage('题库为空，无法开启套题练习。', 'warning');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.libraryEmpty', null, '题库为空，无法开启套题练习。'), 'warning');
                     return;
                 }
 
@@ -338,19 +352,19 @@
                     const pool = frequencyFilteredIndex.filter(item => item.category === category);
                     if (!pool.length) {
                         const scopeLabel = frequencyScope === 'high'
-                            ? '仅高频'
-                            : (frequencyScope === 'high_medium' ? '高频+次高频' : '全部频率');
-                        window.showMessage && window.showMessage('当前抽题范围（' + scopeLabel + '）缺少 ' + category + ' 阅读题目，无法开启套题练习。', 'warning');
+                            ? suiteT('suite.scope.high', null, '仅高频')
+                            : (frequencyScope === 'high_medium' ? suiteT('suite.scope.highMedium', null, '高频+次高频') : suiteT('suite.scope.all', null, '全部频率'));
+                        window.showMessage && window.showMessage(suiteT('suite.msg.scopeMissing', { scope: scopeLabel, category: category }, '当前抽题范围（{scope}）缺少 {category} 阅读题目，无法开启套题练习。'), 'warning');
                         return;
                     }
                     const unpracticedPool = pool.filter(item => !practicedExamIds.has(String(item.id)));
                     const selectionPool = unpracticedPool.length ? unpracticedPool : pool;
                     if (!unpracticedPool.length) {
                         const scopeLabel = frequencyScope === 'high'
-                            ? '仅高频'
-                            : (frequencyScope === 'high_medium' ? '高频+次高频' : '全部频率');
+                            ? suiteT('suite.scope.high', null, '仅高频')
+                            : (frequencyScope === 'high_medium' ? suiteT('suite.scope.highMedium', null, '高频+次高频') : suiteT('suite.scope.all', null, '全部频率'));
                         window.showMessage && window.showMessage(
-                            '当前抽题范围（' + scopeLabel + '）中的 ' + category + ' 已全部练习过，已自动放宽为允许重复抽题。',
+                            suiteT('suite.msg.scopeExhausted', { scope: scopeLabel, category: category }, '当前抽题范围（{scope}）中的 {category} 已全部练习过，已自动放宽为允许重复抽题。'),
                             'warning'
                         );
                     }
@@ -363,21 +377,21 @@
                     frequencyScope,
                     suiteWindowName,
                     launchLabel: flowMode === 'stationary'
-                        ? '驻足模式'
-                        : (flowMode === 'simulation' ? '模拟模式' : '经典模式')
+                        ? suiteT('suite.mode.stationary', null, '驻足模式')
+                        : (flowMode === 'simulation' ? suiteT('suite.mode.simulation', null, '模拟模式') : suiteT('suite.mode.classic', null, '经典模式'))
                 });
                 return started;
             } catch (error) {
                 console.error('[SuitePractice] 启动失败:', error);
-                window.showMessage && window.showMessage('套题练习启动失败，请稍后重试。', 'error');
+                window.showMessage && window.showMessage(suiteT('suite.msg.startFailed', null, '套题练习启动失败，请稍后重试。'), 'error');
                 if (this.currentSuiteSession && ['initializing', 'active'].includes(this.currentSuiteSession.status)) {
                     this.currentSuiteSession.windowRef = null;
                     this.currentSuiteSession._restoredFromStorage = true;
                     this.currentSuiteSession.lastUpdate = Date.now();
                     const recoverySaved = await this._commitSuiteRecovery(this.currentSuiteSession, { notify: false, reason: 'startup-error' });
                     window.showMessage && window.showMessage(recoverySaved
-                        ? '首篇窗口未能打开，套题恢复快照已保留，可稍后重试。'
-                        : '首篇窗口未能打开，恢复快照尚未确认保存，请保留此页面。', 'warning');
+                        ? suiteT('suite.msg.firstWindowSnapshotKept', null, '首篇窗口未能打开，套题恢复快照已保留，可稍后重试。')
+                        : suiteT('suite.msg.firstWindowSnapshotUnconfirmed', null, '首篇窗口未能打开，恢复快照尚未确认保存，请保留此页面。'), 'warning');
                 }
                 return false;
             }
@@ -686,7 +700,7 @@
                             || entry.exam.libraryConfigurationId === source);
                         const activeSource = await readActiveSource();
                         if (!matchesSavedSource(activeSource)) {
-                            window.showMessage && window.showMessage('请切回开始套题时使用的题库后继续，未完成套题仍会保留。', 'warning');
+                            window.showMessage && window.showMessage(suiteT('suite.msg.switchBackLibrary', null, '请切回开始套题时使用的题库后继续，未完成套题仍会保留。'), 'warning');
                             return false;
                         }
                         // Bind the lookup itself to the checked source: active
@@ -695,12 +709,12 @@
                         // The library can change while the index is loading. Never
                         // replace saved definitions with content from another source.
                         if (await readActiveSource() !== activeSource) {
-                            window.showMessage && window.showMessage('题库已切换，请切回原题库后继续，未完成套题仍会保留。', 'warning');
+                            window.showMessage && window.showMessage(suiteT('suite.msg.librarySwitched', null, '题库已切换，请切回原题库后继续，未完成套题仍会保留。'), 'warning');
                             return false;
                         }
                     } catch (validationError) {
                         console.warn('[SuitePractice] 无法验证恢复目标，保留快照供稍后重试:', validationError);
-                        window.showMessage && window.showMessage('暂时无法读取当前题库，未完成套题仍会保留。', 'warning');
+                        window.showMessage && window.showMessage(suiteT('suite.msg.libraryUnreadable', null, '暂时无法读取当前题库，未完成套题仍会保留。'), 'warning');
                         return false;
                     }
                     if (Array.isArray(currentExamIndex)) {
@@ -712,7 +726,7 @@
                         const missingSequenceEntry = sequence.some((entry) => !byId.has(String(entry.examId)));
                         if (missingSequenceEntry || !byId.has(targetId)) {
                             await this._discardStoredSuiteSession(session);
-                            window.showMessage && window.showMessage('未完成套题与当前题库不一致，恢复数据已清除。', 'warning');
+                            window.showMessage && window.showMessage(suiteT('suite.msg.recoveryMismatchCleared', null, '未完成套题与当前题库不一致，恢复数据已清除。'), 'warning');
                             return false;
                         }
                         session.sequence = sequence.map((entry) => {
@@ -766,7 +780,7 @@
                     session.windowRef = null;
                     session._restoredFromStorage = true;
                     this._mirrorSessionToStorage(session);
-                    window.showMessage && window.showMessage('未能打开未完成套题，请检查弹窗权限后再次点击套题模式。', 'warning');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.resumePopupBlocked', null, '未能打开未完成套题，请检查弹窗权限后再次点击套题模式。'), 'warning');
                     return false;
                 }
                 if (registration
@@ -787,7 +801,7 @@
                         console.warn('[SuitePractice] 恢复套题回看状态失败:', error);
                     });
                 }
-                window.showMessage && window.showMessage(`已恢复未完成套题：${targetEntry.exam?.title || targetEntry.examId}`, 'success');
+                window.showMessage && window.showMessage(suiteT('suite.msg.resumed', { title: targetEntry.exam?.title || targetEntry.examId }, '已恢复未完成套题：{title}'), 'success');
                 return true;
             })();
             session._resumePromise = resumePromise;
@@ -1800,7 +1814,7 @@
         async _advanceSuiteToNext(session, completedTitle, skipExamIdForAbort) {
             suiteStep('suite-navigation', 'started', this.currentSuiteSession);
             if (typeof this.openExam !== 'function') {
-                window.showMessage && window.showMessage('无法继续套题练习，已回退到普通模式。', 'warning');
+                window.showMessage && window.showMessage(suiteT('suite.msg.fallbackNormal', null, '无法继续套题练习，已回退到普通模式。'), 'warning');
                 return false;
             }
 
@@ -1870,7 +1884,7 @@
                 if (openError) {
                     console.warn('[SuitePractice] 套题无法打开下一篇:', openError);
                 }
-                window.showMessage && window.showMessage('无法继续套题练习，已回退到普通模式。', 'warning');
+                window.showMessage && window.showMessage(suiteT('suite.msg.fallbackNormal', null, '无法继续套题练习，已回退到普通模式。'), 'warning');
                 session.windowRef = null;
                 session._restoredFromStorage = true;
                 return false;
@@ -1891,7 +1905,7 @@
                 const ready = await this._waitForSuiteWindowExamReady(session, nextEntry.examId, session.windowRef);
                 if (!ready) {
                     if (!this._canFallbackSendSuiteContext(nextEntry.examId, session.windowRef)) {
-                        window.showMessage && window.showMessage('已完成' + (completedTitle || '上一篇') + '，正在继续：' + nextEntry.exam.title + '。', 'success');
+                        window.showMessage && window.showMessage(suiteT('suite.msg.continuing', { done: completedTitle || suiteT('suite.previousPassage', null, '上一篇'), next: nextEntry.exam.title }, '已完成{done}，正在继续：{next}。'), 'success');
                         try { global.AppOperationDiagnostics?.failure({ code: 'PRACTICE_CHANNEL_TIMEOUT', module: 'suite',
                             action: 'suite-navigation', error: new Error('Suite navigation handshake timed out'),
                             correlation: { suite: session.id }, operation: 'unconfirmed' }); } catch (_) { }
@@ -1904,7 +1918,7 @@
             session._contextSentExamId = nextEntry.examId;
             session._contextSentAt = Date.now();
             this._sendSimulationContext(session, nextEntry.examId, session.windowRef);
-            window.showMessage && window.showMessage('已完成' + (completedTitle || '上一篇') + '，正在继续：' + nextEntry.exam.title + '。', 'success');
+            window.showMessage && window.showMessage(suiteT('suite.msg.continuing', { done: completedTitle || suiteT('suite.previousPassage', null, '上一篇'), next: nextEntry.exam.title }, '已完成{done}，正在继续：{next}。'), 'success');
             return true;
         },
 
@@ -2281,8 +2295,8 @@
                 : null;
             const title = activeEntry && activeEntry.exam && activeEntry.exam.title
                 ? activeEntry.exam.title
-                : (session.activeExamId || '当前篇章');
-            window.showMessage && window.showMessage(`检测到未完成套题：${title}。请选择继续或放弃。`, 'info');
+                : (session.activeExamId || suiteT('suite.currentPassage', null, '当前篇章'));
+            window.showMessage && window.showMessage(suiteT('suite.msg.unfinishedFound', { title: title }, '检测到未完成套题：{title}。请选择继续或放弃。'), 'info');
         },
 
         _syncSuiteTimerFromPayload(session, data = {}) {
@@ -2911,7 +2925,7 @@
                 console.error('[MultiSuite] 聚合记录失败:', error);
                 session.status = 'error';
                 try {
-                    window.showMessage && window.showMessage('多套题记录保存失败，请稍后重试。', 'error');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.multiSaveFailed', null, '多套题记录保存失败，请稍后重试。'), 'error');
                 } catch (notificationError) {
                     console.warn('[MultiSuite] 显示聚合保存失败通知时出错:', notificationError);
                 }
@@ -2935,7 +2949,7 @@
                 this.multiSuiteSessionsMap.delete(session.baseExamId);
             });
             await this._runSuitePostCommitStep('显示多套题完成通知', () => {
-                window.showMessage && window.showMessage('多套题练习已完成，已保存 ' + session.suiteResults.length + ' 条套题记录。', 'success');
+                window.showMessage && window.showMessage(suiteT('suite.msg.multiDone', { count: session.suiteResults.length }, '多套题练习已完成，已保存 {count} 条套题记录。'), 'success');
             });
 
             console.log('[MultiSuite] consolidated record saved:', record.id);
@@ -3159,7 +3173,7 @@
                     if (state.operation !== 'not-committed') throw new Error('Original completion is unconfirmed');
                 } catch (error) {
                     suiteFailure(error, session, 'submit', `practice-suite:${session.id}:finalize`);
-                    window.showMessage && window.showMessage('保存结果仍未确认，恢复数据已保留，请稍后再次确认。', 'warning');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.saveUnconfirmedRetry', null, '保存结果仍未确认，恢复数据已保留，请稍后再次确认。'), 'warning');
                     return false;
                 }
             }
@@ -3198,7 +3212,7 @@
                 session.finalizeRecord = null;
                 session.lastUpdate = Date.now();
                 await this._commitSuiteRecovery(session, { notify: false, reason: 'incomplete-finalize' });
-                window.showMessage && window.showMessage('套题结果不完整，请完成缺失篇章后再提交。', 'warning');
+                window.showMessage && window.showMessage(suiteT('suite.msg.incomplete', null, '套题结果不完整，请完成缺失篇章后再提交。'), 'warning');
                 return false;
             }
 
@@ -3354,7 +3368,7 @@
                 });
                 console.error('[SuitePractice] 保存套题记录失败:', error);
                 try {
-                    window.showMessage && window.showMessage('套题提交尚未确认保存，请保留练习页面并查看诊断详情。', 'error');
+                    window.showMessage && window.showMessage(suiteT('session.suiteNotConfirmed', null, '套题提交尚未确认保存，请保留练习页面并查看诊断详情。'), 'error');
                 } catch (notificationError) {
                     console.warn('[SuitePractice] 显示套题保存失败通知时出错:', notificationError);
                 }
@@ -3414,8 +3428,8 @@
                     return { verified: committed, operation: committed ? 'committed' : session._finalizeOutcome || 'unconfirmed' };
                 });
                 const message = session._finalizeOutcome === 'not-committed'
-                    ? '套题尚未保存，作答已保留。请关闭其他正在编辑此套题的页面后，使用“恢复并确认提交”重试；若仍有冲突，请查看诊断详情。'
-                    : '套题保存结果仍未确认，作答已保留。请使用“恢复并确认提交”核对原记录。';
+                    ? suiteT('suite.msg.notSavedConflict', null, '套题尚未保存，作答已保留。请关闭其他正在编辑此套题的页面后，使用“恢复并确认提交”重试；若仍有冲突，请查看诊断详情。')
+                    : suiteT('suite.msg.saveUnconfirmedCheck', null, '套题保存结果仍未确认，作答已保留。请使用“恢复并确认提交”核对原记录。');
                 window.showMessage && window.showMessage(message, 'warning');
                 return false;
             }
@@ -3429,7 +3443,7 @@
                     this.refreshOverviewData && this.refreshOverviewData();
                 });
                 await this._runSuitePostCommitStep('显示套题完成通知', () => {
-                    window.showMessage && window.showMessage('套题练习已完成，记录已保存。', 'success');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.done', null, '套题练习已完成，记录已保存。'), 'success');
                 });
             }
 
@@ -3590,7 +3604,7 @@
             const frequencyScope = options.frequencyScope || 'custom';
             const examIndex = await this._fetchSuiteExamIndex();
             if (!examIndex.length) {
-                window.showMessage && window.showMessage('题库为空，无法启动自选流程。', 'warning');
+                window.showMessage && window.showMessage(suiteT('suite.msg.customLibraryEmpty', null, '题库为空，无法启动自选流程。'), 'warning');
                 return false;
             }
 
@@ -3618,7 +3632,7 @@
             for (const category of categories) {
                 const pool = normalizedIndex.filter(item => item.category === category);
                 if (!pool.length) {
-                    window.showMessage && window.showMessage('当前题库缺少 ' + category + ' 阅读题目，无法启动自选流程。', 'warning');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.customMissing', { category: category }, '当前题库缺少 {category} 阅读题目，无法启动自选流程。'), 'warning');
                     return false;
                 }
             }
@@ -3627,7 +3641,7 @@
 
             if (typeof global.setBrowseTitle === 'function') {
                 try {
-                    global.setBrowseTitle('套题自选');
+                    global.setBrowseTitle(suiteT('suite.customTitle', null, '套题自选'));
                 } catch (_) {}
             }
 
@@ -3684,13 +3698,13 @@
         async confirmCustomSuiteSelection() {
             const draft = this._getCustomSuiteDraftState();
             if (!draft || draft.status !== 'ready') {
-                window.showMessage && window.showMessage('当前尚未完成三篇自选，请继续选择后再确认。', 'warning');
+                window.showMessage && window.showMessage(suiteT('suite.msg.customNeedThree', null, '当前尚未完成三篇自选，请继续选择后再确认。'), 'warning');
                 return false;
             }
 
             const sequence = await this._buildCustomSuiteSequenceFromDraft(draft);
             if (!sequence.length) {
-                window.showMessage && window.showMessage('自选题目无法启动，请重新选择。', 'warning');
+                window.showMessage && window.showMessage(suiteT('suite.msg.customCannotStart', null, '自选题目无法启动，请重新选择。'), 'warning');
                 return false;
             }
 
@@ -3698,7 +3712,7 @@
                 flowMode: draft.flowMode || 'classic',
                 frequencyScope: draft.frequencyScope || 'custom',
                 suiteWindowName: 'ielts-suite-mode-tab',
-                launchLabel: '自选套题'
+                launchLabel: suiteT('suite.customLabel', null, '自选套题')
             });
 
             if (started) {
@@ -3724,8 +3738,8 @@
             const frequencyScope = options.frequencyScope || 'all';
             const launchLabel = options.launchLabel || (
                 flowMode === 'stationary'
-                    ? '驻足模式'
-                    : (flowMode === 'simulation' ? '模拟模式' : '经典模式')
+                    ? suiteT('suite.mode.stationary', null, '驻足模式')
+                    : (flowMode === 'simulation' ? suiteT('suite.mode.simulation', null, '模拟模式') : suiteT('suite.mode.classic', null, '经典模式'))
             );
 
             try {
@@ -3733,12 +3747,12 @@
                     if (!await this._teardownSuiteSession(this.currentSuiteSession)) return false;
                 }
                 if (this.currentSuiteSession && ['active', 'initializing', 'finalizing'].includes(this.currentSuiteSession.status)) {
-                    window.showMessage && window.showMessage('套题练习正在进行中，请先完成当前套题。', 'warning');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.inProgress', null, '套题练习正在进行中，请先完成当前套题。'), 'warning');
                     return false;
                 }
 
                 if (typeof this.openExam !== 'function') {
-                    window.showMessage && window.showMessage('当前版本暂不支持套题练习自动打开题目。', 'error');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.autoOpenUnsupported', null, '当前版本暂不支持套题练习自动打开题目。'), 'error');
                     return false;
                 }
 
@@ -3753,7 +3767,7 @@
                     }))
                     : [];
                 if (!normalizedSequence.length) {
-                    window.showMessage && window.showMessage('未找到可用的套题题目。', 'warning');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.noExams', null, '未找到可用的套题题目。'), 'warning');
                     return false;
                 }
 
@@ -3800,7 +3814,7 @@
                 }
                 this._registerSuiteSequence(session);
 
-                window.showMessage && window.showMessage(launchLabel + ' 已启动，正在打开第一篇。', 'info');
+                window.showMessage && window.showMessage(suiteT('suite.msg.launched', { label: launchLabel }, '{label} 已启动，正在打开第一篇。'), 'info');
 
                 let launchContext = null;
                 try {
@@ -3830,7 +3844,7 @@
                 if (!examWindow || examWindow.closed) {
                     session.windowRef = null;
                     session._restoredFromStorage = true;
-                    window.showMessage && window.showMessage('首篇窗口未能打开，套题已安全保存；允许弹窗后可继续。', 'warning');
+                    window.showMessage && window.showMessage(suiteT('suite.msg.firstWindowSaved', null, '首篇窗口未能打开，套题已安全保存；允许弹窗后可继续。'), 'warning');
                     return false;
                 }
                 if (registration
@@ -3853,7 +3867,7 @@
                 return true;
             } catch (error) {
                 console.error('[SuitePractice] 启动失败:', error);
-                window.showMessage && window.showMessage('套题练习启动失败，请稍后重试。', 'error');
+                window.showMessage && window.showMessage(suiteT('suite.msg.startFailed', null, '套题练习启动失败，请稍后重试。'), 'error');
                 return false;
             }
         },
