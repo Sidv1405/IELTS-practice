@@ -1,6 +1,15 @@
 (function bootstrapApp(global) {
     'use strict';
 
+    function entryT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     var STRICT_ON_DEMAND = true;
     var BROWSE_GROUP = 'browse-runtime';
     var PRACTICE_GROUP = 'practice-suite';
@@ -120,8 +129,8 @@
             setReadingCandidateCodeStatus(
                 status,
                 preferences.mode === 'custom' && preferences.customCode
-                    ? '当前使用自定义编码：' + preferences.customCode
-                    : '当前使用自动生成：按练习会话生成 6 位编码。',
+                    ? entryT('pset.code.statusCustom', { code: preferences.customCode }, '当前使用自定义编码：{code}')
+                    : entryT('pset.code.statusAuto', null, '当前使用自动生成：按练习会话生成 6 位编码。'),
                 ''
             );
         }
@@ -148,14 +157,14 @@
             var mode = getSelectedMode();
             var code = input.value.replace(/\D/g, '').slice(0, 6);
             if (mode === 'custom' && !READING_CANDIDATE_CODE_PATTERN.test(code)) {
-                setReadingCandidateCodeStatus(status, '请输入 6 位数字编码。', 'error');
+                setReadingCandidateCodeStatus(status, entryT('pset.code.invalid', null, '请输入 6 位数字编码。'), 'error');
                 input.focus();
                 return;
             }
             await saveReadingCandidateCodePreferences({ mode: mode, customCode: code });
             setReadingCandidateCodeStatus(
                 status,
-                mode === 'custom' ? '已保存自定义编码：' + code : '已保存：自动生成。',
+                mode === 'custom' ? entryT('pset.code.savedCustom', { code: code }, '已保存自定义编码：{code}') : entryT('pset.code.savedAuto', null, '已保存：自动生成。'),
                 'success'
             );
         });
@@ -165,7 +174,7 @@
             setSelectedMode('custom');
             input.value = code;
             await saveReadingCandidateCodePreferences({ mode: 'custom', customCode: code });
-            setReadingCandidateCodeStatus(status, '已随机生成并保存：' + code, 'success');
+            setReadingCandidateCodeStatus(status, entryT('pset.code.savedRandom', { code: code }, '已随机生成并保存：{code}'), 'success');
         });
 
         syncFromStorage();
@@ -220,7 +229,7 @@
                     fields.limitMinutes.value = String(normalized.limitMinutes);
                     fields.expiryAction.value = normalized.expiryAction;
                     syncLimitState();
-                    setPracticeTimerStatus(status, '已保存', '');
+                    setPracticeTimerStatus(status, entryT('pset.saved', null, '已保存'), '');
                 }
 
                 function collect() {
@@ -249,9 +258,9 @@
                     try {
                         var saved = await manager.save(scope, collect());
                         apply(saved);
-                        setPracticeTimerStatus(status, '已保存', 'success');
+                        setPracticeTimerStatus(status, entryT('pset.saved', null, '已保存'), 'success');
                     } catch (error) {
-                        setPracticeTimerStatus(status, '保存失败', 'error');
+                        setPracticeTimerStatus(status, entryT('pset.saveFailedShort', null, '保存失败'), 'error');
                     }
                 });
 
@@ -1654,23 +1663,23 @@
                     ? manager.loadLibrary(keyOrForceReload)
                     : undefined;
             },
-            showLibraryLoaderModal: function () { message('题库管理模块未就绪'); },
-            showThemeSwitcherModal: function () { message('主题切换模块未就绪'); },
-            filterByType: function () { message('题库筛选模块未就绪'); },
-            filterByFrequency: function () { message('题库筛选模块未就绪'); },
-            filterRecordsByType: function () { message('练习筛选模块未就绪'); },
+            showLibraryLoaderModal: function () { message(entryT('notReady.library', null, '题库管理模块未就绪')); },
+            showThemeSwitcherModal: function () { message(entryT('notReady.theme', null, '主题切换模块未就绪')); },
+            filterByType: function () { message(entryT('notReady.filter', null, '题库筛选模块未就绪')); },
+            filterByFrequency: function () { message(entryT('notReady.filter', null, '题库筛选模块未就绪')); },
+            filterRecordsByType: function () { message(entryT('notReady.recordFilter', null, '练习筛选模块未就绪')); },
             openExam: function (examId, options) {
                 if (global.app && typeof global.app.openExam === 'function') {
                     return global.app.openExam(examId, options);
                 }
-                message('题目模块未就绪');
+                message(entryT('notReady.exam', null, '题目模块未就绪'));
                 return undefined;
             },
             viewPDF: function (examId) {
                 if (global.app && typeof global.app.viewPDF === 'function') {
                     return global.app.viewPDF(examId);
                 }
-                message('PDF 模块未就绪');
+                message(entryT('notReady.pdf', null, 'PDF 模块未就绪'));
                 return examId;
             },
             searchExams: function (query) {
@@ -1694,9 +1703,9 @@
                 }
                 return undefined;
             },
-            toggleBulkDelete: function () { message('批量删除模块未就绪'); },
-            clearPracticeData: function () { message('练习数据模块未就绪'); },
-            showAchievements: function () { message('成就模块未就绪'); },
+            toggleBulkDelete: function () { message(entryT('notReady.bulkDelete', null, '批量删除模块未就绪')); },
+            clearPracticeData: function () { message(entryT('notReady.practiceData', null, '练习数据模块未就绪')); },
+            showAchievements: function () { message(entryT('notReady.achievements', null, '成就模块未就绪')); },
             hideAchievements: function () { },
             browseCategory: function (category, type, filterMode, path) {
                 if (global.app && typeof global.app.browseCategory === 'function') {
@@ -1718,7 +1727,7 @@
                 return global.__legacyLaunchMiniGame || global.launchMiniGame;
             }, function fallback(gameId) {
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('小游戏模块未就绪', 'info');
+                    global.showMessage(entryT('notReady.miniGames', null, '小游戏模块未就绪'), 'info');
                 }
                 return gameId;
             });
