@@ -1,0 +1,30 @@
+English–Vietnamese dictionary data (assets/wordlists/hnd_anhviet_reading.bundle.js)
+
+Source: Free Vietnamese Dictionary Project, English–Vietnamese database
+Compiled by Ho Ngoc Duc and other members of the Free Vietnamese Dictionary Project
+Project page: http://www.informatik.uni-leipzig.de/~duc/Dict/
+Copy used: StarDict files "stardict_en_vi" (AnhViet.zip) from the Open Vietnamese
+Dictionary Project on SourceForge (https://sourceforge.net/projects/ovdp/), whose
+"00-database-info" entry identifies the database as above. Last updated by the
+authors on 2004-07-01.
+
+Notice from the database ("00-database-info"), quoted unchanged:
+  Copyright (C) 1997-2003 The Free Vietnamese Dictionary Project
+  This program is free software; you can redistribute it and/or modify it under
+  the terms of the GNU General Public License as published by the Free Software
+  Foundation
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY
+  See the GNU General Public License for more details.
+  About 5.000 technical terms were imported from VACETS Dictionary Project
+  (http://www.saigon.com/~diction/)
+
+The notice does not name a GPL version. Under the GPL's own terms, when no
+version is specified any published version may be used, so this data is
+distributed here under GPL-3.0, the licence of this repository.
+
+Changes made in this repository (scripts/build-vi-dictionary.mjs):
+  - kept only headwords already covered by the reading dictionary
+    (ECDICT reading selection and the IELTS core list);
+  - kept at most 6 meanings per headword; examples and idioms are dropped;
+  - long meanings are shortened to 160 characters.
