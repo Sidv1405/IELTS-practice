@@ -361,8 +361,26 @@
         return null;
     }
 
+    // Inflected headwords (e.g. "governments") often have no Vietnamese
+    // article of their own; fall back to the lemma's meaning.
+    function collectViWithLemma(entry) {
+        const own = collectVi(entry.word);
+        if (own.vi) {
+            return own;
+        }
+        const lemmaMatch = /(?:^|\/)0:([^/]+)/.exec(entry.exchange || '');
+        const candidates = (lemmaMatch ? [normalizeTerm(lemmaMatch[1])] : [])
+            .concat(buildLemmaCandidates(entry.word).slice(1));
+        for (let index = 0; index < candidates.length; index += 1) {
+            if (candidates[index] && candidates[index] !== entry.word && viIndex.has(candidates[index])) {
+                return collectVi(candidates[index]);
+            }
+        }
+        return own;
+    }
+
     function cloneLookupResult(entry, requested, matched) {
-        const vi = collectVi(entry.word);
+        const vi = collectViWithLemma(entry);
         return {
             found: true,
             requested: cleanText(requested),

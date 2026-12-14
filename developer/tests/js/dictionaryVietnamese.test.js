@@ -90,3 +90,12 @@ test('source labels for the IELTS list and compound lookups go through i18n', ()
     const ielts = context.DictionaryService.lookup('coastal');
     assert.equal(ielts.sourceLabel, 'vi-VN:dict.source.ieltsCore');
 });
+
+test('an inflected headword without its own Vietnamese article uses the lemma', () => {
+    const data = fixture();
+    data.ecdict.entries.push({ w: 'harvests', t: 'n. 收获（复数）', d: '', x: '0:harvest/1:s' });
+    const { DictionaryService: service } = makeContext(data);
+    const result = service.lookup('harvests');
+    assert.equal(result.term, 'harvests');
+    assert.match(result.vi, /^vụ thu hoạch/);
+});
