@@ -1,4 +1,18 @@
 (function (global) {
+    function sessionT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') {
+            return i18n.t(key, params, fallback);
+        }
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') {
+            return template;
+        }
+        return template.replace(/\{(\w+)\}/g, (match, name) => (
+            params[name] !== undefined && params[name] !== null ? String(params[name]) : match
+        ));
+    }
+
     function rawOperationContext(examId, data = {}) {
         return { session: data?.sessionId, suite: data?.suiteSessionId, submission: data?.submissionId,
             operation: data?.operationId || data?.messageId || (data?.submissionId
@@ -604,7 +618,7 @@
 
             if (!exam) {
                 closeOwnedProvisionalWindow();
-                window.showMessage('题目不存在', 'error');
+                window.showMessage(sessionT('session.examMissing', null, '题目不存在'), 'error');
                 return;
             }
 
@@ -765,7 +779,7 @@
                 }
 
                 window.showMessage(
-                    reviewMode ? `正在打开历史回顾: ${exam.title}` : (memorizeMode ? `正在打开阅读背题: ${exam.title}` : `正在打开题目: ${exam.title}`),
+                    reviewMode ? sessionT('session.openingReview', { title: exam.title }, '正在打开历史回顾: {title}') : (memorizeMode ? sessionT('session.openingMemorize', { title: exam.title }, '正在打开阅读背题: {title}') : sessionT('session.openingExam', { title: exam.title }, '正在打开题目: {title}')),
                     'info'
                 );
 
@@ -776,7 +790,7 @@
             } catch (error) {
                 observeFailure('RESOURCE_LOAD_FAILED', 'practice', 'open-practice', error, {}, 'not-committed');
                 console.error('Failed to open exam:', error);
-                window.showMessage('打开题目失败，请重试', 'error');
+                window.showMessage(sessionT('session.openFailed', null, '打开题目失败，请重试'), 'error');
                 if (launchRegistration) await this._abortExamOpen(examId, launchRegistration);
                 else closeOwnedProvisionalWindow();
                 return null;
@@ -822,7 +836,7 @@
                 );
                 if (!isAvailable) {
                     closeOwnedReservation();
-                    window.showMessage('此PDF不存在', 'error');
+                    window.showMessage(sessionT('main.pdf.missing', null, '此PDF不存在'), 'error');
                     return null;
                 }
 
@@ -850,7 +864,7 @@
                     }
                     if (typeof resourceCore.resolveResource !== 'function') {
                         closeOwnedReservation();
-                        window.showMessage('此PDF不存在', 'error');
+                        window.showMessage(sessionT('main.pdf.missing', null, '此PDF不存在'), 'error');
                         return null;
                     }
                     try {
@@ -866,7 +880,7 @@
 
                 if (!resolvedPdfUrl) {
                     closeOwnedReservation();
-                    window.showMessage('此PDF不存在', 'error');
+                    window.showMessage(sessionT('main.pdf.missing', null, '此PDF不存在'), 'error');
                     return null;
                 }
                 try {
@@ -913,7 +927,7 @@
             if (!pdfWin) {
                 if (mustUseReservedWindow) {
                     closeOwnedReservation();
-                    window.showMessage('无法打开PDF窗口，请检查弹窗设置', 'error');
+                    window.showMessage(sessionT('main.pdf.popupBlocked', null, '无法打开PDF窗口，请检查弹窗设置'), 'error');
                     return null;
                 }
                 try {
@@ -921,11 +935,11 @@
                     options.navigationEpoch = this._recordExamWindowNavigation(window);
                     return window;
                 } catch (error) {
-                    throw new Error('无法打开PDF窗口，请检查弹窗设置');
+                    throw new Error(sessionT('main.pdf.popupBlocked', null, '无法打开PDF窗口，请检查弹窗设置'));
                 }
             }
 
-            window.showMessage(`正在打开PDF: ${exam.title}`, 'info');
+            window.showMessage(sessionT('session.openingPdf', { title: exam.title }, '正在打开PDF: {title}'), 'info');
             return pdfWin;
         },
 
@@ -1026,7 +1040,7 @@
                     options.navigationEpoch = this._recordExamWindowNavigation(window);
                     return window; // 以当前窗口作为返回引用
                 } catch (e) {
-                    throw new Error('无法打开题目页面，请检查弹窗/文件路径设置');
+                    throw new Error(sessionT('session.pagePopupBlocked', null, '无法打开题目页面，请检查弹窗/文件路径设置'));
                 }
             }
 
@@ -3465,15 +3479,15 @@
          */
         formatDuration(seconds) {
             if (seconds < 60) {
-                return `${seconds}秒`;
+                return sessionT('common.duration.seconds', { s: seconds }, '{s}秒');
             } else if (seconds < 3600) {
                 const minutes = Math.floor(seconds / 60);
                 const remainingSeconds = seconds % 60;
-                return remainingSeconds > 0 ? `${minutes}分${remainingSeconds}秒` : `${minutes}分钟`;
+                return remainingSeconds > 0 ? sessionT('common.duration.minutesSeconds', { m: minutes, s: remainingSeconds }, '{m}分{s}秒') : sessionT('common.duration.minutes', { m: minutes }, '{m}分钟');
             } else {
                 const hours = Math.floor(seconds / 3600);
                 const minutes = Math.floor((seconds % 3600) / 60);
-                return minutes > 0 ? `${hours}小时${minutes}分钟` : `${hours}小时`;
+                return minutes > 0 ? sessionT('common.duration.hoursMinutes', { h: hours, m: minutes }, '{h}小时{m}分钟') : sessionT('common.duration.hours', { h: hours }, '{h}小时');
             }
         },
 
@@ -4514,7 +4528,7 @@
             // （见 libraryManager.resolveIndexForRecord）。走到这里说明 examId 在可解析的题库中
             // 确实不存在——统一按“题目不可用”处理，不再因缺少 libraryConfigurationId 而拒绝回放，
             // 那会误伤所有 v1 迁移来、迁移时无法唯一判定来源的旧记录。
-            throw new Error('该记录对应的题目在当前题库中不存在，可能题库已被删除或切换');
+            throw new Error(sessionT('session.recordExamGone', null, '该记录对应的题目在当前题库中不存在，可能题库已被删除或切换'));
         },
 
         _buildReviewSession(record, options = {}) {
@@ -5346,7 +5360,7 @@
             const session = this._buildReviewSession(record, options);
             if (!session) {
                 closeReserved();
-                throw new Error('该练习记录缺少可回放的题目映射');
+                throw new Error(sessionT('session.recordNoReplay', null, '该练习记录缺少可回放的题目映射'));
             }
             const store = this._ensureReviewReplayStore();
             store.set(session.sessionId, session);
@@ -5390,7 +5404,7 @@
             if (!openedWindow) {
                 store.delete(session.sessionId);
                 closeReserved();
-                throw new Error('无法打开回顾页面');
+                throw new Error(sessionT('session.reviewOpenFailed', null, '无法打开回顾页面'));
             }
             this._bindReviewWindowRef(session.sessionId, openedWindow);
             return session;
@@ -5813,7 +5827,7 @@
             const targetWindow = (expectedRegistration && expectedRegistration.window) || sourceWindow
                 || (this.examWindows && this.examWindows.has(examId) ? this.examWindows.get(examId).window : null);
             if (!targetWindow || targetWindow.closed) {
-                window.showMessage && window.showMessage('题目窗口已关闭，无法重置测试', 'warning');
+                window.showMessage && window.showMessage(sessionT('session.resetWindowClosed', null, '题目窗口已关闭，无法重置测试'), 'warning');
                 return;
             }
 
@@ -5913,7 +5927,7 @@
             if (!ownsRegistration()) return { owned: false, sessionId: null, registration: expectedRegistration };
             if (!exam) {
                 console.error('Exam not found:', examId);
-                window.showMessage && window.showMessage('题目索引未加载，请重试或重新导入题库。', 'error');
+                window.showMessage && window.showMessage(sessionT('session.indexNotLoaded', null, '题目索引未加载，请重试或重新导入题库。'), 'error');
                 return expectedRegistration
                     ? { owned: false, sessionId: null, registration: expectedRegistration }
                     : undefined;
@@ -6063,7 +6077,7 @@
         handleExamError(examId, errorData) {
             console.error('Exam error:', examId, errorData);
 
-            window.showMessage(`题目出现错误: ${errorData.message || '未知错误'}`, 'error');
+            window.showMessage(sessionT('session.examError', { error: errorData.message || sessionT('common.unknownError', null, '未知错误') }, '题目出现错误: {error}'), 'error');
 
             // 清理会话
             this.cleanupExamSession(examId);
@@ -6490,7 +6504,7 @@
                 } catch (suiteError) {
                     observeFailure('PRACTICE_SAVE_FAILED', 'suite', 'submit', suiteError, diagnosticContext);
                     console.error('[SuitePractice] 处理套题结果失败，保留 v2 恢复快照:', suiteError);
-                    window.showMessage && window.showMessage('套题提交尚未确认保存，请保留练习页面并查看诊断详情。', 'error');
+                    window.showMessage && window.showMessage(sessionT('session.suiteNotConfirmed', null, '套题提交尚未确认保存，请保留练习页面并查看诊断详情。'), 'error');
                     suiteHandlerDeclined = true;
                 }
             }
@@ -6626,9 +6640,9 @@
                         ? () => window.AppData.practice.getCommitState(rawOperationContext(examId, data).operation) : undefined);
                 console.error('[DataCollection] 处理练习完成数据失败:', error);
                 window.showMessage && window.showMessage(operation === 'committed'
-                    ? '练习记录已保存，但后续操作失败，请查看诊断详情。'
-                    : operation === 'not-committed' ? '练习提交已确认未保存，请保留练习页面。'
-                        : '练习提交尚未确认保存，请保留练习页面。', 'error');
+                    ? sessionT('session.savedButFollowupFailed', null, '练习记录已保存，但后续操作失败，请查看诊断详情。')
+                    : operation === 'not-committed' ? sessionT('session.confirmedNotSaved', null, '练习提交已确认未保存，请保留练习页面。')
+                        : sessionT('session.notConfirmed', null, '练习提交尚未确认保存，请保留练习页面。'), 'error');
                 if (operation !== 'committed') this._announcePracticeSubmitOutcome(examId, completionData, sourceWindow, false, {
                     errorCode: 'save_failed', operation
                 });
@@ -6712,7 +6726,7 @@
                 const minutes = Math.floor(elapsedTime / 60);
                 const seconds = elapsedTime % 60;
 
-                progressInfo.textContent = `进度: ${answeredQuestions}/${totalQuestions} | 用时: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+                progressInfo.textContent = sessionT('session.progress', { answered: answeredQuestions, total: totalQuestions, time: `${minutes}:${seconds.toString().padStart(2, '0')}` }, '进度: {answered}/{total} | 用时: {time}');
             });
         },
 
@@ -6813,18 +6827,18 @@
                     ? Math.round(durationSeconds / 60)
                     : 0;
 
-                let message = `练习完成！\n${exam.title}\n`;
+                let message = sessionT('session.complete.head', { title: exam.title }, '练习完成！\n{title}\n');
 
                 if (scoreInfo.correct !== undefined && scoreInfo.total !== undefined) {
-                    message += `得分: ${scoreInfo.correct}/${scoreInfo.total} (${accuracy}%)\n`;
+                    message += sessionT('session.complete.score', { correct: scoreInfo.correct, total: scoreInfo.total, accuracy: accuracy }, '得分: {correct}/{total} ({accuracy}%)\n');
                 } else {
-                    message += `正确率: ${accuracy}%\n`;
+                    message += sessionT('session.complete.accuracy', { accuracy: accuracy }, '正确率: {accuracy}%\n');
                 }
 
-                message += `用时: ${duration} 分钟`;
+                message += sessionT('session.complete.minutes', { minutes: duration }, '用时: {minutes} 分钟');
 
                 if (scoreInfo.source) {
-                    message += `\n数据来源: ${scoreInfo.source === 'page_extraction' ? '页面提取' : '自动计算'}`;
+                    message += sessionT('session.complete.source', { source: scoreInfo.source === 'page_extraction' ? sessionT('session.source.page', null, '页面提取') : sessionT('session.source.auto', null, '自动计算') }, '\n数据来源: {source}');
                 }
 
                 window.showMessage(message, 'success');
@@ -6834,7 +6848,7 @@
                 const duration = Number.isFinite(durationSeconds) && durationSeconds > 0
                     ? Math.round(durationSeconds / 60)
                     : 0;
-                window.showMessage(`练习完成！\n${exam.title}\n用时: ${duration} 分钟`, 'success');
+                window.showMessage(sessionT('session.complete.noScore', { title: exam.title, minutes: duration }, '练习完成！\n{title}\n用时: {minutes} 分钟'), 'success');
             }
         },
 
@@ -6876,9 +6890,9 @@
                     ? this._mirrorSessionToStorage(suite)
                     : false;
                 if (persisted) {
-                    window.showMessage && window.showMessage('套题练习窗口已关闭，当前进度已暂停并保留，可从套题模式继续。', 'warning');
+                    window.showMessage && window.showMessage(sessionT('session.suiteWindowClosed', null, '套题练习窗口已关闭，当前进度已暂停并保留，可从套题模式继续。'), 'warning');
                 } else {
-                    window.showMessage && window.showMessage('套题窗口已关闭，但恢复快照保存失败，请勿关闭主页面。', 'error');
+                    window.showMessage && window.showMessage(sessionT('session.suiteSnapshotFailed', null, '套题窗口已关闭，但恢复快照保存失败，请勿关闭主页面。'), 'error');
                 }
             }
 
@@ -6958,7 +6972,7 @@
             if (!exam) return;
 
             const accuracy = Math.round((resultData.accuracy || 0) * 100);
-            const message = `题目完成！\n${exam.title}\n正确率: ${accuracy}%`;
+            const message = sessionT('session.examComplete', { title: exam.title, accuracy: accuracy }, '题目完成！\n{title}\n正确率: {accuracy}%');
 
             window.showMessage(message, 'success');
 
@@ -7132,7 +7146,7 @@
                 console.error('Practice session error:', examId, error);
 
                 this.updateExamStatus(examId, 'error');
-                window.showMessage(`练习出现错误: ${error.message || '未知错误'}`, 'error');
+                window.showMessage(sessionT('session.practiceError', { error: error.message || sessionT('common.unknownError', null, '未知错误') }, '练习出现错误: {error}'), 'error');
             });
 
             // 监听练习结束事件
@@ -7158,7 +7172,7 @@
             const duration = this.formatDuration(practiceRecord.duration || 0);
 
             // 显示简单通知
-            const message = `练习完成！\n${exam.title}\n正确率: ${accuracy}% | 用时: ${duration}`;
+            const message = sessionT('session.complete.summary', { title: exam.title, accuracy: accuracy, duration: duration }, '练习完成！\n{title}\n正确率: {accuracy}% | 用时: {duration}');
             window.showMessage(message, 'success');
 
             // 显示详细结果模态框
@@ -7274,7 +7288,7 @@
             const examIndex = await getActiveExamIndexSnapshot();
 
             if (activeSessions.length === 0) {
-                window.showMessage('当前没有活动的练习会话', 'info');
+                window.showMessage(sessionT('session.noActive', null, '当前没有活动的练习会话'), 'info');
                 return;
             }
 
@@ -7332,13 +7346,13 @@
                 const windowData = this.examWindows.get(examId);
                 if (windowData.window && !windowData.window.closed) {
                     windowData.window.focus();
-                    window.showMessage('已切换到题目窗口', 'info');
+                    window.showMessage(sessionT('session.switchedWindow', null, '已切换到题目窗口'), 'info');
                 } else {
-                    window.showMessage('题目窗口已关闭', 'warning');
+                    window.showMessage(sessionT('session.windowClosed', null, '题目窗口已关闭'), 'warning');
                     this.cleanupExamSession(examId);
                 }
             } else {
-                window.showMessage('找不到题目窗口', 'error');
+                window.showMessage(sessionT('session.windowNotFound', null, '找不到题目窗口'), 'error');
             }
         },
 
@@ -7354,7 +7368,7 @@
             }
 
             this.cleanupExamSession(examId);
-            window.showMessage('会话已结束', 'info');
+            window.showMessage(sessionT('session.ended', null, '会话已结束'), 'info');
         },
 
         /**
@@ -7373,7 +7387,7 @@
                 modal.remove();
             }
 
-            window.showMessage('所有会话已结束', 'info');
+            window.showMessage(sessionT('session.allEnded', null, '所有会话已结束'), 'info');
         },
 
         /**
