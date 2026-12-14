@@ -11,6 +11,15 @@
 (function (global) {
     'use strict';
 
+    function bcT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     // ============================================================================
     // 数据结构定义
     // ============================================================================
@@ -27,9 +36,9 @@
         'default': {
             id: 'default',
             filters: [
-                { id: 'all', label: '全部', type: 'all' },
-                { id: 'reading', label: '阅读', type: 'reading' },
-                { id: 'listening', label: '听力', type: 'listening' }
+                { id: 'all', get label() { return bcT('common.all', null, '全部'); }, type: 'all' },
+                { id: 'reading', get label() { return bcT('common.reading', null, '阅读'); }, type: 'reading' },
+                { id: 'listening', get label() { return bcT('common.listening', null, '听力'); }, type: 'listening' }
             ],
             filterLogic: 'type-based'
         },
@@ -39,9 +48,9 @@
             id: 'frequency-p1',
             basePath: 'ListeningPractice/100 P1',
             filters: [
-                { id: 'ultra-high', label: '超高频', folder: 'P1 超高频（43）' },
-                { id: 'high', label: '高频', folder: 'P1 高频（35）' },
-                { id: 'medium', label: '中频', folder: 'P1 中频(48)' }
+                { id: 'ultra-high', get label() { return bcT('browse.freq.ultra', null, '超高频'); }, folder: 'P1 超高频（43）' },
+                { id: 'high', get label() { return bcT('browse.freq.high', null, '高频'); }, folder: 'P1 高频（35）' },
+                { id: 'medium', get label() { return bcT('browse.freq.mid', null, '中频'); }, folder: 'P1 中频(48)' }
             ],
             filterLogic: 'folder-based',
             folderMap: {
@@ -56,10 +65,10 @@
             id: 'frequency-p4',
             basePath: 'ListeningPractice/100 P4',
             filters: [
-                { id: 'all', label: '全部', folder: 'numbered' },
-                { id: 'ultra-high', label: '超高频', folder: 'P4 超高频(51)' },
-                { id: 'high', label: '高频', folder: 'P4 高频(52)' },
-                { id: 'medium', label: '中频', folder: 'P4 中频(64)' }
+                { id: 'all', get label() { return bcT('common.all', null, '全部'); }, folder: 'numbered' },
+                { id: 'ultra-high', get label() { return bcT('browse.freq.ultra', null, '超高频'); }, folder: 'P4 超高频(51)' },
+                { id: 'high', get label() { return bcT('browse.freq.high', null, '高频'); }, folder: 'P4 高频(52)' },
+                { id: 'medium', get label() { return bcT('browse.freq.mid', null, '中频'); }, folder: 'P4 中频(64)' }
             ],
             filterLogic: 'folder-based',
             folderMap: {
@@ -523,27 +532,27 @@
             }
 
             if (isReadingMemorizeBrowseMode()) {
-                titleElement.textContent = '阅读背题选题';
+                titleElement.textContent = bcT('browse.title.recite', null, '阅读背题选题');
                 return;
             }
 
             const category = this.getCurrentCategory();
             const mode = this.currentMode;
 
-            let title = '题库列表';
+            let title = bcT('browse.title.library', null, '题库列表');
 
             if (mode === 'frequency-p1') {
-                title = 'P1 频率模式';
+                title = bcT('browse.title.p1Freq', null, 'P1 频率模式');
             } else if (mode === 'frequency-p4') {
-                title = 'P4 频率模式';
+                title = bcT('browse.title.p4Freq', null, 'P4 频率模式');
             } else {
                 // 默认模式
                 const map = {
-                    'all': '全部题目',
-                    'reading': '阅读理解',
-                    'listening': '听力训练'
+                    'all': bcT('browse.title.allExams', null, '全部题目'),
+                    'reading': bcT('browse.title.readingExams', null, '阅读理解'),
+                    'listening': bcT('browse.title.listeningExams', null, '听力训练')
                 };
-                title = map[category] || '题库列表';
+                title = map[category] || bcT('browse.title.library', null, '题库列表');
             }
 
             titleElement.textContent = title;
