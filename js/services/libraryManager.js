@@ -1,6 +1,15 @@
 (function (global) {
     'use strict';
 
+    function lmT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     function getResourceCore() {
         return global.ResourceCore || null;
     }
@@ -289,7 +298,7 @@
 
         async getLibraryConfigurations() {
             const configurations = await global.AppData.library.listConfigurations();
-            return [{ name: '默认题库', key: '', id: null, builtIn: true, sourceType: 'built-in-manifest' }]
+            return [{ name: lmT('library.defaultName', null, '默认题库'), key: '', id: null, builtIn: true, sourceType: 'built-in-manifest' }]
                 .concat(Array.isArray(configurations) ? configurations : []);
         }
 
@@ -449,7 +458,7 @@
             if (!isCurrent()) return 0;
             const loadTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() - startTime : 0;
             if (typeof global.reportBootStage === 'function') {
-                try { global.reportBootStage('题库装载完成', 75); } catch (_) { }
+                try { global.reportBootStage(lmT('boot.libraryLoaded', null, '题库装载完成'), 75); } catch (_) { }
             }
             if (!isCurrent()) return loadTime;
             try { global.updateOverview && global.updateOverview(index); } catch (_) { }
@@ -563,7 +572,7 @@
         async prepareActiveLibraryForIntent(forceReload, intentGeneration) {
             const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
             if (typeof global.reportBootStage === 'function') {
-                global.reportBootStage('加载题库索引', 35);
+                global.reportBootStage(lmT('boot.loadingIndex', null, '加载题库索引'), 35);
             }
             if (!this.canPrepareLibraryIntent(intentGeneration)) return [];
 
@@ -702,11 +711,11 @@
                         this.clearDurablyActivatedLibraryState();
                         if (!this.isLibraryIntentCurrent(intentGeneration)) return [];
                         if (typeof global.showMessage === 'function') {
-                            global.showMessage('当前题库配置没有数据，已自动切换至默认题库。', 'warning');
+                            global.showMessage(lmT('library.emptyFallback', null, '当前题库配置没有数据，已自动切换至默认题库。'), 'warning');
                         }
                     }
                     if (typeof global.reportBootStage === 'function') {
-                        global.reportBootStage('解析题库数据', 55);
+                        global.reportBootStage(lmT('boot.parsingLibrary', null, '解析题库数据'), 55);
                     }
                     if (!this.isLibraryIntentCurrent(intentGeneration)) return [];
                     try { global.examIndexMetadata = metadata; } catch (_) { }
@@ -732,7 +741,7 @@
                 }
                 console.error('[LibraryManager] 加载默认题库失败:', error);
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('题库刷新失败: ' + (error && error.message ? error.message : error), 'error');
+                    global.showMessage(lmT('library.refreshFailed', { message: error && error.message ? error.message : error }, '题库刷新失败: {message}'), 'error');
                 }
                 return [];
             }
@@ -987,12 +996,12 @@
         }
 
         buildImportedConfigName(type, mode, label) {
-            const typeLabel = type === 'reading' ? '阅读' : '听力';
-            const modeLabel = mode === 'incremental' ? '增量' : '全量';
+            const typeLabel = type === 'reading' ? lmT('common.reading', null, '阅读') : lmT('common.listening', null, '听力');
+            const modeLabel = mode === 'incremental' ? lmT('library.import.incremental', null, '增量') : lmT('library.import.full', null, '全量');
             const suffix = label && String(label).trim()
                 ? ` · ${String(label).trim()}`
                 : '';
-            return `${typeLabel}${modeLabel}${suffix}-${new Date().toLocaleString()}`;
+            return `${typeLabel}${modeLabel}${suffix}-${new Date().toLocaleString(global.AppI18n && typeof global.AppI18n.getLocale === 'function' ? global.AppI18n.getLocale() : undefined)}`;
         }
 
         mergeLibraryEntries(currentIndex, additions, type, mode) {
@@ -1038,10 +1047,10 @@
             const mode = options.mode === 'incremental' ? 'incremental' : 'full';
             const additions = Array.isArray(options.additions) ? options.additions.slice() : [];
             if (!type) {
-                throw new Error('未知的题库类型');
+                throw new Error(lmT('library.unknownType', null, '未知的题库类型'));
             }
             if (!additions.length) {
-                throw new Error('没有可导入的题源');
+                throw new Error(lmT('library.noSources', null, '没有可导入的题源'));
             }
 
             const shouldActivate = options.activate !== false;
@@ -1147,14 +1156,14 @@
                     await this.loadActiveLibraryForIntent(true, intentGeneration);
                 }
                 if (this.canPrepareLibraryIntent(intentGeneration) && typeof global.showMessage === 'function') {
-                    global.showMessage('当前题库已激活', 'info');
+                    global.showMessage(lmT('library.alreadyActive', null, '当前题库已激活'), 'info');
                 }
                 return false;
             }
 
             if (nextKey === null) {
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('正在切换题库配置...', 'info');
+                    global.showMessage(lmT('library.switching', null, '正在切换题库配置...'), 'info');
                 }
                 const loaded = await this.loadDefaultLibraryForIntent(intentGeneration, {
                     asConfigurationSwitch: true,
@@ -1162,7 +1171,7 @@
                 });
                 const applied = Array.isArray(loaded) && loaded.length > 0;
                 if (applied && this.isLibraryIntentCurrent(intentGeneration) && typeof global.showMessage === 'function') {
-                    global.showMessage('题库配置已切换', 'success');
+                    global.showMessage(lmT('library.switched', null, '题库配置已切换'), 'success');
                 }
                 return applied;
             }
@@ -1174,13 +1183,13 @@
                     await this.loadActiveLibraryForIntent(true, intentGeneration);
                 }
                 if (this.canPrepareLibraryIntent(intentGeneration) && typeof global.showMessage === 'function') {
-                    global.showMessage('目标题库没有题目，请先加载该题库数据', 'warning');
+                    global.showMessage(lmT('library.targetEmpty', null, '目标题库没有题目，请先加载该题库数据'), 'warning');
                 }
                 return false;
             }
 
             if (typeof global.showMessage === 'function') {
-                global.showMessage('正在切换题库配置...', 'info');
+                global.showMessage(lmT('library.switching', null, '正在切换题库配置...'), 'info');
             }
             const applied = await this.applyLibraryConfigurationForIntent(
                 nextKey,
@@ -1189,7 +1198,7 @@
                 intentGeneration
             );
             if (applied && this.isLibraryIntentCurrent(intentGeneration) && typeof global.showMessage === 'function') {
-                global.showMessage('题库配置已切换', 'success');
+                global.showMessage(lmT('library.switched', null, '题库配置已切换'), 'success');
             }
             return applied;
         }
@@ -1298,7 +1307,7 @@
             if (!canContinuePreparing()) return false;
             if (!Array.isArray(exams) || exams.length === 0) {
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('目标题库没有题目，请先加载数据', 'warning');
+                    global.showMessage(lmT('library.targetEmptyShort', null, '目标题库没有题目，请先加载数据'), 'warning');
                 }
                 return false;
             }
