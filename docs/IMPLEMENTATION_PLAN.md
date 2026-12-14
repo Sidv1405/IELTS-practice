@@ -4,7 +4,7 @@ Kế hoạch này dựa trên `REPOSITORY_AUDIT.md`, `FEATURE_MAP.md` và `LICEN
 
 ## 0. Nguyên tắc chung
 
-- Repo trên GitHub là **private** (lý do: đề đọc có bản quyền bên thứ ba).
+- Code nằm ở fork công khai `Sidv1405/IELTS-practice`, mỗi phase một nhánh `vi/...`, không đẩy thẳng lên nhánh mặc định. Không thêm đề, lời giải, audio bên thứ ba.
 - Commit nhỏ, mỗi commit build lại bundle bằng `node scripts/build-bundles.mjs` và qua `--check`.
 - Không sửa bundle bằng tay, không xoá tính năng gốc.
 - Không tăng số lỗi static suite so với baseline (130/139, 3 lỗi có sẵn).
@@ -105,6 +105,6 @@ Khoảng **45–70 ngày làm việc** cho code, chưa tính biên soạn nội 
 
 ## Quyết định cần anh chọn trước Phase 2
 
-1. Tên repo private trên GitHub (đề xuất `Sidv1405/ielts-atlas-vi`).
-2. Đồng ý cài Playwright (npm + pip, chỉ trong môi trường làm việc) để chạy đủ test baseline.
+1. ~~Tên repo private~~ Đã chốt 14/12/2026: dùng fork công khai `Sidv1405/IELTS-practice`.
+2. Đã duyệt cài Playwright. Package cài được, nhưng môi trường làm việc chặn tải Chromium nên E2E cần chạy trên máy anh hoặc GitHub Actions.
 3. Giữ `zh-CN` làm ngôn ngữ thứ ba trong bộ chọn, hay chỉ giữ nội bộ.
