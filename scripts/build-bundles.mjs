@@ -10,6 +10,10 @@ const checkOnly = process.argv.includes('--check');
 
 const bundles = {
     'js/bundles/runtime-entry.bundle.js': [
+        'js/i18n/i18n.js',
+        'js/i18n/locales/vi-VN.js',
+        'js/i18n/locales/en-US.js',
+        'js/i18n/locales/zh-CN.js',
         'js/diagnostics/operationDiagnostics.js',
         'js/presentation/threeBackground.js',
         'js/runtime/bootScreen.js',
@@ -114,6 +118,10 @@ const bundles = {
         'js/app/suitePracticeMixin.js'
     ],
     'js/bundles/reading-page.bundle.js': [
+        'js/i18n/i18n.js',
+        'js/i18n/locales/vi-VN.js',
+        'js/i18n/locales/en-US.js',
+        'js/i18n/locales/zh-CN.js',
         'js/diagnostics/diagnosticContract.js',
         'js/diagnostics/bootstrapCollector.js',
         'js/diagnostics/diagnosticStore.js',
@@ -210,6 +218,10 @@ const bundles = {
          'js/listeningRecordBridge.js'
      ],
     'js/bundles/listening-wrapper.bundle.js': [
+        'js/i18n/i18n.js',
+        'js/i18n/locales/vi-VN.js',
+        'js/i18n/locales/en-US.js',
+        'js/i18n/locales/zh-CN.js',
         'js/diagnostics/diagnosticContract.js',
         'js/diagnostics/bootstrapCollector.js',
         'js/diagnostics/practiceDiagnosticBootstrap.js',
