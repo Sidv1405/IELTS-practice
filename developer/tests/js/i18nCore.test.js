@@ -148,7 +148,7 @@ test('index.html: every data-i18n key exists in every locale and no Chinese text
 
 // Translation helpers used inside source files. Each one wraps AppI18n.t and
 // keeps the original Chinese text as its fallback argument.
-const SOURCE_HELPERS = ['mainT', 'viewT', 'browseT', 'sessionT', 'bootT', 'vocabT', 'suiteT', 'lrsT', 'backupT', 'rvT', 'actionsT', 'appShellT', 'tourT', 'diagT', 'AppI18n\\.t'];
+const SOURCE_HELPERS = ['mainT', 'viewT', 'browseT', 'sessionT', 'bootT', 'vocabT', 'suiteT', 'lrsT', 'backupT', 'rvT', 'actionsT', 'appShellT', 'tourT', 'diagT', 'shelfT', 'AppI18n\\.t'];
 
 function listSourceFiles(dir) {
     return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
