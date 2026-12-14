@@ -1,6 +1,16 @@
 (function initAppActions(global) {
     'use strict';
 
+    function aaT(key, params, fallback) {
+        var i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) {
+            return params[name] !== undefined && params[name] !== null ? String(params[name]) : match;
+        });
+    }
+
     var prefetchTriggered = false;
     var attachedPrefetchHandlers = false;
     var browsePrefetchPromise = null;
@@ -39,13 +49,13 @@
             }
 
             if (typeof global.showMessage === 'function') {
-                global.showMessage('Markdown 导出模块未就绪', 'warning');
+                global.showMessage(aaT('aa.export.notReady', null, 'Markdown 导出模块未就绪'), 'warning');
             }
         }).catch(function handleExportError(error) {
             try { global.AppOperationDiagnostics?.failure({ code: 'DATA_EXPORT_FAILED', module: 'export', action: 'export', error }); } catch (_) { }
             console.error('[AppActions] 导出失败:', error);
             if (typeof global.showMessage === 'function') {
-                global.showMessage('导出失败，请稍后重试', 'error');
+                global.showMessage(aaT('aa.export.failed', null, '导出失败，请稍后重试'), 'error');
             }
         });
     }
@@ -239,30 +249,30 @@
                 host.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:9999;';
                 host.innerHTML = [
                     '<div role="dialog" aria-modal="true" class="suite-flow-dialog">',
-                    '<h3 style="margin:0 0 8px;font-size:20px;font-weight:700;color:var(--shui-text-strong);letter-spacing:-0.02em;">选择套题流程</h3>',
-                    '<p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:var(--shui-text-muted);">本次会话将锁定所选流程，答题中不再切换。</p>',
+                    '<h3 style="margin:0 0 8px;font-size:20px;font-weight:700;color:var(--shui-text-strong);letter-spacing:-0.02em;">' + aaT('aa.suiteFlow.title', null, '选择套题流程') + '</h3>',
+                    '<p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:var(--shui-text-muted);">' + aaT('aa.suiteFlow.desc', null, '本次会话将锁定所选流程，答题中不再切换。') + '</p>',
                     '<div style="display:flex;flex-direction:column;gap:10px;">',
                     '<button type="button" data-suite-flow-mode="simulation" class="suite-flow-option">',
-                    '<span style="font-size:15px;">模拟模式</span>',
-                    '<span style="font-size:12px;font-weight:400;color:var(--shui-text-muted);">贴近官方机考</span>',
+                    '<span style="font-size:15px;">' + aaT('suite.mode.simulation', null, '模拟模式') + '</span>',
+                    '<span style="font-size:12px;font-weight:400;color:var(--shui-text-muted);">' + aaT('aa.suiteFlow.simulationDesc', null, '贴近官方机考') + '</span>',
                     '</button>',
                     '<button type="button" data-suite-flow-mode="classic" class="suite-flow-option">',
-                    '<span style="font-size:15px;">经典模式</span>',
-                    '<span style="font-size:12px;font-weight:400;color:var(--shui-text-muted);">自动跳转</span>',
+                    '<span style="font-size:15px;">' + aaT('suite.mode.classic', null, '经典模式') + '</span>',
+                    '<span style="font-size:12px;font-weight:400;color:var(--shui-text-muted);">' + aaT('aa.suiteFlow.classicDesc', null, '自动跳转') + '</span>',
                     '</button>',
                     '<button type="button" data-suite-flow-mode="stationary" class="suite-flow-option">',
-                    '<span style="font-size:15px;">驻足模式</span>',
-                    '<span style="font-size:12px;font-weight:400;color:var(--shui-text-muted);">提交后停留回看</span>',
+                    '<span style="font-size:15px;">' + aaT('suite.mode.stationary', null, '驻足模式') + '</span>',
+                    '<span style="font-size:12px;font-weight:400;color:var(--shui-text-muted);">' + aaT('aa.suiteFlow.stationaryDesc', null, '提交后停留回看') + '</span>',
                     '</button>',
                     '</div>',
                     '<div style="margin-top:20px;">',
-                    '<label for="suite-frequency-scope" style="display:block;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--shui-text-strong);">抽题范围</label>',
+                    '<label for="suite-frequency-scope" style="display:block;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--shui-text-strong);">' + aaT('aa.suiteFlow.scope', null, '抽题范围') + '</label>',
                     '<div style="position:relative;">',
                     '<select id="suite-frequency-scope" class="suite-flow-scope">',
-                    '<option value="high_medium">高频 + 次高频</option>',
-                    '<option value="high">仅高频</option>',
-                    '<option value="all">全部频率（默认）</option>',
-                    '<option value="custom">自选套题（P1/P2/P3）</option>',
+                    '<option value="high_medium">' + aaT('aa.suiteFlow.scope.highMedium', null, '高频 + 次高频') + '</option>',
+                    '<option value="high">' + aaT('suite.scope.high', null, '仅高频') + '</option>',
+                    '<option value="all">' + aaT('aa.suiteFlow.scope.all', null, '全部频率（默认）') + '</option>',
+                    '<option value="custom">' + aaT('aa.suiteFlow.scope.custom', null, '自选套题（P1/P2/P3）') + '</option>',
                     '</select>',
                     '<div style="position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--color-gray-500, #64748b);">',
                     '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -270,7 +280,7 @@
                     '</div>',
                     '</div>',
                     '<div style="margin-top:24px;display:flex;justify-content:flex-end;gap:12px;">',
-                    '<button type="button" data-suite-flow-cancel="1" class="btn btn-secondary">取消</button>',
+                    '<button type="button" data-suite-flow-cancel="1" class="btn btn-secondary">' + aaT('common.cancel', null, '取消') + '</button>',
                     '</div>',
                     '</div>'
                 ].join('');
@@ -323,7 +333,7 @@
                 }
                 var completedCount = Math.max(0, Number(candidate && candidate.completedCount) || 0);
                 var total = Math.max(0, Number(candidate && candidate.total) || 0);
-                var escapedTitle = String(candidate && candidate.title || '当前篇章')
+                var escapedTitle = String(candidate && candidate.title || aaT('suite.currentPassage', null, '当前篇章'))
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;')
@@ -334,13 +344,13 @@
                 host.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:10000;padding:16px;';
                 host.innerHTML = [
                     '<div role="dialog" aria-modal="true" aria-labelledby="suite-recovery-title" style="width:min(440px,100%);background:var(--color-white, #fff);border:1px solid var(--color-gray-200, #e2e8f0);border-radius:8px;padding:24px;box-shadow:var(--shadow-xl, 0 20px 25px -5px rgba(0,0,0,0.1));font-family:var(--font-family-primary, sans-serif);">',
-                    '<h3 id="suite-recovery-title" style="margin:0 0 8px;font-size:20px;font-weight:700;color:var(--color-gray-900, #0f172a);letter-spacing:0;">发现未完成套题</h3>',
+                    '<h3 id="suite-recovery-title" style="margin:0 0 8px;font-size:20px;font-weight:700;color:var(--color-gray-900, #0f172a);letter-spacing:0;">' + aaT('aa.recovery.title', null, '发现未完成套题') + '</h3>',
                     '<p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:var(--color-gray-700, #334155);">' + escapedTitle + '</p>',
-                    '<p style="margin:0 0 20px;font-size:13px;line-height:1.6;color:var(--color-gray-500, #64748b);">已完成 ' + completedCount + ' / ' + total + ' 篇。放弃后将删除这套未完成进度，但不会生成单篇记录。</p>',
+                    '<p style="margin:0 0 20px;font-size:13px;line-height:1.6;color:var(--color-gray-500, #64748b);">' + aaT('aa.recovery.desc', { done: completedCount, total: total }, '已完成 {done} / {total} 篇。放弃后将删除这套未完成进度，但不会生成单篇记录。') + '</p>',
                     '<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;">',
-                    '<button type="button" data-suite-recovery-choice="cancel" style="padding:10px 14px;border:1px solid var(--color-gray-300, #cbd5e1);border-radius:8px;background:var(--color-white, #fff);color:var(--color-gray-700, #334155);font-weight:600;cursor:pointer;">取消</button>',
-                    '<button type="button" data-suite-recovery-choice="discard" style="padding:10px 14px;border:1px solid #dc2626;border-radius:8px;background:var(--color-white, #fff);color:#b91c1c;font-weight:600;cursor:pointer;">放弃并新建</button>',
-                    '<button type="button" data-suite-recovery-choice="continue" style="padding:10px 14px;border:1px solid var(--color-brand-primary, #4f46e5);border-radius:8px;background:var(--color-brand-primary, #4f46e5);color:#fff;font-weight:600;cursor:pointer;">' + (candidate.status === 'finalizing' ? '恢复并确认提交' : '继续上次套题') + '</button>',
+                    '<button type="button" data-suite-recovery-choice="cancel" style="padding:10px 14px;border:1px solid var(--color-gray-300, #cbd5e1);border-radius:8px;background:var(--color-white, #fff);color:var(--color-gray-700, #334155);font-weight:600;cursor:pointer;">' + aaT('common.cancel', null, '取消') + '</button>',
+                    '<button type="button" data-suite-recovery-choice="discard" style="padding:10px 14px;border:1px solid #dc2626;border-radius:8px;background:var(--color-white, #fff);color:#b91c1c;font-weight:600;cursor:pointer;">' + aaT('aa.recovery.discard', null, '放弃并新建') + '</button>',
+                    '<button type="button" data-suite-recovery-choice="continue" style="padding:10px 14px;border:1px solid var(--color-brand-primary, #4f46e5);border-radius:8px;background:var(--color-brand-primary, #4f46e5);color:#fff;font-weight:600;cursor:pointer;">' + (candidate.status === 'finalizing' ? aaT('reading.submit.restoreConfirm', null, '恢复并确认提交') : aaT('aa.recovery.continue', null, '继续上次套题')) + '</button>',
                     '</div>',
                     '</div>'
                 ].join('');
@@ -377,13 +387,13 @@
                         } catch (error) {
                             console.error('[AppActions] 套题模式启动失败', error);
                             if (typeof global.showMessage === 'function') {
-                                global.showMessage('套题模式启动失败，请稍后重试', 'error');
+                                global.showMessage(aaT('main.suite.startFailed', null, '套题模式启动失败，请稍后重试'), 'error');
                             }
                             return undefined;
                         }
                     }
 
-                    var fallbackNotice = '套题模式尚未初始化，请完成加载后再试。';
+                    var fallbackNotice = aaT('aa.suite.notReady', null, '套题模式尚未初始化，请完成加载后再试。');
                     if (typeof global.showMessage === 'function') {
                         global.showMessage(fallbackNotice, 'warning');
                     } else if (typeof alert === 'function') {
@@ -418,7 +428,7 @@
         }).catch(function handleSuiteError(error) {
             console.error('[AppActions] 套题模块加载失败:', error);
             if (typeof global.showMessage === 'function') {
-                global.showMessage('套题模块加载失败，请稍后重试', 'error');
+                global.showMessage(aaT('app.suite.loadFailed', null, '套题模块加载失败，请稍后重试'), 'error');
             }
             return undefined;
         });
@@ -441,13 +451,13 @@
                 return appInstance.continueSuitePractice();
             }
             if (typeof global.showMessage === 'function') {
-                global.showMessage('当前没有可继续的套题会话。', 'warning');
+                global.showMessage(aaT('aa.suite.nothingToResume', null, '当前没有可继续的套题会话。'), 'warning');
             }
             return false;
         }).catch(function handleSuiteError(error) {
             console.error('[AppActions] 套题继续失败:', error);
             if (typeof global.showMessage === 'function') {
-                global.showMessage('套题继续失败，请稍后重试', 'error');
+                global.showMessage(aaT('aa.suite.resumeFailed', null, '套题继续失败，请稍后重试'), 'error');
             }
             return false;
         });
@@ -495,7 +505,7 @@
         if (!exam) {
             closeOwnedReservedPdfWindow(launchOptions);
             if (typeof global.showMessage === 'function') {
-                global.showMessage('未找到可用题目', 'error');
+                global.showMessage(aaT('main.random.noExam', null, '未找到可用题目'), 'error');
             }
             return;
         }
@@ -516,7 +526,7 @@
                 closeOwnedReservedPdfWindow(launchOptions);
                 console.error('[AppActions] 启动题目失败:', error);
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('无法打开题目，请检查题库路径', 'error');
+                    global.showMessage(aaT('main.random.openFailed', null, '无法打开题目，请检查题库路径'), 'error');
                 }
             }
         };
@@ -632,7 +642,7 @@
                 try { global.setBrowseFilterState('all', 'all'); } catch (_) { }
             }
             if (typeof global.setBrowseTitle === 'function') {
-                try { global.setBrowseTitle('题库列表'); } catch (_) { }
+                try { global.setBrowseTitle(aaT('browse.title.library', null, '题库列表')); } catch (_) { }
             }
             if (typeof global.loadExamList === 'function') {
                 try { global.loadExamList(); } catch (_) { }
@@ -640,7 +650,7 @@
         }
 
         if (typeof global.showMessage === 'function') {
-            global.showMessage('已退出阅读背题模式。', 'info');
+            global.showMessage(aaT('aa.recite.exited', null, '已退出阅读背题模式。'), 'info');
         }
     }
 
@@ -701,10 +711,10 @@
         }
 
         if (typeof global.setBrowseTitle === 'function') {
-            global.setBrowseTitle('阅读背题选题');
+            global.setBrowseTitle(aaT('browse.title.recite', null, '阅读背题选题'));
         }
         if (typeof global.showMessage === 'function') {
-            global.showMessage('请选择一套阅读题进入背题模式。', 'info');
+            global.showMessage(aaT('aa.recite.pick', null, '请选择一套阅读题进入背题模式。'), 'info');
         }
     }
 
@@ -715,7 +725,7 @@
         }).catch(function handleMemorizeError(error) {
             console.error('[AppActions] 阅读背题启动失败:', error);
             if (typeof global.showMessage === 'function') {
-                global.showMessage('阅读背题启动失败，请稍后重试。', 'error');
+                global.showMessage(aaT('aa.recite.startFailed', null, '阅读背题启动失败，请稍后重试。'), 'error');
             }
             return null;
         });
@@ -763,16 +773,16 @@
             closeOwnedReservedPdfWindow(launchOptions);
             if (typeof global.showMessage === 'function') {
                 var typeLabel = normalizedType === 'listening'
-                    ? '听力'
-                    : (normalizedType === 'reading' ? '阅读' : '题库');
-                global.showMessage(category + ' ' + typeLabel + ' 分类暂无可用题目', 'error');
+                    ? aaT('common.listening', null, '听力')
+                    : (normalizedType === 'reading' ? aaT('common.reading', null, '阅读') : aaT('main.library.bank', null, '题库'));
+                global.showMessage(aaT('aa.random.emptyCategory', { category: category, type: typeLabel }, '{category} {type} 分类暂无可用题目'), 'error');
             }
             return;
         }
 
         var randomExam = pool[Math.floor(Math.random() * pool.length)];
         if (typeof global.showMessage === 'function') {
-            global.showMessage('随机选择: ' + randomExam.title, 'info');
+            global.showMessage(aaT('main.random.picked', { title: randomExam.title }, '随机选择: {title}'), 'info');
         }
 
         openExamWithFallback(randomExam, undefined, launchOptions);
@@ -1158,7 +1168,7 @@
             if (!isCurrent()) return;
             console.warn('[AppActions] 打开书架失败:', error);
             if (typeof global.showMessage === 'function') {
-                global.showMessage('未能打开阅读书架，请稍后重试。', 'warning');
+                global.showMessage(aaT('aa.bookshelf.openFailed', null, '未能打开阅读书架，请稍后重试。'), 'warning');
             }
         });
     }
