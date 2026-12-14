@@ -680,7 +680,7 @@
                 const dateStr = `${year}-${month}-${day}`;
 
                 const article = snapshot.reading.articles.find((row) => row.id === articleId);
-                const rawTitle = fallbackTitle || article?.title || examId || '全部精读生词';
+                const rawTitle = fallbackTitle || article?.title || examId || rvT('rv.tab.all', null, '全部精读生词');
                 const safeTitle = String(rawTitle).replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, ' ').trim();
                 filename = `${dateStr}_${safeTitle}.txt`;
             }
@@ -838,7 +838,7 @@
 
     async function resolveReadingArticle(examId, source) {
         if (source.kind === 'builtin' && source.id === 'default') {
-            return { exam: manifestEntryFor(examId) || {}, sourceLabel: '内置题库', generatedKey: examId };
+            return { exam: manifestEntryFor(examId) || {}, sourceLabel: rvT('shelf.source.builtin', null, '内置题库'), generatedKey: examId };
         }
         if (source.kind !== 'imported') throw new Error(rvT('rv.err.sourceUnavailable', null, '原题库来源不可用，已保存的生词仍可查看或导出'));
         const [index, storedConfigurations] = await Promise.all([
@@ -852,7 +852,7 @@
         }).filter(item => item.id);
         const configuration = configurations.find(item => item.id === source.id);
         const matches = index.filter(item => item && String(item.id || item.examId) === String(examId));
-        const sourceLabel = `${configuration?.name || configuration?.title || '导入题库'} · ${source.id}`;
+        const sourceLabel = `${configuration?.name || configuration?.title || rvT('rv.source.importedDefault', null, '导入题库')} · ${source.id}`;
         if (!configuration || matches.length !== 1) {
             return { exam: null, sourceLabel };
         }
@@ -1108,7 +1108,7 @@
     const ReadingVocabReader = {
         currentExamId: null,
         currentSource: DEFAULT_SOURCE,
-        currentSourceLabel: '内置题库',
+        currentSourceLabel: rvT('shelf.source.builtin', null, '内置题库'),
         currentContentRef: null,
         _sourceReady: false,
         _openOptions: null,
@@ -1607,7 +1607,7 @@
             this.clearPendingWork(overlay);
             this.currentExamId = examId;
             this.currentSource = options.source ? { ...options.source } : { ...DEFAULT_SOURCE };
-            this.currentSourceLabel = options.source?.kind === 'imported' ? `导入题库 · ${options.source.id}` : '内置题库';
+            this.currentSourceLabel = options.source?.kind === 'imported' ? rvT('shelf.source.imported', { name: options.source.id }, '导入题库 · {name}') : rvT('shelf.source.builtin', null, '内置题库');
             this._sourceReady = false;
             this.currentExam = null;
             this.currentContentRef = null;
@@ -1665,7 +1665,7 @@
                     await ReadingVocabStore.init();
                     if (requestId !== this._openRequestId) return;
                     this._sourceReady = true;
-                    this.currentExam = { title: '全部精读生词' };
+                    this.currentExam = { title: rvT('rv.tab.all', null, '全部精读生词') };
                     titleEl.textContent = rvT('rv.tab.all', null, '全部精读生词');
                     passageContent.textContent = rvT('rv.notebook.desc', null, '查看、删除或导出全部文章的精读生词。');
                     this.modalTab = 'all';
@@ -1680,7 +1680,7 @@
                 const source = await ReadingVocabStore.resolveSource(options);
                 if (requestId !== this._openRequestId) return;
                 this.currentSource = source;
-                this.currentSourceLabel = source.kind === 'imported' ? `导入题库 · ${source.id}` : '内置题库';
+                this.currentSourceLabel = source.kind === 'imported' ? rvT('shelf.source.imported', { name: source.id }, '导入题库 · {name}') : rvT('shelf.source.builtin', null, '内置题库');
                 const articleId = global.AppData.vocab.readingModel.articleId(source, String(examId));
                 if (options.articleId && options.articleId !== articleId) {
                     throw new Error(rvT('rv.err.sourceMismatch', null, '文章与题库来源不匹配，请从原书架条目重新打开'));

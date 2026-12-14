@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "appVersion": "0.6.4",
-  "buildId": "sha256:bccca5148173da47a866191f05b146eb765fe8bbce0bcfd98703c9997d81aec7",
+  "buildId": "sha256:f4dcc10fb82c804927d786df3b48bbb8386bc89dc8a0d14f3ce081c56bfe32c0",
   "mappingPath": "assets/generated/diagnostics/build-manifest.json",
   "readingResources": [
     "assets/generated/reading-exams/p1-high-01.js",
@@ -654,11 +654,11 @@
     },
     {
       "path": "js/bundles/browse.bundle.js",
-      "sha256": "a4baf6b03820e21137efb7142a82d0076e6a3aa517e51d01254b81b2fcb9b540"
+      "sha256": "4fec374524440963e10e559f7b96b0a5ed4ff7c29cb2e551f93b20316c2e6cc4"
     },
     {
       "path": "js/bundles/core-foundation.bundle.js",
-      "sha256": "7b3a809405a95d391ad1cc227b885856d72f8230fb0dbf7cca0e9a780e889397"
+      "sha256": "88d6a59ccd7cf6a151e6cef6e43b16620d0d7f0a561cb7a30e76625d987af26f"
     },
     {
       "path": "js/bundles/diagnostics.bundle.js",
@@ -674,11 +674,11 @@
     },
     {
       "path": "js/bundles/listening-record-bridge.bundle.js",
-      "sha256": "706e3976a2721bc84612b7e9c8ef15dcfdb73895be99a8e573164d25236f30d2"
+      "sha256": "950da809df7de160d3eae8390fdf1d4c914b2bcf5d832cb8f0b1d90c9694b802"
     },
     {
       "path": "js/bundles/listening-wrapper.bundle.js",
-      "sha256": "68179d6586080acb8c56b34bd261ed5320b4f79e14bba63809c81402cb37bf80"
+      "sha256": "03971962a4f5881ddd97aaede8eb15ce995c3405785f2eb100d6e1c6ab80c3db"
     },
     {
       "path": "js/bundles/more.bundle.js",
@@ -686,7 +686,7 @@
     },
     {
       "path": "js/bundles/practice-page-enhancer.bundle.js",
-      "sha256": "624a9697fc966bf5ae858e0bc9725a5ab5a69838e8b08771a34438996982273d"
+      "sha256": "4f7d49f58125021c388ebce2b4373336d1c997635cc8cdd86aff04533bb6801c"
     },
     {
       "path": "js/bundles/practice.bundle.js",
@@ -698,15 +698,15 @@
     },
     {
       "path": "js/bundles/reading-page.bundle.js",
-      "sha256": "a9c3d05fc93ab8225907b329268f5c0fd4b42d2ebb64aafb6be5c0498bfc60b5"
+      "sha256": "962a8c1a6a2d7788bb350098f75c23a4605020915af68b8751b14163db91d7c5"
     },
     {
       "path": "js/bundles/reading-tools.bundle.js",
-      "sha256": "e6b5c95c4f3024ca48834f275fb6cc7cf03e4c675b9ac0110a4aba186858391b"
+      "sha256": "f804b09ebd6842514e70f8c1907dbf7925a5813c4057f1e88945310f898c8972"
     },
     {
       "path": "js/bundles/runtime-entry.bundle.js",
-      "sha256": "78085c34193190f07fe4b5328ee9cc8e646644461384c56b9e7790c62bec49ec"
+      "sha256": "2fef1c873e5c4a528c04b5077557b1258465c19f961d2b5881ba5ce2584c3cce"
     },
     {
       "path": "js/bundles/session.bundle.js",
@@ -722,7 +722,7 @@
     },
     {
       "path": "js/bundles/vocabulary.bundle.js",
-      "sha256": "6eceaeedd61d79b59f818515ffbe05df6ab0cb0806809a38f95a96227b9a9bff"
+      "sha256": "610ff869ac8f1f594668b6b1f14a65b0822a30bfdd30039f27541e305a47e23e"
     },
     {
       "path": "js/diagnostics/bootstrapCollector.js",
@@ -756,67 +756,67 @@
       {
         "source": "js/i18n/locales/vi-VN.js",
         "startLine": 267,
-        "endLine": 2280,
+        "endLine": 2299,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/en-US.js",
-        "startLine": 2284,
-        "endLine": 4297,
+        "startLine": 2303,
+        "endLine": 4335,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/zh-CN.js",
-        "startLine": 4301,
-        "endLine": 6314,
+        "startLine": 4339,
+        "endLine": 6371,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/operationDiagnostics.js",
-        "startLine": 6318,
-        "endLine": 6380,
+        "startLine": 6375,
+        "endLine": 6437,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/threeBackground.js",
-        "startLine": 6384,
-        "endLine": 6961,
+        "startLine": 6441,
+        "endLine": 7018,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/bootScreen.js",
-        "startLine": 6965,
-        "endLine": 7069,
+        "startLine": 7022,
+        "endLine": 7126,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/lazyLoader.js",
-        "startLine": 7073,
-        "endLine": 7548,
+        "startLine": 7130,
+        "endLine": 7605,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/seasonalEvent.js",
-        "startLine": 7552,
-        "endLine": 7795,
+        "startLine": 7609,
+        "endLine": 7861,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/wordPronunciation.js",
-        "startLine": 7799,
-        "endLine": 7820,
+        "startLine": 7865,
+        "endLine": 7886,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/suitePreference.js",
-        "startLine": 7824,
-        "endLine": 8062,
+        "startLine": 7890,
+        "endLine": 8128,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/app-actions.js",
-        "startLine": 8066,
-        "endLine": 9268,
+        "startLine": 8132,
+        "endLine": 9334,
         "sourceStartLine": 1
       }
     ],
@@ -926,85 +926,85 @@
       {
         "source": "js/data/v2/appData.js",
         "startLine": 7183,
-        "endLine": 11884,
+        "endLine": 11893,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncFolderAdapter.js",
-        "startLine": 11888,
-        "endLine": 12177,
+        "startLine": 11897,
+        "endLine": 12186,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncService.js",
-        "startLine": 12181,
-        "endLine": 12461,
+        "startLine": 12190,
+        "endLine": 12470,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/externalBackupService.js",
-        "startLine": 12465,
-        "endLine": 14453,
+        "startLine": 12474,
+        "endLine": 14462,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/siteDataReset.js",
-        "startLine": 14457,
-        "endLine": 14820,
+        "startLine": 14466,
+        "endLine": 14829,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/syncPanel.js",
-        "startLine": 14824,
-        "endLine": 15100,
+        "startLine": 14833,
+        "endLine": 15109,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/practiceCore.js",
-        "startLine": 15104,
-        "endLine": 16621,
+        "startLine": 15113,
+        "endLine": 16630,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/resourceCore.js",
-        "startLine": 16625,
-        "endLine": 17341,
+        "startLine": 16634,
+        "endLine": 17350,
         "sourceStartLine": 1
       },
       {
         "source": "assets/generated/reading-exams/manifest.js",
-        "startLine": 17345,
-        "endLine": 25106,
+        "startLine": 17354,
+        "endLine": 25115,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingExamRegistry.js",
-        "startLine": 25110,
-        "endLine": 25147,
+        "startLine": 25119,
+        "endLine": 25156,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingExplanationRegistry.js",
-        "startLine": 25151,
-        "endLine": 25188,
+        "startLine": 25160,
+        "endLine": 25197,
         "sourceStartLine": 1
       },
       {
         "source": "js/app/state-service.js",
-        "startLine": 25192,
-        "endLine": 25858,
+        "startLine": 25201,
+        "endLine": 25867,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/libraryDiscovery.js",
-        "startLine": 25862,
-        "endLine": 26577,
+        "startLine": 25871,
+        "endLine": 26586,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/libraryManager.js",
-        "startLine": 26581,
-        "endLine": 28186,
+        "startLine": 26590,
+        "endLine": 28195,
         "sourceStartLine": 1
       }
     ],
@@ -1190,37 +1190,37 @@
       {
         "source": "js/components/BrowseStateManager.js",
         "startLine": 17892,
-        "endLine": 18454,
+        "endLine": 18462,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/suiteBackGuard.js",
-        "startLine": 18458,
-        "endLine": 18627,
+        "startLine": 18466,
+        "endLine": 18635,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/BrowsePreferencesUtils.js",
-        "startLine": 18631,
-        "endLine": 19687,
+        "startLine": 18639,
+        "endLine": 19695,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/browseLearningControls.js",
-        "startLine": 19691,
-        "endLine": 19975,
+        "startLine": 19699,
+        "endLine": 19983,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/interruptedPracticeHistory.js",
-        "startLine": 19979,
-        "endLine": 20193,
+        "startLine": 19987,
+        "endLine": 20201,
         "sourceStartLine": 1
       },
       {
         "source": "js/main.js",
-        "startLine": 20197,
-        "endLine": 26070,
+        "startLine": 20205,
+        "endLine": 26078,
         "sourceStartLine": 1
       }
     ],
@@ -1324,229 +1324,229 @@
       {
         "source": "js/i18n/locales/vi-VN.js",
         "startLine": 268,
-        "endLine": 2281,
+        "endLine": 2300,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/en-US.js",
-        "startLine": 2285,
-        "endLine": 4298,
+        "startLine": 2304,
+        "endLine": 4336,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/zh-CN.js",
-        "startLine": 4302,
-        "endLine": 6315,
+        "startLine": 4340,
+        "endLine": 6372,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticContract.js",
-        "startLine": 6319,
-        "endLine": 6910,
+        "startLine": 6376,
+        "endLine": 6967,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/bootstrapCollector.js",
-        "startLine": 6914,
-        "endLine": 7546,
+        "startLine": 6971,
+        "endLine": 7603,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticStore.js",
-        "startLine": 7550,
-        "endLine": 8083,
+        "startLine": 7607,
+        "endLine": 8140,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticReporter.js",
-        "startLine": 8087,
-        "endLine": 8095,
+        "startLine": 8144,
+        "endLine": 8152,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticExport.js",
-        "startLine": 8099,
-        "endLine": 8446,
+        "startLine": 8156,
+        "endLine": 8503,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticChannel.js",
-        "startLine": 8450,
-        "endLine": 8741,
+        "startLine": 8507,
+        "endLine": 8798,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/operationDiagnostics.js",
-        "startLine": 8745,
-        "endLine": 8807,
+        "startLine": 8802,
+        "endLine": 8864,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/incident-center.js",
-        "startLine": 8811,
-        "endLine": 9466,
+        "startLine": 8868,
+        "endLine": 9523,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/message-center.js",
-        "startLine": 9470,
-        "endLine": 9615,
+        "startLine": 9527,
+        "endLine": 9672,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/practiceRecordSource.js",
-        "startLine": 9619,
-        "endLine": 9817,
+        "startLine": 9676,
+        "endLine": 9874,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/dataCatalog.js",
-        "startLine": 9821,
-        "endLine": 10100,
+        "startLine": 9878,
+        "endLine": 10157,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/syncModel.js",
-        "startLine": 10104,
-        "endLine": 10699,
+        "startLine": 10161,
+        "endLine": 10756,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/dataKernel.js",
-        "startLine": 10703,
-        "endLine": 12361,
+        "startLine": 10760,
+        "endLine": 12418,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/vocabScheduler.js",
-        "startLine": 12365,
-        "endLine": 12737,
+        "startLine": 12422,
+        "endLine": 12794,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/practiceReviewScheduler.js",
-        "startLine": 12741,
-        "endLine": 12917,
+        "startLine": 12798,
+        "endLine": 12974,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/readingVocabularyModel.js",
-        "startLine": 12921,
-        "endLine": 13626,
+        "startLine": 12978,
+        "endLine": 13683,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/readingTiming.js",
-        "startLine": 13630,
-        "endLine": 13868,
+        "startLine": 13687,
+        "endLine": 13925,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/readingViewCache.js",
-        "startLine": 13872,
-        "endLine": 14025,
+        "startLine": 13929,
+        "endLine": 14082,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/appData.js",
-        "startLine": 14029,
-        "endLine": 18730,
+        "startLine": 14086,
+        "endLine": 18796,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncFolderAdapter.js",
-        "startLine": 18734,
-        "endLine": 19023,
+        "startLine": 18800,
+        "endLine": 19089,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncService.js",
-        "startLine": 19027,
-        "endLine": 19307,
+        "startLine": 19093,
+        "endLine": 19373,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingExamRegistry.js",
-        "startLine": 19311,
-        "endLine": 19348,
+        "startLine": 19377,
+        "endLine": 19414,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingExplanationRegistry.js",
-        "startLine": 19352,
-        "endLine": 19389,
+        "startLine": 19418,
+        "endLine": 19455,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingHighlightShared.js",
-        "startLine": 19393,
-        "endLine": 19883,
+        "startLine": 19459,
+        "endLine": 19949,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/answerSanitizer.js",
-        "startLine": 19887,
-        "endLine": 20044,
+        "startLine": 19953,
+        "endLine": 20110,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/answerMatchCore.js",
-        "startLine": 20048,
-        "endLine": 20262,
+        "startLine": 20114,
+        "endLine": 20328,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/dictionaryLoader.js",
-        "startLine": 20266,
-        "endLine": 20297,
+        "startLine": 20332,
+        "endLine": 20363,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/reviewHighlightDictionary.js",
-        "startLine": 20301,
-        "endLine": 20998,
+        "startLine": 20367,
+        "endLine": 21064,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/practiceTimerPreferences.js",
-        "startLine": 21002,
-        "endLine": 21090,
+        "startLine": 21068,
+        "endLine": 21156,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/wordPronunciation.js",
-        "startLine": 21094,
-        "endLine": 21115,
+        "startLine": 21160,
+        "endLine": 21181,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabContent.js",
-        "startLine": 21119,
-        "endLine": 21321,
+        "startLine": 21185,
+        "endLine": 21387,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabAnchors.js",
-        "startLine": 21325,
-        "endLine": 21586,
+        "startLine": 21391,
+        "endLine": 21652,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabReader.js",
-        "startLine": 21590,
-        "endLine": 23586,
+        "startLine": 21656,
+        "endLine": 23652,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingTimingController.js",
-        "startLine": 23590,
-        "endLine": 23947,
+        "startLine": 23656,
+        "endLine": 24022,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/unifiedReadingPage.js",
-        "startLine": 23951,
-        "endLine": 32991,
+        "startLine": 24026,
+        "endLine": 33066,
         "sourceStartLine": 1
       }
     ],
@@ -1560,181 +1560,181 @@
       {
         "source": "js/i18n/locales/vi-VN.js",
         "startLine": 268,
-        "endLine": 2281,
+        "endLine": 2300,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/en-US.js",
-        "startLine": 2285,
-        "endLine": 4298,
+        "startLine": 2304,
+        "endLine": 4336,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/zh-CN.js",
-        "startLine": 4302,
-        "endLine": 6315,
+        "startLine": 4340,
+        "endLine": 6372,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticContract.js",
-        "startLine": 6319,
-        "endLine": 6910,
+        "startLine": 6376,
+        "endLine": 6967,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/bootstrapCollector.js",
-        "startLine": 6914,
-        "endLine": 7546,
+        "startLine": 6971,
+        "endLine": 7603,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/practiceDiagnosticBootstrap.js",
-        "startLine": 7550,
-        "endLine": 7560,
+        "startLine": 7607,
+        "endLine": 7617,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticStore.js",
-        "startLine": 7564,
-        "endLine": 8097,
+        "startLine": 7621,
+        "endLine": 8154,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticReporter.js",
-        "startLine": 8101,
-        "endLine": 8109,
+        "startLine": 8158,
+        "endLine": 8166,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticExport.js",
-        "startLine": 8113,
-        "endLine": 8460,
+        "startLine": 8170,
+        "endLine": 8517,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticChannel.js",
-        "startLine": 8464,
-        "endLine": 8755,
+        "startLine": 8521,
+        "endLine": 8812,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/operationDiagnostics.js",
-        "startLine": 8759,
-        "endLine": 8821,
+        "startLine": 8816,
+        "endLine": 8878,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/practiceDiagnostics.js",
-        "startLine": 8825,
-        "endLine": 8984,
+        "startLine": 8882,
+        "endLine": 9041,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/incident-center.js",
-        "startLine": 8988,
-        "endLine": 9643,
+        "startLine": 9045,
+        "endLine": 9700,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/message-center.js",
-        "startLine": 9647,
-        "endLine": 9792,
+        "startLine": 9704,
+        "endLine": 9849,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/practiceRecordSource.js",
-        "startLine": 9796,
-        "endLine": 9994,
+        "startLine": 9853,
+        "endLine": 10051,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/dataCatalog.js",
-        "startLine": 9998,
-        "endLine": 10277,
+        "startLine": 10055,
+        "endLine": 10334,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/syncModel.js",
-        "startLine": 10281,
-        "endLine": 10876,
+        "startLine": 10338,
+        "endLine": 10933,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/dataKernel.js",
-        "startLine": 10880,
-        "endLine": 12538,
+        "startLine": 10937,
+        "endLine": 12595,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/vocabScheduler.js",
-        "startLine": 12542,
-        "endLine": 12914,
+        "startLine": 12599,
+        "endLine": 12971,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/practiceReviewScheduler.js",
-        "startLine": 12918,
-        "endLine": 13094,
+        "startLine": 12975,
+        "endLine": 13151,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/readingVocabularyModel.js",
-        "startLine": 13098,
-        "endLine": 13803,
+        "startLine": 13155,
+        "endLine": 13860,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/readingTiming.js",
-        "startLine": 13807,
-        "endLine": 14045,
+        "startLine": 13864,
+        "endLine": 14102,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/readingViewCache.js",
-        "startLine": 14049,
-        "endLine": 14202,
+        "startLine": 14106,
+        "endLine": 14259,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/appData.js",
-        "startLine": 14206,
-        "endLine": 18907,
+        "startLine": 14263,
+        "endLine": 18973,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncFolderAdapter.js",
-        "startLine": 18911,
-        "endLine": 19200,
+        "startLine": 18977,
+        "endLine": 19266,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncService.js",
-        "startLine": 19204,
-        "endLine": 19484,
+        "startLine": 19270,
+        "endLine": 19550,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/suiteBackGuard.js",
-        "startLine": 19488,
-        "endLine": 19657,
+        "startLine": 19554,
+        "endLine": 19723,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/answerMatchCore.js",
-        "startLine": 19661,
-        "endLine": 19875,
+        "startLine": 19727,
+        "endLine": 19941,
         "sourceStartLine": 1
       },
       {
         "source": "js/app/spellingErrorCollector.js",
-        "startLine": 19879,
-        "endLine": 21189,
+        "startLine": 19945,
+        "endLine": 21255,
         "sourceStartLine": 1
       },
       {
         "source": "js/practice-page-enhancer.js",
-        "startLine": 21193,
-        "endLine": 25869,
+        "startLine": 21259,
+        "endLine": 25935,
         "sourceStartLine": 1
       }
     ],
@@ -1748,187 +1748,187 @@
       {
         "source": "js/i18n/locales/vi-VN.js",
         "startLine": 268,
-        "endLine": 2281,
+        "endLine": 2300,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/en-US.js",
-        "startLine": 2285,
-        "endLine": 4298,
+        "startLine": 2304,
+        "endLine": 4336,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/zh-CN.js",
-        "startLine": 4302,
-        "endLine": 6315,
+        "startLine": 4340,
+        "endLine": 6372,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticContract.js",
-        "startLine": 6319,
-        "endLine": 6910,
+        "startLine": 6376,
+        "endLine": 6967,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/bootstrapCollector.js",
-        "startLine": 6914,
-        "endLine": 7546,
+        "startLine": 6971,
+        "endLine": 7603,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/practiceDiagnosticBootstrap.js",
-        "startLine": 7550,
-        "endLine": 7560,
+        "startLine": 7607,
+        "endLine": 7617,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticStore.js",
-        "startLine": 7564,
-        "endLine": 8097,
+        "startLine": 7621,
+        "endLine": 8154,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticReporter.js",
-        "startLine": 8101,
-        "endLine": 8109,
+        "startLine": 8158,
+        "endLine": 8166,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticExport.js",
-        "startLine": 8113,
-        "endLine": 8460,
+        "startLine": 8170,
+        "endLine": 8517,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticChannel.js",
-        "startLine": 8464,
-        "endLine": 8755,
+        "startLine": 8521,
+        "endLine": 8812,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/operationDiagnostics.js",
-        "startLine": 8759,
-        "endLine": 8821,
+        "startLine": 8816,
+        "endLine": 8878,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/practiceDiagnostics.js",
-        "startLine": 8825,
-        "endLine": 8984,
+        "startLine": 8882,
+        "endLine": 9041,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/incident-center.js",
-        "startLine": 8988,
-        "endLine": 9643,
+        "startLine": 9045,
+        "endLine": 9700,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/message-center.js",
-        "startLine": 9647,
-        "endLine": 9792,
+        "startLine": 9704,
+        "endLine": 9849,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/practiceRecordSource.js",
-        "startLine": 9796,
-        "endLine": 9994,
+        "startLine": 9853,
+        "endLine": 10051,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/dataCatalog.js",
-        "startLine": 9998,
-        "endLine": 10277,
+        "startLine": 10055,
+        "endLine": 10334,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/syncModel.js",
-        "startLine": 10281,
-        "endLine": 10876,
+        "startLine": 10338,
+        "endLine": 10933,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/dataKernel.js",
-        "startLine": 10880,
-        "endLine": 12538,
+        "startLine": 10937,
+        "endLine": 12595,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/vocabScheduler.js",
-        "startLine": 12542,
-        "endLine": 12914,
+        "startLine": 12599,
+        "endLine": 12971,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/practiceReviewScheduler.js",
-        "startLine": 12918,
-        "endLine": 13094,
+        "startLine": 12975,
+        "endLine": 13151,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/readingVocabularyModel.js",
-        "startLine": 13098,
-        "endLine": 13803,
+        "startLine": 13155,
+        "endLine": 13860,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/readingTiming.js",
-        "startLine": 13807,
-        "endLine": 14045,
+        "startLine": 13864,
+        "endLine": 14102,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/readingViewCache.js",
-        "startLine": 14049,
-        "endLine": 14202,
+        "startLine": 14106,
+        "endLine": 14259,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/appData.js",
-        "startLine": 14206,
-        "endLine": 18907,
+        "startLine": 14263,
+        "endLine": 18973,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncFolderAdapter.js",
-        "startLine": 18911,
-        "endLine": 19200,
+        "startLine": 18977,
+        "endLine": 19266,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncService.js",
-        "startLine": 19204,
-        "endLine": 19484,
+        "startLine": 19270,
+        "endLine": 19550,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/answerMatchCore.js",
-        "startLine": 19488,
-        "endLine": 19702,
+        "startLine": 19554,
+        "endLine": 19768,
         "sourceStartLine": 1
       },
       {
         "source": "js/app/spellingErrorCollector.js",
-        "startLine": 19706,
-        "endLine": 21016,
+        "startLine": 19772,
+        "endLine": 21082,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/safeObjectLiteralParser.js",
-        "startLine": 21020,
-        "endLine": 21319,
+        "startLine": 21086,
+        "endLine": 21385,
         "sourceStartLine": 1
       },
       {
         "source": "js/listeningReviewStudio.js",
-        "startLine": 21323,
-        "endLine": 23164,
+        "startLine": 21389,
+        "endLine": 23230,
         "sourceStartLine": 1
       },
       {
         "source": "js/listeningRecordBridge.js",
-        "startLine": 23168,
-        "endLine": 24970,
+        "startLine": 23234,
+        "endLine": 25036,
         "sourceStartLine": 1
       }
     ],
@@ -1942,169 +1942,169 @@
       {
         "source": "js/i18n/locales/vi-VN.js",
         "startLine": 268,
-        "endLine": 2281,
+        "endLine": 2300,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/en-US.js",
-        "startLine": 2285,
-        "endLine": 4298,
+        "startLine": 2304,
+        "endLine": 4336,
         "sourceStartLine": 1
       },
       {
         "source": "js/i18n/locales/zh-CN.js",
-        "startLine": 4302,
-        "endLine": 6315,
+        "startLine": 4340,
+        "endLine": 6372,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticContract.js",
-        "startLine": 6319,
-        "endLine": 6910,
+        "startLine": 6376,
+        "endLine": 6967,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/bootstrapCollector.js",
-        "startLine": 6914,
-        "endLine": 7546,
+        "startLine": 6971,
+        "endLine": 7603,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/practiceDiagnosticBootstrap.js",
-        "startLine": 7550,
-        "endLine": 7560,
+        "startLine": 7607,
+        "endLine": 7617,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticStore.js",
-        "startLine": 7564,
-        "endLine": 8097,
+        "startLine": 7621,
+        "endLine": 8154,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticReporter.js",
-        "startLine": 8101,
-        "endLine": 8109,
+        "startLine": 8158,
+        "endLine": 8166,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticExport.js",
-        "startLine": 8113,
-        "endLine": 8460,
+        "startLine": 8170,
+        "endLine": 8517,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/diagnosticChannel.js",
-        "startLine": 8464,
-        "endLine": 8755,
+        "startLine": 8521,
+        "endLine": 8812,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/operationDiagnostics.js",
-        "startLine": 8759,
-        "endLine": 8821,
+        "startLine": 8816,
+        "endLine": 8878,
         "sourceStartLine": 1
       },
       {
         "source": "js/diagnostics/practiceDiagnostics.js",
-        "startLine": 8825,
-        "endLine": 8984,
+        "startLine": 8882,
+        "endLine": 9041,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/incident-center.js",
-        "startLine": 8988,
-        "endLine": 9643,
+        "startLine": 9045,
+        "endLine": 9700,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/message-center.js",
-        "startLine": 9647,
-        "endLine": 9792,
+        "startLine": 9704,
+        "endLine": 9849,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/practiceRecordSource.js",
-        "startLine": 9796,
-        "endLine": 9994,
+        "startLine": 9853,
+        "endLine": 10051,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/dataCatalog.js",
-        "startLine": 9998,
-        "endLine": 10277,
+        "startLine": 10055,
+        "endLine": 10334,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/syncModel.js",
-        "startLine": 10281,
-        "endLine": 10876,
+        "startLine": 10338,
+        "endLine": 10933,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/dataKernel.js",
-        "startLine": 10880,
-        "endLine": 12538,
+        "startLine": 10937,
+        "endLine": 12595,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/vocabScheduler.js",
-        "startLine": 12542,
-        "endLine": 12914,
+        "startLine": 12599,
+        "endLine": 12971,
         "sourceStartLine": 1
       },
       {
         "source": "js/core/practiceReviewScheduler.js",
-        "startLine": 12918,
-        "endLine": 13094,
+        "startLine": 12975,
+        "endLine": 13151,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/readingVocabularyModel.js",
-        "startLine": 13098,
-        "endLine": 13803,
+        "startLine": 13155,
+        "endLine": 13860,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/readingTiming.js",
-        "startLine": 13807,
-        "endLine": 14045,
+        "startLine": 13864,
+        "endLine": 14102,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/readingViewCache.js",
-        "startLine": 14049,
-        "endLine": 14202,
+        "startLine": 14106,
+        "endLine": 14259,
         "sourceStartLine": 1
       },
       {
         "source": "js/data/v2/appData.js",
-        "startLine": 14206,
-        "endLine": 18907,
+        "startLine": 14263,
+        "endLine": 18973,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncFolderAdapter.js",
-        "startLine": 18911,
-        "endLine": 19200,
+        "startLine": 18977,
+        "endLine": 19266,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/syncService.js",
-        "startLine": 19204,
-        "endLine": 19484,
+        "startLine": 19270,
+        "endLine": 19550,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/practiceTimerPreferences.js",
-        "startLine": 19488,
-        "endLine": 19576,
+        "startLine": 19554,
+        "endLine": 19642,
         "sourceStartLine": 1
       },
       {
         "source": "js/listeningUnifiedWrapper.js",
-        "startLine": 19580,
-        "endLine": 20724,
+        "startLine": 19646,
+        "endLine": 20790,
         "sourceStartLine": 1
       }
     ],
@@ -2136,19 +2136,19 @@
       {
         "source": "js/app/vocabListSwitcher.js",
         "startLine": 2093,
-        "endLine": 2659,
+        "endLine": 2667,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/vocabDashboardCards.js",
-        "startLine": 2663,
-        "endLine": 2739,
+        "startLine": 2671,
+        "endLine": 2747,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/vocabSessionView.js",
-        "startLine": 2743,
-        "endLine": 5468,
+        "startLine": 2751,
+        "endLine": 5476,
         "sourceStartLine": 1
       }
     ],

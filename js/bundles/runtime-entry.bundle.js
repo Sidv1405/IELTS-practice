@@ -436,6 +436,7 @@
         "browse.empty.loadLibrary": "Tải thư viện đề",
         "browse.empty.loadLibraryButton": "📂 Tải thư viện đề",
         "browse.empty.noMatch": "Không tìm thấy đề phù hợp",
+        "browse.err.badImport": "Định dạng dữ liệu nhập không hợp lệ",
         "browse.exitMemorize": "Thoát chế độ học đáp án",
         "browse.exitMemorizeMode": "Thoát chế độ học đáp án bài đọc",
         "browse.favorite": "Lưu",
@@ -479,6 +480,7 @@
         "browse.status.review": "Cần ôn · điểm gần nhất dưới 60%",
         "browse.status.reviewShort": "Cần ôn",
         "browse.title.allExams": "Tất cả đề",
+        "browse.title.filtered": "{filter} · Thư viện đề",
         "browse.title.library": "Danh sách đề",
         "browse.title.listeningExams": "Luyện nghe",
         "browse.title.p1Freq": "Chế độ tần suất P1",
@@ -533,12 +535,14 @@
         "data.err.clearing": "Máy đang xoá dữ liệu, hãy đợi xoá xong rồi mở lại trang",
         "data.err.disconnectFirst": "Hãy ngắt kết nối không gian dữ liệu hiện tại trước",
         "data.err.pendingInOldSpace": "Không gian cũ vẫn còn bản ghi học chưa ghi, hãy kết nối lại thư mục cũ và đồng bộ trước",
+        "data.err.progressUpdatedElsewhere": "Tiến độ học đã được cập nhật ở trang khác",
         "data.err.syncModel": "Chưa tải được mô-đun đồng bộ, hãy cập nhật tất cả tệp của trang",
         "data.err.syncPaused": "Đồng bộ đang tạm dừng",
         "data.err.syncQueue": "Không đọc được hàng đợi đồng bộ",
         "data.err.syncSnapshot": "Không đọc được ảnh chụp đồng bộ",
         "data.err.syncState": "Không đọc được trạng thái đồng bộ",
         "data.err.unknownOp": "Thao tác đồng bộ không xác định",
+        "data.err.wordProgressUpdated": "Tiến độ ôn tập của từ này đã được cập nhật",
         "diag.actionFailed": "Thao tác chưa xong, hãy thử lại hoặc chọn phần văn bản chẩn đoán.",
         "diag.clear": "Chỉ dọn lịch sử chẩn đoán",
         "diag.coord.ok": "Tuỳ chọn và chế độ được đồng bộ giữa các cửa sổ dùng chung bộ nhớ của trang. Cửa sổ khác nguồn, một số môi trường file:// và cửa sổ làm bài chưa kết nối có thể không đồng bộ.",
@@ -1590,6 +1594,7 @@
         "rv.questions.subtitle": "Từ trong câu hỏi cũng bôi đen để lưu được",
         "rv.questions.title": "📝 Câu hỏi (Questions)",
         "rv.retry": "Thử lại",
+        "rv.source.importedDefault": "Thư viện đề đã nhập",
         "rv.speak": "Phát âm",
         "rv.tab.all": "Tất cả từ bài đọc",
         "rv.tab.current": "Bài này",
@@ -1598,6 +1603,11 @@
         "rv.title.default": "Bài đọc và câu hỏi",
         "rv.trans.label": "Bản dịch tham khảo tiếng Trung:",
         "rv.viewSaved": "Xem từ đã lưu",
+        "season.xmas.active": "Đang dùng giao diện Giáng sinh. Chọn bất kỳ giao diện thường nào để đổi ngay.",
+        "season.xmas.loading": "Đang tải giao diện Giáng sinh.",
+        "season.xmas.ordinary": "Sự kiện Giáng sinh vẫn đang diễn ra, hiện đang dùng giao diện thường.",
+        "season.xmas.restore": "Quay lại giao diện của tôi",
+        "season.xmas.use": "Dùng giao diện Giáng sinh",
         "session.active.elapsed": "Đã làm: {time}",
         "session.active.end": "Kết thúc phiên",
         "session.active.endAll": "Kết thúc tất cả phiên",
@@ -2065,6 +2075,11 @@
         "timing.article": "Bài đọc",
         "timing.col.duration": "Thời gian gắn với câu hỏi",
         "timing.col.unit": "Đơn vị đo",
+        "timing.err.finalized": "Lần đo thời gian này đã được gửi",
+        "timing.err.saveFailed": "Không lưu được thời gian đo, đoạn cuối chưa lưu có thể bị mất; có thể thử lưu lại.",
+        "timing.err.sourceMismatch": "Thời gian đo trong bản nháp không khớp với nguồn đề",
+        "timing.err.takenOver": "Việc đo thời gian đã được cửa sổ khác tiếp quản hoặc gửi đi.",
+        "timing.err.unavailable": "Không đo được thời gian: {message}",
         "timing.group": "Nhóm câu hỏi",
         "timing.help": "Chỉ cộng thời gian khi trang đọc đang hiển thị, cửa sổ đang được chọn và bài luyện đang chạy. Việc chọn câu hỏi chỉ cho biết thời gian gắn với câu đó, không phản ánh mức tập trung hay thời gian suy nghĩ; khi không thao tác vẫn có thể được cộng. Thao tác với bài đọc hoặc ghi chú chung sẽ huỷ liên kết. Thời gian chạy nền, mất tiêu điểm, tạm dừng, xem lại và sau khi đóng trang không được tính. Các câu dùng chung một nhóm câu hỏi không được tách riêng. Dữ liệu được lưu mỗi 5 giây và mỗi khi đổi trạng thái; khi khôi phục có thể mất đoạn cuối chưa lưu, và khoảng trống không theo dõi được dài hơn 5 giây sẽ bị bỏ. Số hiển thị được làm tròn, tổng dùng số mili giây gốc.",
         "timing.inGroup": "{q} được tính vào nhóm này",
@@ -2264,6 +2279,10 @@
         "vocab.status.mastered": "Đã thuộc",
         "vocab.status.new": "Chưa học",
         "vocab.subtitle": "Lịch ôn Leitner + đường cong quên Ebbinghaus",
+        "vocab.switcher.aria": "Đổi danh sách từ",
+        "vocab.switcher.emptyList": "Danh sách «{name}» chưa có từ nào",
+        "vocab.switcher.loadFailed": "Không tải được danh sách từ, hãy thử lại",
+        "vocab.switcher.none": "Chưa có danh sách từ nào",
         "vocab.title": "Học từ vựng",
         "vocabio.badList": "Danh sách từ hiện tại có dữ liệu không hợp lệ",
         "vocabio.badResume": "Bản sao lưu tiến độ có bản ghi học tiếp không hợp lệ",
@@ -2453,6 +2472,7 @@
         "browse.empty.loadLibrary": "Load library",
         "browse.empty.loadLibraryButton": "📂 Load library",
         "browse.empty.noMatch": "No matching exams",
+        "browse.err.badImport": "Invalid import data format",
         "browse.exitMemorize": "Exit answer review",
         "browse.exitMemorizeMode": "Exit reading answer review",
         "browse.favorite": "Favorite",
@@ -2496,6 +2516,7 @@
         "browse.status.review": "Needs review · latest score below 60%",
         "browse.status.reviewShort": "Needs review",
         "browse.title.allExams": "All exams",
+        "browse.title.filtered": "{filter} · Library",
         "browse.title.library": "Exam list",
         "browse.title.listeningExams": "Listening",
         "browse.title.p1Freq": "P1 frequency mode",
@@ -2550,12 +2571,14 @@
         "data.err.clearing": "This device is clearing data; wait for it to finish, then reopen the page",
         "data.err.disconnectFirst": "Disconnect the current data space first",
         "data.err.pendingInOldSpace": "The previous space still has unwritten study records; reconnect the original folder and sync first",
+        "data.err.progressUpdatedElsewhere": "Study progress was updated on another page",
         "data.err.syncModel": "The sync module isn't loaded; update all page files",
         "data.err.syncPaused": "Sync is paused",
         "data.err.syncQueue": "Couldn't read the sync queue",
         "data.err.syncSnapshot": "Couldn't read the sync snapshot",
         "data.err.syncState": "Couldn't read the sync state",
         "data.err.unknownOp": "Unknown sync operation",
+        "data.err.wordProgressUpdated": "This word's review progress has been updated",
         "diag.actionFailed": "The action did not finish; try again or select the diagnostic text.",
         "diag.clear": "Clear diagnostic history only",
         "diag.coord.ok": "Preferences and modes sync between windows that share this site's storage. Other origins, some file:// setups and unconnected practice windows may not sync.",
@@ -3607,6 +3630,7 @@
         "rv.questions.subtitle": "You can also select words in the questions to save them",
         "rv.questions.title": "📝 Questions",
         "rv.retry": "Retry",
+        "rv.source.importedDefault": "Imported library",
         "rv.speak": "Pronounce",
         "rv.tab.all": "All reading words",
         "rv.tab.current": "This passage",
@@ -3615,6 +3639,11 @@
         "rv.title.default": "Reading passage and questions",
         "rv.trans.label": "Chinese reference translation:",
         "rv.viewSaved": "View saved words",
+        "season.xmas.active": "The Christmas skin is on. Choose any regular theme to switch right away.",
+        "season.xmas.loading": "Loading the Christmas skin.",
+        "season.xmas.ordinary": "The Christmas event is still on; the regular theme is in use.",
+        "season.xmas.restore": "Restore my theme",
+        "season.xmas.use": "Use the Christmas skin",
         "session.active.elapsed": "Elapsed: {time}",
         "session.active.end": "End session",
         "session.active.endAll": "End all sessions",
@@ -4082,6 +4111,11 @@
         "timing.article": "Passage",
         "timing.col.duration": "Linked foreground time",
         "timing.col.unit": "Timing unit",
+        "timing.err.finalized": "This timing has already been submitted",
+        "timing.err.saveFailed": "Saving the timing failed; the unsaved tail may be lost. You can try saving again.",
+        "timing.err.sourceMismatch": "The draft timing doesn't match the library source",
+        "timing.err.takenOver": "Another window has taken over or submitted the timing.",
+        "timing.err.unavailable": "Timing unavailable: {message}",
         "timing.group": "Question group",
         "timing.help": "Counts only foreground time while the reading page is visible, the window has focus and the practice is running. Selecting a question only links time to it; it does not measure attention or thinking time, and idle time may still count. Working on the passage or general notes removes the link. Time in the background, out of focus, paused, in review or after closing the page is not counted. Questions that share a group are not split. Progress is saved every 5 seconds and on state changes; a restore may lose the unsaved tail, and unobserved gaps longer than 5 seconds are dropped. Displayed values are rounded; totals use raw milliseconds.",
         "timing.inGroup": "{q} counts toward this group",
@@ -4281,6 +4315,10 @@
         "vocab.status.mastered": "Mastered",
         "vocab.status.new": "New",
         "vocab.subtitle": "Leitner + Ebbinghaus scheduling",
+        "vocab.switcher.aria": "Switch word list",
+        "vocab.switcher.emptyList": "The list \"{name}\" has no words yet",
+        "vocab.switcher.loadFailed": "Couldn't load the word list; try again",
+        "vocab.switcher.none": "No word lists available",
         "vocab.title": "Vocabulary",
         "vocabio.badList": "The current word list has invalid data",
         "vocabio.badResume": "The progress backup has an invalid resume record",
@@ -4470,6 +4508,7 @@
         "browse.empty.loadLibrary": "加载题库",
         "browse.empty.loadLibraryButton": "📂 加载题库",
         "browse.empty.noMatch": "未找到匹配的题目",
+        "browse.err.badImport": "无效的导入数据格式",
         "browse.exitMemorize": "退出背题",
         "browse.exitMemorizeMode": "退出阅读背题模式",
         "browse.favorite": "收藏",
@@ -4513,6 +4552,7 @@
         "browse.status.review": "需复习 · 最近得分低于 60%",
         "browse.status.reviewShort": "需复习",
         "browse.title.allExams": "全部题目",
+        "browse.title.filtered": "{filter} 题库浏览",
         "browse.title.library": "题库列表",
         "browse.title.listeningExams": "听力训练",
         "browse.title.p1Freq": "P1 频率模式",
@@ -4567,12 +4607,14 @@
         "data.err.clearing": "本机正在清理数据，请等待清理完成后重新打开网页",
         "data.err.disconnectFirst": "请先断开当前数据空间",
         "data.err.pendingInOldSpace": "原空间仍有未写入的学习记录，请重新连接原文件夹并先同步",
+        "data.err.progressUpdatedElsewhere": "学习进度已在其他页面更新",
         "data.err.syncModel": "同步模块未加载，请更新所有网页文件",
         "data.err.syncPaused": "同步已暂停",
         "data.err.syncQueue": "同步队列读取失败",
         "data.err.syncSnapshot": "同步快照读取失败",
         "data.err.syncState": "同步状态读取失败",
         "data.err.unknownOp": "未知同步操作",
+        "data.err.wordProgressUpdated": "这个单词的复习进度已更新",
         "diag.actionFailed": "操作未完成，请重试或选择诊断文本。",
         "diag.clear": "仅清理诊断历史",
         "diag.coord.ok": "偏好与模式在支持协调、且共享此站点存储的窗口间同步。不同来源、部分 file:// 环境及未接入的练习窗口可能无法同步；不保证覆盖所有窗口。",
@@ -5624,6 +5666,7 @@
         "rv.questions.subtitle": "题目中的生词同样支持划词自动收录",
         "rv.questions.title": "📝 题目与问题 (Questions)",
         "rv.retry": "重试",
+        "rv.source.importedDefault": "导入题库",
         "rv.speak": "发音",
         "rv.tab.all": "全部精读生词",
         "rv.tab.current": "本篇",
@@ -5632,6 +5675,11 @@
         "rv.title.default": "阅读文章与题目",
         "rv.trans.label": "中文参考译文：",
         "rv.viewSaved": "查看已保存生词",
+        "season.xmas.active": "正在使用圣诞皮肤。选择任意普通主题可立即切换。",
+        "season.xmas.loading": "正在加载圣诞皮肤。",
+        "season.xmas.ordinary": "圣诞活动仍在进行，当前使用普通主题。",
+        "season.xmas.restore": "恢复我的主题",
+        "season.xmas.use": "使用圣诞皮肤",
         "session.active.elapsed": "已用时: {time}",
         "session.active.end": "结束会话",
         "session.active.endAll": "结束所有会话",
@@ -6099,6 +6147,11 @@
         "timing.article": "篇章",
         "timing.col.duration": "关联前台时长",
         "timing.col.unit": "计时单位",
+        "timing.err.finalized": "该次计时已经提交",
+        "timing.err.saveFailed": "计时保存失败，未保存的尾段可能丢失；可重试保存。",
+        "timing.err.sourceMismatch": "草稿计时与题库来源不一致",
+        "timing.err.takenOver": "计时已由另一窗口接管或提交。",
+        "timing.err.unavailable": "计时不可用：{message}",
         "timing.group": "题组",
         "timing.help": "仅累计阅读页可见、窗口有焦点且练习运行时的前台时长。题目选择只表示时间关联，不代表注意力或思考时间；无操作时仍可能累计。操作文章或通用笔记会取消关联。后台、失焦、暂停、复盘及关闭页面的时间不计入。多题共用题组不拆分。每 5 秒及状态切换时请求保存，恢复可能丢失未保存尾段，超过 5 秒的未观测间隔会被舍弃。显示取整，合计使用原始毫秒。",
         "timing.inGroup": "{q} 计入本题组",
@@ -6298,6 +6351,10 @@
         "vocab.status.mastered": "已掌握",
         "vocab.status.new": "未学习",
         "vocab.subtitle": "Leitner + 艾宾浩斯调度",
+        "vocab.switcher.aria": "切换词表",
+        "vocab.switcher.emptyList": "词表「{name}」暂无单词",
+        "vocab.switcher.loadFailed": "词表加载失败，请重试",
+        "vocab.switcher.none": "暂无可用词表",
         "vocab.title": "背单词",
         "vocabio.badList": "当前词表包含无效词汇数据",
         "vocabio.badResume": "进度备份包含无效续练记录",
@@ -7551,6 +7608,15 @@
 /* ===== js/runtime/seasonalEvent.js ===== */
 (function installSeasonalEvent(global) {
     'use strict';
+
+    function seasonT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     if (global.AtlasSeasonalEvent) return;
 
     const config = Object.freeze({
@@ -7600,9 +7666,9 @@
             }
             const { label, action } = themeControls;
             const ordinary = status === 'ordinary';
-            label.textContent = ordinary ? '圣诞活动仍在进行，当前使用普通主题。'
-                : status === 'loading' ? '正在加载圣诞皮肤。' : '正在使用圣诞皮肤。选择任意普通主题可立即切换。';
-            action.textContent = ordinary ? '使用圣诞皮肤' : '恢复我的主题';
+            label.textContent = ordinary ? seasonT('season.xmas.ordinary', null, '圣诞活动仍在进行，当前使用普通主题。')
+                : status === 'loading' ? seasonT('season.xmas.loading', null, '正在加载圣诞皮肤。') : seasonT('season.xmas.active', null, '正在使用圣诞皮肤。选择任意普通主题可立即切换。');
+            action.textContent = ordinary ? seasonT('season.xmas.use', null, '使用圣诞皮肤') : seasonT('season.xmas.restore', null, '恢复我的主题');
             action.onclick = () => {
                 if (!ordinary) useOrdinaryTheme();
                 else {

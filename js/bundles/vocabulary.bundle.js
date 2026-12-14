@@ -2102,6 +2102,14 @@ function vioT(key, params, fallback) {
 (function(window) {
     'use strict';
 
+    function vlsT(key, params, fallback) {
+        var i18n = window && window.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) { return params[name] !== undefined && params[name] !== null ? String(params[name]) : match; });
+    }
+
     class VocabListSwitcher {
         constructor(vocabStore) {
             if (!vocabStore) {
@@ -2141,7 +2149,7 @@ function vioT(key, params, fallback) {
             // 创建切换器 HTML 结构
             const switcherHTML = `
                 <div class="vocab-list-switcher">
-                    <button class="switcher-btn" id="vocab-list-menu-btn" type="button" aria-label="切换词表">
+                    <button class="switcher-btn" id="vocab-list-menu-btn" type="button" aria-label="${vlsT('vocab.switcher.aria', null, '切换词表')}">
                         <span class="current-list-icon"></span>
                         <span class="current-list-name"></span>
                         <span class="dropdown-icon">▼</span>
@@ -2176,7 +2184,7 @@ function vioT(key, params, fallback) {
             const availableLists = this.vocabStore.getAvailableLists();
 
             if (!availableLists || availableLists.length === 0) {
-                return '<div class="list-option-empty">暂无可用词表</div>';
+                return '<div class="list-option-empty">' + vlsT('vocab.switcher.none', null, '暂无可用词表') + '</div>';
             }
 
             return availableLists.map(list => {
@@ -2456,7 +2464,7 @@ function vioT(key, params, fallback) {
 
                 // 显示错误提示
                 if (requestId === this.switchRequestId) {
-                    this.showErrorMessage('词表加载失败，请重试');
+                    this.showErrorMessage(vlsT('vocab.switcher.loadFailed', null, '词表加载失败，请重试'));
                 }
                 return false;
             }
@@ -2577,7 +2585,7 @@ function vioT(key, params, fallback) {
 
             if (!list) return;
 
-            const message = `词表「${list.name}」暂无单词`;
+            const message = vlsT('vocab.switcher.emptyList', { name: list.name }, '词表「{name}」暂无单词');
 
             // 显示提示消息
             this.showToast(message, 'info');

@@ -17889,6 +17889,14 @@ if (typeof module !== 'undefined' && module.exports) {
 
 
 /* ===== js/components/BrowseStateManager.js ===== */
+function bsmT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 /**
  * 浏览状态管理器
  * 负责管理题库浏览的状态和过滤器，支持完整的状态持久化和回滚
@@ -18234,8 +18242,8 @@ class BrowseStateManager {
      */
     updateBrowseTitle(filter) {
         const label = filter === 'all'
-            ? '题库浏览'
-            : `${filter} 题库浏览`;
+            ? bsmT('nav.library', null, '题库浏览')
+            : bsmT('browse.title.filtered', { filter }, '{filter} 题库浏览');
         if (typeof window.setBrowseTitle === 'function') {
             window.setBrowseTitle(label);
             return;
@@ -18441,7 +18449,7 @@ class BrowseStateManager {
                 console.log('[BrowseStateManager] 浏览历史导入成功');
                 return true;
             } else {
-                throw new Error('无效的导入数据格式');
+                throw new Error(bsmT('browse.err.badImport', null, '无效的导入数据格式'));
             }
         } catch (error) {
             console.error('[BrowseStateManager] 导入浏览历史失败:', error);
