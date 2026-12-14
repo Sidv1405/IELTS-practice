@@ -647,6 +647,15 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
 (function (global) {
     'use strict';
 
+    function ovT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     class OverviewView {
         constructor({
             domBuilder = global.DOM?.builder,
@@ -768,7 +777,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
 
             const fragment = document.createDocumentFragment();
             const readingSection = this.createSection({
-                title: '阅读',
+                title: ovT('common.reading', null, '阅读'),
                 icon: '📖',
                 entries,
                 style: { gridColumn: '1 / -1' },
@@ -857,14 +866,14 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
             // 特殊卡片使用不同的标题格式
             const titleText = isSpecial
                 ? entry.category
-                : `${entry.category} ${entry.type === 'reading' ? '阅读' : '听力'}`;
+                : `${entry.category} ${entry.type === 'reading' ? ovT('common.reading', null, '阅读') : ovT('common.listening', null, '听力')}`;
 
             const content = [
                 this.dom.create('div', { className: 'category-header' }, [
                     this.dom.create('div', { className: 'category-icon' }, icon),
                     this.dom.create('div', {}, [
                         this.dom.create('div', { className: 'category-title' }, titleText),
-                        this.dom.create('div', { className: 'category-meta' }, `${entry.total} 篇`)
+                        this.dom.create('div', { className: 'category-meta' }, ovT('overview.passageCount', { count: entry.total }, '{count} 篇'))
                     ])
                 ]),
                 actions
@@ -891,7 +900,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 className: 'btn',
                 type: 'button',
                 dataset: browseDataset
-            }, '📚 浏览题库');
+            }, '📚 ' + ovT('main.overview.browse', null, '浏览题库'));
 
             const randomDataset = isSpecial ? {
                 action: 'start-random-practice',
@@ -909,7 +918,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 className: 'btn btn-secondary',
                 type: 'button',
                 dataset: randomDataset
-            }, '🎲 随机练习');
+            }, '🎲 ' + ovT('main.overview.random', null, '随机练习'));
 
             return this.dom.create('div', {
                 className: 'category-actions',
@@ -946,7 +955,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 }
             }, [
                 this.createSvgIcon('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h6"></path>'),
-                this.dom.create('span', {}, '套题模式')
+                this.dom.create('span', {}, ovT('overview.suiteMode', null, '套题模式'))
             ]);
         }
 
@@ -966,7 +975,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 }
             }, [
                 this.createSvgIcon('<path d="M20 6v5h-5"></path><path d="M4 18v-5h5"></path><path d="M6.2 11a6 6 0 0 1 10.6-2.4L20 11"></path><path d="M17.8 13a6 6 0 0 1-10.6 2.4L4 13"></path>'),
-                this.dom.create('span', {}, '无尽模式')
+                this.dom.create('span', {}, ovT('overview.endlessMode', null, '无尽模式'))
             ]);
         }
 
@@ -979,7 +988,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                     action: 'open-bookshelf',
                     overviewAction: 'bookshelf'
                 },
-                title: '打开阅读书架',
+                title: ovT('nb.back.open', null, '打开阅读书架'),
                 style: {
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -987,7 +996,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 }
             }, [
                 this.createSvgIcon('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>'),
-                this.dom.create('span', {}, '书架')
+                this.dom.create('span', {}, ovT('more.bookshelf.title', null, '书架'))
             ]);
         }
 
@@ -2534,6 +2543,15 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
 (function (global) {
     'use strict';
 
+    function lmpT(key, params, fallback) {
+        var i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) { return params[name] !== undefined && params[name] !== null ? String(params[name]) : match; });
+    }
+
+
     var MODAL_ID = 'library-manager-modal';
     var ENTRY_ID = 'library-manager-btn';
     var BODY_ID = 'library-manager-modal-body';
@@ -2546,26 +2564,26 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
             '        <div class="theme-modal-header shui-secondary-modal__header">',
             '            <div class="shui-secondary-modal__title-group">',
             '                <div class="shui-secondary-modal__eyebrow">LIBRARY</div>',
-            '                <h3 id="library-manager-title">题库管理</h3>',
+            '                <h3 id="library-manager-title">' + lmpT('settings.library', null, '题库管理') + '</h3>',
             '            </div>',
-            '            <button class="theme-modal-close" type="button" aria-label="关闭">&times;</button>',
+            '            <button class="theme-modal-close" type="button" aria-label="' + lmpT('common.close', null, '关闭') + '">&times;</button>',
             '        </div>',
             '        <div class="theme-modal-body library-manager-modal__body shui-secondary-modal__body">',
             '            <div class="library-manager-modal__section">',
             '                <div class="library-manager-modal__section-head">',
-            '                    <h4>题库配置列表</h4>',
-            '                    <p class="library-manager-modal__hint">在下方切换或删除已导入的题库配置。</p>',
+            '                    <h4>' + lmpT('libpanel.configList', null, '题库配置列表') + '</h4>',
+            '                    <p class="library-manager-modal__hint">' + lmpT('libpanel.configHint', null, '在下方切换或删除已导入的题库配置。') + '</p>',
             '                </div>',
             '                <div id="' + BODY_ID + '" class="library-manager-modal__config-host"></div>',
             '            </div>',
             '            <div class="library-manager-modal__section library-manager-modal__actions">',
             '                <div class="library-manager-modal__section-head">',
-            '                    <h4>题库操作</h4>',
-            '                    <p class="library-manager-modal__hint">加载新题库或强制刷新当前题库索引。</p>',
+            '                    <h4>' + lmpT('libpanel.actions', null, '题库操作') + '</h4>',
+            '                    <p class="library-manager-modal__hint">' + lmpT('libpanel.actionsHint', null, '加载新题库或强制刷新当前题库索引。') + '</p>',
             '                </div>',
             '                <div class="library-manager-modal__action-row">',
-            '                    <button class="btn data-mgmt-btn" id="load-library-btn" type="button">📂 加载题库</button>',
-            '                    <button class="btn data-mgmt-btn" id="force-refresh-btn" type="button">🔄 强制刷新题库</button>',
+            '                    <button class="btn data-mgmt-btn" id="load-library-btn" type="button">📂 ' + lmpT('browse.empty.loadLibrary', null, '加载题库') + '</button>',
+            '                    <button class="btn data-mgmt-btn" id="force-refresh-btn" type="button">🔄 ' + lmpT('libpanel.forceRefresh', null, '强制刷新题库') + '</button>',
             '                </div>',
             '            </div>',
             '        </div>',
@@ -4725,6 +4743,15 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
 (function initIndexInteractions(global) {
     'use strict';
 
+    function iiT(key, params, fallback) {
+        var i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) { return params[name] !== undefined && params[name] !== null ? String(params[name]) : match; });
+    }
+
+
     var settingsPrefetched = false;
     var settingsPrefetchPromise = null;
     var indexInteractionsInitialized = false;
@@ -4753,14 +4780,14 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
         var listeningExams = Array.isArray(list) ? list.filter(function (exam) { return exam && exam.type === 'listening'; }) : [];
         if (!listeningExams.length) {
             if (typeof global.showMessage === 'function') {
-                global.showMessage('听力题库尚未加载', 'error');
+                global.showMessage(iiT('index.listeningNotLoaded', null, '听力题库尚未加载'), 'error');
             }
             return;
         }
 
         var selected = listeningExams[Math.floor(Math.random() * listeningExams.length)];
         if (typeof global.showMessage === 'function') {
-            global.showMessage('听力随机冲刺: ' + selected.title, 'info');
+            global.showMessage(iiT('index.listeningRandom', { title: selected.title }, '听力随机冲刺: {title}'), 'info');
         }
 
         if (typeof global.openExamWithFallback === 'function') {
@@ -4772,7 +4799,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
         var list = await global.resolveActiveLibraryIndex();
         if (!Array.isArray(list) || !list.length) {
             if (typeof global.showMessage === 'function') {
-                global.showMessage('题库尚未加载', 'error');
+                global.showMessage(iiT('index.libraryNotLoaded', null, '题库尚未加载'), 'error');
             }
             return;
         }
@@ -4782,7 +4809,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
         var selected = pool[Math.floor(Math.random() * pool.length)];
 
         if (typeof global.showMessage === 'function') {
-            global.showMessage('即刻开局: ' + selected.title, 'info');
+            global.showMessage(iiT('index.quickStart', { title: selected.title }, '即刻开局: {title}'), 'info');
         }
 
         if (typeof global.openExamWithFallback === 'function') {
@@ -4834,7 +4861,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 if (typeof global.loadLibrary === 'function') {
                     global.loadLibrary();
                 } else if (typeof global.showMessage === 'function') {
-                    global.showMessage('题库加载模块未就绪', 'error');
+                    global.showMessage(iiT('index.loaderNotReady', null, '题库加载模块未就绪'), 'error');
                 }
                 break;
             case 'vocab-spark':
@@ -4898,7 +4925,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                     }
                 };
 
-                notify('info', '正在强制刷新题库...');
+                notify('info', iiT('index.forceRefreshing', null, '正在强制刷新题库...'));
 
                 if (typeof global.loadLibrary === 'function') {
                     try {
@@ -4907,23 +4934,23 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                         if (result && typeof result.then === 'function') {
                             result.then(function () {
                                 if (global.__forceLibraryRefreshInProgress) {
-                                    notify('success', '题库刷新完成');
+                                    notify('success', iiT('index.refreshDone', null, '题库刷新完成'));
                                     global.__forceLibraryRefreshInProgress = false;
                                 }
                             }).catch(function (error) {
-                                notify('error', '题库刷新失败: ' + (error && error.message || error));
+                                notify('error', iiT('library.refreshFailed', { message: error && error.message || error }, '题库刷新失败: {message}'));
                                 global.__forceLibraryRefreshInProgress = false;
                             });
                         } else {
                             setTimeout(function () {
                                 if (global.__forceLibraryRefreshInProgress) {
-                                    notify('success', '题库刷新完成');
+                                    notify('success', iiT('index.refreshDone', null, '题库刷新完成'));
                                     global.__forceLibraryRefreshInProgress = false;
                                 }
                             }, 800);
                         }
                     } catch (error) {
-                        notify('error', '题库刷新失败: ' + (error && error.message || error));
+                        notify('error', iiT('library.refreshFailed', { message: error && error.message || error }, '题库刷新失败: {message}'));
                         global.__forceLibraryRefreshInProgress = false;
                     }
                 }
@@ -4995,7 +5022,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
         var collapsed = !practiceView.classList.contains('is-practice-summary-collapsed');
         practiceView.classList.toggle('is-practice-summary-collapsed', collapsed);
         button.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        button.setAttribute('aria-label', collapsed ? '展开练习统计卡片' : '折叠练习统计卡片');
+        button.setAttribute('aria-label', collapsed ? iiT('index.statsExpand', null, '展开练习统计卡片') : iiT('index.statsCollapse', null, '折叠练习统计卡片'));
         region.setAttribute('aria-hidden', collapsed ? 'true' : 'false');
         region.inert = collapsed;
         if (collapsed && region.contains(global.document.activeElement)) {

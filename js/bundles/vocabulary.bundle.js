@@ -11,6 +11,14 @@
 
 
 /* ===== js/utils/vocabDataIO.js ===== */
+function vioT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 (function(window) {
     const SUPPORTED_JSON_TYPES = new Set([
         'application/json',
@@ -245,7 +253,7 @@
         }
 
         if (inQuotes) {
-            throw new Error('CSV 包含未闭合的引号字段');
+            throw new Error(vioT('vocabio.csvQuote', null, 'CSV 包含未闭合的引号字段'));
         }
         if (rowTouched || row.length || current.trim()) {
             pushRow();
@@ -314,20 +322,20 @@
                 && Array.isArray(payload.reviewQueue)
                 && !hasListId;
             if (legacyProgressEnvelope) {
-                throw new Error('不支持 v1 进度备份，请使用 v2 格式重新导出');
+                throw new Error(vioT('vocabio.v1Unsupported', null, '不支持 v1 进度备份，请使用 v2 格式重新导出'));
             }
             if (explicitProgress && !hasV2ProgressEnvelope) {
-                throw new Error('进度备份缺少 v2 词表或配置数据');
+                throw new Error(vioT('vocabio.v2Missing', null, '进度备份缺少 v2 词表或配置数据'));
             }
             const looksProgress = (explicitProgress || !declaredType) && hasV2ProgressEnvelope;
             const category = extractCategory(payload, metaCategory || (looksProgress ? 'user' : 'external'));
             if (looksProgress) {
                 const entries = payload.words.map(cloneProgressEntry);
                 if (entries.some((entry) => !entry)) {
-                    throw new Error('进度备份包含无效词汇数据');
+                    throw new Error(vioT('vocabio.badWords', null, '进度备份包含无效词汇数据'));
                 }
                 if (payload.checkpoint != null && !isPlainObject(payload.checkpoint)) {
-                    throw new Error('进度备份包含无效续练记录');
+                    throw new Error(vioT('vocabio.badResume', null, '进度备份包含无效续练记录'));
                 }
                 return buildImportResult('progress', entries, {
                     format: 'json',
@@ -364,14 +372,14 @@
 
     async function readFileAsText(file) {
         if (!file) {
-            throw new Error('未提供文件');
+            throw new Error(vioT('vocabio.noFile', null, '未提供文件'));
         }
         if (typeof file.text === 'function') {
             return await file.text();
         }
         return await new Promise((resolve, reject) => {
             const reader = new FileReader();
-            reader.onerror = () => reject(reader.error || new Error('文件读取失败'));
+            reader.onerror = () => reject(reader.error || new Error(vioT('vocabio.readFailed', null, '文件读取失败')));
             reader.onload = () => resolve(reader.result || '');
             reader.readAsText(file);
         });
@@ -379,7 +387,7 @@
 
     async function importWordList(file) {
         if (!(file instanceof Blob)) {
-            throw new Error('仅支持通过文件导入词表');
+            throw new Error(vioT('vocabio.fileOnly', null, '仅支持通过文件导入词表'));
         }
         const name = typeof file.name === 'string' ? file.name.toLowerCase() : '';
         const extension = name.split('.').pop();
@@ -403,7 +411,7 @@
             ? buildImportResult('wordlist', result)
             : result;
         if (!normalizedResult.entries.length) {
-            throw new Error('未在文件中发现有效词汇数据');
+            throw new Error(vioT('vocabio.noWords', null, '未在文件中发现有效词汇数据'));
         }
         return normalizedResult;
     }
@@ -411,7 +419,7 @@
     async function exportProgress(source) {
         let { config, listId, words, checkpoint } = isPlainObject(source) ? source : {};
         if (!config || !listId || !Array.isArray(words)) {
-            if (!window.AppData?.vocab) throw new Error('AppData.vocab 未加载');
+            if (!window.AppData?.vocab) throw new Error(vioT('vocabio.noStore', null, 'AppData.vocab 未加载'));
             await window.AppData.ready;
             config = await window.AppData.vocab.getConfig();
             listId = config.activeListId || 'default';
@@ -420,7 +428,7 @@
         }
         const entries = words.map(cloneProgressEntry);
         if (entries.some((entry) => !entry)) {
-            throw new Error('当前词表包含无效词汇数据');
+            throw new Error(vioT('vocabio.badList', null, '当前词表包含无效词汇数据'));
         }
         const payload = {
             type: 'progress',
@@ -2652,6 +2660,14 @@
 
 
 /* ===== js/components/vocabDashboardCards.js ===== */
+function vdcT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 (function(window) {
     function resolveContainer(container) {
         if (!container) {
@@ -2694,19 +2710,19 @@
         const reviewLimit = Number(stats.reviewLimit) || 0;
         const cards = [
             createCard({
-                title: '词库总量',
+                title: vdcT('vocab.dash.total', null, '词库总量'),
                 value: totalWords,
-                description: `掌握 ${masteredCount} · 待学习 ${Math.max(totalWords - masteredCount, 0)}`
+                description: vdcT('vocab.dash.totalDesc', { mastered: masteredCount, pending: Math.max(totalWords - masteredCount, 0) }, '掌握 {mastered} · 待学习 {pending}')
             }),
             createCard({
-                title: '今日复习',
+                title: vdcT('vocab.dash.today', null, '今日复习'),
                 value: dueCount,
-                description: `复习上限 ${reviewLimit}`
+                description: vdcT('vocab.dash.reviewLimit', { limit: reviewLimit }, '复习上限 {limit}')
             }),
             createCard({
-                title: '新词计划',
+                title: vdcT('vocab.dash.newPlan', null, '新词计划'),
                 value: dailyNew,
-                description: '每日新词目标'
+                description: vdcT('vocab.dash.newGoal', null, '每日新词目标')
             })
         ];
         cards.forEach((card) => target.appendChild(card));
