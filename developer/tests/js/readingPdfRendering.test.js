@@ -258,6 +258,13 @@ test('LegacyExamListView fallback uses the same non-interactive unavailable stat
     assert.equal(unavailableStates(pathOnlyListeningCard).length, 0);
 });
 
+function extractMainI18nHelper() {
+    const start = mainSource.indexOf('function mainT(');
+    const end = mainSource.indexOf('// 其他全局变量保留在 main.js', start);
+    assert.notEqual(start, -1, 'main i18n helper should exist');
+    return mainSource.slice(start, end);
+}
+
 function extractMainFallbackRenderer() {
     const start = mainSource.indexOf('function createFallbackExamCard(');
     const end = mainSource.indexOf('\nfunction loadExamListFallback(', start);
@@ -270,6 +277,7 @@ test('final main.js fallback never attaches a PDF handler to unavailable state',
     const context = createSandbox();
     context.openExam = () => {};
     context.viewPDF = () => {};
+    vm.runInContext(extractMainI18nHelper(), context, { filename: 'js/main.js#mainT' });
     vm.runInContext(extractMainFallbackRenderer(), context, { filename: 'js/main.js#createFallbackExamCard' });
 
     const availableCard = context.createFallbackExamCard(available);

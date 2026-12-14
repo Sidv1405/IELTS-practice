@@ -5,6 +5,28 @@
 // Phase 2/3: 路径与状态由 ResourceCore / AppStateService 统一提供
 // ============================================================================
 
+// UI text goes through AppI18n (js/i18n). The Chinese text is the fallback
+// when the i18n runtime is not loaded, so behaviour without it is unchanged.
+function mainT(key, params, fallback) {
+    const i18n = globalThis.AppI18n;
+    if (i18n && typeof i18n.t === 'function') {
+        return i18n.t(key, params, fallback);
+    }
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') {
+        return template;
+    }
+    return template.replace(/\{(\w+)\}/g, (match, name) => (
+        params[name] !== undefined && params[name] !== null ? String(params[name]) : match
+    ));
+}
+
+function escapeI18nHtml(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+}
+
 // 其他全局变量保留在 main.js（暂未迁移）
 let practiceListScroller = null;
 let app = null;
@@ -261,7 +283,7 @@ function ensureLegacyNavigation(options) {
 
 // --- Initialization ---
 async function initializeLegacyComponents() {
-    try { showMessage('系统准备就绪', 'success'); } catch (_) { }
+    try { showMessage(mainT('main.systemReady', null, '系统准备就绪'), 'success'); } catch (_) { }
 
     try {
         const activeView = document.querySelector('.view.active');
@@ -814,10 +836,10 @@ function showCompletionSummary(envelope) {
     const parts = [];
     const pctText = formatPercentageDisplay(stats.percentage);
     if (pctText) {
-        parts.push(`本次正确率 ${pctText}`);
+        parts.push(mainT('main.sessionAccuracy', { pct: pctText }, '本次正确率 {pct}'));
     }
     if (Number.isFinite(stats.correct) && Number.isFinite(stats.total)) {
-        parts.push(`得分 ${stats.correct}/${stats.total}`);
+        parts.push(mainT('main.sessionScore', { correct: stats.correct, total: stats.total }, '得分 {correct}/{total}'));
     }
     if (parts.length === 0) {
         return;
@@ -834,19 +856,19 @@ async function saveReadingHighlightVocab(payload) {
             await window.AppLazyLoader.ensureGroup('vocabulary-tools');
         }
         if (!window.VocabStore || typeof window.VocabStore.upsertReadingHighlightWord !== 'function') {
-            throw new Error('VocabStore 未就绪');
+            throw new Error(mainT('main.vocabStoreNotReady', null, 'VocabStore 未就绪'));
         }
         const saved = await window.VocabStore.upsertReadingHighlightWord(payload);
         if (saved && typeof showMessage === 'function') {
-            showMessage(`已加入阅读高亮生词：${saved.word}`, 'success');
+            showMessage(mainT('main.highlightWordSaved', { word: saved.word }, '已加入阅读高亮生词：{word}'), 'success');
         }
         return saved;
     } catch (error) {
         console.warn('[VocabStore] 阅读高亮生词保存失败:', error);
         if (typeof showMessage === 'function') {
             showMessage(error && error.code === 'BACKEND_UNAVAILABLE'
-                ? '高亮生词保存失败，请刷新主页并重新打开阅读页后重试'
-                : '高亮生词保存失败，请在阅读页重试', 'warning');
+                ? mainT('main.highlightSaveFailedReload', null, '高亮生词保存失败，请刷新主页并重新打开阅读页后重试')
+                : mainT('main.highlightSaveFailedRetry', null, '高亮生词保存失败，请在阅读页重试'), 'warning');
         }
         throw error;
     }
@@ -1077,7 +1099,7 @@ function setupMessageListener() {
                 // 保存成功：提示完成、展示摘要、同步记录。
                 cleanupAfterCompletion();
                 if (shouldNotify) {
-                    showMessage('练习已完成，正在更新记录...', 'success');
+                    showMessage(mainT('main.practiceDoneUpdating', null, '练习已完成，正在更新记录...'), 'success');
                     showCompletionSummary(payload);
                 }
                 setTimeout(() => ensurePracticeRecordsSync('completion-saved', {
@@ -1092,7 +1114,7 @@ function setupMessageListener() {
                 console.error('[System] 练习完成记录保存失败:', saveError);
                 cleanupAfterCompletion();
                 if (shouldNotify) {
-                    showMessage('练习已完成，但记录保存失败，请重试或检查数据。', 'error');
+                    showMessage(mainT('main.practiceDoneSaveFailed', null, '练习已完成，但记录保存失败，请重试或检查数据。'), 'error');
                 }
                 setTimeout(() => ensurePracticeRecordsSync('completion-save-failed'), 300);
             };
@@ -1111,7 +1133,7 @@ function setupMessageListener() {
                     console.error('[System] 练习完成消息缺少 examId，无法保存记录');
                     sendFallbackSubmitOutcome(rec, payload, false, 'missing_exam_id');
                     if (shouldNotify) {
-                        showMessage('练习已完成，但记录保存失败：缺少题目标识，无法归档本次练习。', 'error');
+                        showMessage(mainT('main.practiceDoneNoExamId', null, '练习已完成，但记录保存失败：缺少题目标识，无法归档本次练习。'), 'error');
                     }
                     setTimeout(() => ensurePracticeRecordsSync('completion-missing-exam-id'), 300);
                 }
@@ -1570,8 +1592,8 @@ function renderOverviewLegacy(container, stats) {
         adapter.create('div', { className: 'category-header' }, [
             adapter.create('div', { className: 'category-icon', ariaHidden: 'true' }, '🚀'),
             adapter.create('div', {}, [
-                adapter.create('div', { className: 'category-title' }, '套题模式'),
-                adapter.create('div', { className: 'category-meta' }, '三篇阅读一键串联')
+                adapter.create('div', { className: 'category-title' }, mainT('main.suite.title', null, '套题模式')),
+                adapter.create('div', { className: 'category-meta' }, mainT('main.suite.subtitle', null, '三篇阅读一键串联'))
             ])
         ]),
         adapter.create('div', {
@@ -1591,7 +1613,7 @@ function renderOverviewLegacy(container, stats) {
                 }
             }, [
                 adapter.create('span', { className: 'category-action-icon', ariaHidden: 'true' }, '🚀'),
-                adapter.create('span', { className: 'category-action-label' }, '开启套题模式')
+                adapter.create('span', { className: 'category-action-label' }, mainT('main.suite.start', null, '开启套题模式'))
             ])
         ])
     ]);
@@ -1628,9 +1650,9 @@ function renderOverviewLegacy(container, stats) {
                         adapter.create('div', { className: 'category-title' }, [
                             entry.category,
                             ' ',
-                            entry.type === 'reading' ? '阅读' : '听力'
+                            entry.type === 'reading' ? mainT('common.reading', null, '阅读') : mainT('common.listening', null, '听力')
                         ]),
-                        adapter.create('div', { className: 'category-meta' }, `${entry.total} 篇`)
+                        adapter.create('div', { className: 'category-meta' }, mainT('main.overview.passageCount', { count: entry.total }, '{count} 篇'))
                     ])
                 ]),
                 adapter.create('div', { className: 'category-card-actions' }, [
@@ -1644,7 +1666,7 @@ function renderOverviewLegacy(container, stats) {
                         }
                     }, [
                         adapter.create('span', { className: 'category-action-icon', ariaHidden: 'true' }, '📚'),
-                        adapter.create('span', { className: 'category-action-label' }, '浏览题库')
+                        adapter.create('span', { className: 'category-action-label' }, mainT('main.overview.browse', null, '浏览题库'))
                     ]),
                     adapter.create('button', {
                         type: 'button',
@@ -1656,7 +1678,7 @@ function renderOverviewLegacy(container, stats) {
                         }
                     }, [
                         adapter.create('span', { className: 'category-action-icon', ariaHidden: 'true' }, '🎲'),
-                        adapter.create('span', { className: 'category-action-label' }, '随机练习')
+                        adapter.create('span', { className: 'category-action-label' }, mainT('main.overview.random', null, '随机练习'))
                     ])
                 ])
             ]));
@@ -1666,11 +1688,11 @@ function renderOverviewLegacy(container, stats) {
     const readingEntries = (stats && stats.reading) || [];
     const listeningEntries = (stats && stats.listening ? stats.listening.filter((entry) => entry.total > 0) : []);
 
-    appendSection('阅读', readingEntries, '📖');
-    appendSection('听力', listeningEntries, '🎧');
+    appendSection(mainT('common.reading', null, '阅读'), readingEntries, '📖');
+    appendSection(mainT('common.listening', null, '听力'), listeningEntries, '🎧');
 
     if (sections.length === 0) {
-        sections.push(adapter.create('p', { className: 'overview-empty' }, '暂无题库数据'));
+        sections.push(adapter.create('p', { className: 'overview-empty' }, mainT('main.overview.empty', null, '暂无题库数据')));
     }
 
     adapter.replaceContent(container, sections);
@@ -1758,11 +1780,11 @@ function refreshBulkDeleteButton() {
     if (mode) {
         btn.classList.remove('btn-info');
         btn.classList.add('btn-success');
-        btn.textContent = count > 0 ? `✓ 完成选择 (${count})` : '✓ 完成选择';
+        btn.textContent = count > 0 ? mainT('main.bulk.doneWithCount', { count }, '✓ 完成选择 ({count})') : mainT('main.bulk.done', null, '✓ 完成选择');
     } else {
         btn.classList.remove('btn-success');
         btn.classList.add('btn-info');
-        btn.textContent = count > 0 ? `📝 批量删除 (${count})` : '📝 批量删除';
+        btn.textContent = count > 0 ? mainT('main.bulk.deleteWithCount', { count }, '📝 批量删除 ({count})') : mainT('main.bulk.delete', null, '📝 批量删除');
     }
 }
 
@@ -1774,7 +1796,7 @@ function ensureBulkDeleteMode(options = {}) {
 
     setBulkDeleteModeState(true);
     if (!silent && typeof showMessage === 'function') {
-        showMessage('批量管理模式已开启，点击记录进行选择', 'info');
+        showMessage(mainT('main.bulk.modeOn', null, '批量管理模式已开启，点击记录进行选择'), 'info');
     }
     refreshBulkDeleteButton();
     return true;
@@ -1813,7 +1835,7 @@ function setupPracticeHistoryInteractions() {
         }
         if (!window.app || typeof window.app.openPracticeRecordReplay !== 'function') {
             if (typeof showMessage === 'function') {
-                showMessage('当前版本不支持原卷复盘', 'error');
+                showMessage(mainT('main.review.unsupported', null, '当前版本不支持原卷复盘'), 'error');
             }
             return;
         }
@@ -1840,7 +1862,7 @@ function setupPracticeHistoryInteractions() {
                 replayRecord = await window.AppData.practice.get(String(recordId), { projection: 'full' });
             }
             if (!replayRecord) {
-                throw new Error('未找到对应的练习记录');
+                throw new Error(mainT('main.review.recordNotFound', null, '未找到对应的练习记录'));
             }
             const replayOptions = reservedWindow
                 ? { reuseWindow: reservedWindow, ownsReservedWindow: true }
@@ -1850,7 +1872,7 @@ function setupPracticeHistoryInteractions() {
             closeReservedWindow();
             console.error('[PracticeHistory] 打开原卷复盘失败:', error);
             if (typeof showMessage === 'function') {
-                showMessage(`无法打开原卷复盘：${(error && error.message) || '未知错误'}`, 'error');
+                showMessage(mainT('main.review.openFailed', { error: (error && error.message) || mainT('common.unknownError', null, '未知错误') }, '无法打开原卷复盘：{error}'), 'error');
             }
         }
     };
@@ -1889,7 +1911,7 @@ function setupPracticeHistoryInteractions() {
         }
         const flow = window.PracticeReviewFlow;
         if (!flow || typeof flow.start !== 'function') {
-            if (typeof showMessage === 'function') showMessage('复盘功能尚未初始化', 'warning');
+            if (typeof showMessage === 'function') showMessage(mainT('main.review.notReady', null, '复盘功能尚未初始化'), 'warning');
             return;
         }
         flow.start(recordId);
@@ -2223,7 +2245,7 @@ function togglePracticeReviewMode(force = null) {
     }
     refreshPracticeReviewQueue('review-mode-toggle', { forceRender: true });
     if (typeof showMessage === 'function') {
-        showMessage(next ? '已进入复盘模式，仅显示需要复盘的阅读记录' : '已退出复盘模式', 'info');
+        showMessage(next ? mainT('main.review.modeOn', null, '已进入复盘模式，仅显示需要复盘的阅读记录') : mainT('main.review.modeOff', null, '已退出复盘模式'), 'info');
     }
     return next;
 }
@@ -2871,7 +2893,7 @@ function browseCategory(category, type = 'reading', filterMode = null, path = nu
 
     } catch (error) {
         console.error('[browseCategory] 处理浏览类别时出错:', error);
-        showMessage('浏览类别时出现错误', 'error');
+        showMessage(mainT('main.browse.categoryError', null, '浏览类别时出现错误'), 'error');
     }
 }
 
@@ -3112,7 +3134,7 @@ async function filterByType(type, examIndexOverride = null, renderRequestId = nu
             return false;
         }
         if (listeningUnavailable && typeof window.showMessage === 'function') {
-            window.showMessage('听力题库尚未加载', 'warning');
+            window.showMessage(mainT('main.browse.listeningNotLoaded', null, '听力题库尚未加载'), 'warning');
         }
 
         // 重置筛选器状态
@@ -3283,7 +3305,7 @@ async function applyBrowseFilter(
         setBrowseFilterState(normalizedCategory, effectiveType);
 
 
-        setBrowseTitle(memorizeSelectionActive ? '阅读背题选题' : formatBrowseTitle(normalizedCategory, effectiveType));
+        setBrowseTitle(memorizeSelectionActive ? mainT('main.memorize.pickTitle', null, '阅读背题选题') : formatBrowseTitle(normalizedCategory, effectiveType));
 
         // 3. 统一刷新，确保活动搜索继续约束分类/路径结果。
         const renderResult = await renderBrowseResultsForState(indexSnapshot, activeRequestId, {
@@ -3910,7 +3932,7 @@ async function selectReadingMemorizeExam(examId) {
         : null;
     if (!isReadingMemorizeCandidateFallback(exam)) {
         if (typeof showMessage === 'function') {
-            showMessage('该题目无法使用统一阅读页背题，请选择有 HTML 数据的阅读题。', 'warning');
+            showMessage(mainT('main.memorize.unsupported', null, '该题目无法使用统一阅读页背题，请选择有 HTML 数据的阅读题。'), 'warning');
         }
         return null;
     }
@@ -3945,7 +3967,7 @@ function createFallbackExamCard(exam, options = {}) {
         meta.className = 'exam-meta';
         meta.textContent = typeof window.formatExamMetaText === 'function'
             ? window.formatExamMetaText(exam)
-            : [exam.category || '', exam.type || '', Number.isFinite(Number(exam.difficultyScore)) ? '难度 ' + Number(exam.difficultyScore) : '']
+            : [exam.category || '', exam.type || '', Number.isFinite(Number(exam.difficultyScore)) ? mainT('main.exam.difficulty', { value: Number(exam.difficultyScore) }, '难度 {value}') : '']
                 .filter(Boolean)
                 .join(' | ');
         info.appendChild(meta);
@@ -3954,7 +3976,7 @@ function createFallbackExamCard(exam, options = {}) {
     if (memorizeSelectionActive) {
         const badge = document.createElement('div');
         badge.className = 'suite-custom-selection-badge';
-        badge.textContent = '背题模式';
+        badge.textContent = mainT('main.memorize.badge', null, '背题模式');
         info.appendChild(badge);
     }
 
@@ -3969,7 +3991,7 @@ function createFallbackExamCard(exam, options = {}) {
         if (exam && exam.id) {
             selectBtn.dataset.examId = exam.id;
         }
-        selectBtn.textContent = '选择背题';
+        selectBtn.textContent = mainT('main.memorize.pick', null, '选择背题');
         selectBtn.addEventListener('click', function (event) {
             event.preventDefault();
             event.stopPropagation();
@@ -3988,7 +4010,7 @@ function createFallbackExamCard(exam, options = {}) {
             const startBtn = document.createElement('button');
             startBtn.className = 'btn exam-item-action-btn';
             startBtn.type = 'button';
-            startBtn.textContent = '开始练习';
+            startBtn.textContent = mainT('main.exam.start', null, '开始练习');
             startBtn.addEventListener('click', function () {
                 openExam(exam.id);
             });
@@ -4007,7 +4029,7 @@ function createFallbackExamCard(exam, options = {}) {
         } else {
             const pdfUnavailable = document.createElement('span');
             pdfUnavailable.className = 'pdf-unavailable-state exam-item-pdf-unavailable';
-            pdfUnavailable.textContent = '此PDF不存在';
+            pdfUnavailable.textContent = mainT('main.pdf.missing', null, '此PDF不存在');
             actions.appendChild(pdfUnavailable);
         }
 
@@ -4025,8 +4047,8 @@ function createFallbackExamCard(exam, options = {}) {
                     vocabBtn.dataset.contentRef = window.AppData.vocab.readingModel.contentRef(exam);
                 }
             }
-            vocabBtn.textContent = '精读';
-            vocabBtn.title = '打开该题全文精读与生词本';
+            vocabBtn.textContent = mainT('main.exam.closeReading', null, '精读');
+            vocabBtn.title = mainT('main.exam.closeReadingHint', null, '打开该题全文精读与生词本');
             vocabBtn.addEventListener('click', async function (e) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -4053,7 +4075,7 @@ function createFallbackExamCard(exam, options = {}) {
                     }
                 } catch (error) {
                     console.warn('[Browse] Opening intensive reading failed:', error);
-                    if (typeof window.showMessage === 'function') window.showMessage('未能打开精读，请重试。', 'warning');
+                    if (typeof window.showMessage === 'function') window.showMessage(mainT('main.exam.closeReadingFailed', null, '未能打开精读，请重试。'), 'warning');
                 }
             });
             actions.appendChild(vocabBtn);
@@ -4079,10 +4101,10 @@ function loadExamListFallback(examIndexSnapshot = [], options = {}) {
             loadingEl.style.display = 'none';
         }
 
-        container.innerHTML = '<div class="exam-list-empty"><p>题库加载中...</p></div>';
+        container.innerHTML = '<div class="exam-list-empty"><p>' + escapeI18nHtml(mainT('main.list.loading', null, '题库加载中...')) + '</p></div>';
 
         if (examIndex.length === 0) {
-            container.innerHTML = '<div class="exam-list-empty"><p>暂无题目</p></div>';
+            container.innerHTML = '<div class="exam-list-empty"><p>' + escapeI18nHtml(mainT('main.list.empty', null, '暂无题目')) + '</p></div>';
             markBrowseRenderCommitReceipt(options.commitReceipt);
             return [];
         }
@@ -4103,7 +4125,7 @@ function loadExamListFallback(examIndexSnapshot = [], options = {}) {
                 setBrowseFilterState('all', 'reading');
             }
             if (typeof setBrowseTitle === 'function') {
-                setBrowseTitle('阅读背题选题');
+                setBrowseTitle(mainT('main.memorize.pickTitle', null, '阅读背题选题'));
             }
         }
         const hasListening = examIndex.some(function (exam) { return exam && exam.type === 'listening'; });
@@ -4151,7 +4173,7 @@ function loadExamListFallback(examIndexSnapshot = [], options = {}) {
         }
 
         if (filtered.length === 0) {
-            container.innerHTML = '<div class="exam-list-empty"><p>未找到匹配的题目</p></div>';
+            container.innerHTML = '<div class="exam-list-empty"><p>' + escapeI18nHtml(mainT('main.list.noMatch', null, '未找到匹配的题目')) + '</p></div>';
             markBrowseRenderCommitReceipt(options.commitReceipt);
             return filtered;
         }
@@ -4247,12 +4269,12 @@ function openExam(examId, options = {}) {
             return window.app.openExam(examId, options || {});
         } catch (error) {
             console.error('[Main] app.openExam 调用失败，已停止原始 HTML 兜底:', error);
-            return showMessage('统一练习入口启动失败：app.openExam 抛出异常，已阻止打开原始题源 HTML。', 'error');
+            return showMessage(mainT('main.exam.openThrew', null, '统一练习入口启动失败：app.openExam 抛出异常，已阻止打开原始题源 HTML。'), 'error');
         }
     }
 
     console.error('[Main] 统一练习入口未就绪，已阻止打开原始题源 HTML:', { examId });
-    return showMessage('统一练习入口未就绪：app.openExam 不可用，已阻止打开原始题源 HTML。', 'error');
+    return showMessage(mainT('main.exam.openUnavailable', null, '统一练习入口未就绪：app.openExam 不可用，已阻止打开原始题源 HTML。'), 'error');
 }
 
 async function viewPDF(examId, launchOptions = {}) {
@@ -4300,7 +4322,7 @@ async function viewPDF(examId, launchOptions = {}) {
     if (isListeningExam) {
         if (typeof exam.pdfFilename !== 'string' || !exam.pdfFilename.trim()) {
             closeReservedWindow();
-            return showMessage('未找到PDF文件', 'error');
+            return showMessage(mainT('main.pdf.notFound', null, '未找到PDF文件'), 'error');
         }
         let listeningPdfPath = '';
         try {
@@ -4308,7 +4330,7 @@ async function viewPDF(examId, launchOptions = {}) {
         } catch (error) {
             closeReservedWindow();
             console.warn('[PDF] 听力资源路径构建失败:', error);
-            return showMessage('未找到PDF文件', 'error');
+            return showMessage(mainT('main.pdf.notFound', null, '未找到PDF文件'), 'error');
         }
         let resourceResolution = null;
         if (/^blob:/i.test(String(listeningPdfPath || '').trim())
@@ -4337,7 +4359,7 @@ async function viewPDF(examId, launchOptions = {}) {
     );
     if (!isAvailable) {
         closeReservedWindow();
-        return showMessage('此PDF不存在', 'error');
+        return showMessage(mainT('main.pdf.missing', null, '此PDF不存在'), 'error');
     }
 
     const protocol = window.location && window.location.protocol
@@ -4349,7 +4371,7 @@ async function viewPDF(examId, launchOptions = {}) {
     if (protocol === 'http:' || protocol === 'https:') {
         if (typeof resourceCore.resolveResource !== 'function') {
             closeReservedWindow();
-            return showMessage('此PDF不存在', 'error');
+            return showMessage(mainT('main.pdf.missing', null, '此PDF不存在'), 'error');
         }
         try {
             resourceResolution = await resourceCore.resolveResource(exam, 'pdf');
@@ -4365,7 +4387,7 @@ async function viewPDF(examId, launchOptions = {}) {
         } catch (error) {
             closeReservedWindow();
             console.warn('[PDF] 资源路径构建失败:', error);
-            return showMessage('此PDF不存在', 'error');
+            return showMessage(mainT('main.pdf.missing', null, '此PDF不存在'), 'error');
         }
         if (/^blob:/i.test(String(fullPath || '').trim())
             && resourceCore
@@ -4384,7 +4406,7 @@ async function viewPDF(examId, launchOptions = {}) {
 
     if (!fullPath) {
         closeReservedWindow();
-        return showMessage('此PDF不存在', 'error');
+        return showMessage(mainT('main.pdf.missing', null, '此PDF不存在'), 'error');
     }
 
     return openPDFSafely(fullPath, exam.title, {
@@ -4407,13 +4429,13 @@ function showRecordDetails(recordId) {
             window.practiceRecordModal.showById(recordId);
             return;
         }
-        alert('无法显示记录详情：组件未加载');
+        alert(mainT('main.records.detailNotLoaded', null, '无法显示记录详情：组件未加载'));
     }).catch((error) => {
         console.error('[Practice] 记录详情组件加载失败:', error);
         if (typeof showMessage === 'function') {
-            showMessage('记录详情模块加载失败', 'error');
+            showMessage(mainT('main.records.detailLoadFailed', null, '记录详情模块加载失败'), 'error');
         } else {
-            alert('记录详情模块加载失败');
+            alert(mainT('main.records.detailLoadFailed', null, '记录详情模块加载失败'));
         }
     });
 }
@@ -4440,7 +4462,7 @@ function openPDFSafely(pdfPath, examTitle = 'PDF', options = {}) {
             );
             if (!approved) {
                 closeReservedWindow();
-                showMessage('打开PDF失败', 'error');
+                showMessage(mainT('main.pdf.openFailed', null, '打开PDF失败'), 'error');
                 return null;
             }
         }
@@ -4472,7 +4494,7 @@ function openPDFSafely(pdfPath, examTitle = 'PDF', options = {}) {
         if (!pdfWindow) {
             if (reservationAttempted || options.preventCurrentWindowFallback) {
                 closeReservedWindow();
-                showMessage('无法打开PDF窗口，请检查弹窗设置', 'error');
+                showMessage(mainT('main.pdf.popupBlocked', null, '无法打开PDF窗口，请检查弹窗设置'), 'error');
                 return null;
             }
             try {
@@ -4480,16 +4502,16 @@ function openPDFSafely(pdfPath, examTitle = 'PDF', options = {}) {
                 window.location.href = pdfPath;
                 return window;
             } catch (e) {
-                showMessage('无法打开PDF窗口，请检查弹窗设置', 'error');
+                showMessage(mainT('main.pdf.popupBlocked', null, '无法打开PDF窗口，请检查弹窗设置'), 'error');
                 return null;
             }
         }
-        showMessage('正在打开PDF...', 'info');
+        showMessage(mainT('main.pdf.opening', null, '正在打开PDF...'), 'info');
         return pdfWindow;
     } catch (error) {
         closeReservedWindow();
         console.error('[PDF] 打开失败:', error);
-        showMessage('打开PDF失败', 'error');
+        showMessage(mainT('main.pdf.openFailed', null, '打开PDF失败'), 'error');
         return null;
     }
 }
@@ -4497,10 +4519,10 @@ function openPDFSafely(pdfPath, examTitle = 'PDF', options = {}) {
 // --- Helper Functions ---
 function getViewName(viewName) {
     switch (viewName) {
-        case 'overview': return '总览';
-        case 'browse': return '题库浏览';
-        case 'practice': return '练习记录';
-        case 'settings': return '设置';
+        case 'overview': return mainT('nav.overview', null, '总览');
+        case 'browse': return mainT('nav.library', null, '题库浏览');
+        case 'practice': return mainT('nav.records', null, '练习记录');
+        case 'settings': return mainT('nav.settings', null, '设置');
         default: return '';
     }
 }
@@ -4580,11 +4602,11 @@ function requestLibraryConfigDeleteConfirmation(configLabel) {
         const title = document.createElement('h3');
         title.id = 'library-config-confirm-title';
         title.className = 'library-config-confirm-title';
-        title.textContent = '删除题库配置';
+        title.textContent = mainT('main.library.deleteTitle', null, '删除题库配置');
 
         const body = document.createElement('p');
         body.className = 'library-config-confirm-body';
-        body.textContent = `将删除配置“${configLabel || '未命名题库'}”及其题库路径映射。练习记录不会被删除。`;
+        body.textContent = mainT('main.library.deleteBody', { name: configLabel || mainT('main.library.unnamed', null, '未命名题库') }, '将删除配置“{name}”及其题库路径映射。练习记录不会被删除。');
 
         const actions = document.createElement('div');
         actions.className = 'library-config-confirm-actions';
@@ -4593,13 +4615,13 @@ function requestLibraryConfigDeleteConfirmation(configLabel) {
         cancel.type = 'button';
         cancel.className = 'btn btn-secondary';
         cancel.dataset.confirmAction = 'cancel';
-        cancel.textContent = '取消';
+        cancel.textContent = mainT('common.cancel', null, '取消');
 
         const confirm = document.createElement('button');
         confirm.type = 'button';
         confirm.className = 'btn btn-warning';
         confirm.dataset.confirmAction = 'confirm';
-        confirm.textContent = '删除';
+        confirm.textContent = mainT('common.delete', null, '删除');
 
         actions.appendChild(cancel);
         actions.appendChild(confirm);
@@ -4905,7 +4927,7 @@ async function toggleBulkDelete() {
         clearSelectedRecordsState();
         refreshBulkDeleteButton();
         if (typeof showMessage === 'function') {
-            showMessage('批量管理模式已开启，点击记录进行选择', 'info');
+            showMessage(mainT('main.bulk.modeOn', null, '批量管理模式已开启，点击记录进行选择'), 'info');
         }
         await syncPracticeRecords({ forceRender: true });
         return;
@@ -4914,13 +4936,13 @@ async function toggleBulkDelete() {
     refreshBulkDeleteButton();
     const selected = getSelectedRecordsState();
     if (selected.size > 0) {
-        const confirmMessage = `确定要删除选中的 ${selected.size} 条记录吗？此操作不可恢复。`;
+        const confirmMessage = mainT('main.bulk.confirm', { count: selected.size }, '确定要删除选中的 {count} 条记录吗？此操作不可恢复。');
         if (confirm(confirmMessage)) {
             try {
                 await bulkDeleteRecords(selected);
             } catch (error) {
                 console.error('[System] 批量删除失败:', error);
-                showMessage('批量删除失败：' + (error && error.message ? error.message : '未知错误'), 'error');
+                showMessage(mainT('main.bulk.failed', { error: error && error.message ? error.message : mainT('common.unknownError', null, '未知错误') }, '批量删除失败：{error}'), 'error');
             }
         }
     }
@@ -4933,7 +4955,7 @@ async function toggleBulkDelete() {
 async function bulkDeleteRecords(selectedSnapshot = getSelectedRecordsState()) {
     const normalizedIds = Array.from(selectedSnapshot, (id) => normalizeRecordId(id)).filter(Boolean);
     if (normalizedIds.length === 0) {
-        showMessage('请选择要删除的记录', 'warning');
+        showMessage(mainT('main.bulk.selectFirst', null, '请选择要删除的记录'), 'warning');
         return;
     }
 
@@ -4942,14 +4964,14 @@ async function bulkDeleteRecords(selectedSnapshot = getSelectedRecordsState()) {
     const recordIds = new Set(baseList.map((record) => normalizeRecordId(record && record.id)).filter(Boolean));
     const deletedCount = normalizedIds.filter((id) => recordIds.has(id)).length;
     if (deletedCount === 0) {
-        showMessage('未找到可删除的记录', 'warning');
+        showMessage(mainT('main.bulk.nothingToDelete', null, '未找到可删除的记录'), 'warning');
         return;
     }
 
     await window.AppData.practice.deleteMany({ recordIds: normalizedIds });
     await syncPracticeRecords({ forceRender: true, trigger: 'bulk-delete' });
 
-    showMessage(`已删除 ${deletedCount} 条记录`, 'success');
+    showMessage(mainT('main.bulk.deleted', { count: deletedCount }, '已删除 {count} 条记录'), 'success');
     console.log(`[System] 批量删除了 ${deletedCount} 条练习记录`);
 }
 
@@ -4973,7 +4995,7 @@ async function toggleRecordSelection(recordId) {
 
 async function deleteRecord(recordId) {
     if (!recordId) {
-        showMessage('记录ID无效', 'error');
+        showMessage(mainT('main.records.invalidId', null, '记录ID无效'), 'error');
         return;
     }
 
@@ -4981,17 +5003,17 @@ async function deleteRecord(recordId) {
     const recordIndex = records.findIndex(record => String(record.id) === String(recordId));
 
     if (recordIndex === -1) {
-        showMessage('未找到记录', 'error');
+        showMessage(mainT('main.records.notFound', null, '未找到记录'), 'error');
         return;
     }
 
     const record = records[recordIndex];
-    const confirmMessage = `确定要删除这条练习记录吗？\n\n题目: ${record.title}\n时间: ${new Date(record.date).toLocaleString()}\n\n此操作不可恢复。`;
+    const confirmMessage = mainT('main.records.confirmDelete', { title: record.title, time: new Date(record.date).toLocaleString() }, '确定要删除这条练习记录吗？\n\n题目: {title}\n时间: {time}\n\n此操作不可恢复。');
 
     if (confirm(confirmMessage)) {
         await window.AppData.practice.delete({ recordId });
         await syncPracticeRecords({ forceRender: true, trigger: 'single-delete' });
-        showMessage('记录已删除', 'success');
+        showMessage(mainT('main.records.deleted', null, '记录已删除'), 'success');
     }
 }
 
@@ -5007,7 +5029,7 @@ async function refreshPracticeHistoryAfterMutation(trigger) {
 
 async function deleteInterruptedRecord(recordId) {
     if (!recordId) return false;
-    if (!confirm('确定要删除这条未完成 / 中断记录及其中保存的作答吗？阅读草稿将保留。此操作不可恢复。')) return false;
+    if (!confirm(mainT('main.records.confirmDeleteInterrupted', null, '确定要删除这条未完成 / 中断记录及其中保存的作答吗？阅读草稿将保留。此操作不可恢复。'))) return false;
     let mutationError = null;
     try {
         const result = await window.AppData.recovery.discardInterrupted(recordId);
@@ -5019,20 +5041,20 @@ async function deleteInterruptedRecord(recordId) {
     const refreshed = await refreshPracticeHistoryAfterMutation('interrupted-delete');
     if (mutationError) {
         showMessage(refreshed
-            ? '未能确认中断记录已删除，请查看刷新后的记录并重试。'
-            : '未能确认中断记录已删除，且记录刷新失败，请重试。', 'error');
+            ? mainT('main.records.interruptedUnconfirmed', null, '未能确认中断记录已删除，请查看刷新后的记录并重试。')
+            : mainT('main.records.interruptedUnconfirmedRefreshFailed', null, '未能确认中断记录已删除，且记录刷新失败，请重试。'), 'error');
     } else {
-        showMessage(refreshed ? '中断记录已删除' : '中断记录已删除，但记录刷新失败，请重试。', refreshed ? 'success' : 'warning');
+        showMessage(refreshed ? mainT('main.records.interruptedDeleted', null, '中断记录已删除') : mainT('main.records.interruptedDeletedRefreshFailed', null, '中断记录已删除，但记录刷新失败，请重试。'), refreshed ? 'success' : 'warning');
     }
     return !mutationError && refreshed;
 }
 
 async function clearPracticeData() {
-    if (!confirm('确定要清除所有正式练习记录和未完成 / 中断记录吗？阅读草稿、活动会话及其他恢复数据将保留。此操作不可恢复。')) return false;
+    if (!confirm(mainT('main.records.confirmClearAll', null, '确定要清除所有正式练习记录和未完成 / 中断记录吗？阅读草稿、活动会话及其他恢复数据将保留。此操作不可恢复。'))) return false;
 
     // Both scopes are explicitly selected by this history action. A failure in
     // one must not hide a committed change in the other, or clear unrelated recovery.
-    const scopes = ['正式练习记录', '未完成 / 中断记录'];
+    const scopes = [mainT('main.records.scopeFormal', null, '正式练习记录'), mainT('main.records.scopeInterrupted', null, '未完成 / 中断记录')];
     const results = await Promise.allSettled([
         Promise.resolve().then(() => window.AppData.practice.clear()),
         Promise.resolve().then(() => window.AppData.recovery.clearInterrupted())
@@ -5052,16 +5074,16 @@ async function clearPracticeData() {
     }
     const refreshed = await refreshPracticeHistoryAfterMutation('clear-all');
     if (failedScopes.length) {
-        showMessage(`未能确认清除：${failedScopes.join('、')}。${refreshed ? '已刷新当前记录，请重试。' : '记录刷新也失败，请重试。'}`, 'error');
+        showMessage(mainT('main.records.clearUnconfirmed', { scopes: failedScopes.join(mainT('common.listSeparator', null, '、')), next: refreshed ? mainT('main.records.clearRefreshedRetry', null, '已刷新当前记录，请重试。') : mainT('main.records.clearRefreshFailedRetry', null, '记录刷新也失败，请重试。') }, '未能确认清除：{scopes}。{next}'), 'error');
     } else {
-        showMessage(refreshed ? '正式练习记录和中断记录已清除' : '练习记录已清除，但记录刷新失败，请重试。', refreshed ? 'success' : 'warning');
+        showMessage(refreshed ? mainT('main.records.cleared', null, '正式练习记录和中断记录已清除') : mainT('main.records.clearedRefreshFailed', null, '练习记录已清除，但记录刷新失败，请重试。'), refreshed ? 'success' : 'warning');
     }
     return failedScopes.length === 0 && refreshed;
 }
 
 async function clearCache() {
     if (!window.SiteDataReset || typeof window.SiteDataReset.request !== 'function') {
-        showMessage('清除失败：全量重置服务未就绪', 'error');
+        showMessage(mainT('main.records.clearServiceNotReady', null, '清除失败：全量重置服务未就绪'), 'error');
         return false;
     }
     return window.SiteDataReset.request();
@@ -5345,18 +5367,18 @@ function renderLibraryConfigFallback(container, configs, options) {
         try {
             parts.push(new Date(config.timestamp).toLocaleString());
         } catch (_) {
-            parts.push('未知时间');
+            parts.push(mainT('main.library.unknownTime', null, '未知时间'));
         }
-        parts.push(total + ' 个题目');
+        parts.push(mainT('main.library.examCount', { count: total }, '{count} 个题目'));
         if (Number.isFinite(Number(counts.reading)) || Number.isFinite(Number(counts.listening))) {
-            parts.push('阅读 ' + (Number(counts.reading) || 0));
-            parts.push('听力 ' + (Number(counts.listening) || 0));
+            parts.push(mainT('main.library.readingCount', { count: Number(counts.reading) || 0 }, '阅读 {count}'));
+            parts.push(mainT('main.library.listeningCount', { count: Number(counts.listening) || 0 }, '听力 {count}'));
         }
         const lastImport = config && config.lastImport && typeof config.lastImport === 'object' ? config.lastImport : null;
         if (lastImport && (lastImport.type || lastImport.mode)) {
-            const typeLabel = lastImport.type === 'reading' ? '阅读' : (lastImport.type === 'listening' ? '听力' : '题库');
-            const modeLabel = lastImport.mode === 'incremental' ? '增量' : (lastImport.mode === 'full' ? '全量' : '导入');
-            parts.push(typeLabel + modeLabel);
+            const typeLabel = lastImport.type === 'reading' ? mainT('common.reading', null, '阅读') : (lastImport.type === 'listening' ? mainT('common.listening', null, '听力') : mainT('main.library.bank', null, '题库'));
+            const modeLabel = lastImport.mode === 'incremental' ? mainT('main.library.importIncremental', null, '增量') : (lastImport.mode === 'full' ? mainT('main.library.importFull', null, '全量') : mainT('main.library.import', null, '导入'));
+            parts.push(mainT('main.library.importLabel', { type: typeLabel, mode: modeLabel }, '{type}{mode}'));
         }
         return parts.join(' · ');
     };
@@ -5380,7 +5402,7 @@ function renderLibraryConfigFallback(container, configs, options) {
     header.className = 'library-config-panel__header';
     const title = document.createElement('h3');
     title.className = 'library-config-panel__title';
-    title.textContent = '📚 题库配置列表';
+    title.textContent = mainT('main.library.listTitle', null, '📚 题库配置列表');
     header.appendChild(title);
     panel.appendChild(header);
 
@@ -5402,7 +5424,7 @@ function renderLibraryConfigFallback(container, configs, options) {
         info.className = 'library-config-panel__info';
 
         const titleLine = document.createElement('div');
-        titleLine.textContent = config.name || config.key || '未命名题库';
+        titleLine.textContent = config.name || config.key || mainT('main.library.unnamed', null, '未命名题库');
         info.appendChild(titleLine);
 
         const meta = document.createElement('div');
@@ -5421,7 +5443,7 @@ function renderLibraryConfigFallback(container, configs, options) {
         if (isActive) {
             switchBtn.dataset.configActive = '1';
         }
-        switchBtn.textContent = '切换';
+        switchBtn.textContent = mainT('main.library.switch', null, '切换');
         actions.appendChild(switchBtn);
 
         if (!isDefault) {
@@ -5433,7 +5455,7 @@ function renderLibraryConfigFallback(container, configs, options) {
             if (isActive) {
                 deleteBtn.dataset.configActive = '1';
             }
-            deleteBtn.textContent = '删除';
+            deleteBtn.textContent = mainT('common.delete', null, '删除');
             actions.appendChild(deleteBtn);
 
             if (typeof deleteBtn.addEventListener === 'function') {
@@ -5473,7 +5495,7 @@ function renderLibraryConfigFallback(container, configs, options) {
     if (!list.childElementCount) {
         const empty = document.createElement('div');
         empty.className = 'library-config-panel__empty';
-        empty.textContent = options && options.emptyMessage ? options.emptyMessage : '暂无题库配置记录';
+        empty.textContent = options && options.emptyMessage ? options.emptyMessage : mainT('main.library.empty', null, '暂无题库配置记录');
         panel.appendChild(empty);
     } else {
         panel.appendChild(list);
@@ -5485,7 +5507,7 @@ function renderLibraryConfigFallback(container, configs, options) {
     close.type = 'button';
     close.className = 'btn btn-secondary library-config-panel__close';
     close.dataset.configAction = 'close';
-    close.textContent = '关闭';
+    close.textContent = mainT('common.close', null, '关闭');
     footer.appendChild(close);
     panel.appendChild(footer);
 
@@ -5571,7 +5593,7 @@ async function renderLibraryConfigList(options = {}) {
                 existingHost.remove();
             }
         } else if (shouldRender() && typeof showMessage === 'function') {
-            showMessage('暂无题库配置记录', 'info');
+            showMessage(mainT('main.library.empty', null, '暂无题库配置记录'), 'info');
         }
         return null;
     }
@@ -5629,7 +5651,7 @@ async function deleteLibraryConfig(configKey) {
     try {
         const activeKey = await getActiveLibraryConfigurationKey();
         if (activeKey === key) {
-            showMessage('当前正在使用此题库，请先切换到其他配置', 'warning');
+            showMessage(mainT('main.library.inUse', null, '当前正在使用此题库，请先切换到其他配置'), 'warning');
             return;
         }
     } catch (error) {
@@ -5665,24 +5687,24 @@ async function deleteLibraryConfig(configKey) {
     try {
         const result = await deleteLibraryConfiguration(key);
         if (result && result.deleted) {
-            showMessage('题库配置已删除，练习记录已保留', 'success');
+            showMessage(mainT('main.library.deleted', null, '题库配置已删除，练习记录已保留'), 'success');
             await renderLibraryConfigList({ silentEmpty: true });
             return;
         }
 
         const reason = result && result.reason;
         if (reason === 'default-config') {
-            showMessage('默认题库不可删除', 'warning');
+            showMessage(mainT('main.library.defaultUndeletable', null, '默认题库不可删除'), 'warning');
         } else if (reason === 'active-config') {
-            showMessage('当前正在使用此题库，请先切换到其他配置', 'warning');
+            showMessage(mainT('main.library.inUse', null, '当前正在使用此题库，请先切换到其他配置'), 'warning');
         } else if (reason === 'not-found') {
-            showMessage('未找到这个题库配置', 'warning');
+            showMessage(mainT('main.library.notFound', null, '未找到这个题库配置'), 'warning');
         } else {
-            showMessage('题库配置删除失败', 'error');
+            showMessage(mainT('main.library.deleteFailed', null, '题库配置删除失败'), 'error');
         }
     } catch (error) {
         console.warn('[LibraryConfig] 删除题库配置失败', error);
-        showMessage('题库配置删除失败：' + (error && error.message ? error.message : '未知错误'), 'error');
+        showMessage(mainT('main.library.deleteFailedPrefix', null, '题库配置删除失败：') + (error && error.message ? error.message : mainT('common.unknownError', null, '未知错误')), 'error');
     }
 }
 
@@ -5716,12 +5738,12 @@ function startSuitePractice() {
         } catch (error) {
             console.error('[main.js] 套题模式启动失败', error);
             if (typeof showMessage === 'function') {
-                showMessage('套题模式启动失败，请稍后重试', 'error');
+                showMessage(mainT('main.suite.startFailed', null, '套题模式启动失败，请稍后重试'), 'error');
             }
         }
     } else {
         if (typeof showMessage === 'function') {
-            showMessage('套题模式尚未初始化', 'warning');
+            showMessage(mainT('main.suite.notReady', null, '套题模式尚未初始化'), 'warning');
         }
     }
 }
@@ -5771,7 +5793,7 @@ function openExamWithFallback(exam, delay = 600, options = {}) {
     if (!exam) {
         closeOwnedReservedPdfWindow(launchOptions);
         if (typeof showMessage === 'function') {
-            showMessage('未找到可用题目', 'error');
+            showMessage(mainT('main.random.noExam', null, '未找到可用题目'), 'error');
         }
         return;
     }
@@ -5786,7 +5808,7 @@ function openExamWithFallback(exam, delay = 600, options = {}) {
             closeOwnedReservedPdfWindow(launchOptions);
             console.error('[main.js] 启动题目失败:', error);
             if (typeof showMessage === 'function') {
-                showMessage('无法打开题目，请检查题库路径', 'error');
+                showMessage(mainT('main.random.openFailed', null, '无法打开题目，请检查题库路径'), 'error');
             }
         }
     };
@@ -5835,14 +5857,14 @@ async function startRandomPractice(category, type = 'reading', filterMode = null
     if (pool.length === 0) {
         closeOwnedReservedPdfWindow(launchOptions);
         if (typeof showMessage === 'function') {
-            const typeLabel = normalizedType === 'listening' ? '听力' : (normalizedType === 'reading' ? '阅读' : '题库');
-            showMessage(`${category} ${typeLabel} 分类暂无可用题目`, 'error');
+            const typeLabel = normalizedType === 'listening' ? mainT('common.listening', null, '听力') : (normalizedType === 'reading' ? mainT('common.reading', null, '阅读') : mainT('main.library.bank', null, '题库'));
+            showMessage(mainT('main.random.emptyCategory', { category, type: typeLabel }, '{category} {type} 分类暂无可用题目'), 'error');
         }
         return;
     }
     const randomExam = pool[Math.floor(Math.random() * pool.length)];
     if (typeof showMessage === 'function') {
-        showMessage(`随机选择: ${randomExam.title}`, 'info');
+        showMessage(mainT('main.random.picked', { title: randomExam.title }, '随机选择: {title}'), 'info');
     }
     openExamWithFallback(randomExam, 600, launchOptions);
 }

@@ -145,3 +145,32 @@ test('index.html: every data-i18n key exists in every locale and no Chinese text
     }
     assert.deepEqual(untagged, [], 'untagged Chinese text in index.html');
 });
+
+// Translation helpers used inside source files. Each one wraps AppI18n.t and
+// keeps the original Chinese text as its fallback argument.
+const SOURCE_HELPERS = ['mainT'];
+
+function listSourceFiles(dir) {
+    return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) return entry.name === 'bundles' ? [] : listSourceFiles(full);
+        return entry.name.endsWith('.js') ? [full] : [];
+    });
+}
+
+test('every key passed to a source translation helper exists in every locale', () => {
+    const { AppI18n } = loadI18n();
+    const pattern = new RegExp(`\\b(?:${SOURCE_HELPERS.join('|')})\\('([^']+)'`, 'g');
+    const used = new Map();
+    for (const file of listSourceFiles(path.join(repoRoot, 'js'))) {
+        for (const match of fs.readFileSync(file, 'utf8').matchAll(pattern)) {
+            used.set(match[1], path.relative(repoRoot, file));
+        }
+    }
+    assert.ok(used.size > 50, `expected helper calls, found ${used.size}`);
+    for (const code of LOCALES) {
+        const known = new Set(AppI18n.keys(code));
+        const missing = [...used.keys()].filter((key) => !known.has(key)).map((key) => `${key} (${used.get(key)})`);
+        assert.deepEqual(missing, [], `${code} is missing ${missing.join(', ')}`);
+    }
+});

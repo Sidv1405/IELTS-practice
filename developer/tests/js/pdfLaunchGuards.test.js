@@ -22,6 +22,11 @@ function extractMainFunctionSource(startMarker, endMarker) {
     return source.slice(start, end);
 }
 
+// main.js routes UI text through mainT()/escapeI18nHtml(); extracted functions need them too.
+function extractMainI18nHelperSource() {
+    return extractMainFunctionSource('function mainT(', '// 其他全局变量保留在 main.js');
+}
+
 function extractViewPdfSource() {
     return extractMainFunctionSource('async function viewPDF(', '\n\n// Bridge for record details');
 }
@@ -179,6 +184,7 @@ function createDirectEntryHarness({
     if (useRealSafeOpen) {
         vm.runInContext(extractOpenPdfSafelySource(), context, { filename: 'js/main.js#openPDFSafely' });
     }
+    vm.runInContext(extractMainI18nHelperSource(), context, { filename: 'js/main.js#mainT' });
     vm.runInContext(extractViewPdfSource(), context, { filename: 'js/main.js#viewPDF' });
     return { context, state, location, initialHref, getCurrentHref: () => currentHref };
 }
@@ -466,6 +472,7 @@ function createRandomPracticeHarness(exam, options = {}) {
     };
     sandbox.Math.random = () => 0;
     const context = vm.createContext(sandbox);
+    vm.runInContext(extractMainI18nHelperSource(), context, { filename: 'js/main.js#mainT' });
     vm.runInContext(extractViewPdfSource(), context, { filename: 'js/main.js#viewPDF' });
     windowStub.viewPDF = context.viewPDF;
     if (options.useProductionHtmlApp === true) {
