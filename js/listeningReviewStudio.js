@@ -10,6 +10,16 @@
 (function initListeningReviewStudio(global) {
   'use strict';
 
+  function lrsT(key, params, fallback) {
+    var i18n = global && global.AppI18n;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    var template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, function (match, name) {
+      return params[name] !== undefined && params[name] !== null ? String(params[name]) : match;
+    });
+  }
+
   if (global.__LISTENING_REVIEW_STUDIO_LOADED__) return;
   global.__LISTENING_REVIEW_STUDIO_LOADED__ = true;
 
@@ -207,8 +217,8 @@
     mobileSwitcher.className = 'lrs-mobile-switcher';
     mobileSwitcher.id = 'lrs-mobile-switcher';
     mobileSwitcher.innerHTML = [
-      '<button type="button" class="lrs-mobile-tab active" data-lrs-mobile-tab="questions" data-answer-ignore="true">题目与批改</button>',
-      '<button type="button" class="lrs-mobile-tab" data-lrs-mobile-tab="transcript" data-answer-ignore="true">听力原文</button>'
+      '<button type="button" class="lrs-mobile-tab active" data-lrs-mobile-tab="questions" data-answer-ignore="true">' + lrsT('lrs.tab.questions', null, '题目与批改') + '</button>',
+      '<button type="button" class="lrs-mobile-tab" data-lrs-mobile-tab="transcript" data-answer-ignore="true">' + lrsT('lrs.tab.transcript', null, '听力原文') + '</button>'
     ].join('');
     shell.parentNode.insertBefore(mobileSwitcher, shell);
 
@@ -233,8 +243,8 @@
     resizer.id = 'lrs-resizer';
     resizer.setAttribute('role', 'separator');
     resizer.setAttribute('aria-orientation', 'vertical');
-    resizer.setAttribute('aria-label', '拖动调整左右栏宽度，双击重置 50/50');
-    resizer.title = '拖动调整宽度 · 双击还原 50/50';
+    resizer.setAttribute('aria-label', lrsT('lrs.resizer.aria', null, '拖动调整左右栏宽度，双击重置 50/50'));
+    resizer.title = lrsT('lrs.resizer.title', null, '拖动调整宽度 · 双击还原 50/50');
     resizer.tabIndex = 0;
     shell.appendChild(resizer);
 
@@ -258,32 +268,32 @@
       '<div class="lrs-script-header">',
       '  <div class="lrs-script-header-row">',
       '    <div class="lrs-script-title-wrap">',
-      '      <span class="lrs-script-badge">原文对照</span>',
+      '      <span class="lrs-script-badge">' + lrsT('lrs.script.badge', null, '原文对照') + '</span>',
       '      <span class="lrs-script-title" id="lrs-script-title">Audioscript</span>',
       '    </div>',
       '    <div class="lrs-script-tools">',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-font-dec" title="缩小原文字号" data-answer-ignore="true">A-</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-font-dec" title="' + lrsT('lrs.font.smaller', null, '缩小原文字号') + '" data-answer-ignore="true">A-</button>',
       '      <span class="lrs-font-readout" id="lrs-font-readout">' + state.scriptFontPx + 'px</span>',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-font-inc" title="放大原文字号" data-answer-ignore="true">A+</button>',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-marks-toggle" title="切换考点高亮显示" data-answer-ignore="true">全部考点</button>',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-search-toggle" title="搜索原文关键词" data-answer-ignore="true">🔍</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-font-inc" title="' + lrsT('lrs.font.larger', null, '放大原文字号') + '" data-answer-ignore="true">A+</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-marks-toggle" title="' + lrsT('lrs.marks.toggleTitle', null, '切换考点高亮显示') + '" data-answer-ignore="true">' + lrsT('lrs.marks.all', null, '全部考点') + '</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-search-toggle" title="' + lrsT('lrs.search.title', null, '搜索原文关键词') + '" data-answer-ignore="true">🔍</button>',
       hasStructuredText
-        ? '<div class="lrs-seg-group" role="group" aria-label="原文视图模式">' +
-          '  <button type="button" class="lrs-seg-btn active" data-lrs-view="text" data-answer-ignore="true">精排文本</button>' +
-          '  <button type="button" class="lrs-seg-btn" data-lrs-view="scan" data-answer-ignore="true">原版扫描</button>' +
+        ? '<div class="lrs-seg-group" role="group" aria-label="' + lrsT('lrs.view.aria', null, '原文视图模式') + '">' +
+          '  <button type="button" class="lrs-seg-btn active" data-lrs-view="text" data-answer-ignore="true">' + lrsT('lrs.view.text', null, '精排文本') + '</button>' +
+          '  <button type="button" class="lrs-seg-btn" data-lrs-view="scan" data-answer-ignore="true">' + lrsT('lrs.view.scan', null, '原版扫描') + '</button>' +
           '</div>'
         : '',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-close-split" title="收起原文分屏" data-answer-ignore="true">✕</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-close-split" title="' + lrsT('lrs.split.close', null, '收起原文分屏') + '" data-answer-ignore="true">✕</button>',
       '    </div>',
       '  </div>',
       partTabsHtml,
       '  <div class="lrs-q-jump-strip" id="lrs-q-jump-strip"></div>',
       '  <div class="lrs-search-bar" id="lrs-search-bar">',
-      '    <input type="search" class="lrs-search-input" id="lrs-search-input" placeholder="在当前 Part 原文中搜索关键词..." data-answer-ignore="true" />',
+      '    <input type="search" class="lrs-search-input" id="lrs-search-input" placeholder="' + lrsT('lrs.search.placeholder', null, '在当前 Part 原文中搜索关键词...') + '" data-answer-ignore="true" />',
       '    <span class="lrs-search-count" id="lrs-search-count"></span>',
-      '    <button type="button" class="lrs-icon-btn" id="lrs-search-prev" title="上一处" data-answer-ignore="true">↑</button>',
-      '    <button type="button" class="lrs-icon-btn" id="lrs-search-next" title="下一处" data-answer-ignore="true">↓</button>',
-      '    <button type="button" class="lrs-icon-btn" id="lrs-search-close" title="关闭搜索" data-answer-ignore="true">✕</button>',
+      '    <button type="button" class="lrs-icon-btn" id="lrs-search-prev" title="' + lrsT('lrs.search.prev', null, '上一处') + '" data-answer-ignore="true">↑</button>',
+      '    <button type="button" class="lrs-icon-btn" id="lrs-search-next" title="' + lrsT('lrs.search.next', null, '下一处') + '" data-answer-ignore="true">↓</button>',
+      '    <button type="button" class="lrs-icon-btn" id="lrs-search-close" title="' + lrsT('lrs.search.close', null, '关闭搜索') + '" data-answer-ignore="true">✕</button>',
       '  </div>',
       '</div>',
       '<div class="lrs-script-body" id="lrs-script-body">',
@@ -300,8 +310,8 @@
     lightbox.id = 'lrs-lightbox';
     lightbox.innerHTML = [
       '<div class="lrs-lightbox-bar">',
-      '  <span id="lrs-lightbox-caption">原版扫描页</span>',
-      '  <button type="button" class="lrs-btn" id="lrs-lightbox-close" data-answer-ignore="true">关闭 (Esc)</button>',
+      '  <span id="lrs-lightbox-caption">' + lrsT('lrs.scan.caption', null, '原版扫描页') + '</span>',
+      '  <button type="button" class="lrs-btn" id="lrs-lightbox-close" data-answer-ignore="true">' + lrsT('lrs.lightbox.close', null, '关闭 (Esc)') + '</button>',
       '</div>',
       '<div class="lrs-lightbox-stage" id="lrs-lightbox-stage"><img id="lrs-lightbox-img" alt="Original scan zoom" /></div>'
     ].join('');
@@ -355,7 +365,7 @@
       heading.className = 'lrs-part-heading';
       heading.dataset.partFullTitle = 'Part ' + part.part + ' · ' + (part.title || '');
       heading.innerHTML = '<span class="lrs-part-heading-sub">Official Audioscript · Part ' + part.part + ' · Questions ' + range.start + '–' + range.end + '</span>' +
-        '<span class="lrs-part-heading-sub">' + (part.kind === 'dialogue' ? '对话 Dialogue' : '独白 Monologue') + '</span>';
+        '<span class="lrs-part-heading-sub">' + (part.kind === 'dialogue' ? lrsT('lrs.part.dialogue', null, '对话 Dialogue') : lrsT('lrs.part.monologue', null, '独白 Monologue')) + '</span>';
       partEl.appendChild(heading);
 
       var speakerMap = Object.create(null);
@@ -366,7 +376,7 @@
         if (block.type === 'pause') {
           var pauseEl = doc.createElement('div');
           pauseEl.className = 'lrs-pause-divider';
-          pauseEl.textContent = block.label || '录音中段停顿 · Pause';
+          pauseEl.textContent = block.label || lrsT('lrs.pause', null, '录音中段停顿 · Pause');
           partEl.appendChild(pauseEl);
           return;
         }
@@ -411,18 +421,18 @@
 
       var imgs = Array.isArray(part.images) ? part.images : [];
       var toolbarHtml = '<div class="lrs-scan-toolbar">' +
-        '<span>点击任意扫描页可全屏放大查看</span>' +
+        '<span>' + lrsT('lrs.scan.hint', null, '点击任意扫描页可全屏放大查看') + '</span>' +
         '<div class="lrs-scan-zoom-wrap">' +
         '  <button type="button" class="lrs-icon-btn" data-lrs-scan-zoom="-15" data-answer-ignore="true">－</button>' +
         '  <span class="lrs-font-readout" data-lrs-scan-readout>' + state.scanZoomPct + '%</span>' +
         '  <button type="button" class="lrs-icon-btn" data-lrs-scan-zoom="15" data-answer-ignore="true">＋</button>' +
-        '  <button type="button" class="lrs-icon-btn" data-lrs-scan-reset data-answer-ignore="true">适配</button>' +
+        '  <button type="button" class="lrs-icon-btn" data-lrs-scan-reset data-answer-ignore="true">' + lrsT('lrs.scan.fit', null, '适配') + '</button>' +
         '</div></div>';
       var imgsHtml = imgs.length
         ? '<div class="lrs-scan-list">' + imgs.map(function (src, i) {
             return '<img class="lrs-scan-img" src="' + escapeHtml(src) + '" alt="Part ' + part.part + ' Audioscript page ' + (i + 1) + '" loading="lazy" decoding="async" />';
           }).join('') + '</div>'
-        : '<p style="color:var(--lrs-muted);text-align:center;padding:32px 0;">暂无原版扫描图</p>';
+        : '<p style="color:var(--lrs-muted);text-align:center;padding:32px 0;">' + lrsT('lrs.scan.none', null, '暂无原版扫描图') + '</p>';
 
       scanPartEl.innerHTML = toolbarHtml + imgsHtml;
       ui.scanHost.appendChild(scanPartEl);
@@ -451,7 +461,7 @@
       qList.forEach(function (n) { qsCollector.push(n); });
       var qLabel = formatQListLabel(qList);
       var primaryQ = Math.min.apply(null, qList);
-      return '<mark class="lrs-ev" data-q-list="' + qList.join(',') + '" data-primary-q="' + primaryQ + '" data-q-label="' + escapeHtml(qLabel) + '" tabindex="0" title="点击定位第 ' + qList.join('、') + ' 题">' +
+      return '<mark class="lrs-ev" data-q-list="' + qList.join(',') + '" data-primary-q="' + primaryQ + '" data-q-label="' + escapeHtml(qLabel) + '" tabindex="0" title="' + lrsT('lrs.ev.locate', { q: qList.join('、') }, '点击定位第 {q} 题') + '">' +
         '<span class="lrs-ev-badge">' + escapeHtml(qLabel) + '</span>' +
         '<span class="lrs-ev-text">' + escapeHtml(seg.t) + '</span>' +
         '</mark>';
@@ -499,16 +509,16 @@
   function syncHeaderTranscriptButton(doc, state) {
     var inlineBtn = doc.getElementById('open-transcript-inline-btn');
     if (inlineBtn) {
-      inlineBtn.textContent = state.splitOpen ? '收起原文' : '对照原文';
+      inlineBtn.textContent = state.splitOpen ? lrsT('lrs.split.hide', null, '收起原文') : lrsT('lrs.split.show', null, '对照原文');
       inlineBtn.classList.toggle('active', state.splitOpen);
     }
     var reviewBtn = doc.getElementById('review-transcript-btn');
     if (reviewBtn) {
-      reviewBtn.textContent = state.splitOpen ? '收起原文分屏' : '打开原文对照';
+      reviewBtn.textContent = state.splitOpen ? lrsT('lrs.split.close', null, '收起原文分屏') : lrsT('lrs.split.open', null, '打开原文对照');
     }
     var toggleSplitReviewBtn = doc.getElementById('lrs-toggle-split-btn');
     if (toggleSplitReviewBtn) {
-      toggleSplitReviewBtn.textContent = state.splitOpen ? '收起原文' : '对照原文';
+      toggleSplitReviewBtn.textContent = state.splitOpen ? lrsT('lrs.split.hide', null, '收起原文') : lrsT('lrs.split.show', null, '对照原文');
       toggleSplitReviewBtn.classList.toggle('lrs-btn-primary', !state.splitOpen);
     }
   }
@@ -581,7 +591,7 @@
         renderedPairs[unit.key] = true;
         var cls = unit.status === 'unknown' ? '' : unit.status === 'correct' ? ' is-correct' : (unit.status === 'partial' ? ' is-partial' : ' is-incorrect');
         var activeCls = state.focusedUnitKey === unit.key ? ' is-active' : '';
-        pills.push('<button type="button" class="lrs-q-pill' + cls + activeCls + '" data-lrs-jump-q="' + unit.primaryQ + '" data-answer-ignore="true" title="定位 Q' + unit.label + '">' + escapeHtml(unit.shortLabel) + '</button>');
+        pills.push('<button type="button" class="lrs-q-pill' + cls + activeCls + '" data-lrs-jump-q="' + unit.primaryQ + '" data-answer-ignore="true" title="' + lrsT('lrs.pill.locateUnit', { label: unit.label }, '定位 Q{label}') + '">' + escapeHtml(unit.shortLabel) + '</button>');
         return;
       }
       var statusCls = '';
@@ -589,10 +599,10 @@
         statusCls = unit.status === 'unknown' ? '' : unit.status === 'correct' ? ' is-correct' : ' is-incorrect';
       }
       var active = unit && state.focusedUnitKey === unit.key ? ' is-active' : '';
-      pills.push('<button type="button" class="lrs-q-pill' + statusCls + active + '" data-lrs-jump-q="' + qNum + '" data-answer-ignore="true" title="定位第 ' + qNum + ' 题">Q' + qNum + '</button>');
+      pills.push('<button type="button" class="lrs-q-pill' + statusCls + active + '" data-lrs-jump-q="' + qNum + '" data-answer-ignore="true" title="' + lrsT('lrs.pill.locateQ', { q: qNum }, '定位第 {q} 题') + '">Q' + qNum + '</button>');
     });
 
-    ui.qJumpStrip.innerHTML = '<span class="lrs-q-jump-label">定位题号:</span>' + pills.join('');
+    ui.qJumpStrip.innerHTML = '<span class="lrs-q-jump-label">' + lrsT('lrs.pill.label', null, '定位题号:') + '</span>' + pills.join('');
   }
 
   /* ========================================================================
@@ -858,39 +868,39 @@
       if (!fb) return;
       if (unit.isCorrect === null) {
         fb.className = 'inline-feedback';
-        fb.textContent = '历史记录未保存判分';
+        fb.textContent = lrsT('lrs.fb.noScore', null, '历史记录未保存判分');
         return;
       }
 
       if (unit.isPair) {
         if (unit.status === 'correct') {
           fb.className = 'inline-feedback ok';
-          fb.innerHTML = '<span class="lrs-fb-chip is-ok">✓ 2/2 全对</span>' +
-            '<button type="button" class="lrs-locate-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">📍 原文</button>';
+          fb.innerHTML = '<span class="lrs-fb-chip is-ok">' + lrsT('lrs.fb.pairAllRight', null, '✓ 2/2 全对') + '</span>' +
+            '<button type="button" class="lrs-locate-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">' + lrsT('lrs.fb.locate', null, '📍 原文') + '</button>';
         } else {
           var chipCls = unit.status === 'partial' ? 'is-partial' : 'is-err';
-          var labelTxt = unit.status === 'partial' ? '◐ 对 1/2' : '✗ 0/2';
-          var userTxt = unit.userRaw ? (' · 你选 ' + escapeHtml(unit.userRaw)) : ' · 未作答';
+          var labelTxt = unit.status === 'partial' ? lrsT('lrs.fb.pairHalf', null, '◐ 对 1/2') : '✗ 0/2';
+          var userTxt = unit.userRaw ? (' · ' + lrsT('lrs.fb.youChose', { answer: escapeHtml(unit.userRaw) }, '你选 {answer}')) : ' · ' + lrsT('lrs.fb.unanswered', null, '未作答');
           fb.className = 'inline-feedback err';
           fb.innerHTML = '<span class="lrs-fb-chip ' + chipCls + '">' + labelTxt + userTxt + '</span>' +
-            '<span class="lrs-fb-ans">正解: ' + escapeHtml(unit.correctRaw) + '</span>' +
-            '<button type="button" class="lrs-locate-btn is-err-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">📍 定位原文 Q' + escapeHtml(unit.label) + '</button>';
+            '<span class="lrs-fb-ans">' + lrsT('lrs.fb.answerPrefix', null, '正解: ') + '' + escapeHtml(unit.correctRaw) + '</span>' +
+            '<button type="button" class="lrs-locate-btn is-err-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">' + lrsT('lrs.fb.locateUnit', { label: escapeHtml(unit.label) }, '📍 定位原文 Q{label}') + '</button>';
         }
         return;
       }
 
       if (unit.isCorrect) {
         fb.className = 'inline-feedback ok';
-        var okText = unit.isText ? '✓' : '✓ 正确';
+        var okText = unit.isText ? '✓' : lrsT('lrs.fb.correct', null, '✓ 正确');
         fb.innerHTML = '<span class="lrs-fb-chip is-ok">' + okText + '</span>' +
-          '<button type="button" class="lrs-locate-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true" title="在右侧原文中定位该题依据">📍 原文</button>';
+          '<button type="button" class="lrs-locate-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true" title="' + lrsT('lrs.fb.locateTitle', null, '在右侧原文中定位该题依据') + '">' + lrsT('lrs.fb.locate', null, '📍 原文') + '</button>';
       } else {
-        var wrongLabel = unit.userRaw ? (unit.isSingle ? ('✗ 你选 ' + unit.userRaw) : '✗ 错') : '✗ 未作答';
+        var wrongLabel = unit.userRaw ? (unit.isSingle ? ('✗ ' + lrsT('lrs.fb.youChose', { answer: unit.userRaw }, '你选 {answer}')) : '✗ ' + lrsT('lrs.fb.wrong', null, '错')) : '✗ ' + lrsT('lrs.fb.unanswered', null, '未作答');
         var ansText = unit.isSingle ? unit.correctDisplay : unit.correctRaw;
         fb.className = 'inline-feedback err';
         fb.innerHTML = '<span class="lrs-fb-chip is-err">' + escapeHtml(wrongLabel) + '</span>' +
-          '<span class="lrs-fb-ans">正解: ' + escapeHtml(ansText) + '</span>' +
-          '<button type="button" class="lrs-locate-btn is-err-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">📍 原文 Q' + unit.primaryQ + '</button>';
+          '<span class="lrs-fb-ans">' + lrsT('lrs.fb.answerPrefix', null, '正解: ') + '' + escapeHtml(ansText) + '</span>' +
+          '<button type="button" class="lrs-locate-btn is-err-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">' + lrsT('lrs.fb.locateQ', { q: unit.primaryQ }, '📍 原文 Q{q}') + '</button>';
       }
     });
 
@@ -907,7 +917,7 @@
       tr.dataset.jumpQ = String(rowData.q);
       tr.classList.toggle('lrs-row-correct', Boolean(rowData.isCorrect));
       tr.classList.toggle('lrs-row-incorrect', rowData.isCorrect === false);
-      tr.title = '点击定位第 ' + rowData.q + ' 题和原文依据';
+      tr.title = lrsT('lrs.row.locate', { q: rowData.q }, '点击定位第 {q} 题和原文依据');
     });
   }
 
@@ -918,10 +928,10 @@
     var wrongCount = g.wrongCount;
     var mistakeUnitsCount = g.mistakes.length;
     var summaryHtml = g.unknownCount > 0
-      ? '<span class="lrs-mistake-summary">' + g.unknownCount + ' 题未保存判分</span>'
+      ? '<span class="lrs-mistake-summary">' + lrsT('lrs.summary.unknown', { count: g.unknownCount }, '{count} 题未保存判分') + '</span>'
       : wrongCount === 0
-      ? '<span class="lrs-mistake-summary"><strong class="is-ok">全部正确 🎉</strong></span>'
-      : '<span class="lrs-mistake-summary">错题 / 未答 <strong class="is-err">' + wrongCount + '</strong> 题</span>';
+      ? '<span class="lrs-mistake-summary"><strong class="is-ok">' + lrsT('lrs.summary.allRight', null, '全部正确 🎉') + '</strong></span>'
+      : '<span class="lrs-mistake-summary">' + lrsT('lrs.summary.wrongPrefix', null, '错题 / 未答 ') + '<strong class="is-err">' + wrongCount + '</strong>' + lrsT('lrs.summary.wrongSuffix', null, ' 题') + '</span>';
 
     var bandHtml = g.band
       ? '<span class="lrs-band-pill">Band ' + escapeHtml(g.band) + '</span>'
@@ -934,9 +944,9 @@
         var pOk = pRows.filter(function (r) { return r.isCorrect; }).length;
         var pWrong = pRows.filter(function (r) { return r.isCorrect === false; }).length;
         var pUnknown = pRows.some(function (r) { return r.isCorrect === null; });
-        var badge = pUnknown ? '<span>判分不完整</span>' : pWrong > 0
-          ? '<span class="lrs-part-chip-err">' + pWrong + '错</span>'
-          : '<span class="lrs-part-chip-ok">全对</span>';
+        var badge = pUnknown ? '<span>' + lrsT('lrs.part.incomplete', null, '判分不完整') + '</span>' : pWrong > 0
+          ? '<span class="lrs-part-chip-err">' + lrsT('lrs.part.wrongCount', { count: pWrong }, '{count}错') + '</span>'
+          : '<span class="lrs-part-chip-ok">' + lrsT('lrs.part.allRight', null, '全对') + '</span>';
         return '<button type="button" class="lrs-part-chip' + (p === state.activePart ? ' active' : '') +
           '" data-lrs-part-chip="' + p + '" data-answer-ignore="true">Part ' + p + ' · ' + pOk + '/' + pRows.length + ' ' + badge + '</button>';
       });
@@ -944,28 +954,28 @@
     }
 
     var stepperLabel = mistakeUnitsCount > 0
-      ? (state.mistakeCursor >= 0 ? ('错题 ' + (state.mistakeCursor + 1) + '/' + mistakeUnitsCount) : '开始看错题 →')
+      ? (state.mistakeCursor >= 0 ? lrsT('lrs.mistake.position', { n: state.mistakeCursor + 1, total: mistakeUnitsCount }, '错题 {n}/{total}') : lrsT('lrs.mistake.start', null, '开始看错题 →'))
       : '';
 
     var stepperHtml = mistakeUnitsCount > 0
-      ? '<button type="button" class="lrs-btn" id="lrs-prev-mistake" title="上一道错题" data-answer-ignore="true">← 上一错题</button>' +
-        '<button type="button" class="lrs-btn lrs-btn-err" id="lrs-next-mistake" title="下一道错题" data-answer-ignore="true">' + escapeHtml(stepperLabel) + '</button>'
+      ? '<button type="button" class="lrs-btn" id="lrs-prev-mistake" title="' + lrsT('lrs.mistake.prevTitle', null, '上一道错题') + '" data-answer-ignore="true">' + lrsT('lrs.mistake.prev', null, '← 上一错题') + '</button>' +
+        '<button type="button" class="lrs-btn lrs-btn-err" id="lrs-next-mistake" title="' + lrsT('lrs.mistake.nextTitle', null, '下一道错题') + '" data-answer-ignore="true">' + escapeHtml(stepperLabel) + '</button>'
       : '';
 
     var replayBannerHtml = '';
     if (state.isHistoricalReplay) {
       var meta = state.replayMeta || {};
       var metaBits = [];
-      if (meta.dateLabel) metaBits.push('完成于 ' + meta.dateLabel);
-      if (meta.durationLabel) metaBits.push('用时 ' + meta.durationLabel);
-      metaBits.push('只读复盘 · 保留当时判分');
+      if (meta.dateLabel) metaBits.push(lrsT('lrs.meta.completedAt', { date: meta.dateLabel }, '完成于 {date}'));
+      if (meta.durationLabel) metaBits.push(lrsT('lrs.meta.duration', { duration: meta.durationLabel }, '用时 {duration}'));
+      metaBits.push(lrsT('lrs.meta.readOnly', null, '只读复盘 · 保留当时判分'));
       replayBannerHtml = [
         '<div class="lrs-replay-banner" id="lrs-replay-banner">',
         '  <div class="lrs-replay-banner-left">',
-        '    <span class="lrs-replay-pill">📜 历史原卷复盘</span>',
+        '    <span class="lrs-replay-pill">' + lrsT('lrs.replay.badge', null, '📜 历史原卷复盘') + '</span>',
         '    <span class="lrs-replay-meta">' + escapeHtml(metaBits.join(' · ')) + '</span>',
         '  </div>',
-        '  <button type="button" class="lrs-btn lrs-replay-close-btn" id="lrs-close-replay-btn" data-answer-ignore="true">关闭复盘</button>',
+        '  <button type="button" class="lrs-btn lrs-replay-close-btn" id="lrs-close-replay-btn" data-answer-ignore="true">' + lrsT('lrs.replay.close', null, '关闭复盘') + '</button>',
         '</div>'
       ].join('\n');
     }
@@ -979,13 +989,13 @@
       summaryHtml,
       '  </div>',
       '  <div class="lrs-review-actions">',
-      '    <div class="lrs-seg-group" role="group" aria-label="题目筛选">',
-      '      <button type="button" class="lrs-seg-btn' + (state.filterMode === 'all' ? ' active' : '') + '" data-lrs-filter="all" data-answer-ignore="true">全部 (' + g.totalCount + ')</button>',
-      '      <button type="button" class="lrs-seg-btn is-wrong-tab' + (state.filterMode === 'wrong' ? ' active' : '') + '" data-lrs-filter="wrong" data-answer-ignore="true"' + (wrongCount === 0 ? ' disabled' : '') + '>仅看错题 (' + wrongCount + ')</button>',
+      '    <div class="lrs-seg-group" role="group" aria-label="' + lrsT('lrs.filter.aria', null, '题目筛选') + '">',
+      '      <button type="button" class="lrs-seg-btn' + (state.filterMode === 'all' ? ' active' : '') + '" data-lrs-filter="all" data-answer-ignore="true">' + lrsT('lrs.filter.all', { count: g.totalCount }, '全部 ({count})') + '</button>',
+      '      <button type="button" class="lrs-seg-btn is-wrong-tab' + (state.filterMode === 'wrong' ? ' active' : '') + '" data-lrs-filter="wrong" data-answer-ignore="true"' + (wrongCount === 0 ? ' disabled' : '') + '>' + lrsT('lrs.filter.wrong', { count: wrongCount }, '仅看错题 ({count})') + '</button>',
       '    </div>',
       stepperHtml,
-      '    <button type="button" class="lrs-btn" id="lrs-jump-results" data-answer-ignore="true">答题总表</button>',
-      '    <button type="button" class="lrs-btn' + (state.splitOpen ? '' : ' lrs-btn-primary') + '" id="lrs-toggle-split-btn" data-answer-ignore="true">' + (state.splitOpen ? '收起原文' : '对照原文') + '</button>',
+      '    <button type="button" class="lrs-btn" id="lrs-jump-results" data-answer-ignore="true">' + lrsT('lrs.results.jump', null, '答题总表') + '</button>',
+      '    <button type="button" class="lrs-btn' + (state.splitOpen ? '' : ' lrs-btn-primary') + '" id="lrs-toggle-split-btn" data-answer-ignore="true">' + (state.splitOpen ? lrsT('lrs.split.hide', null, '收起原文') : lrsT('lrs.split.show', null, '对照原文')) + '</button>',
       '  </div>',
       '</div>',
       partChipsHtml
@@ -1047,17 +1057,17 @@
       card.dataset.verdictQ = String(unit.primaryQ);
 
       var badgeText = unit.status === 'partial'
-        ? ('◐ Q' + unit.label + ' · 对 1/2')
+        ? ('◐ Q' + unit.label + ' · ' + lrsT('lrs.fb.halfRight', null, '对 1/2'))
         : ('✗ Q' + unit.label);
 
-      var userPrefix = (unit.isSingle || unit.isPair) ? '你选:' : '你填:';
+      var userPrefix = (unit.isSingle || unit.isPair) ? lrsT('lrs.verdict.chose', null, '你选:') : lrsT('lrs.verdict.filled', null, '你填:');
       var userText = unit.userDisplay || unit.userRaw;
       var userSpan = userText
-        ? '<span class="lrs-verdict-user" title="你的答案"><span class="lrs-verdict-user-label">' + userPrefix + '</span><span class="lrs-verdict-user-val">' + escapeHtml(userText) + '</span></span>'
-        : '<span class="lrs-verdict-user is-empty">未作答</span>';
+        ? '<span class="lrs-verdict-user" title="' + lrsT('lrs.verdict.yourAnswer', null, '你的答案') + '"><span class="lrs-verdict-user-label">' + userPrefix + '</span><span class="lrs-verdict-user-val">' + escapeHtml(userText) + '</span></span>'
+        : '<span class="lrs-verdict-user is-empty">' + lrsT('lrs.fb.unanswered', null, '未作答') + '</span>';
 
       var correctText = unit.correctDisplay || unit.correctRaw;
-      var correctSpan = '<span class="lrs-verdict-correct" title="正确答案"><span class="lrs-verdict-correct-label">正解:</span><span>' + escapeHtml(correctText) + '</span></span>';
+      var correctSpan = '<span class="lrs-verdict-correct" title="' + lrsT('lrs.verdict.correctTitle', null, '正确答案') + '"><span class="lrs-verdict-correct-label">' + lrsT('lrs.verdict.correctLabel', null, '正解:') + '</span><span>' + escapeHtml(correctText) + '</span></span>';
 
       card.innerHTML = [
         '<span class="lrs-verdict-q">' + escapeHtml(badgeText) + '</span>',
@@ -1066,7 +1076,7 @@
         '  <span class="lrs-verdict-arrow">→</span>',
         correctSpan,
         '</span>',
-        '<button type="button" class="lrs-verdict-jump" data-lrs-jump-left="' + unit.primaryQ + '" data-answer-ignore="true">跳到第 ' + escapeHtml(unit.label) + ' 题 ↗</button>'
+        '<button type="button" class="lrs-verdict-jump" data-lrs-jump-left="' + unit.primaryQ + '" data-answer-ignore="true">' + lrsT('lrs.verdict.jump', { label: escapeHtml(unit.label) }, '跳到第 {label} 题') + ' ↗</button>'
       ].join('');
 
       host.appendChild(card);
@@ -1079,7 +1089,7 @@
         if (!dot) return;
         var wrongInPart = g.rows.filter(function (r) { return partOfQuestion(r.q) === p && r.isCorrect === false; }).length;
         if (wrongInPart > 0) {
-          dot.textContent = wrongInPart + '错';
+          dot.textContent = lrsT('lrs.part.wrongCount', { count: wrongInPart }, '{count}错');
           dot.hidden = false;
         } else {
           dot.textContent = '';
@@ -1192,8 +1202,8 @@
     if (!nextBtn || !state.grading || !state.grading.mistakes.length) return;
     var total = state.grading.mistakes.length;
     nextBtn.textContent = state.mistakeCursor >= 0
-      ? ('错题 ' + (state.mistakeCursor + 1) + '/' + total + ' →')
-      : '下一错题 →';
+      ? (lrsT('lrs.mistake.position', { n: state.mistakeCursor + 1, total: total }, '错题 {n}/{total}') + ' →')
+      : lrsT('lrs.mistake.next', null, '下一错题 →');
   }
 
   function setFilterMode(doc, ui, state, mode) {
@@ -1217,15 +1227,15 @@
     if (state.isReviewing) {
       ui.rightPane.classList.remove('lrs-hide-marks');
       ui.rightPane.classList.toggle('lrs-only-wrong-marks', state.onlyWrongMarks);
-      ui.marksToggle.textContent = state.onlyWrongMarks ? '仅标错题' : '全部考点';
+      ui.marksToggle.textContent = state.onlyWrongMarks ? lrsT('lrs.marks.wrongOnly', null, '仅标错题') : lrsT('lrs.marks.all', null, '全部考点');
       ui.marksToggle.classList.toggle('active', state.onlyWrongMarks);
-      ui.marksToggle.title = '切换显示全部考点高亮或仅高亮错题';
+      ui.marksToggle.title = lrsT('lrs.marks.toggleWrongTitle', null, '切换显示全部考点高亮或仅高亮错题');
     } else {
       ui.rightPane.classList.remove('lrs-only-wrong-marks');
       ui.rightPane.classList.toggle('lrs-hide-marks', state.hideMarksPreSubmit);
-      ui.marksToggle.textContent = state.hideMarksPreSubmit ? '显示考点' : '隐藏考点';
+      ui.marksToggle.textContent = state.hideMarksPreSubmit ? lrsT('lrs.marks.show', null, '显示考点') : lrsT('lrs.marks.hide', null, '隐藏考点');
       ui.marksToggle.classList.toggle('active', !state.hideMarksPreSubmit);
-      ui.marksToggle.title = '做题前可隐藏官方 Q 考点下划线防止剧透';
+      ui.marksToggle.title = lrsT('lrs.marks.hideTitle', null, '做题前可隐藏官方 Q 考点下划线防止剧透');
     }
   }
 
@@ -1308,7 +1318,7 @@
     if (state.searchMatches.length) {
       jumpSearchMatch(ui, state, 0);
     } else if (ui.searchCount) {
-      ui.searchCount.textContent = '0 处';
+      ui.searchCount.textContent = lrsT('lrs.search.zero', null, '0 处');
     }
   }
 
@@ -1729,8 +1739,8 @@
     var rounded = Math.round(total);
     var mins = Math.floor(rounded / 60);
     var secs = rounded % 60;
-    if (mins <= 0) return secs + '秒';
-    return mins + '分' + (secs > 0 ? (secs + '秒') : '');
+    if (mins <= 0) return lrsT('common.duration.seconds', { s: secs }, '{s}秒');
+    return (secs > 0 ? lrsT('common.duration.minutesSeconds', { m: mins, s: secs }, '{m}分{s}秒') : lrsT('lrs.duration.minutesOnly', { m: mins }, '{m}分'));
   }
 
   function syncNativeAnswerUi(doc, config) {
@@ -1808,7 +1818,7 @@
   function openLightbox(ui, src, caption) {
     if (!ui.lightbox || !ui.lightboxImg || !src) return;
     ui.lightboxImg.src = src;
-    if (ui.lightboxCaption) ui.lightboxCaption.textContent = caption || '原版扫描页';
+    if (ui.lightboxCaption) ui.lightboxCaption.textContent = caption || lrsT('lrs.scan.caption', null, '原版扫描页');
     ui.lightbox.classList.add('open');
   }
 
