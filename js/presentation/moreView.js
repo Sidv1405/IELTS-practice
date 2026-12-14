@@ -1,6 +1,15 @@
 (function initMoreView(global) {
     'use strict';
 
+    function moreT(key, params, fallback) {
+        var i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) { return params[name] !== undefined && params[name] !== null ? String(params[name]) : match; });
+    }
+
+
     var moreViewInteractionsConfigured = false;
 
     var analogClockState = {
@@ -192,9 +201,9 @@
         }
 
         if (typeof global.showMessage === 'function') {
-            global.showMessage('未能打开阅读书架，请检查页面结构。', 'warning');
+            global.showMessage(moreT('more.bookshelfFailed', null, '未能打开阅读书架，请检查页面结构。'), 'warning');
         } else if (typeof global.alert === 'function') {
-            global.alert('未能打开阅读书架，请检查页面结构。');
+            global.alert(moreT('more.bookshelfFailed', null, '未能打开阅读书架，请检查页面结构。'));
         }
     }
 
@@ -207,9 +216,9 @@
             return;
         }
         if (typeof global.showMessage === 'function') {
-            global.showMessage('阅读背题入口未就绪，请稍后重试。', 'warning');
+            global.showMessage(moreT('more.reciteNotReady', null, '阅读背题入口未就绪，请稍后重试。'), 'warning');
         } else if (typeof global.alert === 'function') {
-            global.alert('阅读背题入口未就绪，请稍后重试。');
+            global.alert(moreT('more.reciteNotReady', null, '阅读背题入口未就绪，请稍后重试。'));
         }
     }
 
@@ -219,7 +228,7 @@
         }
         const navigation = global.__getAppNavigationIntentGeneration?.();
         try { await global.AppLazyLoader?.ensureGroup('vocabulary-tools'); }
-        catch (error) { global.showMessage?.('词汇模块加载失败，请重试', 'warning'); return; }
+        catch (error) { global.showMessage?.(moreT('more.vocabLoadFailed', null, '词汇模块加载失败，请重试'), 'warning'); return; }
         if (navigation != null && navigation !== global.__getAppNavigationIntentGeneration?.()) return;
         var mountView = function () {
             if (global.VocabSessionView && typeof global.VocabSessionView.mount === 'function') {
@@ -255,9 +264,9 @@
         }
 
         if (typeof global.showMessage === 'function') {
-            global.showMessage('未能打开词汇视图，请检查页面结构。', 'warning');
+            global.showMessage(moreT('more.vocabViewFailed', null, '未能打开词汇视图，请检查页面结构。'), 'warning');
         } else if (typeof global.alert === 'function') {
-            global.alert('未能打开词汇视图，请检查页面结构。');
+            global.alert(moreT('more.vocabViewFailed', null, '未能打开词汇视图，请检查页面结构。'));
         }
     }
 
@@ -1013,7 +1022,7 @@
         var isActive = typeof active === 'boolean' ? active : isClockFullscreenActive();
         button.classList.toggle('is-fullscreen', isActive);
         button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        button.setAttribute('aria-label', isActive ? '退出全屏模式' : '切换全屏模式');
+        button.setAttribute('aria-label', isActive ? moreT('more.exitFullscreen', null, '退出全屏模式') : moreT('more.enterFullscreen', null, '切换全屏模式'));
     }
 
     function isClockFullscreenActive() {

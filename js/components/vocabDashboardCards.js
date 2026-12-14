@@ -1,3 +1,11 @@
+function vdcT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 (function(window) {
     function resolveContainer(container) {
         if (!container) {
@@ -40,19 +48,19 @@
         const reviewLimit = Number(stats.reviewLimit) || 0;
         const cards = [
             createCard({
-                title: '词库总量',
+                title: vdcT('vocab.dash.total', null, '词库总量'),
                 value: totalWords,
-                description: `掌握 ${masteredCount} · 待学习 ${Math.max(totalWords - masteredCount, 0)}`
+                description: vdcT('vocab.dash.totalDesc', { mastered: masteredCount, pending: Math.max(totalWords - masteredCount, 0) }, '掌握 {mastered} · 待学习 {pending}')
             }),
             createCard({
-                title: '今日复习',
+                title: vdcT('vocab.dash.today', null, '今日复习'),
                 value: dueCount,
-                description: `复习上限 ${reviewLimit}`
+                description: vdcT('vocab.dash.reviewLimit', { limit: reviewLimit }, '复习上限 {limit}')
             }),
             createCard({
-                title: '新词计划',
+                title: vdcT('vocab.dash.newPlan', null, '新词计划'),
                 value: dailyNew,
-                description: '每日新词目标'
+                description: vdcT('vocab.dash.newGoal', null, '每日新词目标')
             })
         ];
         cards.forEach((card) => target.appendChild(card));

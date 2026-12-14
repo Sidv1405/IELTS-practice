@@ -26,6 +26,15 @@
 (function (global) {
     'use strict';
 
+    function lmpT(key, params, fallback) {
+        var i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) { return params[name] !== undefined && params[name] !== null ? String(params[name]) : match; });
+    }
+
+
     var MODAL_ID = 'library-manager-modal';
     var ENTRY_ID = 'library-manager-btn';
     var BODY_ID = 'library-manager-modal-body';
@@ -38,26 +47,26 @@
             '        <div class="theme-modal-header shui-secondary-modal__header">',
             '            <div class="shui-secondary-modal__title-group">',
             '                <div class="shui-secondary-modal__eyebrow">LIBRARY</div>',
-            '                <h3 id="library-manager-title">题库管理</h3>',
+            '                <h3 id="library-manager-title">' + lmpT('settings.library', null, '题库管理') + '</h3>',
             '            </div>',
-            '            <button class="theme-modal-close" type="button" aria-label="关闭">&times;</button>',
+            '            <button class="theme-modal-close" type="button" aria-label="' + lmpT('common.close', null, '关闭') + '">&times;</button>',
             '        </div>',
             '        <div class="theme-modal-body library-manager-modal__body shui-secondary-modal__body">',
             '            <div class="library-manager-modal__section">',
             '                <div class="library-manager-modal__section-head">',
-            '                    <h4>题库配置列表</h4>',
-            '                    <p class="library-manager-modal__hint">在下方切换或删除已导入的题库配置。</p>',
+            '                    <h4>' + lmpT('libpanel.configList', null, '题库配置列表') + '</h4>',
+            '                    <p class="library-manager-modal__hint">' + lmpT('libpanel.configHint', null, '在下方切换或删除已导入的题库配置。') + '</p>',
             '                </div>',
             '                <div id="' + BODY_ID + '" class="library-manager-modal__config-host"></div>',
             '            </div>',
             '            <div class="library-manager-modal__section library-manager-modal__actions">',
             '                <div class="library-manager-modal__section-head">',
-            '                    <h4>题库操作</h4>',
-            '                    <p class="library-manager-modal__hint">加载新题库或强制刷新当前题库索引。</p>',
+            '                    <h4>' + lmpT('libpanel.actions', null, '题库操作') + '</h4>',
+            '                    <p class="library-manager-modal__hint">' + lmpT('libpanel.actionsHint', null, '加载新题库或强制刷新当前题库索引。') + '</p>',
             '                </div>',
             '                <div class="library-manager-modal__action-row">',
-            '                    <button class="btn data-mgmt-btn" id="load-library-btn" type="button">📂 加载题库</button>',
-            '                    <button class="btn data-mgmt-btn" id="force-refresh-btn" type="button">🔄 强制刷新题库</button>',
+            '                    <button class="btn data-mgmt-btn" id="load-library-btn" type="button">📂 ' + lmpT('browse.empty.loadLibrary', null, '加载题库') + '</button>',
+            '                    <button class="btn data-mgmt-btn" id="force-refresh-btn" type="button">🔄 ' + lmpT('libpanel.forceRefresh', null, '强制刷新题库') + '</button>',
             '                </div>',
             '            </div>',
             '        </div>',
