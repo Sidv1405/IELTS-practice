@@ -1957,6 +1957,14 @@
  * 负责应用的初始化和整体协调
  */
 
+function appShellT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 class ExamSystemApp {
     constructor() {
         this.currentView = 'overview';
@@ -2433,32 +2441,32 @@ class ExamSystemApp {
                 return element;
             };
             const solutionList = createNode('ul', { className: 'solution-list' }, [
-                createNode('li', null, '🔄 刷新页面重新加载系统'),
-                createNode('li', null, '🧹 清除浏览器缓存和Cookie'),
-                createNode('li', null, '🌐 检查网络连接是否正常'),
-                createNode('li', null, '🔧 使用Chrome、Firefox或Edge等现代浏览器'),
-                createNode('li', null, '💾 确保有足够的系统内存')
+                createNode('li', null, appShellT('app.fallback.tipReload', null, '🔄 刷新页面重新加载系统')),
+                createNode('li', null, appShellT('app.fallback.tipCache', null, '🧹 清除浏览器缓存和Cookie')),
+                createNode('li', null, appShellT('app.fallback.tipNetwork', null, '🌐 检查网络连接是否正常')),
+                createNode('li', null, appShellT('app.fallback.tipBrowser', null, '🔧 使用Chrome、Firefox或Edge等现代浏览器')),
+                createNode('li', null, appShellT('app.fallback.tipMemory', null, '💾 确保有足够的系统内存'))
             ]);
             const recoverySection = canRecover ? createNode('div', { className: 'recovery-options' }, [
-                createNode('h3', null, '恢复选项'),
+                createNode('h3', null, appShellT('app.fallback.recoveryTitle', null, '恢复选项')),
                 createNode('div', { className: 'recovery-buttons' }, [
-                    createNode('button', { type: 'button', className: 'btn btn-secondary', dataset: { fallbackAction: 'attempt-recovery' } }, '尝试恢复'),
-                    createNode('button', { type: 'button', className: 'btn btn-outline', dataset: { fallbackAction: 'safe-mode' } }, '安全模式')
+                    createNode('button', { type: 'button', className: 'btn btn-secondary', dataset: { fallbackAction: 'attempt-recovery' } }, appShellT('app.fallback.attemptRecovery', null, '尝试恢复')),
+                    createNode('button', { type: 'button', className: 'btn btn-outline', dataset: { fallbackAction: 'safe-mode' } }, appShellT('app.safeMode.label', null, '安全模式'))
                 ])
             ]) : null;
             const fallbackRoot = createNode('div', { className: 'fallback-ui' }, [
                 createNode('div', { className: 'container' }, [
                     createNode('div', { className: 'fallback-header' }, [
-                        createNode('h1', null, '⚠️ 系统初始化失败'),
-                        createNode('p', { className: 'fallback-description' }, '抱歉，IELTS考试系统无法正常启动。这可能是由于网络问题、浏览器兼容性或系统资源不足导致的。')
+                        createNode('h1', null, appShellT('app.fallback.title', null, '⚠️ 系统初始化失败')),
+                        createNode('p', { className: 'fallback-description' }, appShellT('app.fallback.desc', null, '抱歉，IELTS考试系统无法正常启动。这可能是由于网络问题、浏览器兼容性或系统资源不足导致的。'))
                     ]),
-                    createNode('div', { className: 'fallback-solutions' }, [createNode('h3', null, '建议解决方案'), solutionList]),
+                    createNode('div', { className: 'fallback-solutions' }, [createNode('h3', null, appShellT('app.fallback.solutionsTitle', null, '建议解决方案')), solutionList]),
                     recoverySection,
                     createNode('div', { className: 'fallback-actions' }, [
-                        createNode('button', { type: 'button', className: 'btn btn-primary', dataset: { fallbackAction: 'reload' } }, '🔄 刷新页面'),
-                        createNode('button', { type: 'button', className: 'btn btn-outline', dataset: { fallbackAction: 'show-info' } }, '📊 系统信息')
+                        createNode('button', { type: 'button', className: 'btn btn-primary', dataset: { fallbackAction: 'reload' } }, appShellT('app.fallback.reload', null, '🔄 刷新页面')),
+                        createNode('button', { type: 'button', className: 'btn btn-outline', dataset: { fallbackAction: 'show-info' } }, appShellT('app.fallback.info', null, '📊 系统信息'))
                     ]),
-                    createNode('div', { className: 'fallback-footer' }, [createNode('p', null, '如果问题持续存在，请联系技术支持并提供系统信息。')])
+                    createNode('div', { className: 'fallback-footer' }, [createNode('p', null, appShellT('app.fallback.footer', null, '如果问题持续存在，请联系技术支持并提供系统信息。'))])
                 ])
             ]);
             this.showRecoveryUI(fallbackRoot);
@@ -2473,12 +2481,12 @@ class ExamSystemApp {
                 });
             };
             bindAction('[data-fallback-action="reload"]', () => window.location.reload());
-            bindAction('[data-fallback-action="show-info"]', () => alert('系统信息功能已移除'));
+            bindAction('[data-fallback-action="show-info"]', () => alert(appShellT('app.fallback.infoRemoved', null, '系统信息功能已移除')));
             bindAction('[data-fallback-action="attempt-recovery"]', () => this.attemptRecovery());
             bindAction('[data-fallback-action="safe-mode"]', () => this.enterSafeMode());
         },
         attemptRecovery() {
-            this.showUserMessage('正在尝试恢复系统...', 'info');
+            this.showUserMessage(appShellT('app.fallback.recovering', null, '正在尝试恢复系统...'), 'info');
             this.components = {};
             this.isInitialized = false;
             if (this.globalErrors) {
@@ -2489,7 +2497,7 @@ class ExamSystemApp {
             }, 1000);
         },
         enterSafeMode() {
-            this.showUserMessage('正在启动安全模式...', 'info');
+            this.showUserMessage(appShellT('app.safeMode.starting', null, '正在启动安全模式...'), 'info');
             const appContainer = document.getElementById('app');
             if (!appContainer) {
                 return;
@@ -2537,18 +2545,18 @@ class ExamSystemApp {
                 return element;
             };
             const featuresList = createNode('ul', null, [
-                createNode('li', null, '基本题库浏览'),
-                createNode('li', null, '简单练习记录'),
-                createNode('li', null, '系统诊断')
+                createNode('li', null, appShellT('app.safeMode.featureBrowse', null, '基本题库浏览')),
+                createNode('li', null, appShellT('app.safeMode.featureRecords', null, '简单练习记录')),
+                createNode('li', null, appShellT('app.safeMode.featureDiagnostics', null, '系统诊断'))
             ]);
             const safeModeRoot = createNode('div', { className: 'safe-mode-ui' }, [
                 createNode('div', { className: 'container' }, [
-                    createNode('h1', null, '🛡️ 安全模式'),
-                    createNode('p', null, '系统正在安全模式下运行，部分功能可能不可用。'),
-                    createNode('div', { className: 'safe-mode-features' }, [createNode('h3', null, '可用功能'), featuresList]),
+                    createNode('h1', null, appShellT('app.safeMode.title', null, '🛡️ 安全模式')),
+                    createNode('p', null, appShellT('app.safeMode.desc', null, '系统正在安全模式下运行，部分功能可能不可用。')),
+                    createNode('div', { className: 'safe-mode-features' }, [createNode('h3', null, appShellT('app.safeMode.featuresTitle', null, '可用功能')), featuresList]),
                     createNode('div', { className: 'safe-mode-actions' }, [
-                        createNode('button', { type: 'button', className: 'btn btn-primary', dataset: { safeModeAction: 'initialize' } }, '尝试完整启动'),
-                        createNode('button', { type: 'button', className: 'btn btn-secondary', dataset: { safeModeAction: 'reload' } }, '重新加载')
+                        createNode('button', { type: 'button', className: 'btn btn-primary', dataset: { safeModeAction: 'initialize' } }, appShellT('app.safeMode.fullStart', null, '尝试完整启动')),
+                        createNode('button', { type: 'button', className: 'btn btn-secondary', dataset: { safeModeAction: 'reload' } }, appShellT('app.safeMode.reload', null, '重新加载'))
                     ])
                 ])
             ]);
@@ -2900,7 +2908,7 @@ class ExamSystemApp {
             const examIndex = await window.resolveActiveLibraryIndex();
             const categoryExams = examIndex.filter((exam) => exam.category === category);
             if (categoryExams.length === 0) {
-                window.showMessage(`${category} 分类暂无可用题目`, 'warning');
+                window.showMessage(appShellT('app.category.empty', { category: category }, '{category} 分类暂无可用题目'), 'warning');
                 return;
             }
             const randomExam = categoryExams[Math.floor(Math.random() * categoryExams.length)];
@@ -2919,26 +2927,26 @@ class ExamSystemApp {
             try {
                 this.showLoading(true);
                 this.restoreApplicationUI();
-                this.updateLoadingMessage('正在检查系统依赖...');
+                this.updateLoadingMessage(appShellT('app.loading.deps', null, '正在检查系统依赖...'));
                 this.checkDependencies();
-                this.updateLoadingMessage('正在初始化状态管理...');
+                this.updateLoadingMessage(appShellT('app.loading.state', null, '正在初始化状态管理...'));
                 this.initializeGlobalCompatibility();
-                this.updateLoadingMessage('正在初始化响应式功能...');
+                this.updateLoadingMessage(appShellT('app.loading.responsive', null, '正在初始化响应式功能...'));
                 this.initializeResponsiveFeatures();
-                this.updateLoadingMessage('正在加载系统组件...');
+                this.updateLoadingMessage(appShellT('app.loading.components', null, '正在加载系统组件...'));
                 await this.initializeComponents();
-                this.updateLoadingMessage('正在设置事件监听器...');
+                this.updateLoadingMessage(appShellT('app.loading.events', null, '正在设置事件监听器...'));
                 this.setupEventListeners();
                 if (typeof this.initializeSuiteMode === 'function') {
                     this.initializeSuiteMode();
                 }
                 if (typeof window.initializeLegacyComponents === 'function') {
-                    this.updateLoadingMessage('正在初始化遗留组件...');
+                    this.updateLoadingMessage(appShellT('app.loading.legacy', null, '正在初始化遗留组件...'));
                     await window.initializeLegacyComponents();
                 }
-                this.updateLoadingMessage('正在加载初始数据...');
+                this.updateLoadingMessage(appShellT('app.loading.data', null, '正在加载初始数据...'));
                 await this.loadInitialData();
-                this.updateLoadingMessage('正在设置用户界面...');
+                this.updateLoadingMessage(appShellT('app.loading.ui', null, '正在设置用户界面...'));
                 this.setupInitialView();
                 if (typeof this.startSessionMonitoring === 'function') {
                     this.startSessionMonitoring();
@@ -2946,7 +2954,7 @@ class ExamSystemApp {
                 this.setupGlobalErrorHandling();
                 this.isInitialized = true;
                 this.showLoading(false);
-                this.showUserMessage('系统初始化完成', 'success');
+                this.showUserMessage(appShellT('app.loading.done', null, '系统初始化完成'), 'success');
                 try { window.AppOperationDiagnostics?.breadcrumb('main', 'initialize', 'succeeded'); } catch (_) { }
                 try { window.AppDiagnostics?.markReady(); } catch (_) { }
             } catch (error) {
@@ -2958,7 +2966,7 @@ class ExamSystemApp {
             // Capture before console or optional UI so the operation keeps its identity.
             try { window.AppDiagnostics?.startupFailed(error); } catch (_) { }
             try { console.error('[App] 系统初始化失败:', error); } catch (_) { }
-            try { this.showUserMessage('系统初始化失败，请导出诊断信息以便排查。', 'error'); } catch (_) { }
+            try { this.showUserMessage(appShellT('app.init.failed', null, '系统初始化失败，请导出诊断信息以便排查。'), 'error'); } catch (_) { }
             let canRecover = false;
             try {
                 const message = Object.getOwnPropertyDescriptor(error, 'message')?.value;
@@ -3211,7 +3219,7 @@ class ExamSystemApp {
                 }
                 const progressText = document.querySelector(`[data-category="${category}"] .progress-text`);
                 if (progressText) {
-                    progressText.textContent = `${completed}/${total} 已完成`;
+                    progressText.textContent = appShellT('app.category.progress', { completed: completed, total: total }, '{completed}/{total} 已完成');
                 }
             });
         },
@@ -3258,7 +3266,7 @@ class ExamSystemApp {
                             return;
                         }
                         if (typeof window.showMessage === 'function') {
-                            window.showMessage('随机练习模块未就绪', 'warning');
+                            window.showMessage(appShellT('app.random.notReady', null, '随机练习模块未就绪'), 'warning');
                         }
                     },
                     onStartSuite() {
@@ -3271,12 +3279,12 @@ class ExamSystemApp {
                                 return;
                             }
                             if (typeof window.showMessage === 'function') {
-                                window.showMessage('套题模块未就绪', 'warning');
+                                window.showMessage(appShellT('app.suite.notReady', null, '套题模块未就绪'), 'warning');
                             }
                         }).catch((error) => {
                             console.error('[App] 套题模块加载失败:', error);
                             if (typeof window.showMessage === 'function') {
-                                window.showMessage('套题模块加载失败，请稍后重试', 'error');
+                                window.showMessage(appShellT('app.suite.loadFailed', null, '套题模块加载失败，请稍后重试'), 'error');
                             }
                         });
                     },
@@ -3285,13 +3293,13 @@ class ExamSystemApp {
                             Promise.resolve(window.AppActions.startEndlessPractice()).catch((error) => {
                                 console.error('[App] 无尽模式启动失败:', error);
                                 if (typeof window.showMessage === 'function') {
-                                    window.showMessage('无尽模式启动失败，请稍后重试', 'error');
+                                    window.showMessage(appShellT('app.endless.startFailed', null, '无尽模式启动失败，请稍后重试'), 'error');
                                 }
                             });
                             return;
                         }
                         if (typeof window.showMessage === 'function') {
-                            window.showMessage('无尽模式未就绪，请稍后重试', 'warning');
+                            window.showMessage(appShellT('app.endless.notReady', null, '无尽模式未就绪，请稍后重试'), 'warning');
                         }
                     }
                 }
@@ -3469,7 +3477,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (container) {
                         const msg = document.createElement('div');
                         msg.className = 'message error';
-                        msg.textContent = '系统启动失败，请检查控制台日志。';
+                        msg.textContent = appShellT('app.boot.failed', null, '系统启动失败，请检查控制台日志。');
                         container.appendChild(msg);
                     }
                 } catch (_) {
