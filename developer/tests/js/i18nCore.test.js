@@ -148,7 +148,7 @@ test('index.html: every data-i18n key exists in every locale and no Chinese text
 
 // Translation helpers used inside source files. Each one wraps AppI18n.t and
 // keeps the original Chinese text as its fallback argument.
-const SOURCE_HELPERS = ['mainT'];
+const SOURCE_HELPERS = ['mainT', 'viewT', 'browseT'];
 
 function listSourceFiles(dir) {
     return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -164,7 +164,8 @@ test('every key passed to a source translation helper exists in every locale', (
     const used = new Map();
     for (const file of listSourceFiles(path.join(repoRoot, 'js'))) {
         for (const match of fs.readFileSync(file, 'utf8').matchAll(pattern)) {
-            used.set(match[1], path.relative(repoRoot, file));
+            // A key ending in '.' is a prefix for keys built at runtime, e.g. 'questionType.' + type.
+            if (!match[1].endsWith('.')) used.set(match[1], path.relative(repoRoot, file));
         }
     }
     assert.ok(used.size > 50, `expected helper calls, found ${used.size}`);
