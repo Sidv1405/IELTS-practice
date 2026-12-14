@@ -1,6 +1,14 @@
 (function initUnifiedReadingPage(global) {
     'use strict';
 
+    function urpT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     const MESSAGE_SOURCE = 'practice_page';
     const INIT_RETRY_MS = 1500;
     const SIMULATION_DRAFT_SYNC_MS = 1200;
@@ -1310,15 +1318,15 @@
             return;
         }
         const questionCount = Array.isArray(state.dataset?.questionOrder) ? state.dataset.questionOrder.length : 0;
-        const parts = ['统一阅读页'];
+        const parts = [urpT('reading.subtitle.page', null, '统一阅读页')];
         if (state.memorizeMode) {
-            parts.push('背题模式');
+            parts.push(urpT('reading.subtitle.memorize', null, '背题模式'));
         }
         if (state.dataset?.meta?.category) {
             parts.push(state.dataset.meta.category);
         }
         if (questionCount) {
-            parts.push(`${questionCount} 题`);
+            parts.push(urpT('reading.subtitle.questions', { count: questionCount }, '{count} 题'));
         }
         dom.subtitle.textContent = parts.join(' · ');
     }
@@ -2235,7 +2243,7 @@
             // is-on means the question card bar is currently visible.
             navToggle.classList.toggle('is-on', !collapsed);
             navToggle.setAttribute('aria-pressed', collapsed ? 'false' : 'true');
-            navToggle.title = collapsed ? '显示题卡' : '隐藏题卡';
+            navToggle.title = collapsed ? urpT('reading.nav.show', null, '显示题卡') : urpT('reading.nav.hide', null, '隐藏题卡');
             navToggle.textContent = 'Q';
         }
     }
@@ -2249,7 +2257,7 @@
             if (word) words.set(word.toLowerCase(), word);
         }
         if (!words.size) {
-            status.textContent = '本篇没有可加入的普通高亮';
+            status.textContent = urpT('reading.vocab.noHighlights', null, '本篇没有可加入的普通高亮');
             return;
         }
         button.disabled = true;
@@ -2262,9 +2270,9 @@
             const result = await global.AppData.vocab.mutateReading('collectBatch', {
                 source, article: { examId: context.examId, title: context.title }, words: [...words.values()]
             });
-            status.textContent = '新增 ' + result.addedCount + ' 个，本篇已收录 ' + (words.size - result.addedCount) + ' 个';
+            status.textContent = urpT('reading.vocab.added', { added: result.addedCount, existing: words.size - result.addedCount }, '新增 {added} 个，本篇已收录 {existing} 个');
         } catch (error) {
-            status.textContent = '收藏失败，请重新打开本篇后重试';
+            status.textContent = urpT('reading.vocab.addFailed', null, '收藏失败，请重新打开本篇后重试');
         } finally {
             button.disabled = false;
         }
@@ -2285,12 +2293,12 @@
             const group = document.createElement('div');
             group.id = 'reading-display-toggle-group';
             group.className = 'reading-display-toggle-group';
-            group.setAttribute('aria-label', '阅读显示控制');
+            group.setAttribute('aria-label', urpT('reading.display.aria', null, '阅读显示控制'));
             group.innerHTML = [
-                '<button type="button" class="reading-display-toggle" data-highlight-toggle="locators" title="显示/隐藏答案定位">A</button>',
-                '<button type="button" class="reading-display-toggle" data-highlight-toggle="notes" title="显示/隐藏笔记高亮">N</button>',
-                '<button type="button" class="reading-display-toggle" data-highlight-toggle="highlights" title="显示/隐藏普通高亮">H</button>',
-                '<button type="button" class="reading-display-toggle" id="reading-question-nav-toggle" data-question-nav-toggle title="隐藏题卡" aria-pressed="true">Q</button>'
+                '<button type="button" class="reading-display-toggle" data-highlight-toggle="locators" title="' + urpT('reading.display.locators', null, '显示/隐藏答案定位') + '">A</button>',
+                '<button type="button" class="reading-display-toggle" data-highlight-toggle="notes" title="' + urpT('reading.display.notes', null, '显示/隐藏笔记高亮') + '">N</button>',
+                '<button type="button" class="reading-display-toggle" data-highlight-toggle="highlights" title="' + urpT('reading.display.highlights', null, '显示/隐藏普通高亮') + '">H</button>',
+                '<button type="button" class="reading-display-toggle" id="reading-question-nav-toggle" data-question-nav-toggle title="' + urpT('reading.nav.hide', null, '隐藏题卡') + '" aria-pressed="true">Q</button>'
             ].join('');
             if (toolsHost.id === 'options-tools') {
                 toolsHost.appendChild(group);
@@ -2302,7 +2310,7 @@
             batch.className = 'reading-memorize-vocab';
             const button = document.createElement('button');
             button.type = 'button';
-            button.textContent = '将本篇普通高亮加入生词本';
+            button.textContent = urpT('reading.vocab.addHighlights', null, '将本篇普通高亮加入生词本');
             const status = document.createElement('span');
             status.setAttribute('role', 'status');
             batch.append(button, status);
@@ -2335,7 +2343,7 @@
                 button.className = 'reading-display-toggle';
                 button.id = 'reading-question-nav-toggle';
                 button.setAttribute('data-question-nav-toggle', '');
-                button.title = '隐藏题卡';
+                button.title = urpT('reading.nav.hide', null, '隐藏题卡');
                 button.setAttribute('aria-pressed', 'true');
                 button.textContent = 'Q';
                 button.addEventListener('click', (event) => {
@@ -2431,7 +2439,7 @@
             editor = document.createElement('section');
             editor.id = 'reading-note-editor';
             editor.setAttribute('aria-hidden', 'true');
-            editor.innerHTML = '<div class="reading-note-editor-head" data-note-drag-handle><h3>Note</h3><button class="reading-note-close" type="button" data-note-editor-close aria-label="关闭笔记">×</button></div><div class="reading-note-editor-body"><p class="reading-note-quote" data-note-quote></p><textarea class="reading-note-body" data-note-body placeholder="Write your note" aria-label="Note body"></textarea></div>';
+            editor.innerHTML = '<div class="reading-note-editor-head" data-note-drag-handle><h3>Note</h3><button class="reading-note-close" type="button" data-note-editor-close aria-label="' + urpT('reading.note.close', null, '关闭笔记') + '">×</button></div><div class="reading-note-editor-body"><p class="reading-note-quote" data-note-quote></p><textarea class="reading-note-body" data-note-body placeholder="Write your note" aria-label="Note body"></textarea></div>';
             document.body.appendChild(editor);
             editor.addEventListener('click', (event) => { if (event.target.closest?.('[data-note-editor-close]')) closeNoteEditor(); });
             editor.querySelector('[data-note-body]')?.addEventListener('input', saveActiveNoteFromEditor);
@@ -3361,9 +3369,9 @@
             .join('\n');
         const questionCount = Array.isArray(dataset.questionOrder) ? dataset.questionOrder.length : 0;
 
-        document.title = dataset.meta?.title || 'IELTS 阅读练习';
+        document.title = dataset.meta?.title || urpT('reading.page.defaultTitle', null, 'IELTS 阅读练习');
         if (dom.title) {
-            dom.title.textContent = dataset.meta?.title || 'IELTS 阅读练习';
+            dom.title.textContent = dataset.meta?.title || urpT('reading.page.defaultTitle', null, 'IELTS 阅读练习');
         }
         if (dom.subtitle) {
             renderReadingSubtitle();
@@ -3418,7 +3426,7 @@
             }
             const hint = document.createElement('p');
             hint.className = 'nb-hint';
-            hint.textContent = 'NB: 该题型允许同一选项重复使用。';
+            hint.textContent = 'NB: ' + urpT('reading.hint.reuseOptions', null, '该题型允许同一选项重复使用。');
             const anchor = groupEl.querySelector('h4, h3, p');
             if (anchor && anchor.parentElement === groupEl) {
                 anchor.insertAdjacentElement('afterend', hint);
@@ -3836,7 +3844,7 @@
             const percent = Math.round((leftWidth / contentWidth) * 100);
             const clampedPercent = Math.max(0, Math.min(100, percent));
             divider.setAttribute('aria-valuenow', String(clampedPercent));
-            divider.setAttribute('aria-valuetext', `原文 ${clampedPercent}%`);
+            divider.setAttribute('aria-valuetext', urpT('reading.divider.passage', { percent: clampedPercent }, '原文 {percent}%'));
         };
 
         const applyPaneWidth = (leftWidth) => {
@@ -4309,7 +4317,7 @@
             const note = notes[index];
             const target = targets[index];
             if (!note || !target) continue;
-            const label = note.label || `${state.explanation?.meta?.noteType || '段落讲解'} ${index + 1}`;
+            const label = note.label || `${state.explanation?.meta?.noteType || urpT('reading.explain.paragraph', null, '段落讲解')} ${index + 1}`;
             const card = createExplanationCard(label, note.text || '', 'reading-passage-explanation');
             target.insertAdjacentElement('afterend', card);
         }
@@ -4353,7 +4361,7 @@
     }
 
     function renderGroupExplanation(groupEl, section, questionNumbers) {
-        const title = section?.sectionTitle || `题型讲解（Q${questionNumbers[0] || ''}）`;
+        const title = section?.sectionTitle || urpT('reading.explain.typeTitle', { n: questionNumbers[0] || '' }, '题型讲解（Q{n}）');
         const text = section?.text || '';
         if (!text) {
             return;
@@ -4380,7 +4388,7 @@
             if (!text) return;
             const container = locateQuestionContainer(groupEl, questionId);
             if (container) {
-                const card = createExplanationCard(`Q${number} 讲解`, text, 'reading-question-explanation');
+                const card = createExplanationCard(urpT('reading.explain.question', { n: number }, 'Q{n} 讲解'), text, 'reading-question-explanation');
                 container.appendChild(card);
             } else {
                 fallback.push({ number, text });
@@ -4393,7 +4401,7 @@
         const wrapper = document.createElement('div');
         wrapper.className = 'reading-question-explanation-list';
         const heading = document.createElement('h5');
-        heading.textContent = section?.sectionTitle || '题目讲解';
+        heading.textContent = section?.sectionTitle || urpT('reading.explain.heading', null, '题目讲解');
         wrapper.appendChild(heading);
         fallback.forEach(({ number, text }) => {
             const item = createExplanationCard(`Q${number}`, text, 'reading-question-explanation-item');
@@ -4474,11 +4482,11 @@
 
         const label = document.createElement('div');
         label.className = 'reading-answer-key-card__label';
-        label.textContent = `Q${displayLabel(questionId)} 答案`;
+        label.textContent = urpT('reading.answer.label', { n: displayLabel(questionId) }, 'Q{n} 答案');
 
         const value = document.createElement('div');
         value.className = 'reading-answer-key-card__value';
-        value.textContent = displayAnswerValue(answerValue, '无答案');
+        value.textContent = displayAnswerValue(answerValue, urpT('reading.answer.none', null, '无答案'));
 
         card.appendChild(label);
         card.appendChild(value);
@@ -4611,7 +4619,7 @@
         target.classList.add('reading-locator-overlap');
         target.dataset.questionId = questionId;
         target.dataset.locatorOverlap = 'true';
-        target.title = `Q${displayLabel(questionId)} 定位`;
+        target.title = urpT('reading.locator.title', { n: displayLabel(questionId) }, 'Q{n} 定位');
         return target;
     }
 
@@ -4689,7 +4697,7 @@
                     if (matches.length) break;
                     matches = shared.wrapTextMatches(dom.left, variant, {
                         className: 'reading-locator-highlight',
-                        attrs: { 'data-question-id': questionId, title: `Q${displayLabel(questionId)} 定位` },
+                        attrs: { 'data-question-id': questionId, title: urpT('reading.locator.title', { n: displayLabel(questionId) }, 'Q{n} 定位') },
                         limit: 2,
                         skipSelector: '.hl, .reading-locator-highlight, .reading-locator-block'
                     });
@@ -4723,7 +4731,7 @@
             for (const variant of buildLocatorSnippetVariants(snippet)) {
                 const matches = shared?.wrapTextMatches?.(dom.left, variant, {
                     className: 'reading-locator-highlight',
-                    attrs: { 'data-question-id': normalized, title: `Q${displayLabel(normalized)} 定位` },
+                    attrs: { 'data-question-id': normalized, title: urpT('reading.locator.title', { n: displayLabel(normalized) }, 'Q{n} 定位') },
                     limit: 1,
                     skipSelector: '.hl, .reading-locator-highlight, .reading-locator-block'
                 }) || [];
@@ -5333,7 +5341,7 @@
         return /^\[object\s/i.test(text) ? '' : text;
     }
 
-    function displayAnswerValue(value, fallback = '未作答') {
+    function displayAnswerValue(value, fallback = urpT('reading.answer.unanswered', null, '未作答')) {
         const text = normalizeAnswerForReplay(value, 'label');
         return text || fallback;
     }
@@ -5996,7 +6004,7 @@
                 : (isPartial ? 'result-partial' : (correctnessKnown ? 'result-incorrect' : 'result-unknown'));
             return `
                 <tr>
-                    <td><button type="button" class="question-jump-btn" data-result-question-id="${escapeHtml(entry.questionId)}" aria-label="跳转到题号 ${label} 的原文证据">${label}</button></td>
+                    <td><button type="button" class="question-jump-btn" data-result-question-id="${escapeHtml(entry.questionId)}" aria-label="${urpT('reading.result.jumpAria', { label }, '跳转到题号 {label} 的原文证据')}">${label}</button></td>
                     <td>${userAnswer}</td>
                     <td>${correctAnswer || ''}</td>
                     <td class="${statusClass}">${status}</td>
@@ -6006,17 +6014,17 @@
         dom.results.innerHTML = `
             <div class="results-header-bar">
                 <div class="results-header-summary">
-                    <h4>答题结果</h4>
-                    <p class="results-score-text">得分 ${results.scoreInfo.correct} / ${results.scoreInfo.totalQuestions} · ${results.scoreInfo.percentage}%</p>
+                    <h4>${urpT('reading.result.title', null, '答题结果')}</h4>
+                    <p class="results-score-text">${urpT('reading.result.score', { correct: results.scoreInfo.correct, total: results.scoreInfo.totalQuestions, percent: results.scoreInfo.percentage }, '得分 {correct} / {total} · {percent}%')}</p>
                 </div>
             </div>
             <table class="results-table">
                 <thead>
                     <tr>
-                        <th>题号</th>
-                        <th>你的答案</th>
-                        <th>正确答案</th>
-                        <th>结果</th>
+                        <th>${urpT('reading.result.col.number', null, '题号')}</th>
+                        <th>${urpT('reading.result.col.yours', null, '你的答案')}</th>
+                        <th>${urpT('reading.result.col.correct', null, '正确答案')}</th>
+                        <th>${urpT('reading.result.col.result', null, '结果')}</th>
                     </tr>
                 </thead>
                 <tbody>${rows}</tbody>
@@ -6495,7 +6503,7 @@
                 dom.submitBtn.dataset.defaultLabel = dom.submitBtn.title || 'Submit';
             }
             dom.submitBtn.disabled = state.readOnly;
-            const label = state.readOnly ? '回顾模式' : dom.submitBtn.dataset.defaultLabel;
+            const label = state.readOnly ? urpT('reading.submit.reviewMode', null, '回顾模式') : dom.submitBtn.dataset.defaultLabel;
             const submitIsIconOnly = Boolean(
                 dom.submitBtn.querySelector('.submit-btn-icon')
                 || dom.submitBtn.classList.contains('nav-submit-circle-btn')
@@ -7049,7 +7057,7 @@
             if (dom.submitBtn) {
                 dom.submitBtn.style.display = '';
                 dom.submitBtn.setAttribute('type', 'button');
-                setSubmitLabel(submissionPreparation ? '正在保存作答' : (state.submissionStatus === 'submitting' ? '正在确认保存' : restoredFinalization ? '恢复并确认提交' : '确认上次提交'));
+                setSubmitLabel(submissionPreparation ? urpT('reading.submit.saving', null, '正在保存作答') : (state.submissionStatus === 'submitting' ? urpT('reading.submit.confirming', null, '正在确认保存') : restoredFinalization ? urpT('reading.submit.restoreConfirm', null, '恢复并确认提交') : urpT('reading.submit.confirmLast', null, '确认上次提交')));
                 dom.submitBtn.disabled = Boolean(submissionPreparation) || state.submissionStatus === 'submitting';
             }
             if (dom.resetBtn) dom.resetBtn.style.display = 'none';
@@ -7066,7 +7074,7 @@
             if (dom.resetBtn) {
                 dom.resetBtn.style.display = '';
                 dom.resetBtn.setAttribute('type', 'button');
-                dom.resetBtn.textContent = '重置测试';
+                dom.resetBtn.textContent = urpT('reading.reset', null, '重置测试');
                 dom.resetBtn.disabled = false;
             }
             return;
@@ -7134,8 +7142,8 @@
         bar = document.createElement('div');
         bar.id = 'review-nav-bar';
         bar.innerHTML = `
-            <button type="button" data-review-dir="prev">上一题</button>
-            <button type="button" data-review-dir="next">下一题</button>
+            <button type="button" data-review-dir="prev">${urpT('reading.review.prev', null, '上一题')}</button>
+            <button type="button" data-review-dir="next">${urpT('reading.review.next', null, '下一题')}</button>
         `;
         bar.addEventListener('click', (event) => {
             const button = event.target instanceof HTMLElement ? event.target.closest('button[data-review-dir]') : null;
@@ -8297,7 +8305,7 @@
             readingTimingController?.releaseSubmission(preparation);
             state.submissionPhase = 'failed';
             readingFailure('RECOVERY_SAVE_FAILED', 'save-draft', error, 'not-committed');
-            global.alert?.('计时保存失败，请稍后重试提交。作答仍然保留。');
+            global.alert?.(urpT('reading.timing.saveFailed', null, '计时保存失败，请稍后重试提交。作答仍然保留。'));
             return;
         } finally {
             if (!preparation.isCurrent()) {
@@ -9026,7 +9034,7 @@
             readingFailure('APP_BOOT_FAILED', 'initialize', error, 'not-committed');
             console.error('[UnifiedReadingPage] 初始化失败:', error);
             if (dom.groups) {
-                dom.groups.textContent = '加载失败。请保留页面并导出诊断信息。';
+                dom.groups.textContent = urpT('reading.loadFailed', null, '加载失败。请保留页面并导出诊断信息。');
             }
         });
     });
