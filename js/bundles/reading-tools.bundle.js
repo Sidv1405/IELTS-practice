@@ -628,7 +628,7 @@
             } : undefined;
             const result = await this.mutate('collect', {
                 source, article: { examId: String(examId), title: examTitle || '', ...(contentRef ? { contentRef } : {}) },
-                word: { word, meaning: '待补充释义', example: String(context || '').trim().slice(0, 150) },
+                word: { word, meaning: rvT('vocab.meaningPending', null, '待补充释义'), example: String(context || '').trim().slice(0, 150) },
                 ...(occurrence ? { occurrence } : { manual: true }),
                 at: new Date().toISOString()
             });
@@ -2153,7 +2153,7 @@
             if (!owner) return;
             const requestId = this._openRequestId;
             const undo = { source: owner.source, article: owner.article,
-                word: { word: item.word, meaning: item.meaning || '待补充释义', example: item.context || '' },
+                word: { word: item.word, meaning: item.meaning || rvT('vocab.meaningPending', null, '待补充释义'), example: item.context || '' },
                 occurrence: { ...occurrence }, manual: false };
             const observed = { revision: ReadingVocabStore._state.revision, generation: ReadingVocabStore._state.generation };
             this._occurrenceBusy = true;

@@ -838,7 +838,9 @@ function vioT(key, params, fallback) {
     function vocabListT(key, params, fallback) {
         const i18n = window && window.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
-        return String(fallback == null ? key : fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
     }
     // 词表元数据配置
     const VOCAB_LISTS = Object.freeze({
@@ -1757,7 +1759,7 @@ function vioT(key, params, fallback) {
 
         const sourceParts = [];
         if (examId) {
-            sourceParts.push(`来源: ${examId}`);
+            sourceParts.push(vocabListT('vocab.note.source', { value: examId }, '来源: {value}'));
         }
         if (questionId) {
             sourceParts.push(`题目 ${questionId}`);
@@ -1957,19 +1959,19 @@ function vioT(key, params, fallback) {
         const selectedText = typeof payload.selectedText === 'string' ? payload.selectedText.trim() : '';
         const meaning = typeof payload.meaning === 'string' && payload.meaning.trim()
             ? payload.meaning.trim()
-            : (typeof payload.definition === 'string' && payload.definition.trim() ? payload.definition.trim() : '待补充释义');
+            : (typeof payload.definition === 'string' && payload.definition.trim() ? payload.definition.trim() : vocabListT('vocab.meaningPending', null, '待补充释义'));
         const noteParts = [
-            payload.partOfSpeech ? `词性: ${String(payload.partOfSpeech).trim()}` : '',
-            selectedText && selectedText !== word ? `原高亮: ${selectedText}` : '',
-            payload.sourceLabel ? `来源: ${String(payload.sourceLabel).trim()}` : '',
-            payload.license ? `许可: ${String(payload.license).trim()}` : ''
+            payload.partOfSpeech ? vocabListT('vocab.note.pos', { value: String(payload.partOfSpeech).trim() }, '词性: {value}') : '',
+            selectedText && selectedText !== word ? vocabListT('vocab.note.highlight', { value: selectedText }, '原高亮: {value}') : '',
+            payload.sourceLabel ? vocabListT('vocab.note.source', { value: String(payload.sourceLabel).trim() }, '来源: {value}') : '',
+            payload.license ? vocabListT('vocab.note.license', { value: String(payload.license).trim() }, '许可: {value}') : ''
         ].filter(Boolean);
         const context = payload.context && typeof payload.context === 'object' ? payload.context : {};
         if (context.title) {
-            noteParts.push(`文章: ${String(context.title).trim()}`);
+            noteParts.push(vocabListT('vocab.note.article', { value: String(context.title).trim() }, '文章: {value}'));
         }
         if (context.examId) {
-            noteParts.push(`题目: ${String(context.examId).trim()}`);
+            noteParts.push(vocabListT('vocab.note.exam', { value: String(context.examId).trim() }, '题目: {value}'));
         }
         return normalizeWordRecord({
             id: generateId(`reading-highlight:${word}`),
@@ -1977,7 +1979,7 @@ function vioT(key, params, fallback) {
             meaning,
             phonetic: normalizePhoneticValue(payload.phonetic),
             example: typeof payload.example === 'string' ? payload.example.trim() : '',
-            note: noteParts.join('；'),
+            note: noteParts.join(vocabListT('vocab.note.separator', null, '；')),
             easeFactor: null,
             interval: 1,
             repetitions: 0,

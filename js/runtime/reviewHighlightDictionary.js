@@ -140,8 +140,21 @@
                 padding-top: 7px;
                 margin-top: 7px;
             }
+            #${BUBBLE_ID} .vocab-autosave {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                margin-right: auto;
+                font-size: 12px;
+                color: #64748b;
+                cursor: pointer;
+            }
+            body.dark-mode #${BUBBLE_ID} .vocab-autosave {
+                color: #94a3b8;
+            }
             #${BUBBLE_ID} .vocab-actions {
                 display: flex;
+                align-items: center;
                 justify-content: flex-end;
                 gap: 8px;
                 margin-top: 12px;
@@ -162,6 +175,26 @@
             }
         `;
         document.head.appendChild(style);
+    }
+
+    const AUTO_SAVE_KEY = 'ielts-vi.dict.autoSaveLookups';
+
+    // Saving every word the reader looks up is on by default; the reader can
+    // switch it off from the popup. Stored per browser profile.
+    function isAutoSaveEnabled() {
+        try {
+            return global.localStorage?.getItem(AUTO_SAVE_KEY) !== '0';
+        } catch (_) {
+            return true;
+        }
+    }
+
+    function setAutoSaveEnabled(enabled) {
+        try {
+            global.localStorage?.setItem(AUTO_SAVE_KEY, enabled ? '1' : '0');
+        } catch (_) {
+            // Storage unavailable: the choice lasts for this popup only.
+        }
     }
 
     function isEnabled() {
@@ -240,6 +273,18 @@
                 : null;
             if (closeButton) {
                 closeBubble();
+                return;
+            }
+            const autoSaveToggle = event.target instanceof HTMLInputElement
+                && event.target.matches('[data-vocab-autosave]')
+                ? event.target
+                : null;
+            if (autoSaveToggle) {
+                setAutoSaveEnabled(autoSaveToggle.checked);
+                if (autoSaveToggle.checked && activePopup && activePopup.state === 'uncollected'
+                    && activePopup.lookup && activePopup.lookup.found) {
+                    saveActiveLookup(activePopup.button);
+                }
                 return;
             }
             const speakButton = event.target instanceof HTMLElement
@@ -364,6 +409,7 @@
             </div>
             ${body}
             <div class="vocab-actions">
+                <label class="vocab-autosave"><input type="checkbox" data-vocab-autosave ${isAutoSaveEnabled() ? 'checked' : ''}> ${rhdT('dict.autoSave', null, '自动加入查过的词')}</label>
                 <button class="vocab-add" type="button" data-vocab-add disabled>${rhdT('dict.reading', null, '正在读取…')}</button>
             </div>
         `;
@@ -580,6 +626,9 @@
             popup.state = collected ? 'collected' : 'uncollected';
             button.textContent = collected ? rhdT('dict.added', null, '已加入') : rhdT('dict.add', null, '加入生词本');
             button.disabled = collected;
+            if (!collected && isAutoSaveEnabled() && popup.lookup && popup.lookup.found) {
+                await saveActiveLookup(button);
+            }
         } catch (error) {
             if (!isActivePopup(popup)) return;
             const unavailable = error && error.code === 'BACKEND_UNAVAILABLE';
@@ -598,13 +647,13 @@
         const word = {
             id: `reading-highlight-${key.replace(/[^a-z0-9]+/g, '-')}`,
             word: payload.word,
-            meaning: payload.meaning || payload.definition || '待补充释义',
+            meaning: payload.meaning || payload.definition || rhdT('vocab.meaningPending', null, '待补充释义'),
             example: payload.example || '',
             note: [
-                payload.partOfSpeech ? `词性: ${payload.partOfSpeech}` : '',
-                payload.selectedText && payload.selectedText !== payload.word ? `原高亮: ${payload.selectedText}` : '',
-                payload.sourceLabel ? `来源: ${payload.sourceLabel}` : ''
-            ].filter(Boolean).join('；'),
+                payload.partOfSpeech ? rhdT('vocab.note.pos', { value: payload.partOfSpeech }, '词性: {value}') : '',
+                payload.selectedText && payload.selectedText !== payload.word ? rhdT('vocab.note.highlight', { value: payload.selectedText }, '原高亮: {value}') : '',
+                payload.sourceLabel ? rhdT('vocab.note.source', { value: payload.sourceLabel }, '来源: {value}') : ''
+            ].filter(Boolean).join(rhdT('vocab.note.separator', null, '；')),
             source: 'reading-highlight',
             updatedAt: now
         };
