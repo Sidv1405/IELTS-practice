@@ -1,0 +1,26 @@
+English–Vietnamese dictionary data (assets/wordlists/wiktionary_vi_reading.bundle.js)
+
+Source: Vietnamese Wiktionary (https://vi.wiktionary.org/), English entries
+Authors: the contributors to Wiktionary. The history of each entry, with its
+authors, is on that entry's page at vi.wiktionary.org.
+Extraction: wiktextract (https://github.com/tatuylonen/wiktextract), file
+"vi-extract.jsonl.gz" from kaikki.org
+(https://kaikki.org/dictionary/downloads/vi/vi-extract.jsonl.gz), downloaded on
+2026-12-15.
+
+Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+The data in this bundle is distributed under the same licence.
+
+Changes made by this project (scripts/build-vi-dictionary.mjs):
+- kept only English entries for words in the app's reading word list;
+- kept the Vietnamese glosses and Vietnamese translations, at most 6 per word,
+  each cut to 160 characters, with the final full stop removed;
+- skipped senses that only point to another form ("form-of", "alt-of");
+- kept one IPA pronunciation per word;
+- left out meanings that the Free Vietnamese Dictionary Project bundle already
+  gives with the same wording;
+- left out audio, etymology, examples and all other fields.
+
+The app shows this source, its link and its licence under each dictionary
+result that uses it.

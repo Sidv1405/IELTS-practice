@@ -39,6 +39,7 @@
             await load('assets/wordlists/ielts_core.bundle.js', () => !!global.__EMBEDDED_WORDLISTS__?.ielts_core);
             await load('assets/wordlists/ecdict_reading.bundle.js', () => !!global.__LOCAL_DICTIONARIES__?.ecdict);
             await load('assets/wordlists/hnd_anhviet_reading.bundle.js', () => !!global.__LOCAL_DICTIONARIES__?.hnd_anhviet, true);
+            await load('assets/wordlists/wiktionary_vi_reading.bundle.js', () => !!global.__LOCAL_DICTIONARIES__?.wiktionary_vi, true);
             await load('js/bundles/dictionary.bundle.js', () => !!global.DictionaryService);
             if (!global.DictionaryService) throw new Error(dictLoadT('dict.err.notReady', null, '词典未就绪，请重试'));
             return global.DictionaryService;

@@ -241,7 +241,8 @@
                         license: meta.license,
                         zh: '',
                         en: '',
-                        phonetic: entry.phonetic,
+                        // Filled from the Vietnamese sources at lookup time (best IPA wins).
+                        phonetic: '',
                         pos: entry.pos,
                         tags: [],
                         rank: {},
@@ -258,7 +259,7 @@
         const senses = [];
         const sources = [];
         hits.forEach((hit) => {
-            const key = hit.vi.toLowerCase();
+            const key = hit.vi.normalize('NFC').toLowerCase().replace(/[.;\s]+$/u, '');
             if (seen.has(key)) {
                 return;
             }
@@ -268,7 +269,9 @@
                 sources.push({ ...viSourceMeta.get(hit.source) });
             }
         });
-        const phoneticHit = hits.find((hit) => hit.phonetic);
+        // Prefer a pronunciation written in current IPA (with stress marks ˈ ˌ).
+        const phoneticHit = hits.find((hit) => hit.phonetic && /[ˈˌ]/.test(hit.phonetic))
+            || hits.find((hit) => hit.phonetic);
         return {
             vi: senses.map((sense) => sense.text).join('; '),
             viSenses: senses,

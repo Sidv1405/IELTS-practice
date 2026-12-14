@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "appVersion": "0.6.4",
-  "buildId": "sha256:a099bb7481b77faff4253d81f90674788b5c1e44316c4b4265a6758d968e57cd",
+  "buildId": "sha256:b12684b70cb957c28f72e7fd3122358c16c43e0315aa0b323df3d3e95917f7ee",
   "mappingPath": "assets/generated/diagnostics/build-manifest.json",
   "readingResources": [
     "assets/generated/reading-exams/p1-high-01.js",
@@ -666,7 +666,7 @@
     },
     {
       "path": "js/bundles/dictionary.bundle.js",
-      "sha256": "793dbc5906a36dfffe86eeee5ecde15c8f8f10fbdea7a6728d1849b12684dd30"
+      "sha256": "a9a906c4742c28cde430205754efeffe8ec7649d8ead914468f2962008aaaacb"
     },
     {
       "path": "js/bundles/legacy-app.bundle.js",
@@ -698,7 +698,7 @@
     },
     {
       "path": "js/bundles/reading-page.bundle.js",
-      "sha256": "77e65b23ff6e811d439694f6c5975b8a82c79004e190bad1e8b15cacdfd71749"
+      "sha256": "a4ce7f94c86e496c006c07c05a72f884964127553fc767a03afc250fed2dbb80"
     },
     {
       "path": "js/bundles/reading-tools.bundle.js",
@@ -1498,55 +1498,55 @@
       {
         "source": "js/runtime/dictionaryLoader.js",
         "startLine": 20450,
-        "endLine": 20497,
+        "endLine": 20498,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/reviewHighlightDictionary.js",
-        "startLine": 20501,
-        "endLine": 21316,
+        "startLine": 20502,
+        "endLine": 21317,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/practiceTimerPreferences.js",
-        "startLine": 21320,
-        "endLine": 21408,
+        "startLine": 21321,
+        "endLine": 21409,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/wordPronunciation.js",
-        "startLine": 21412,
-        "endLine": 21433,
+        "startLine": 21413,
+        "endLine": 21434,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabContent.js",
-        "startLine": 21437,
-        "endLine": 21639,
+        "startLine": 21438,
+        "endLine": 21640,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabAnchors.js",
-        "startLine": 21643,
-        "endLine": 21904,
+        "startLine": 21644,
+        "endLine": 21905,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabReader.js",
-        "startLine": 21908,
-        "endLine": 23904,
+        "startLine": 21909,
+        "endLine": 23905,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingTimingController.js",
-        "startLine": 23908,
-        "endLine": 24274,
+        "startLine": 23909,
+        "endLine": 24275,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/unifiedReadingPage.js",
-        "startLine": 24278,
-        "endLine": 33318,
+        "startLine": 24279,
+        "endLine": 33319,
         "sourceStartLine": 1
       }
     ],
@@ -2190,7 +2190,7 @@
       {
         "source": "js/core/dictionaryService.js",
         "startLine": 4,
-        "endLine": 483,
+        "endLine": 486,
         "sourceStartLine": 1
       }
     ],

@@ -99,3 +99,15 @@ test('an inflected headword without its own Vietnamese article uses the lemma', 
     assert.equal(result.term, 'harvests');
     assert.match(result.vi, /^vụ thu hoạch/);
 });
+
+test('current IPA is preferred and meanings that differ only by a final full stop are merged', () => {
+    const dictionaries = fixture();
+    dictionaries.ecdict.entries = [];
+    dictionaries.hnd_anhviet.entries = [{ w: 'meadow', v: 'đồng cỏ', p: "'medou" }];
+    dictionaries.wiktionary_vi.entries = [{ w: 'meadow', v: 'Đồng cỏ.', p: 'ˈmɛdəʊ' }, { w: 'meadow', v: 'bãi cỏ' }];
+    const { DictionaryService: service } = makeContext(dictionaries);
+    const result = service.lookup('meadow');
+    assert.equal(result.found, true);
+    assert.equal(result.vi, 'đồng cỏ; bãi cỏ');
+    assert.equal(result.phonetic, 'ˈmɛdəʊ');
+});

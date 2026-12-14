@@ -27,10 +27,12 @@ test('dictionary remains unloaded until requested, shares concurrent requests, a
     window.__LOCAL_DICTIONARIES__ = { ecdict: {} }; scripts[1].onload(); await tick();
     assert.equal(scripts[2].src, 'https://example.test/sub/assets/wordlists/hnd_anhviet_reading.bundle.js?v=42');
     window.__LOCAL_DICTIONARIES__.hnd_anhviet = {}; scripts[2].onload(); await tick();
-    window.DictionaryService = { lookup() {} }; scripts[3].onload();
+    assert.equal(scripts[3].src, 'https://example.test/sub/assets/wordlists/wiktionary_vi_reading.bundle.js?v=42');
+    window.__LOCAL_DICTIONARIES__.wiktionary_vi = {}; scripts[3].onload(); await tick();
+    window.DictionaryService = { lookup() {} }; scripts[4].onload();
     assert.equal(await first, window.DictionaryService);
     await window.ensureReadingDictionary();
-    assert.equal(scripts.length, 4);
+    assert.equal(scripts.length, 5);
 });
 test('failed dictionary requests can retry without fetching an already loaded wordlist', async () => {
     const { window, scripts } = harness();
@@ -43,11 +45,12 @@ test('failed dictionary requests can retry without fetching an already loaded wo
     assert.match(scripts[2].src, /ecdict_reading/);
     window.__LOCAL_DICTIONARIES__ = { ecdict: {} }; scripts[2].onload(); await tick();
     scripts[3].onload(); await tick();
-    window.DictionaryService = {}; scripts[4].onload(); await retry;
+    scripts[4].onload(); await tick();
+    window.DictionaryService = {}; scripts[5].onload(); await retry;
     assert.equal(scripts.filter(script => script.src.includes('ielts_core')).length, 1);
 });
 
-test('a missing Vietnamese dictionary does not stop the base dictionary from opening', async () => {
+test('missing Vietnamese dictionaries do not stop the base dictionary from opening', async () => {
     const { window, scripts } = harness();
     const pending = window.ensureReadingDictionary();
     window.__EMBEDDED_WORDLISTS__ = { ielts_core: [] }; scripts[0].onload(); await tick();
@@ -55,6 +58,9 @@ test('a missing Vietnamese dictionary does not stop the base dictionary from ope
     assert.match(scripts[2].src, /hnd_anhviet_reading/);
     scripts[2].onerror(); await tick();
     assert.equal(scripts[2].removed, true);
-    window.DictionaryService = { lookup() {} }; scripts[3].onload();
+    assert.match(scripts[3].src, /wiktionary_vi_reading/);
+    scripts[3].onerror(); await tick();
+    assert.equal(scripts[3].removed, true);
+    window.DictionaryService = { lookup() {} }; scripts[4].onload();
     assert.equal(await pending, window.DictionaryService);
 });
