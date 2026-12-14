@@ -3513,6 +3513,14 @@ window.addEventListener('beforeunload', () => {
 (function (global) {
   'use strict';
 
+  function tourT(key, params, fallback) {
+    const i18n = global && global.AppI18n;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+  }
+
   const DEMO_RECORD_ID = 'demo-onboarding-record';
   const PREFERRED_DEMO_EXAM_ID = 'p1-high-01';
 
@@ -3553,119 +3561,119 @@ window.addEventListener('beforeunload', () => {
     {
       id: 'welcome',
       target: null,
-      title: '👋 欢迎使用 IELTS Atlas',
-      content: '这是一个专为雅思备考设计的练习系统，提供阅读练习、练习回顾、词汇背诵和数据备份等功能。让我们快速了解一下各项功能吧！',
+      get title() { return tourT('onboarding.welcome.title', null, '👋 欢迎使用 IELTS Atlas'); },
+      get content() { return tourT('onboarding.welcome.content', null, '这是一个专为雅思备考设计的练习系统，提供阅读练习、练习回顾、词汇背诵和数据备份等功能。让我们快速了解一下各项功能吧！'); },
       position: 'center',
       showSkip: false,
       showPrev: false,
-      nextText: '开始探索',
+      get nextText() { return tourT('onboarding.welcome.nextText', null, '开始探索'); },
       activateView: null
     },
     {
       id: 'navigation',
       target: '.main-nav',
-      title: '📍 导航栏',
-      content: '顶部导航栏包含 5 个主要功能区：总览、题库浏览、练习记录、更多工具和设置。点击即可切换不同功能。',
+      get title() { return tourT('onboarding.navigation.title', null, '📍 导航栏'); },
+      get content() { return tourT('onboarding.navigation.content', null, '顶部导航栏包含 5 个主要功能区：总览、题库浏览、练习记录、更多工具和设置。点击即可切换不同功能。'); },
       position: 'bottom',
       showSkip: true,
       showPrev: true,
-      nextText: '下一步',
+      get nextText() { return tourT('onboarding.next', null, '下一步'); },
       activateView: null
     },
     {
       id: 'overview',
       target: '#overview-view',
-      title: '📊 学习总览',
-      content: '这里显示您的学习数据统计，包括分类卡片、练习进度和成绩趋势。帮助您全面了解学习情况。',
+      get title() { return tourT('onboarding.overview.title', null, '📊 学习总览'); },
+      get content() { return tourT('onboarding.overview.content', null, '这里显示您的学习数据统计，包括分类卡片、练习进度和成绩趋势。帮助您全面了解学习情况。'); },
       position: 'right',
       showSkip: true,
       showPrev: true,
-      nextText: '下一步',
+      get nextText() { return tourT('onboarding.next', null, '下一步'); },
       activateView: 'overview'
     },
     {
       id: 'browse',
       target: '#browse-view',
-      title: '📚 题库浏览',
-      content: '浏览所有可用题目，支持搜索、筛选和排序功能。点击题目即可开始练习或查看解析。',
+      get title() { return tourT('onboarding.browse.title', null, '📚 题库浏览'); },
+      get content() { return tourT('onboarding.browse.content', null, '浏览所有可用题目，支持搜索、筛选和排序功能。点击题目即可开始练习或查看解析。'); },
       position: 'right',
       showSkip: true,
       showPrev: true,
-      nextText: '下一步',
+      get nextText() { return tourT('onboarding.next', null, '下一步'); },
       activateView: 'browse'
     },
     {
       id: 'practice',
       target: '#practice-view',
-      title: '📝 练习记录',
-      content: '查看您的练习历史、成绩统计和学习时长，追踪学习进度和成长轨迹。',
+      get title() { return tourT('onboarding.practice.title', null, '📝 练习记录'); },
+      get content() { return tourT('onboarding.practice.content', null, '查看您的练习历史、成绩统计和学习时长，追踪学习进度和成长轨迹。'); },
       position: 'right',
       showSkip: true,
       showPrev: true,
-      nextText: '下一步',
+      get nextText() { return tourT('onboarding.next', null, '下一步'); },
       activateView: 'practice'
     },
     {
       id: 'review-mode',
-      title: '📖 回顾模式',
-      content: '接下来我们将用一条示例练习记录，演示如何打开详情并进入回顾回放。',
+      get title() { return tourT('onboarding.review-mode.title', null, '📖 回顾模式'); },
+      get content() { return tourT('onboarding.review-mode.content', null, '接下来我们将用一条示例练习记录，演示如何打开详情并进入回顾回放。'); },
       position: 'right',
       showSkip: true,
       showPrev: true,
-      nextText: '下一步',
+      get nextText() { return tourT('onboarding.next', null, '下一步'); },
       activateView: 'practice',
       subSteps: [
         {
           id: 'inject-demo-record',
           action: 'injectDemoRecord',
-          title: '📝 示例记录已添加',
-          content: '我们已为您添加了一条可回放的示例练习记录，请点击“我知道了”继续。',
+          get title() { return tourT('onboarding.inject-demo-record.title', null, '📝 示例记录已添加'); },
+          get content() { return tourT('onboarding.inject-demo-record.content', null, '我们已为您添加了一条可回放的示例练习记录，请点击“我知道了”继续。'); },
           target: HISTORY_ITEM_SELECTOR,
           position: 'right',
-          nextText: '我知道了',
+          get nextText() { return tourT('onboarding.inject-demo-record.nextText', null, '我知道了'); },
           lockScroll: true,
           lockPointer: true
         },
         {
           id: 'click-history-item',
-          title: '👆 点击记录标题进入详情',
-          content: '点击下方这条示例记录的标题，可以打开练习记录详情页。',
+          get title() { return tourT('onboarding.click-history-item.title', null, '👆 点击记录标题进入详情'); },
+          get content() { return tourT('onboarding.click-history-item.content', null, '点击下方这条示例记录的标题，可以打开练习记录详情页。'); },
           target: HISTORY_TITLE_SELECTOR,
           position: 'right',
-          nextText: '下一步',
+          get nextText() { return tourT('onboarding.next', null, '下一步'); },
           lockScroll: true,
           waitForClick: true,
           hideNext: true
         },
         {
           id: 'modal-opened',
-          title: '📋 练习记录详情',
-          content: '这里是练习记录详情弹窗，您可以看到本次练习的成绩与元数据。',
+          get title() { return tourT('onboarding.modal-opened.title', null, '📋 练习记录详情'); },
+          get content() { return tourT('onboarding.modal-opened.content', null, '这里是练习记录详情弹窗，您可以看到本次练习的成绩与元数据。'); },
           target: '#practice-record-modal .modal-container',
           position: 'right',
-          nextText: '下一步',
+          get nextText() { return tourT('onboarding.next', null, '下一步'); },
           waitForElement: '#practice-record-modal',
           lockScroll: true,
           lockPointer: true
         },
         {
           id: 'click-review-mode',
-          title: '📖 进入回顾模式',
-          content: '点击标题上的回顾触发器，将打开该记录的回放窗口（需允许浏览器弹窗）。',
+          get title() { return tourT('onboarding.click-review-mode.title', null, '📖 进入回顾模式'); },
+          get content() { return tourT('onboarding.click-review-mode.content', null, '点击标题上的回顾触发器，将打开该记录的回放窗口（需允许浏览器弹窗）。'); },
           target: REPLAY_TRIGGER_SELECTOR,
           position: 'bottom',
-          nextText: '下一步',
+          get nextText() { return tourT('onboarding.next', null, '下一步'); },
           waitForClick: true,
           hideNext: true,
           lockScroll: true
         },
         {
           id: 'review-mode-active',
-          title: '✅ 回顾模式已打开',
-          content: '示例回放窗口应已打开。您可在回放中查看答案对错；关闭练习窗口后点“继续”完成引导。',
+          get title() { return tourT('onboarding.review-mode-active.title', null, '✅ 回顾模式已打开'); },
+          get content() { return tourT('onboarding.review-mode-active.content', null, '示例回放窗口应已打开。您可在回放中查看答案对错；关闭练习窗口后点“继续”完成引导。'); },
           target: null,
           position: 'center',
-          nextText: '继续',
+          get nextText() { return tourT('onboarding.review-mode-active.nextText', null, '继续'); },
           lockScroll: true,
           lockPointer: false
         }
@@ -3674,51 +3682,51 @@ window.addEventListener('beforeunload', () => {
     {
       id: 'more',
       target: '#more-view',
-      title: '🛠️ 更多工具',
-      content: '访问全屏时钟、单词背诵和成就系统等辅助工具，全方位提升备考效率。',
+      get title() { return tourT('onboarding.more.title', null, '🛠️ 更多工具'); },
+      get content() { return tourT('onboarding.more.content', null, '访问全屏时钟、单词背诵和成就系统等辅助工具，全方位提升备考效率。'); },
       position: 'right',
       showSkip: true,
       showPrev: true,
-      nextText: '下一步',
+      get nextText() { return tourT('onboarding.next', null, '下一步'); },
       activateView: 'more'
     },
     {
       id: 'settings',
       target: '#settings-view',
-      title: '⚙️ 系统设置',
-      content: '管理主题切换、数据备份导入导出、题库配置等系统选项。个性化您的学习体验！',
+      get title() { return tourT('onboarding.settings.title', null, '⚙️ 系统设置'); },
+      get content() { return tourT('onboarding.settings.content', null, '管理主题切换、数据备份导入导出、题库配置等系统选项。个性化您的学习体验！'); },
       position: 'right',
       showSkip: true,
       showPrev: true,
-      nextText: '下一步',
+      get nextText() { return tourT('onboarding.next', null, '下一步'); },
       activateView: 'settings'
     },
     {
       id: 'data-management',
-      title: '💾 数据迁移与管理',
-      content: '这里是数据安全的核心。可通过导出/导入 JSON，或使用本地磁盘备份在版本升级时搬家。',
+      get title() { return tourT('onboarding.data-management.title', null, '💾 数据迁移与管理'); },
+      get content() { return tourT('onboarding.data-management.content', null, '这里是数据安全的核心。可通过导出/导入 JSON，或使用本地磁盘备份在版本升级时搬家。'); },
       position: 'right',
       showSkip: true,
       showPrev: true,
-      nextText: '下一步',
+      get nextText() { return tourT('onboarding.next', null, '下一步'); },
       activateView: 'settings',
       subSteps: [
         {
           id: 'data-mgmt-intro',
           target: '.data-management-panel',
-          title: '📂 数据管理面板',
-          content: '集中管理您的练习资产。升级或更换设备前，请务必先备份或导出。',
+          get title() { return tourT('onboarding.data-mgmt-intro.title', null, '📂 数据管理面板'); },
+          get content() { return tourT('onboarding.data-mgmt-intro.content', null, '集中管理您的练习资产。升级或更换设备前，请务必先备份或导出。'); },
           position: 'right',
-          nextText: '下一步',
+          get nextText() { return tourT('onboarding.next', null, '下一步'); },
           lockScroll: true
         },
         {
           id: 'export-data',
           target: '#export-data-btn',
-          title: '📤 导出数据',
-          content: '点击“导出数据”，系统会生成包含练习历史的 JSON 文件。请妥善保存，它是迁移到新版本的通行证。',
+          get title() { return tourT('onboarding.export-data.title', null, '📤 导出数据'); },
+          get content() { return tourT('onboarding.export-data.content', null, '点击“导出数据”，系统会生成包含练习历史的 JSON 文件。请妥善保存，它是迁移到新版本的通行证。'); },
           position: 'top',
-          nextText: '下一步',
+          get nextText() { return tourT('onboarding.next', null, '下一步'); },
           lockScroll: true,
           disableHighlightPointer: true,
           offsetY: 10
@@ -3726,10 +3734,10 @@ window.addEventListener('beforeunload', () => {
         {
           id: 'import-data',
           target: '#import-data-btn',
-          title: '📥 导入数据',
-          content: '在新版本中点击“导入数据”并选择之前导出的 JSON 文件，即可找回练习历史。',
+          get title() { return tourT('onboarding.import-data.title', null, '📥 导入数据'); },
+          get content() { return tourT('onboarding.import-data.content', null, '在新版本中点击“导入数据”并选择之前导出的 JSON 文件，即可找回练习历史。'); },
           position: 'top',
-          nextText: '下一步',
+          get nextText() { return tourT('onboarding.next', null, '下一步'); },
           lockScroll: true,
           disableHighlightPointer: true
         }
@@ -3738,24 +3746,24 @@ window.addEventListener('beforeunload', () => {
     {
       id: 'theme-switcher-guide',
       target: '#theme-switcher-btn-entry',
-      title: '🎨 主题切换',
-      content: '动态背景卡顿时可切换为静态主题，减轻设备负担。',
+      get title() { return tourT('onboarding.theme-switcher-guide.title', null, '🎨 主题切换'); },
+      get content() { return tourT('onboarding.theme-switcher-guide.content', null, '动态背景卡顿时可切换为静态主题，减轻设备负担。'); },
       position: 'top',
       showSkip: true,
       showPrev: true,
-      nextText: '下一步',
+      get nextText() { return tourT('onboarding.next', null, '下一步'); },
       activateView: 'settings',
       disableHighlightPointer: true
     },
     {
       id: 'completion',
       target: null,
-      title: '🎉 恭喜完成！',
-      content: '您已了解系统的核心功能。现在开始您的雅思备考之旅吧！祝您取得理想的成绩。',
+      get title() { return tourT('onboarding.completion.title', null, '🎉 恭喜完成！'); },
+      get content() { return tourT('onboarding.completion.content', null, '您已了解系统的核心功能。现在开始您的雅思备考之旅吧！祝您取得理想的成绩。'); },
       position: 'center',
       showSkip: false,
       showPrev: true,
-      nextText: '开始练习',
+      get nextText() { return tourT('onboarding.completion.nextText', null, '开始练习'); },
       activateView: 'overview'
     }
   ];
@@ -4013,10 +4021,10 @@ window.addEventListener('beforeunload', () => {
         <h3 class="onboarding-tooltip__title">${step.title}</h3>
         <p class="onboarding-tooltip__content">${step.content}</p>
         <div class="onboarding-tooltip__actions">
-          ${step.showPrev ? '<button class="onboarding-tooltip__btn onboarding-tooltip__btn--secondary" data-action="prev">上一步</button>' : '<div></div>'}
+          ${step.showPrev ? '<button class="onboarding-tooltip__btn onboarding-tooltip__btn--secondary" data-action="prev">' + tourT('onboarding.prev', null, '上一步') + '</button>' : '<div></div>'}
           <div>
-            ${step.showSkip ? '<button class="onboarding-tooltip__btn onboarding-tooltip__btn--skip" data-action="skip">跳过</button>' : ''}
-            ${step.hideNext ? '' : `<button class="onboarding-tooltip__btn onboarding-tooltip__btn--primary" data-action="next">${step.nextText || '下一步'}</button>`}
+            ${step.showSkip ? '<button class="onboarding-tooltip__btn onboarding-tooltip__btn--skip" data-action="skip">' + tourT('onboarding.skip', null, '跳过') + '</button>' : ''}
+            ${step.hideNext ? '' : `<button class="onboarding-tooltip__btn onboarding-tooltip__btn--primary" data-action="next">${step.nextText || tourT('onboarding.next', null, '下一步')}</button>`}
           </div>
         </div>
       `;
@@ -4474,23 +4482,23 @@ window.addEventListener('beforeunload', () => {
       parentStep.subSteps = parentStep.subSteps.map((step) => {
         if (step.id === 'inject-demo-record') {
           return Object.assign({}, step, {
-            content: '示例记录已写入练习历史。当前题库中未找到对应题目，详情可打开，完整回放需先加载阅读题库。'
+            content: tourT('onboarding.limited.injected', null, '示例记录已写入练习历史。当前题库中未找到对应题目，详情可打开，完整回放需先加载阅读题库。')
           });
         }
         if (step.id === 'click-review-mode') {
           return Object.assign({}, step, {
-            content: '可尝试点击回顾触发器。若提示题目不存在，请先在题库浏览中加载阅读题库后再体验完整回放。',
+            content: tourT('onboarding.limited.clickReview', null, '可尝试点击回顾触发器。若提示题目不存在，请先在题库浏览中加载阅读题库后再体验完整回放。'),
             waitForClick: false,
             hideNext: false,
-            nextText: '跳过回放',
+            nextText: tourT('onboarding.limited.skipReplay', null, '跳过回放'),
             lockPointer: true
           });
         }
         if (step.id === 'review-mode-active') {
           return Object.assign({}, step, {
-            title: 'ℹ️ 回放需完整题库',
-            content: '示例记录已保存。加载阅读题库后，可从练习记录详情再次进入回顾模式。',
-            nextText: '继续'
+            title: tourT('onboarding.limited.activeTitle', null, 'ℹ️ 回放需完整题库'),
+            content: tourT('onboarding.limited.activeContent', null, '示例记录已保存。加载阅读题库后，可从练习记录详情再次进入回顾模式。'),
+            nextText: tourT('onboarding.continue', null, '继续')
           });
         }
         return step;
@@ -4507,11 +4515,11 @@ window.addEventListener('beforeunload', () => {
       const reason = result && result.reason ? String(result.reason) : 'unknown';
       const failureStep = {
         id: 'inject-demo-failed',
-        title: '示例记录未能写入',
-        content: `练习数据层暂不可用（${reason}）。您可跳过回顾演示，继续了解其他功能。`,
+        title: tourT('onboarding.injectFailed.title', null, '示例记录未能写入'),
+        content: tourT('onboarding.injectFailed.content', { reason: reason }, '练习数据层暂不可用（{reason}）。您可跳过回顾演示，继续了解其他功能。'),
         showSkip: true,
         showPrev: false,
-        nextText: '跳过回顾',
+        nextText: tourT('onboarding.injectFailed.skip', null, '跳过回顾'),
         hideNext: false
       };
 
