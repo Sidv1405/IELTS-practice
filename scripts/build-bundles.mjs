@@ -160,6 +160,10 @@ const bundles = {
         'js/runtime/unifiedReadingPage.js'
     ],
     'js/bundles/practice-page-enhancer.bundle.js': [
+        'js/i18n/i18n.js',
+        'js/i18n/locales/vi-VN.js',
+        'js/i18n/locales/en-US.js',
+        'js/i18n/locales/zh-CN.js',
         'js/diagnostics/diagnosticContract.js',
         'js/diagnostics/bootstrapCollector.js',
         'js/diagnostics/practiceDiagnosticBootstrap.js',
@@ -189,6 +193,10 @@ const bundles = {
         'js/practice-page-enhancer.js'
     ],
     'js/bundles/listening-record-bridge.bundle.js': [
+        'js/i18n/i18n.js',
+        'js/i18n/locales/vi-VN.js',
+        'js/i18n/locales/en-US.js',
+        'js/i18n/locales/zh-CN.js',
         'js/diagnostics/diagnosticContract.js',
         'js/diagnostics/bootstrapCollector.js',
         'js/diagnostics/practiceDiagnosticBootstrap.js',

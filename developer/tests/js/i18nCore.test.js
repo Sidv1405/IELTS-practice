@@ -175,3 +175,24 @@ test('every key passed to a source translation helper exists in every locale', (
         assert.deepEqual(missing, [], `${code} is missing ${missing.join(', ')}`);
     }
 });
+
+test('only a document that opts in gets its lang and title changed', () => {
+    for (const optIn of [true, false]) {
+        const attrs = optIn ? { 'data-i18n-document': '' } : {};
+        const documentElement = {
+            attrs: { ...attrs, lang: 'en' },
+            hasAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attrs, name); },
+            setAttribute(name, value) { this.attrs[name] = String(value); }
+        };
+        const document = {
+            readyState: 'complete',
+            title: 'Cambridge 18 Test 1 Reading',
+            documentElement,
+            querySelectorAll() { return []; },
+            addEventListener() {}
+        };
+        loadI18n({ document });
+        assert.equal(documentElement.attrs.lang, optIn ? 'vi' : 'en');
+        if (!optIn) assert.equal(document.title, 'Cambridge 18 Test 1 Reading');
+    }
+});

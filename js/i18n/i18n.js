@@ -150,6 +150,9 @@
     function syncDocumentLanguage() {
         const doc = global.document;
         if (!doc || !doc.documentElement) return;
+        // Only the app shell opts in. Exam pages keep their own lang and title,
+        // because their passages are English content.
+        if (!doc.documentElement.hasAttribute || !doc.documentElement.hasAttribute('data-i18n-document')) return;
         doc.documentElement.setAttribute('lang', getLocaleInfo().htmlLang);
         if (doc.title !== undefined) doc.title = t('app.documentTitle', null, doc.title);
     }
