@@ -814,7 +814,7 @@
         }
         endlessState = null;
         if (!silent && typeof global.showMessage === 'function') {
-            global.showMessage('\u65e0\u5c3d\u6a21\u5f0f\u5df2\u9000\u51fa', 'info');
+            global.showMessage(aaT('endless.exited', null, '无尽模式已退出'), 'info');
         }
     }
 
@@ -834,7 +834,7 @@
             var win = endlessState.currentWindow;
             if (win && win.closed) {
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('\u65e0\u5c3d\u6a21\u5f0f\uff1a\u7ec3\u4e60\u7a97\u53e3\u5df2\u5173\u95ed\uff0c\u6b63\u5728\u9000\u51fa', 'warning');
+                    global.showMessage(aaT('endless.windowClosed', null, '无尽模式：练习窗口已关闭，正在退出'), 'warning');
                 }
                 stopEndlessPractice({ silent: true });
             }
@@ -945,14 +945,14 @@
                 var nextExam = pickRandomExam(endlessState.examIndex);
                 if (!nextExam) {
                     if (typeof global.showMessage === 'function') {
-                        global.showMessage('\u65e0\u5c3d\u6a21\u5f0f\uff1a\u9898\u5e93\u4e3a\u7a7a', 'warning');
+                        global.showMessage(aaT('endless.empty', null, '无尽模式：题库为空'), 'warning');
                     }
                     stopEndlessPractice({ silent: true });
                     return;
                 }
 
                 if (typeof global.showMessage === 'function') {
-                    global.showMessage('\u65e0\u5c3d\u6a21\u5f0f\uff1a\u8fdb\u5165\u4e0b\u4e00\u9898 ' + nextExam.title, 'info');
+                    global.showMessage(aaT('endless.next', { title: nextExam.title }, '无尽模式：进入下一题 {title}'), 'info');
                 }
 
                 var reuseWin = (sourceWindow && !sourceWindow.closed) ? sourceWindow : null;
@@ -973,7 +973,7 @@
                 }).catch(function (error) {
                     if (global.console && console.error) console.error('[EndlessMode] 打开下一题失败:', error);
                     if (typeof global.showMessage === 'function') {
-                        global.showMessage('\u65e0\u5c3d\u6a21\u5f0f\uff1a\u65e0\u6cd5\u6253\u5f00\u4e0b\u4e00\u9898', 'error');
+                        global.showMessage(aaT('endless.nextFailed', null, '无尽模式：无法打开下一题'), 'error');
                     }
                     stopEndlessPractice({ silent: true });
                 });
@@ -985,7 +985,7 @@
         // 如果已激活，不再走“父页按钮二次点击退出”的伪交互
         if (endlessState && endlessState.active) {
             if (typeof global.showMessage === 'function') {
-                global.showMessage('\u65e0\u5c3d\u6a21\u5f0f\u8fdb\u884c\u4e2d\uff0c\u8bf7\u5728\u7ec3\u4e60\u9875\u70b9\u51fb\u9000\u51fa', 'info');
+                global.showMessage(aaT('endless.running', null, '无尽模式进行中，请在练习页点击退出'), 'info');
             }
             return;
         }
@@ -994,7 +994,7 @@
         var firstExam = pickRandomExam(examIndex);
         if (!firstExam) {
             if (typeof global.showMessage === 'function') {
-                global.showMessage('\u65e0\u5c3d\u6a21\u5f0f\uff1a\u9898\u5e93\u4e3a\u7a7a\uff0c\u8bf7\u5148\u52a0\u8f7d\u9898\u5e93', 'error');
+                global.showMessage(aaT('endless.emptyLoad', null, '无尽模式：题库为空，请先加载题库'), 'error');
             }
             return;
         }
@@ -1060,7 +1060,7 @@
 
         // 打开第一题
         if (typeof global.showMessage === 'function') {
-            global.showMessage('\u65e0\u5c3d\u6a21\u5f0f\u5df2\u542f\u52a8\uff0c\u6b63\u5728\u6253\u5f00\uff1a' + firstExam.title, 'info');
+            global.showMessage(aaT('endless.started', { title: firstExam.title }, '无尽模式已启动，正在打开：{title}'), 'info');
         }
 
         var win = null;
@@ -1081,7 +1081,7 @@
         if (!win || !endlessState) {
             stopEndlessPractice({ silent: true });
             if (typeof global.showMessage === 'function') {
-                global.showMessage('\u65e0\u5c3d\u6a21\u5f0f\uff1a\u65e0\u6cd5\u6253\u5f00\u7ec3\u4e60\u7a97\u53e3', 'error');
+                global.showMessage(aaT('endless.openFailed', null, '无尽模式：无法打开练习窗口'), 'error');
             }
             return;
         }
