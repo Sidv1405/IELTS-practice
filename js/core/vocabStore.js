@@ -1,39 +1,44 @@
 (function(window) {
+    function vocabListT(key, params, fallback) {
+        const i18n = window && window.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        return String(fallback == null ? key : fallback);
+    }
     // 词表元数据配置
     const VOCAB_LISTS = Object.freeze({
         'default': {
             id: 'default',
-            name: 'IELTS 核心词表',
+            get name() { return vocabListT('vocab.listName.default', null, 'IELTS 核心词表'); },
             icon: '📚',
             source: 'builtin'
         },
         'spelling-errors-p1': {
             id: 'spelling-errors-p1',
-            name: 'P1 拼写错误',
+            get name() { return vocabListT('vocab.listName.spelling-errors-p1', null, 'P1 拼写错误'); },
             icon: '📝',
             source: 'p1'
         },
         'spelling-errors-p4': {
             id: 'spelling-errors-p4',
-            name: 'P4 拼写错误',
+            get name() { return vocabListT('vocab.listName.spelling-errors-p4', null, 'P4 拼写错误'); },
             icon: '📝',
             source: 'p4'
         },
         'spelling-errors-master': {
             id: 'spelling-errors-master',
-            name: '综合错误词表',
+            get name() { return vocabListT('vocab.listName.spelling-errors-master', null, '综合错误词表'); },
             icon: '📚',
             source: 'all'
         },
         'custom': {
             id: 'custom',
-            name: '自定义词表',
+            get name() { return vocabListT('vocab.listName.custom', null, '自定义词表'); },
             icon: '✏️',
             source: 'user'
         },
         'reading-highlights': {
             id: 'reading-highlights',
-            name: '阅读高亮生词',
+            get name() { return vocabListT('vocab.listName.reading-highlights', null, '阅读高亮生词'); },
             icon: '📖',
             source: 'reading-highlight'
         }
