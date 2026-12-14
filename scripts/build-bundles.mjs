@@ -57,6 +57,7 @@ const bundles = {
         'js/services/libraryManager.js'
     ],
     'js/bundles/ui-shell.bundle.js': [
+        'js/i18n/languageSelector.js',
         'js/utils/dom.js',
         'js/services/overviewStats.js',
         'js/views/overviewView.js',
