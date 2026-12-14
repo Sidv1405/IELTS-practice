@@ -14,14 +14,23 @@
 (function initPracticeReviewFlow(global) {
     'use strict';
 
+    function prfT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     if (global.PracticeReviewFlow && global.PracticeReviewFlow.__v1 === true) return;
 
     const BAR_ID = 'practice-review-pending-bar';
     const BANNER_STACK_ID = 'app-global-banner-stack';
     const QUALITY_OPTIONS = Object.freeze([
-        { quality: 'hard', label: '仍不熟', title: '明天再复盘一次' },
-        { quality: 'good', label: '基本掌握', title: '按计划推进间隔' },
-        { quality: 'easy', label: '已掌握', title: '拉长复盘间隔' }
+        { quality: 'hard', get label() { return prfT('review.quality.hard', null, '仍不熟'); }, get title() { return prfT('review.quality.hard.hint', null, '明天再复盘一次'); } },
+        { quality: 'good', get label() { return prfT('review.quality.good', null, '基本掌握'); }, get title() { return prfT('review.quality.good.hint', null, '按计划推进间隔'); } },
+        { quality: 'easy', get label() { return prfT('review.quality.easy', null, '已掌握'); }, get title() { return prfT('review.quality.easy.hint', null, '拉长复盘间隔'); } }
     ]);
 
     const state = {
@@ -68,24 +77,24 @@
 
     async function loadFullRecord(recordId) {
         if (!global.AppData || !global.AppData.practice || typeof global.AppData.practice.get !== 'function') {
-            throw new Error('数据层不可用');
+            throw new Error(prfT('review.noData', null, '数据层不可用'));
         }
         // 回放必须 full：缺少 highlights/notes 的投影会让复盘退化成"只看答案"。
         const record = await global.AppData.practice.get(String(recordId), { projection: 'full' });
-        if (!record) throw new Error('未找到该练习记录');
+        if (!record) throw new Error(prfT('review.recordMissing', null, '未找到该练习记录'));
         return record;
     }
 
     async function start(recordId) {
         const id = String(recordId || '').trim();
         if (!id) {
-            notify('缺少练习记录标识，无法开始复盘', 'error');
+            notify(prfT('review.noRecordId', null, '缺少练习记录标识，无法开始复盘'), 'error');
             return null;
         }
         if (state.launching) return null;
         const app = global.app;
         if (!app || typeof app.openPracticeRecordReplay !== 'function') {
-            notify('当前版本不支持复盘回放', 'error');
+            notify(prfT('review.unsupported', null, '当前版本不支持复盘回放'), 'error');
             return null;
         }
         state.launching = true;
@@ -96,13 +105,13 @@
                 ? await global.AppData.practice.getReviewState(id)
                 : null;
             if (!reviewState) {
-                notify('该记录未加入复盘计划', 'warning');
+                notify(prfT('review.notPlanned', null, '该记录未加入复盘计划'), 'warning');
                 return null;
             }
             let record = await loadFullRecord(task ? task.recordId : id);
             if (task && task.unit === 'article' && task.entryIndex !== null) {
                 const entry = record.suiteEntries && record.suiteEntries[task.entryIndex];
-                if (!entry || String(entry.examId) !== task.examId) throw new Error('复盘文章与最新记录不匹配');
+                if (!entry || String(entry.examId) !== task.examId) throw new Error(prfT('review.mismatch', null, '复盘文章与最新记录不匹配'));
                 record = Object.assign({}, entry, {
                     id: record.id, examId: task.examId, type: 'reading', mode: 'single',
                     metadata: Object.assign({}, record.metadata, entry.metadata, {
@@ -124,7 +133,7 @@
             return { reviewAttemptId, reviewSessionId: session && session.sessionId ? String(session.sessionId) : '' };
         } catch (error) {
             console.error('[ReviewFlow] 启动复盘失败:', error);
-            notify('无法开始复盘：' + ((error && error.message) || '未知错误'), 'error');
+            notify(prfT('review.startFailed', { message: (error && error.message) || prfT('common.unknownError', null, '未知错误') }, '无法开始复盘：{message}'), 'error');
             return null;
         } finally {
             state.launching = false;
@@ -164,7 +173,7 @@
         const normalized = String(quality || '').toLowerCase();
         if (!pending || state.submitting) return null;
         if (!QUALITY_OPTIONS.some((option) => option.quality === normalized)) {
-            notify('未知的复盘评分', 'error');
+            notify(prfT('review.unknownQuality', null, '未知的复盘评分'), 'error');
             return null;
         }
         state.submitting = true;
@@ -181,15 +190,15 @@
             if (state.pending === pending) state.pending = null;
             const nextReview = receipt && receipt.reviewState ? receipt.reviewState.nextReview : null;
             notify(nextReview
-                ? '已记录复盘，下次复盘：' + new Date(nextReview).toLocaleDateString()
-                : '已记录复盘', 'success');
+                ? prfT('review.recordedNext', { date: new Date(nextReview).toLocaleDateString(global.AppI18n && typeof global.AppI18n.getLocale === 'function' ? global.AppI18n.getLocale() : undefined) }, '已记录复盘，下次复盘：{date}')
+                : prfT('review.recorded', null, '已记录复盘'), 'success');
             if (typeof global.refreshPracticeReviewQueue === 'function') {
                 global.refreshPracticeReviewQueue('review-outcome', { forceRender: true });
             }
             return receipt;
         } catch (error) {
             console.error('[ReviewFlow] 记录复盘结果失败:', error);
-            notify('复盘结果保存失败：' + ((error && error.message) || '未知错误'), 'error');
+            notify(prfT('review.saveFailed', { message: (error && error.message) || prfT('common.unknownError', null, '未知错误') }, '复盘结果保存失败：{message}'), 'error');
             return null;
         } finally {
             state.submitting = false;
@@ -229,7 +238,7 @@
             bar.className = 'app-global-banner app-global-banner--review';
             bar.setAttribute('role', 'region');
             bar.setAttribute('aria-live', 'polite');
-            bar.setAttribute('aria-label', '复盘评分');
+            bar.setAttribute('aria-label', prfT('review.barLabel', null, '复盘评分'));
             getGlobalBannerStack().appendChild(bar);
             bar.addEventListener('click', (event) => {
                 const target = event.target && event.target.closest ? event.target.closest('[data-review-quality]') : null;
@@ -241,7 +250,7 @@
                 const dismiss = event.target && event.target.closest ? event.target.closest('[data-review-dismiss]') : null;
                 if (dismiss) {
                     event.preventDefault();
-                    discard('本轮复盘未评分，稍后可重新进入复盘');
+                    discard(prfT('review.discarded', null, '本轮复盘未评分，稍后可重新进入复盘'));
                 }
             });
         }
@@ -251,11 +260,11 @@
         info.className = 'app-global-banner__body';
         const title = doc.createElement('strong');
         title.className = 'app-global-banner__title';
-        title.textContent = '复盘完成，请评分';
+        title.textContent = prfT('review.doneRate', null, '复盘完成，请评分');
         const detail = doc.createElement('span');
         detail.className = 'app-global-banner__detail';
-        const suffix = state.pending.entryCount > 1 ? '（' + state.pending.entryCount + ' 篇）' : '';
-        detail.textContent = (state.pending.title || '本次复盘') + suffix;
+        const suffix = state.pending.entryCount > 1 ? prfT('review.passageCount', { count: state.pending.entryCount }, '（{count} 篇）') : '';
+        detail.textContent = (state.pending.title || prfT('review.thisReview', null, '本次复盘')) + suffix;
         info.appendChild(title);
         info.appendChild(detail);
         bar.appendChild(info);
@@ -276,8 +285,8 @@
         dismiss.type = 'button';
         dismiss.className = 'app-global-banner__close';
         dismiss.dataset.reviewDismiss = 'true';
-        dismiss.setAttribute('aria-label', '暂不评分');
-        dismiss.title = '暂不评分（本轮不计入复盘）';
+        dismiss.setAttribute('aria-label', prfT('review.skip', null, '暂不评分'));
+        dismiss.title = prfT('review.skipHint', null, '暂不评分（本轮不计入复盘）');
         dismiss.textContent = '×';
         dismiss.disabled = state.submitting;
         actions.appendChild(dismiss);
