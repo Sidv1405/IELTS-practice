@@ -93,3 +93,55 @@ test('vi-VN and en-US values contain no Chinese characters', () => {
         assert.deepEqual(offenders, [], `${code} values still contain Chinese`);
     }
 });
+
+function fakeElement(text, attrs = {}) {
+    const attributes = { ...attrs };
+    return {
+        nodeType: 1,
+        textContent: text,
+        getAttribute: (name) => (name in attributes ? attributes[name] : null),
+        setAttribute: (name, value) => { attributes[name] = String(value); },
+        hasAttribute: (name) => name in attributes,
+        attributes
+    };
+}
+
+test('apply() translates text and attributes, and leaves text that other scripts changed', () => {
+    const { AppI18n } = loadI18n();
+    const label = fakeElement('设置', { 'data-i18n': 'nav.settings' });
+    const input = fakeElement('', { 'data-i18n-attr': 'aria-label:settings.language.title', 'aria-label': '界面语言' });
+    const root = { nodeType: 9, querySelectorAll: () => [label, input] };
+    AppI18n.apply(root);
+    assert.equal(label.textContent, 'Cài đặt');
+    assert.equal(input.attributes['aria-label'], 'Ngôn ngữ giao diện');
+
+    label.textContent = '3 mục';
+    input.setAttribute('aria-label', 'runtime label');
+    AppI18n.apply(root);
+    assert.equal(label.textContent, '3 mục');
+    assert.equal(input.attributes['aria-label'], 'runtime label');
+});
+
+test('index.html: every data-i18n key exists in every locale and no Chinese text is left untagged', () => {
+    const { AppI18n } = loadI18n();
+    const html = fs.readFileSync(path.join(repoRoot, 'index.html'), 'utf8');
+    const keys = new Set([...html.matchAll(/data-i18n="([^"]+)"/g)].map((match) => match[1]));
+    for (const match of html.matchAll(/data-i18n-attr="([^"]+)"/g)) {
+        match[1].split(';').forEach((part) => keys.add(part.split(':')[1].trim()));
+    }
+    assert.ok(keys.size > 100, `expected many keys, found ${keys.size}`);
+    for (const code of LOCALES) {
+        const known = new Set(AppI18n.keys(code));
+        const missing = [...keys].filter((key) => !known.has(key));
+        assert.deepEqual(missing, [], `${code} is missing ${missing.join(', ')}`);
+    }
+    const blank = (match) => ' '.repeat(match.length);
+    const markup = html
+        .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, blank)
+        .replace(/<!--[\s\S]*?-->/g, blank);
+    const untagged = [];
+    for (const match of markup.matchAll(/<([a-zA-Z][\w-]*)([^<>]*)>([^<>]*)/g)) {
+        if (/[一-鿿]/.test(match[3]) && !/data-i18n=/.test(match[2])) untagged.push(match[3].trim().slice(0, 40));
+    }
+    assert.deepEqual(untagged, [], 'untagged Chinese text in index.html');
+});
