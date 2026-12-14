@@ -2356,6 +2356,13 @@ async function testProductionUploadStopsAfterManagerRejection() {
     loadSourceBlock(
         'js/boot-fallbacks.js',
         harness.context,
+        '  function bootT(',
+        '\n  function ensureCompatPatch',
+        'bootT i18n helper'
+    );
+    loadSourceBlock(
+        'js/boot-fallbacks.js',
+        harness.context,
         "  if (typeof window.handleLibraryUpload !== 'function') {",
         '\n  const VALID_INITIAL_VIEWS',
         'handleLibraryUpload fallback'
