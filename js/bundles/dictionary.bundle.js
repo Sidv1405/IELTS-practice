@@ -6,6 +6,11 @@
 
     const ECDICT_SOURCE_ID = 'ecdict';
     const IELTS_SOURCE_ID = 'ielts_core';
+    // English–Vietnamese sources, in priority order. Each one is an optional
+    // bundle that registers itself on __LOCAL_DICTIONARIES__ with its own
+    // source/licence metadata (see scripts/build-vi-dictionary.mjs).
+    const VI_SOURCE_IDS = ['hnd_anhviet', 'wiktionary_vi'];
+    const VI_MAX_SENSES_PER_SOURCE = 6;
     const WORD_PATTERN = /^[a-z][a-z0-9 .'-]{1,80}$/;
     const FILLER_WORDS = new Set([
         'the', 'and', 'for', 'that', 'with', 'from', 'this', 'have', 'has', 'had',
@@ -15,9 +20,19 @@
         'who', 'whose', 'how', 'can', 'may', 'might', 'must', 'also', 'such'
     ]);
 
+    function dsT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     let ready = false;
     let exactIndex = new Map();
     let variantIndex = new Map();
+    let viIndex = new Map();
+    let viSourceMeta = new Map();
 
     function cleanText(value) {
         return String(value || '')
@@ -171,6 +186,100 @@
         };
     }
 
+    function normalizeViEntry(entry) {
+        if (!entry || typeof entry !== 'object') {
+            return null;
+        }
+        const word = normalizeTerm(entry.w || entry.word);
+        const vi = cleanText(entry.v || entry.vi || entry.meaning);
+        if (!word || !vi || !isValidLookupTerm(word)) {
+            return null;
+        }
+        return {
+            word,
+            vi,
+            phonetic: cleanText(entry.p || entry.phonetic),
+            pos: cleanText(entry.pos)
+        };
+    }
+
+    function readViSourceMeta(id, dictionary) {
+        const source = dictionary && dictionary.source && typeof dictionary.source === 'object'
+            ? dictionary.source
+            : {};
+        return {
+            id,
+            name: cleanText(source.name) || id,
+            license: cleanText(source.license),
+            url: cleanText(source.url)
+        };
+    }
+
+    function indexViDictionaries(dictionaries) {
+        VI_SOURCE_IDS.forEach((id) => {
+            const dictionary = dictionaries[id];
+            if (!dictionary || !Array.isArray(dictionary.entries)) {
+                return;
+            }
+            const meta = readViSourceMeta(id, dictionary);
+            viSourceMeta.set(id, meta);
+            dictionary.entries.forEach((raw) => {
+                const entry = normalizeViEntry(raw);
+                if (!entry) {
+                    return;
+                }
+                const hits = viIndex.get(entry.word) || [];
+                if (hits.filter((hit) => hit.source === id).length >= VI_MAX_SENSES_PER_SOURCE) {
+                    return;
+                }
+                hits.push({ ...entry, source: id });
+                viIndex.set(entry.word, hits);
+                if (!exactIndex.has(entry.word)) {
+                    // Word only known to a Vietnamese source: still make it findable.
+                    putEntry({
+                        word: entry.word,
+                        lemma: entry.word,
+                        source: id,
+                        sourceLabel: meta.name,
+                        license: meta.license,
+                        zh: '',
+                        en: '',
+                        phonetic: entry.phonetic,
+                        pos: entry.pos,
+                        tags: [],
+                        rank: {},
+                        exchange: ''
+                    }, false);
+                }
+            });
+        });
+    }
+
+    function collectVi(word) {
+        const hits = viIndex.get(word) || [];
+        const seen = new Set();
+        const senses = [];
+        const sources = [];
+        hits.forEach((hit) => {
+            const key = hit.vi.toLowerCase();
+            if (seen.has(key)) {
+                return;
+            }
+            seen.add(key);
+            senses.push({ text: hit.vi, pos: hit.pos, source: hit.source });
+            if (!sources.some((meta) => meta.id === hit.source) && viSourceMeta.has(hit.source)) {
+                sources.push({ ...viSourceMeta.get(hit.source) });
+            }
+        });
+        const phoneticHit = hits.find((hit) => hit.phonetic);
+        return {
+            vi: senses.map((sense) => sense.text).join('; '),
+            viSenses: senses,
+            viSources: sources,
+            viPhonetic: phoneticHit ? phoneticHit.phonetic : ''
+        };
+    }
+
     function parseExchangeVariants(exchange) {
         if (!exchange) {
             return [];
@@ -208,6 +317,8 @@
         }
         exactIndex = new Map();
         variantIndex = new Map();
+        viIndex = new Map();
+        viSourceMeta = new Map();
         const dictionaries = global.__LOCAL_DICTIONARIES__ || {};
         const ecdictEntries = dictionaries.ecdict && Array.isArray(dictionaries.ecdict.entries)
             ? dictionaries.ecdict.entries
@@ -225,6 +336,8 @@
             .map(normalizeIeltsEntry)
             .filter(Boolean)
             .forEach((entry) => putEntry(entry, false));
+
+        indexViDictionaries(dictionaries);
 
         ready = true;
         return true;
@@ -249,6 +362,7 @@
     }
 
     function cloneLookupResult(entry, requested, matched) {
+        const vi = collectVi(entry.word);
         return {
             found: true,
             requested: cleanText(requested),
@@ -256,11 +370,16 @@
             lemma: entry.lemma || entry.word,
             matched,
             source: entry.source,
-            sourceLabel: entry.sourceLabel,
+            sourceLabel: entry.source === IELTS_SOURCE_ID
+                ? dsT('dict.source.ieltsCore', null, entry.sourceLabel)
+                : entry.sourceLabel,
             license: entry.license,
             zh: entry.zh,
             en: entry.en,
-            phonetic: entry.phonetic,
+            vi: vi.vi,
+            viSenses: vi.viSenses,
+            viSources: vi.viSources,
+            phonetic: entry.phonetic || vi.viPhonetic,
             pos: entry.pos,
             example: entry.example || '',
             tags: Array.isArray(entry.tags) ? entry.tags.slice() : [],
@@ -299,9 +418,12 @@
                 requested,
                 term: normalized,
                 source: 'compound',
-                sourceLabel: '本地词典',
+                sourceLabel: dsT('dict.localSource', null, '本地词典'),
                 zh: '',
                 en: '',
+                vi: '',
+                viSenses: [],
+                viSources: [],
                 phonetic: '',
                 pos: '',
                 parts
@@ -321,7 +443,9 @@
         init();
         return {
             entries: exactIndex.size,
-            variants: variantIndex.size
+            variants: variantIndex.size,
+            viEntries: viIndex.size,
+            viSources: Array.from(viSourceMeta.values()).map((meta) => ({ ...meta }))
         };
     }
 

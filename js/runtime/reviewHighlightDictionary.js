@@ -241,6 +241,42 @@
         return bubble;
     }
 
+    function activeLocale() {
+        const i18n = global && global.AppI18n;
+        return i18n && typeof i18n.getLocale === 'function' ? i18n.getLocale() : 'zh-CN';
+    }
+
+    // Chinese stays the primary meaning in the zh-CN interface (upstream
+    // behaviour). In other interfaces a Vietnamese meaning, when present,
+    // replaces the Chinese one; Chinese is still shown when it is all we have.
+    function shouldShowZh(lookup) {
+        return !!(lookup && lookup.zh) && (activeLocale() === 'zh-CN' || !lookup.vi);
+    }
+
+    function renderViSection(lookup) {
+        if (!lookup || !lookup.vi) {
+            return '';
+        }
+        return `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.vi', null, '越南语释义')}</div><div class="vocab-text">${escapeHtml(lookup.vi)}</div></div>`;
+    }
+
+    function viSourceLine(lookup) {
+        const sources = lookup && Array.isArray(lookup.viSources) ? lookup.viSources : [];
+        return sources
+            .map((meta) => `${meta.name}${meta.license ? ` · ${meta.license}` : ''}`)
+            .join('; ');
+    }
+
+    function preferredMeaning(lookup) {
+        if (!lookup) {
+            return '';
+        }
+        if (activeLocale() !== 'zh-CN' && lookup.vi) {
+            return lookup.vi;
+        }
+        return lookup.zh || lookup.vi || '';
+    }
+
     function renderPart(part) {
         if (!part) {
             return '';
@@ -252,7 +288,9 @@
             <div class="vocab-part">
                 <div class="vocab-term">${escapeHtml(part.term || part.lemma || part.requested)}</div>
                 ${meta ? `<div class="vocab-meta">${escapeHtml(meta)}</div>` : ''}
-                ${part.zh ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.zh', null, '中文释义')}</div><div class="vocab-text">${escapeHtml(part.zh)}</div></div>` : ''}
+                ${activeLocale() === 'zh-CN' ? '' : renderViSection(part)}
+                ${shouldShowZh(part) ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.zh', null, '中文释义')}</div><div class="vocab-text">${escapeHtml(part.zh)}</div></div>` : ''}
+                ${activeLocale() === 'zh-CN' ? renderViSection(part) : ''}
                 ${part.en ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.en', null, '英文释义')}</div><div class="vocab-text">${escapeHtml(part.en)}</div></div>` : ''}
             </div>
         `;
@@ -267,7 +305,9 @@
                 .join(' · ')
             : '';
         const sourceLine = found && lookup.sourceLabel
-            ? `${lookup.sourceLabel}${lookup.license ? ` · ${lookup.license}` : ''}`
+            ? [`${lookup.sourceLabel}${lookup.license ? ` · ${lookup.license}` : ''}`, viSourceLine(lookup)]
+                .filter((line, index, all) => line && all.indexOf(line) === index)
+                .join('; ')
             : '';
         const body = !found
             ? `
@@ -279,7 +319,9 @@
             : (Array.isArray(lookup.parts) && lookup.parts.length
                 ? lookup.parts.map(renderPart).join('')
                 : `
-                    ${lookup.zh ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.zh', null, '中文释义')}</div><div class="vocab-text">${escapeHtml(lookup.zh)}</div></div>` : ''}
+                    ${activeLocale() === 'zh-CN' ? '' : renderViSection(lookup)}
+                    ${shouldShowZh(lookup) ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.zh', null, '中文释义')}</div><div class="vocab-text">${escapeHtml(lookup.zh)}</div></div>` : ''}
+                    ${activeLocale() === 'zh-CN' ? renderViSection(lookup) : ''}
                     ${lookup.en ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.en', null, '英文释义')}</div><div class="vocab-text">${escapeHtml(lookup.en)}</div></div>` : ''}
                     ${lookup.example ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.example', null, '例句')}</div><div class="vocab-text">${escapeHtml(lookup.example)}</div></div>` : ''}
                     ${sourceLine ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.source', null, '来源')}</div><div class="vocab-text">${escapeHtml(sourceLine)}</div></div>` : ''}
@@ -459,7 +501,7 @@
         return {
             word: cleanText(lookup.term || lookup.lemma || selectedText),
             selectedText,
-            meaning: cleanText(lookup.zh || ''),
+            meaning: cleanText(preferredMeaning(lookup)),
             definition: cleanText(lookup.en || ''),
             phonetic: cleanText(lookup.phonetic || ''),
             partOfSpeech: cleanText(lookup.pos || ''),
