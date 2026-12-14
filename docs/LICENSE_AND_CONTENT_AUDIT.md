@@ -47,7 +47,7 @@ Bằng chứng từ chính repo:
 
 Hệ quả cho dự án:
 
-- **Repo trên GitHub phải để private.** Fork công khai trên GitHub sẽ công khai lại toàn bộ đề. Đề xuất: tạo repo **private** mới trong tài khoản của anh (không dùng nút Fork công khai), push lịch sử upstream vào đó.
+- **Nơi làm việc:** anh đã chọn fork công khai `Sidv1405/IELTS-practice` (14/12/2026). Fork này chứa đúng những đề mà repo gốc vốn đã công khai, nên không làm lộ thêm nội dung. Nguyên tắc từ đây: không thêm đề, lời giải hay audio của bên thứ ba vào fork; chỉ thêm code, bản dịch giao diện và nội dung có giấy phép rõ ràng. Nếu sau này cần gỡ đề khỏi lịch sử công khai, phải làm riêng và có duyệt.
 - Bản phát hành công khai (web, APK trên Play Store) **không được chứa** `assets/generated/reading-exams/*` (trừ khung trang unified), `reading-explanations/*`, `media/*`.
 - Kiến trúc cần tách "app" và "content pack": app chạy được khi không có đề, người dùng tự nạp ngân hàng đề của mình (tính năng *Load question bank* đã có sẵn).
 - Dùng cá nhân, tự host, không phân phối: phù hợp với hướng dẫn của upstream.
@@ -74,7 +74,7 @@ Mọi nội dung mới phải có mục trong `docs/CONTENT_SOURCES.md` (sẽ t�
 
 ## 6. Việc cần làm
 
-1. Tạo repo private, không fork công khai.
+1. Làm việc trên fork công khai `Sidv1405/IELTS-practice`, mỗi phase một nhánh `vi/...`; không thêm nội dung bên thứ ba.
 2. Thêm `NOTICE.md` (ghi công upstream, ghi rõ thay đổi, liệt kê giấy phép bên thứ ba: ECDICT MIT, Three.js MIT).
 3. Dịch hộp thoại giấy phép sang tiếng Việt, giữ ý nghĩa gốc.
 4. Thêm script build "public package" loại bỏ đề/lời giải/hình đề, và test kiểm tra gói công khai không chứa các file đó.
