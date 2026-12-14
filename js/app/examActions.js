@@ -1,6 +1,14 @@
 (function (global) {
     'use strict';
 
+    function actionsT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
    // 配置与常量
    
     const preferredFirstExamByCategory = {
@@ -178,7 +186,7 @@
             global.setBrowseFilterState('all', 'all');
         }
         if (typeof global.setBrowseTitle === 'function') {
-            global.setBrowseTitle('题库列表');
+            global.setBrowseTitle(actionsT('browse.title.library', null, '题库列表'));
         }
         return { activeCategory: 'all', activeExamType: 'all' };
     }
@@ -247,19 +255,20 @@
             return '';
         }
         const map = {
-            'ultra-high': '超高频',
-            'very-high': '次高频',
-            'high': '高频',
-            'medium': '中频',
-            'mid': '中频',
-            'low': '低频',
-            '超高频': '超高频',
-            '次高频': '次高频',
-            '高频': '高频',
-            '中频': '中频',
-            '低频': '低频'
+            'ultra-high': ['frequency.ultraHigh', '超高频'],
+            'very-high': ['frequency.veryHigh', '次高频'],
+            'high': ['frequency.high', '高频'],
+            'medium': ['frequency.medium', '中频'],
+            'mid': ['frequency.medium', '中频'],
+            'low': ['frequency.low', '低频'],
+            '超高频': ['frequency.ultraHigh', '超高频'],
+            '次高频': ['frequency.veryHigh', '次高频'],
+            '高频': ['frequency.high', '高频'],
+            '中频': ['frequency.medium', '中频'],
+            '低频': ['frequency.low', '低频']
         };
-        return map[raw] || String(frequency);
+        const entry = map[raw];
+        return entry ? actionsT(entry[0], null, entry[1]) : String(frequency);
     }
 
     function formatDifficultyLabel(score) {
@@ -267,7 +276,7 @@
         if (!Number.isFinite(value)) {
             return '';
         }
-        return `难度 ${Number.isInteger(value) ? String(value) : String(value)}`;
+        return actionsT('exam.difficulty', { value: String(value) }, '难度 {value}');
     }
 
     global.formatFrequencyLabel = formatFrequencyLabel;
@@ -412,7 +421,7 @@
         const exam = findExamById(examId, list);
         if (!isReadingMemorizeExam(exam)) {
             if (typeof global.showMessage === 'function') {
-                global.showMessage('该题目无法使用统一阅读页背题，请选择有 HTML 数据的阅读题。', 'warning');
+                global.showMessage(actionsT('exam.recite.noHtml', null, '该题目无法使用统一阅读页背题，请选择有 HTML 数据的阅读题。'), 'warning');
             }
             return;
         }
@@ -437,7 +446,7 @@
             return;
         }
         if (typeof global.showMessage === 'function') {
-            global.showMessage('打开阅读背题失败，题目启动模块未就绪。', 'error');
+            global.showMessage(actionsT('exam.recite.notReady', null, '打开阅读背题失败，题目启动模块未就绪。'), 'error');
         }
     }
 
@@ -620,8 +629,8 @@
             }
             return {
                 category,
-                title: entry.title || '未命名题目',
-                frequency: entry.frequency || '未知频率'
+                title: entry.title || actionsT('exam.untitled', null, '未命名题目'),
+                frequency: entry.frequency || actionsT('exam.frequency.unknown', null, '未知频率')
             };
         }).filter(Boolean);
 
@@ -629,13 +638,13 @@
             .filter((category) => !pickedByCategory[category])
             .map((category) => ({
                 category,
-                title: category === currentCategory ? '请选择当前题型' : '待选中',
-                frequency: '待选'
+                title: category === currentCategory ? actionsT('suite.custom.pickCurrent', null, '请选择当前题型') : actionsT('suite.custom.waiting', null, '待选中'),
+                frequency: actionsT('suite.custom.pending', null, '待选')
             }));
 
         const rowMarkup = (row, includeDelete) => {
             const deleteMarkup = includeDelete
-                ? '<button type="button" class="suite-custom-selection__delete" data-action="suite-custom-delete" data-category="' + escapeHtml(row.category) + '" aria-label="删除 ' + escapeHtml(row.category) + '">删除</button>'
+                ? '<button type="button" class="suite-custom-selection__delete" data-action="suite-custom-delete" data-category="' + escapeHtml(row.category) + '" aria-label="' + actionsT('suite.custom.deleteAria', { category: escapeHtml(row.category) }, '删除 {category}') + '">' + actionsT('common.delete', null, '删除') + '</button>'
                 : '';
             return [
                 '<div class="suite-custom-selection__row' + (includeDelete ? ' suite-custom-selection__row--selected' : ' suite-custom-selection__row--pending') + '">',
@@ -651,14 +660,14 @@
 
         const footerButtons = isReady
             ? [
-                '<button type="button" class="suite-custom-selection__button suite-custom-selection__button--primary" data-action="suite-custom-confirm">确认开始</button>',
-                '<button type="button" class="suite-custom-selection__button suite-custom-selection__button--secondary" data-action="suite-custom-cancel">取消</button>'
+                '<button type="button" class="suite-custom-selection__button suite-custom-selection__button--primary" data-action="suite-custom-confirm">' + actionsT('suite.custom.confirm', null, '确认开始') + '</button>',
+                '<button type="button" class="suite-custom-selection__button suite-custom-selection__button--secondary" data-action="suite-custom-cancel">' + actionsT('common.cancel', null, '取消') + '</button>'
             ].join('')
-            : '<button type="button" class="suite-custom-selection__button suite-custom-selection__button--secondary" data-action="suite-custom-cancel">取消</button>';
+            : '<button type="button" class="suite-custom-selection__button suite-custom-selection__button--secondary" data-action="suite-custom-cancel">' + actionsT('common.cancel', null, '取消') + '</button>';
 
         const selectedMarkup = selectedRows.length
             ? selectedRows.map((row) => rowMarkup(row, true)).join('')
-            : '<div class="suite-custom-selection__empty">尚未选择题目</div>';
+            : '<div class="suite-custom-selection__empty">' + actionsT('suite.custom.noneSelected', null, '尚未选择题目') + '</div>';
         const pendingMarkup = pendingRows.length
             ? pendingRows.map((row) => rowMarkup(row, false)).join('')
             : '';
@@ -668,19 +677,19 @@
             '<section class="suite-custom-selection__panel' + (isReady ? ' suite-custom-selection__panel--ready' : ' suite-custom-selection__panel--dock') + '" aria-live="polite">',
             '<header class="suite-custom-selection__header">',
             '<div>',
-            '<p class="suite-custom-selection__eyebrow">套题自选</p>', 
-            '<h3 class="suite-custom-selection__title-main">' + (isReady ? '确认开始或取消' : '继续选择下一题型') + '</h3>', 
+            '<p class="suite-custom-selection__eyebrow">' + actionsT('suite.custom.eyebrow', null, '套题自选') + '</p>', 
+            '<h3 class="suite-custom-selection__title-main">' + (isReady ? actionsT('suite.custom.readyTitle', null, '确认开始或取消') : actionsT('suite.custom.nextTitle', null, '继续选择下一题型')) + '</h3>', 
             '</div>',
             '<div class="suite-custom-selection__progress">' + selectedCount + ' / ' + categories.length + '</div>',
             '</header>',
             '<div class="suite-custom-selection__body">',
             '<div class="suite-custom-selection__group">',
-            '<div class="suite-custom-selection__group-title">已选</div>', 
+            '<div class="suite-custom-selection__group-title">' + actionsT('suite.custom.selected', null, '已选') + '</div>', 
             selectedMarkup,
             '</div>',
             '<div class="suite-custom-selection__group">',
-            '<div class="suite-custom-selection__group-title">待选</div>',
-            pendingMarkup || '<div class="suite-custom-selection__empty">暂无待选项</div>',
+            '<div class="suite-custom-selection__group-title">' + actionsT('suite.custom.pending', null, '待选') + '</div>',
+            pendingMarkup || '<div class="suite-custom-selection__empty">' + actionsT('suite.custom.noPending', null, '暂无待选项') + '</div>',
             '</div>',
             '</div>',
             '<footer class="suite-custom-selection__footer">',
@@ -905,7 +914,7 @@
         if (memorizeSelectionActive) {
             examsToShow = filterReadingMemorizeExams(examsToShow);
             if (typeof global.setBrowseTitle === 'function') {
-                global.setBrowseTitle('阅读背题选题');
+                global.setBrowseTitle(actionsT('browse.title.recite', null, '阅读背题选题'));
             }
         }
         const customSuiteDraft = getCustomSuiteDraft();
@@ -1191,7 +1200,7 @@
         }
 
         if (typeof global.setBrowseTitle === 'function') {
-            global.setBrowseTitle('题库列表');
+            global.setBrowseTitle(actionsT('browse.title.library', null, '题库列表'));
         }
         return filterResetSucceeded;
     }
@@ -1637,11 +1646,11 @@
 
         const text = document.createElement('p');
         text.className = 'exam-list-empty-text';
-        text.textContent = '未找到匹配的题目';
+        text.textContent = actionsT('browse.empty.noMatch', null, '未找到匹配的题目');
 
         const hint = document.createElement('p');
         hint.className = 'exam-list-empty-hint';
-        hint.textContent = '请调整筛选条件或搜索词后再试';
+        hint.textContent = actionsT('browse.empty.hint', null, '请调整筛选条件或搜索词后再试');
 
         empty.appendChild(icon);
         empty.appendChild(text);
@@ -1699,13 +1708,13 @@
         if (isSelecting && currentCategory) {
             const selectBadge = document.createElement('div');
             selectBadge.className = 'suite-custom-selection-badge';
-            selectBadge.textContent = `${currentCategory} 待选`;
+            selectBadge.textContent = actionsT('suite.custom.categoryPending', { category: currentCategory }, '{category} 待选');
             info.appendChild(selectBadge);
         }
         if (isMemorizeSelecting) {
             const selectBadge = document.createElement('div');
             selectBadge.className = 'suite-custom-selection-badge';
-            selectBadge.textContent = '背题模式';
+            selectBadge.textContent = actionsT('exam.recite.badge', null, '背题模式');
             info.appendChild(selectBadge);
         }
 
@@ -1720,7 +1729,7 @@
             if (exam.id) {
                 selectBtn.dataset.examId = exam.id;
             }
-            selectBtn.textContent = '选择背题';
+            selectBtn.textContent = actionsT('exam.recite.select', null, '选择背题');
             actions.appendChild(selectBtn);
             item.appendChild(info);
             item.appendChild(actions);
@@ -1744,7 +1753,7 @@
             if (exam.id) {
                 startBtn.dataset.examId = exam.id;
             }
-            startBtn.textContent = '开始练习';
+            startBtn.textContent = actionsT('exam.start', null, '开始练习');
             if (isSelecting) {
                 startBtn.disabled = true;
                 startBtn.setAttribute('aria-disabled', 'true');
@@ -1764,8 +1773,8 @@
             reviewBtn.dataset.action = 'browse-review';
             reviewBtn.dataset.examId = exam.id;
             reviewBtn.dataset.reviewTaskId = reviewTask.id;
-            reviewBtn.textContent = '复盘';
-            reviewBtn.title = reviewTask.isDue ? '开始复盘这篇文章' : '提前复盘这篇文章';
+            reviewBtn.textContent = actionsT('exam.review', null, '复盘');
+            reviewBtn.title = reviewTask.isDue ? actionsT('exam.review.dueTitle', null, '开始复盘这篇文章') : actionsT('exam.review.earlyTitle', null, '提前复盘这篇文章');
             actions.appendChild(reviewBtn);
         }
 
@@ -1786,7 +1795,7 @@
         } else {
             const pdfUnavailable = document.createElement('span');
             pdfUnavailable.className = 'pdf-unavailable-state exam-item-pdf-unavailable';
-            pdfUnavailable.textContent = '此PDF不存在';
+            pdfUnavailable.textContent = actionsT('exam.pdfMissing', null, '此PDF不存在');
             actions.appendChild(pdfUnavailable);
         }
 
@@ -1805,8 +1814,8 @@
                     vocabBtn.dataset.contentRef = global.AppData.vocab.readingModel.contentRef(exam);
                 }
             }
-            vocabBtn.textContent = '精读';
-            vocabBtn.title = '打开该题全文精读与生词本';
+            vocabBtn.textContent = actionsT('exam.closeRead', null, '精读');
+            vocabBtn.title = actionsT('exam.closeReadTitle', null, '打开该题全文精读与生词本');
             if (isSelecting) {
                 vocabBtn.disabled = true;
                 vocabBtn.setAttribute('aria-disabled', 'true');
@@ -1856,7 +1865,7 @@
             if (sequence !== readingLaunchSequence) return;
             console.warn('[ExamActions] Opening intensive reading failed:', error);
             if (typeof global.showMessage === 'function') {
-                global.showMessage('未能打开精读，请重试。', 'warning');
+                global.showMessage(actionsT('exam.closeReadFailed', null, '未能打开精读，请重试。'), 'warning');
             }
         }
     }
@@ -1913,13 +1922,13 @@
                 const reviewTaskId = target.dataset.reviewTaskId;
                 if (!flow || typeof flow.start !== 'function') {
                     if (typeof global.showMessage === 'function') {
-                        global.showMessage('复盘功能尚未初始化', 'warning');
+                        global.showMessage(actionsT('exam.review.notReady', null, '复盘功能尚未初始化'), 'warning');
                     }
                     return;
                 }
                 if (!reviewTaskId) {
                     if (typeof global.showMessage === 'function') {
-                        global.showMessage('未找到这篇文章的复盘记录', 'warning');
+                        global.showMessage(actionsT('exam.review.notFound', null, '未找到这篇文章的复盘记录'), 'warning');
                     }
                     return;
                 }
@@ -2053,9 +2062,9 @@
             var a = document.createElement('a'); a.href = url; a.download = 'ielts-atlas-practice-v2.json';
             document.body.appendChild(a); a.click(); document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            try { global.showMessage && global.showMessage('导出完成', 'success'); } catch (_) { }
+            try { global.showMessage && global.showMessage(actionsT('export.success', null, '导出完成'), 'success'); } catch (_) { }
         } catch (e) {
-            try { global.showMessage && global.showMessage('导出失败: ' + (e && e.message || e), 'error'); } catch (_) { }
+            try { global.showMessage && global.showMessage(actionsT('export.failed', { error: (e && e.message || e) }, '导出失败: {error}'), 'error'); } catch (_) { }
             try { global.AppOperationDiagnostics?.failure({ code: 'DATA_EXPORT_FAILED', module: 'export',
                 action: 'export', error: e }); } catch (_) { }
             console.error('[Export] failed', e);
@@ -2072,14 +2081,14 @@
             anchor.download = 'ielts-atlas-backup-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json';
             document.body.appendChild(anchor); anchor.click(); document.body.removeChild(anchor); URL.revokeObjectURL(url);
             try { await global.AppData.backups.recordExport({ type: 'full-v2', checksum: snapshot.checksum }); } catch (historyError) { console.warn('[ExamActions] 导出历史记录失败:', historyError); }
-            try { global.showMessage && global.showMessage('数据导出成功', 'success'); } catch (_) { }
+            try { global.showMessage && global.showMessage(actionsT('export.success', null, '数据导出成功'), 'success'); } catch (_) { }
             return snapshot;
         } catch (error) {
             try { global.AppOperationDiagnostics?.failure({ code: 'DATA_EXPORT_FAILED', module: 'export',
                 action: 'export', error }); } catch (_) { }
             console.error('[ExamActions] 数据导出失败:', error);
             if (typeof global.showMessage === 'function') {
-                global.showMessage('数据导出失败: ' + (error && error.message || error), 'error');
+                global.showMessage(actionsT('export.failed', { error: (error && error.message || error) }, '数据导出失败: {error}'), 'error');
             }
             return;
         }
