@@ -1,4 +1,4 @@
-globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"sha256:10ce47aa32b77597bbfd068b1ac3ef53009bac560d86e9c2dbc07b050d70cae0","mappingPath":"assets/generated/diagnostics/build-manifest.json","readingResources":["assets/generated/reading-exams/p1-high-01.js","assets/generated/reading-exams/p1-high-05.js","assets/generated/reading-exams/p1-high-101.js","assets/generated/reading-exams/p1-high-105.js","assets/generated/reading-exams/p1-high-110.js","assets/generated/reading-exams/p1-high-118.js","assets/generated/reading-exams/p1-high-171.js","assets/generated/reading-exams/p1-high-194.js","assets/generated/reading-exams/p1-high-200.js","assets/generated/reading-exams/p1-high-211.js","assets/generated/reading-exams/p1-high-216.js","assets/generated/reading-exams/p1-high-227.js","assets/generated/reading-exams/p1-high-229.js","assets/generated/reading-exams/p1-high-230.js","assets/generated/reading-exams/p1-high-231.js","assets/generated/reading-exams/p1-high-24.js","assets/generated/reading-exams/p1-high-240.js","assets/generated/reading-exams/p1-high-254.js","assets/generated/reading-exams/p1-high-257.js","assets/generated/reading-exams/p1-high-27.js","assets/generated/reading-exams/p1-high-31.js","assets/generated/reading-exams/p1-high-79.js","assets/generated/reading-exams/p1-high-82.js","assets/generated/reading-exams/p1-high-90.js","assets/generated/reading-exams/p1-high-92.js","assets/generated/reading-exams/p1-low-02.js","assets/generated/reading-exams/p1-low-106.js","assets/generated/reading-exams/p1-low-107.js","assets/generated/reading-exams/p1-low-108.js","assets/generated/reading-exams/p1-low-109.js","assets/generated/reading-exams/p1-low-11.js","assets/generated/reading-exams/p1-low-111.js","assets/generated/reading-exams/p1-low-112.js","assets/generated/reading-exams/p1-low-113.js","assets/generated/reading-exams/p1-low-114.js","assets/generated/reading-exams/p1-low-116.js","assets/generated/reading-exams/p1-low-127.js","assets/generated/reading-exams/p1-low-13.js","assets/generated/reading-exams/p1-low-138.js","assets/generated/reading-exams/p1-low-149.js","assets/generated/reading-exams/p1-low-160.js","assets/generated/reading-exams/p1-low-223.js","assets/generated/reading-exams/p1-low-30.js","assets/generated/reading-exams/p1-low-34.js","assets/generated/reading-exams/p1-low-35.js","assets/generated/reading-exams/p1-low-40.js","assets/generated/reading-exams/p1-low-45.js","assets/generated/reading-exams/p1-low-46.js","assets/generated/reading-exams/p1-low-47.js","assets/generated/reading-exams/p1-low-48.js","assets/generated/reading-exams/p1-low-52.js","assets/generated/reading-exams/p1-low-53.js","assets/generated/reading-exams/p1-low-61.js","assets/generated/reading-exams/p1-low-67.js","assets/generated/reading-exams/p1-low-68.js","assets/generated/reading-exams/p1-low-69.js","assets/generated/reading-exams/p1-low-70.js","assets/generated/reading-exams/p1-low-72.js","assets/generated/reading-exams/p1-low-80.js","assets/generated/reading-exams/p1-low-81.js","assets/generated/reading-exams/p1-low-84.js","assets/generated/reading-exams/p1-low-99.js","assets/generated/reading-exams/p1-medium-115.js","assets/generated/reading-exams/p1-medium-117.js","assets/generated/reading-exams/p1-medium-119.js","assets/generated/reading-exams/p1-medium-182.js","assets/generated/reading-exams/p1-medium-20.js","assets/generated/reading-exams/p1-medium-246.js","assets/generated/reading-exams/p1-medium-247.js","assets/generated/reading-exams/p1-medium-249.js","assets/generated/reading-exams/p1-medium-251.js","assets/generated/reading-exams/p1-medium-29.js","assets/generated/reading-exams/p1-medium-33.js","assets/generated/reading-exams/p1-medium-57.js","assets/generated/reading-exams/p1-medium-60.js","assets/generated/reading-exams/p1-medium-63.js","assets/generated/reading-exams/p2-high-09.js","assets/generated/reading-exams/p2-high-120.js","assets/generated/reading-exams/p2-high-123.js","assets/generated/reading-exams/p2-high-124.js","assets/generated/reading-exams/p2-high-128.js","assets/generated/reading-exams/p2-high-130.js","assets/generated/reading-exams/p2-high-131.js","assets/generated/reading-exams/p2-high-133.js","assets/generated/reading-exams/p2-high-134.js","assets/generated/reading-exams/p2-high-136.js","assets/generated/reading-exams/p2-high-137.js","assets/generated/reading-exams/p2-high-139.js","assets/generated/reading-exams/p2-high-14.js","assets/generated/reading-exams/p2-high-141.js","assets/generated/reading-exams/p2-high-145.js","assets/generated/reading-exams/p2-high-16.js","assets/generated/reading-exams/p2-high-17.js","assets/generated/reading-exams/p2-high-19.js","assets/generated/reading-exams/p2-high-201.js","assets/generated/reading-exams/p2-high-21.js","assets/generated/reading-exams/p2-high-225.js","assets/generated/reading-exams/p2-high-23.js","assets/generated/reading-exams/p2-high-232.js","assets/generated/reading-exams/p2-high-233.js","assets/generated/reading-exams/p2-high-234.js","assets/generated/reading-exams/p2-high-235.js","assets/generated/reading-exams/p2-high-236.js","assets/generated/reading-exams/p2-high-239.js","assets/generated/reading-exams/p2-high-25.js","assets/generated/reading-exams/p2-high-250.js","assets/generated/reading-exams/p2-high-91.js","assets/generated/reading-exams/p2-low-06.js","assets/generated/reading-exams/p2-low-08.js","assets/generated/reading-exams/p2-low-102.js","assets/generated/reading-exams/p2-low-103.js","assets/generated/reading-exams/p2-low-104.js","assets/generated/reading-exams/p2-low-122.js","assets/generated/reading-exams/p2-low-125.js","assets/generated/reading-exams/p2-low-132.js","assets/generated/reading-exams/p2-low-135.js","assets/generated/reading-exams/p2-low-140.js","assets/generated/reading-exams/p2-low-142.js","assets/generated/reading-exams/p2-low-143.js","assets/generated/reading-exams/p2-low-147.js","assets/generated/reading-exams/p2-low-148.js","assets/generated/reading-exams/p2-low-222.js","assets/generated/reading-exams/p2-low-240.js","assets/generated/reading-exams/p2-low-242.js","assets/generated/reading-exams/p2-low-252.js","assets/generated/reading-exams/p2-low-253.js","assets/generated/reading-exams/p2-low-37.js","assets/generated/reading-exams/p2-low-39.js","assets/generated/reading-exams/p2-low-41.js","assets/generated/reading-exams/p2-low-49.js","assets/generated/reading-exams/p2-low-50.js","assets/generated/reading-exams/p2-low-51.js","assets/generated/reading-exams/p2-low-62.js","assets/generated/reading-exams/p2-low-64.js","assets/generated/reading-exams/p2-low-65.js","assets/generated/reading-exams/p2-low-73.js","assets/generated/reading-exams/p2-low-75.js","assets/generated/reading-exams/p2-low-77.js","assets/generated/reading-exams/p2-low-87.js","assets/generated/reading-exams/p2-low-94.js","assets/generated/reading-exams/p2-low-96.js","assets/generated/reading-exams/p2-medium-10.js","assets/generated/reading-exams/p2-medium-121.js","assets/generated/reading-exams/p2-medium-126.js","assets/generated/reading-exams/p2-medium-129.js","assets/generated/reading-exams/p2-medium-144.js","assets/generated/reading-exams/p2-medium-146.js","assets/generated/reading-exams/p2-medium-209.js","assets/generated/reading-exams/p2-medium-213.js","assets/generated/reading-exams/p2-medium-217.js","assets/generated/reading-exams/p2-medium-243.js","assets/generated/reading-exams/p2-medium-245.js","assets/generated/reading-exams/p2-medium-248.js","assets/generated/reading-exams/p2-medium-58.js","assets/generated/reading-exams/p2-medium-86.js","assets/generated/reading-exams/p2-medium-93.js","assets/generated/reading-exams/p3-high-03.js","assets/generated/reading-exams/p3-high-04.js","assets/generated/reading-exams/p3-high-15.js","assets/generated/reading-exams/p3-high-150.js","assets/generated/reading-exams/p3-high-156.js","assets/generated/reading-exams/p3-high-157.js","assets/generated/reading-exams/p3-high-159.js","assets/generated/reading-exams/p3-high-161.js","assets/generated/reading-exams/p3-high-164.js","assets/generated/reading-exams/p3-high-167.js","assets/generated/reading-exams/p3-high-170.js","assets/generated/reading-exams/p3-high-173.js","assets/generated/reading-exams/p3-high-174.js","assets/generated/reading-exams/p3-high-178.js","assets/generated/reading-exams/p3-high-180.js","assets/generated/reading-exams/p3-high-181.js","assets/generated/reading-exams/p3-high-184.js","assets/generated/reading-exams/p3-high-189.js","assets/generated/reading-exams/p3-high-192.js","assets/generated/reading-exams/p3-high-204.js","assets/generated/reading-exams/p3-high-206.js","assets/generated/reading-exams/p3-high-212.js","assets/generated/reading-exams/p3-high-218.js","assets/generated/reading-exams/p3-high-221.js","assets/generated/reading-exams/p3-high-228.js","assets/generated/reading-exams/p3-high-229.js","assets/generated/reading-exams/p3-high-255.js","assets/generated/reading-exams/p3-high-256.js","assets/generated/reading-exams/p3-high-32.js","assets/generated/reading-exams/p3-high-89.js","assets/generated/reading-exams/p3-low-07.js","assets/generated/reading-exams/p3-low-078.js","assets/generated/reading-exams/p3-low-100.js","assets/generated/reading-exams/p3-low-12.js","assets/generated/reading-exams/p3-low-151.js","assets/generated/reading-exams/p3-low-153.js","assets/generated/reading-exams/p3-low-158.js","assets/generated/reading-exams/p3-low-163.js","assets/generated/reading-exams/p3-low-165.js","assets/generated/reading-exams/p3-low-166.js","assets/generated/reading-exams/p3-low-172.js","assets/generated/reading-exams/p3-low-175.js","assets/generated/reading-exams/p3-low-186.js","assets/generated/reading-exams/p3-low-187.js","assets/generated/reading-exams/p3-low-190.js","assets/generated/reading-exams/p3-low-198.js","assets/generated/reading-exams/p3-low-219.js","assets/generated/reading-exams/p3-low-240.js","assets/generated/reading-exams/p3-low-28.js","assets/generated/reading-exams/p3-low-36.js","assets/generated/reading-exams/p3-low-38.js","assets/generated/reading-exams/p3-low-42.js","assets/generated/reading-exams/p3-low-43.js","assets/generated/reading-exams/p3-low-44.js","assets/generated/reading-exams/p3-low-54.js","assets/generated/reading-exams/p3-low-55.js","assets/generated/reading-exams/p3-low-56.js","assets/generated/reading-exams/p3-low-59.js","assets/generated/reading-exams/p3-low-71.js","assets/generated/reading-exams/p3-low-74.js","assets/generated/reading-exams/p3-low-76.js","assets/generated/reading-exams/p3-low-78.js","assets/generated/reading-exams/p3-low-83.js","assets/generated/reading-exams/p3-low-85.js","assets/generated/reading-exams/p3-low-88.js","assets/generated/reading-exams/p3-low-95.js","assets/generated/reading-exams/p3-low-97.js","assets/generated/reading-exams/p3-low-98.js","assets/generated/reading-exams/p3-low-999.js","assets/generated/reading-exams/p3-medium-152.js","assets/generated/reading-exams/p3-medium-154.js","assets/generated/reading-exams/p3-medium-155.js","assets/generated/reading-exams/p3-medium-162.js","assets/generated/reading-exams/p3-medium-168.js","assets/generated/reading-exams/p3-medium-169.js","assets/generated/reading-exams/p3-medium-176.js","assets/generated/reading-exams/p3-medium-177.js","assets/generated/reading-exams/p3-medium-179.js","assets/generated/reading-exams/p3-medium-18.js","assets/generated/reading-exams/p3-medium-183.js","assets/generated/reading-exams/p3-medium-185.js","assets/generated/reading-exams/p3-medium-188.js","assets/generated/reading-exams/p3-medium-191.js","assets/generated/reading-exams/p3-medium-197.js","assets/generated/reading-exams/p3-medium-22.js","assets/generated/reading-exams/p3-medium-241.js","assets/generated/reading-exams/p3-medium-244.js","assets/generated/reading-exams/p3-medium-248.js","assets/generated/reading-exams/p3-medium-66.js","assets/generated/reading-explanations/p1-high-01.js","assets/generated/reading-explanations/p1-high-05.js","assets/generated/reading-explanations/p1-high-101.js","assets/generated/reading-explanations/p1-high-105.js","assets/generated/reading-explanations/p1-high-110.js","assets/generated/reading-explanations/p1-high-118.js","assets/generated/reading-explanations/p1-high-171.js","assets/generated/reading-explanations/p1-high-194.js","assets/generated/reading-explanations/p1-high-200.js","assets/generated/reading-explanations/p1-high-211.js","assets/generated/reading-explanations/p1-high-216.js","assets/generated/reading-explanations/p1-high-227.js","assets/generated/reading-explanations/p1-high-229.js","assets/generated/reading-explanations/p1-high-230.js","assets/generated/reading-explanations/p1-high-231.js","assets/generated/reading-explanations/p1-high-24.js","assets/generated/reading-explanations/p1-high-240.js","assets/generated/reading-explanations/p1-high-254.js","assets/generated/reading-explanations/p1-high-257.js","assets/generated/reading-explanations/p1-high-27.js","assets/generated/reading-explanations/p1-high-31.js","assets/generated/reading-explanations/p1-high-79.js","assets/generated/reading-explanations/p1-high-82.js","assets/generated/reading-explanations/p1-high-90.js","assets/generated/reading-explanations/p1-high-92.js","assets/generated/reading-explanations/p1-low-02.js","assets/generated/reading-explanations/p1-low-106.js","assets/generated/reading-explanations/p1-low-107.js","assets/generated/reading-explanations/p1-low-108.js","assets/generated/reading-explanations/p1-low-109.js","assets/generated/reading-explanations/p1-low-11.js","assets/generated/reading-explanations/p1-low-111.js","assets/generated/reading-explanations/p1-low-112.js","assets/generated/reading-explanations/p1-low-113.js","assets/generated/reading-explanations/p1-low-114.js","assets/generated/reading-explanations/p1-low-116.js","assets/generated/reading-explanations/p1-low-127.js","assets/generated/reading-explanations/p1-low-13.js","assets/generated/reading-explanations/p1-low-138.js","assets/generated/reading-explanations/p1-low-149.js","assets/generated/reading-explanations/p1-low-160.js","assets/generated/reading-explanations/p1-low-223.js","assets/generated/reading-explanations/p1-low-30.js","assets/generated/reading-explanations/p1-low-34.js","assets/generated/reading-explanations/p1-low-35.js","assets/generated/reading-explanations/p1-low-40.js","assets/generated/reading-explanations/p1-low-45.js","assets/generated/reading-explanations/p1-low-46.js","assets/generated/reading-explanations/p1-low-47.js","assets/generated/reading-explanations/p1-low-48.js","assets/generated/reading-explanations/p1-low-52.js","assets/generated/reading-explanations/p1-low-53.js","assets/generated/reading-explanations/p1-low-61.js","assets/generated/reading-explanations/p1-low-67.js","assets/generated/reading-explanations/p1-low-68.js","assets/generated/reading-explanations/p1-low-69.js","assets/generated/reading-explanations/p1-low-70.js","assets/generated/reading-explanations/p1-low-72.js","assets/generated/reading-explanations/p1-low-80.js","assets/generated/reading-explanations/p1-low-81.js","assets/generated/reading-explanations/p1-low-84.js","assets/generated/reading-explanations/p1-low-99.js","assets/generated/reading-explanations/p1-medium-115.js","assets/generated/reading-explanations/p1-medium-117.js","assets/generated/reading-explanations/p1-medium-119.js","assets/generated/reading-explanations/p1-medium-182.js","assets/generated/reading-explanations/p1-medium-20.js","assets/generated/reading-explanations/p1-medium-246.js","assets/generated/reading-explanations/p1-medium-247.js","assets/generated/reading-explanations/p1-medium-249.js","assets/generated/reading-explanations/p1-medium-251.js","assets/generated/reading-explanations/p1-medium-29.js","assets/generated/reading-explanations/p1-medium-33.js","assets/generated/reading-explanations/p1-medium-57.js","assets/generated/reading-explanations/p1-medium-60.js","assets/generated/reading-explanations/p1-medium-63.js","assets/generated/reading-explanations/p2-high-09.js","assets/generated/reading-explanations/p2-high-120.js","assets/generated/reading-explanations/p2-high-123.js","assets/generated/reading-explanations/p2-high-124.js","assets/generated/reading-explanations/p2-high-128.js","assets/generated/reading-explanations/p2-high-130.js","assets/generated/reading-explanations/p2-high-131.js","assets/generated/reading-explanations/p2-high-133.js","assets/generated/reading-explanations/p2-high-134.js","assets/generated/reading-explanations/p2-high-136.js","assets/generated/reading-explanations/p2-high-137.js","assets/generated/reading-explanations/p2-high-139.js","assets/generated/reading-explanations/p2-high-14.js","assets/generated/reading-explanations/p2-high-141.js","assets/generated/reading-explanations/p2-high-145.js","assets/generated/reading-explanations/p2-high-16.js","assets/generated/reading-explanations/p2-high-17.js","assets/generated/reading-explanations/p2-high-19.js","assets/generated/reading-explanations/p2-high-201.js","assets/generated/reading-explanations/p2-high-21.js","assets/generated/reading-explanations/p2-high-225.js","assets/generated/reading-explanations/p2-high-23.js","assets/generated/reading-explanations/p2-high-232.js","assets/generated/reading-explanations/p2-high-233.js","assets/generated/reading-explanations/p2-high-234.js","assets/generated/reading-explanations/p2-high-235.js","assets/generated/reading-explanations/p2-high-236.js","assets/generated/reading-explanations/p2-high-239.js","assets/generated/reading-explanations/p2-high-25.js","assets/generated/reading-explanations/p2-high-250.js","assets/generated/reading-explanations/p2-high-91.js","assets/generated/reading-explanations/p2-low-06.js","assets/generated/reading-explanations/p2-low-08.js","assets/generated/reading-explanations/p2-low-102.js","assets/generated/reading-explanations/p2-low-103.js","assets/generated/reading-explanations/p2-low-104.js","assets/generated/reading-explanations/p2-low-122.js","assets/generated/reading-explanations/p2-low-125.js","assets/generated/reading-explanations/p2-low-132.js","assets/generated/reading-explanations/p2-low-135.js","assets/generated/reading-explanations/p2-low-140.js","assets/generated/reading-explanations/p2-low-142.js","assets/generated/reading-explanations/p2-low-143.js","assets/generated/reading-explanations/p2-low-147.js","assets/generated/reading-explanations/p2-low-148.js","assets/generated/reading-explanations/p2-low-222.js","assets/generated/reading-explanations/p2-low-240.js","assets/generated/reading-explanations/p2-low-242.js","assets/generated/reading-explanations/p2-low-252.js","assets/generated/reading-explanations/p2-low-253.js","assets/generated/reading-explanations/p2-low-37.js","assets/generated/reading-explanations/p2-low-39.js","assets/generated/reading-explanations/p2-low-41.js","assets/generated/reading-explanations/p2-low-49.js","assets/generated/reading-explanations/p2-low-50.js","assets/generated/reading-explanations/p2-low-51.js","assets/generated/reading-explanations/p2-low-62.js","assets/generated/reading-explanations/p2-low-64.js","assets/generated/reading-explanations/p2-low-65.js","assets/generated/reading-explanations/p2-low-73.js","assets/generated/reading-explanations/p2-low-75.js","assets/generated/reading-explanations/p2-low-77.js","assets/generated/reading-explanations/p2-low-87.js","assets/generated/reading-explanations/p2-low-94.js","assets/generated/reading-explanations/p2-low-96.js","assets/generated/reading-explanations/p2-medium-10.js","assets/generated/reading-explanations/p2-medium-121.js","assets/generated/reading-explanations/p2-medium-126.js","assets/generated/reading-explanations/p2-medium-129.js","assets/generated/reading-explanations/p2-medium-144.js","assets/generated/reading-explanations/p2-medium-146.js","assets/generated/reading-explanations/p2-medium-209.js","assets/generated/reading-explanations/p2-medium-213.js","assets/generated/reading-explanations/p2-medium-217.js","assets/generated/reading-explanations/p2-medium-243.js","assets/generated/reading-explanations/p2-medium-245.js","assets/generated/reading-explanations/p2-medium-248.js","assets/generated/reading-explanations/p2-medium-58.js","assets/generated/reading-explanations/p2-medium-86.js","assets/generated/reading-explanations/p2-medium-93.js","assets/generated/reading-explanations/p3-high-03.js","assets/generated/reading-explanations/p3-high-04.js","assets/generated/reading-explanations/p3-high-15.js","assets/generated/reading-explanations/p3-high-150.js","assets/generated/reading-explanations/p3-high-156.js","assets/generated/reading-explanations/p3-high-157.js","assets/generated/reading-explanations/p3-high-159.js","assets/generated/reading-explanations/p3-high-161.js","assets/generated/reading-explanations/p3-high-164.js","assets/generated/reading-explanations/p3-high-167.js","assets/generated/reading-explanations/p3-high-170.js","assets/generated/reading-explanations/p3-high-173.js","assets/generated/reading-explanations/p3-high-174.js","assets/generated/reading-explanations/p3-high-178.js","assets/generated/reading-explanations/p3-high-180.js","assets/generated/reading-explanations/p3-high-181.js","assets/generated/reading-explanations/p3-high-184.js","assets/generated/reading-explanations/p3-high-189.js","assets/generated/reading-explanations/p3-high-192.js","assets/generated/reading-explanations/p3-high-204.js","assets/generated/reading-explanations/p3-high-206.js","assets/generated/reading-explanations/p3-high-212.js","assets/generated/reading-explanations/p3-high-218.js","assets/generated/reading-explanations/p3-high-221.js","assets/generated/reading-explanations/p3-high-228.js","assets/generated/reading-explanations/p3-high-229.js","assets/generated/reading-explanations/p3-high-255.js","assets/generated/reading-explanations/p3-high-256.js","assets/generated/reading-explanations/p3-high-32.js","assets/generated/reading-explanations/p3-high-89.js","assets/generated/reading-explanations/p3-low-07.js","assets/generated/reading-explanations/p3-low-078.js","assets/generated/reading-explanations/p3-low-100.js","assets/generated/reading-explanations/p3-low-12.js","assets/generated/reading-explanations/p3-low-151.js","assets/generated/reading-explanations/p3-low-153.js","assets/generated/reading-explanations/p3-low-158.js","assets/generated/reading-explanations/p3-low-163.js","assets/generated/reading-explanations/p3-low-165.js","assets/generated/reading-explanations/p3-low-166.js","assets/generated/reading-explanations/p3-low-172.js","assets/generated/reading-explanations/p3-low-175.js","assets/generated/reading-explanations/p3-low-186.js","assets/generated/reading-explanations/p3-low-187.js","assets/generated/reading-explanations/p3-low-190.js","assets/generated/reading-explanations/p3-low-198.js","assets/generated/reading-explanations/p3-low-219.js","assets/generated/reading-explanations/p3-low-28.js","assets/generated/reading-explanations/p3-low-36.js","assets/generated/reading-explanations/p3-low-38.js","assets/generated/reading-explanations/p3-low-42.js","assets/generated/reading-explanations/p3-low-43.js","assets/generated/reading-explanations/p3-low-44.js","assets/generated/reading-explanations/p3-low-54.js","assets/generated/reading-explanations/p3-low-55.js","assets/generated/reading-explanations/p3-low-56.js","assets/generated/reading-explanations/p3-low-59.js","assets/generated/reading-explanations/p3-low-71.js","assets/generated/reading-explanations/p3-low-74.js","assets/generated/reading-explanations/p3-low-76.js","assets/generated/reading-explanations/p3-low-78.js","assets/generated/reading-explanations/p3-low-83.js","assets/generated/reading-explanations/p3-low-85.js","assets/generated/reading-explanations/p3-low-88.js","assets/generated/reading-explanations/p3-low-95.js","assets/generated/reading-explanations/p3-low-97.js","assets/generated/reading-explanations/p3-low-98.js","assets/generated/reading-explanations/p3-low-999.js","assets/generated/reading-explanations/p3-medium-152.js","assets/generated/reading-explanations/p3-medium-154.js","assets/generated/reading-explanations/p3-medium-155.js","assets/generated/reading-explanations/p3-medium-162.js","assets/generated/reading-explanations/p3-medium-168.js","assets/generated/reading-explanations/p3-medium-169.js","assets/generated/reading-explanations/p3-medium-176.js","assets/generated/reading-explanations/p3-medium-177.js","assets/generated/reading-explanations/p3-medium-179.js","assets/generated/reading-explanations/p3-medium-18.js","assets/generated/reading-explanations/p3-medium-183.js","assets/generated/reading-explanations/p3-medium-185.js","assets/generated/reading-explanations/p3-medium-188.js","assets/generated/reading-explanations/p3-medium-191.js","assets/generated/reading-explanations/p3-medium-197.js","assets/generated/reading-explanations/p3-medium-22.js","assets/generated/reading-explanations/p3-medium-241.js","assets/generated/reading-explanations/p3-medium-244.js","assets/generated/reading-explanations/p3-medium-248.js","assets/generated/reading-explanations/p3-medium-66.js"]});
+globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"sha256:006d988331da6f86c841f4c22e6858a1b82fec70225d4b32fed261be19a93635","mappingPath":"assets/generated/diagnostics/build-manifest.json","readingResources":["assets/generated/reading-exams/p1-high-01.js","assets/generated/reading-exams/p1-high-05.js","assets/generated/reading-exams/p1-high-101.js","assets/generated/reading-exams/p1-high-105.js","assets/generated/reading-exams/p1-high-110.js","assets/generated/reading-exams/p1-high-118.js","assets/generated/reading-exams/p1-high-171.js","assets/generated/reading-exams/p1-high-194.js","assets/generated/reading-exams/p1-high-200.js","assets/generated/reading-exams/p1-high-211.js","assets/generated/reading-exams/p1-high-216.js","assets/generated/reading-exams/p1-high-227.js","assets/generated/reading-exams/p1-high-229.js","assets/generated/reading-exams/p1-high-230.js","assets/generated/reading-exams/p1-high-231.js","assets/generated/reading-exams/p1-high-24.js","assets/generated/reading-exams/p1-high-240.js","assets/generated/reading-exams/p1-high-254.js","assets/generated/reading-exams/p1-high-257.js","assets/generated/reading-exams/p1-high-27.js","assets/generated/reading-exams/p1-high-31.js","assets/generated/reading-exams/p1-high-79.js","assets/generated/reading-exams/p1-high-82.js","assets/generated/reading-exams/p1-high-90.js","assets/generated/reading-exams/p1-high-92.js","assets/generated/reading-exams/p1-low-02.js","assets/generated/reading-exams/p1-low-106.js","assets/generated/reading-exams/p1-low-107.js","assets/generated/reading-exams/p1-low-108.js","assets/generated/reading-exams/p1-low-109.js","assets/generated/reading-exams/p1-low-11.js","assets/generated/reading-exams/p1-low-111.js","assets/generated/reading-exams/p1-low-112.js","assets/generated/reading-exams/p1-low-113.js","assets/generated/reading-exams/p1-low-114.js","assets/generated/reading-exams/p1-low-116.js","assets/generated/reading-exams/p1-low-127.js","assets/generated/reading-exams/p1-low-13.js","assets/generated/reading-exams/p1-low-138.js","assets/generated/reading-exams/p1-low-149.js","assets/generated/reading-exams/p1-low-160.js","assets/generated/reading-exams/p1-low-223.js","assets/generated/reading-exams/p1-low-30.js","assets/generated/reading-exams/p1-low-34.js","assets/generated/reading-exams/p1-low-35.js","assets/generated/reading-exams/p1-low-40.js","assets/generated/reading-exams/p1-low-45.js","assets/generated/reading-exams/p1-low-46.js","assets/generated/reading-exams/p1-low-47.js","assets/generated/reading-exams/p1-low-48.js","assets/generated/reading-exams/p1-low-52.js","assets/generated/reading-exams/p1-low-53.js","assets/generated/reading-exams/p1-low-61.js","assets/generated/reading-exams/p1-low-67.js","assets/generated/reading-exams/p1-low-68.js","assets/generated/reading-exams/p1-low-69.js","assets/generated/reading-exams/p1-low-70.js","assets/generated/reading-exams/p1-low-72.js","assets/generated/reading-exams/p1-low-80.js","assets/generated/reading-exams/p1-low-81.js","assets/generated/reading-exams/p1-low-84.js","assets/generated/reading-exams/p1-low-99.js","assets/generated/reading-exams/p1-medium-115.js","assets/generated/reading-exams/p1-medium-117.js","assets/generated/reading-exams/p1-medium-119.js","assets/generated/reading-exams/p1-medium-182.js","assets/generated/reading-exams/p1-medium-20.js","assets/generated/reading-exams/p1-medium-246.js","assets/generated/reading-exams/p1-medium-247.js","assets/generated/reading-exams/p1-medium-249.js","assets/generated/reading-exams/p1-medium-251.js","assets/generated/reading-exams/p1-medium-29.js","assets/generated/reading-exams/p1-medium-33.js","assets/generated/reading-exams/p1-medium-57.js","assets/generated/reading-exams/p1-medium-60.js","assets/generated/reading-exams/p1-medium-63.js","assets/generated/reading-exams/p2-high-09.js","assets/generated/reading-exams/p2-high-120.js","assets/generated/reading-exams/p2-high-123.js","assets/generated/reading-exams/p2-high-124.js","assets/generated/reading-exams/p2-high-128.js","assets/generated/reading-exams/p2-high-130.js","assets/generated/reading-exams/p2-high-131.js","assets/generated/reading-exams/p2-high-133.js","assets/generated/reading-exams/p2-high-134.js","assets/generated/reading-exams/p2-high-136.js","assets/generated/reading-exams/p2-high-137.js","assets/generated/reading-exams/p2-high-139.js","assets/generated/reading-exams/p2-high-14.js","assets/generated/reading-exams/p2-high-141.js","assets/generated/reading-exams/p2-high-145.js","assets/generated/reading-exams/p2-high-16.js","assets/generated/reading-exams/p2-high-17.js","assets/generated/reading-exams/p2-high-19.js","assets/generated/reading-exams/p2-high-201.js","assets/generated/reading-exams/p2-high-21.js","assets/generated/reading-exams/p2-high-225.js","assets/generated/reading-exams/p2-high-23.js","assets/generated/reading-exams/p2-high-232.js","assets/generated/reading-exams/p2-high-233.js","assets/generated/reading-exams/p2-high-234.js","assets/generated/reading-exams/p2-high-235.js","assets/generated/reading-exams/p2-high-236.js","assets/generated/reading-exams/p2-high-239.js","assets/generated/reading-exams/p2-high-25.js","assets/generated/reading-exams/p2-high-250.js","assets/generated/reading-exams/p2-high-91.js","assets/generated/reading-exams/p2-low-06.js","assets/generated/reading-exams/p2-low-08.js","assets/generated/reading-exams/p2-low-102.js","assets/generated/reading-exams/p2-low-103.js","assets/generated/reading-exams/p2-low-104.js","assets/generated/reading-exams/p2-low-122.js","assets/generated/reading-exams/p2-low-125.js","assets/generated/reading-exams/p2-low-132.js","assets/generated/reading-exams/p2-low-135.js","assets/generated/reading-exams/p2-low-140.js","assets/generated/reading-exams/p2-low-142.js","assets/generated/reading-exams/p2-low-143.js","assets/generated/reading-exams/p2-low-147.js","assets/generated/reading-exams/p2-low-148.js","assets/generated/reading-exams/p2-low-222.js","assets/generated/reading-exams/p2-low-240.js","assets/generated/reading-exams/p2-low-242.js","assets/generated/reading-exams/p2-low-252.js","assets/generated/reading-exams/p2-low-253.js","assets/generated/reading-exams/p2-low-37.js","assets/generated/reading-exams/p2-low-39.js","assets/generated/reading-exams/p2-low-41.js","assets/generated/reading-exams/p2-low-49.js","assets/generated/reading-exams/p2-low-50.js","assets/generated/reading-exams/p2-low-51.js","assets/generated/reading-exams/p2-low-62.js","assets/generated/reading-exams/p2-low-64.js","assets/generated/reading-exams/p2-low-65.js","assets/generated/reading-exams/p2-low-73.js","assets/generated/reading-exams/p2-low-75.js","assets/generated/reading-exams/p2-low-77.js","assets/generated/reading-exams/p2-low-87.js","assets/generated/reading-exams/p2-low-94.js","assets/generated/reading-exams/p2-low-96.js","assets/generated/reading-exams/p2-medium-10.js","assets/generated/reading-exams/p2-medium-121.js","assets/generated/reading-exams/p2-medium-126.js","assets/generated/reading-exams/p2-medium-129.js","assets/generated/reading-exams/p2-medium-144.js","assets/generated/reading-exams/p2-medium-146.js","assets/generated/reading-exams/p2-medium-209.js","assets/generated/reading-exams/p2-medium-213.js","assets/generated/reading-exams/p2-medium-217.js","assets/generated/reading-exams/p2-medium-243.js","assets/generated/reading-exams/p2-medium-245.js","assets/generated/reading-exams/p2-medium-248.js","assets/generated/reading-exams/p2-medium-58.js","assets/generated/reading-exams/p2-medium-86.js","assets/generated/reading-exams/p2-medium-93.js","assets/generated/reading-exams/p3-high-03.js","assets/generated/reading-exams/p3-high-04.js","assets/generated/reading-exams/p3-high-15.js","assets/generated/reading-exams/p3-high-150.js","assets/generated/reading-exams/p3-high-156.js","assets/generated/reading-exams/p3-high-157.js","assets/generated/reading-exams/p3-high-159.js","assets/generated/reading-exams/p3-high-161.js","assets/generated/reading-exams/p3-high-164.js","assets/generated/reading-exams/p3-high-167.js","assets/generated/reading-exams/p3-high-170.js","assets/generated/reading-exams/p3-high-173.js","assets/generated/reading-exams/p3-high-174.js","assets/generated/reading-exams/p3-high-178.js","assets/generated/reading-exams/p3-high-180.js","assets/generated/reading-exams/p3-high-181.js","assets/generated/reading-exams/p3-high-184.js","assets/generated/reading-exams/p3-high-189.js","assets/generated/reading-exams/p3-high-192.js","assets/generated/reading-exams/p3-high-204.js","assets/generated/reading-exams/p3-high-206.js","assets/generated/reading-exams/p3-high-212.js","assets/generated/reading-exams/p3-high-218.js","assets/generated/reading-exams/p3-high-221.js","assets/generated/reading-exams/p3-high-228.js","assets/generated/reading-exams/p3-high-229.js","assets/generated/reading-exams/p3-high-255.js","assets/generated/reading-exams/p3-high-256.js","assets/generated/reading-exams/p3-high-32.js","assets/generated/reading-exams/p3-high-89.js","assets/generated/reading-exams/p3-low-07.js","assets/generated/reading-exams/p3-low-078.js","assets/generated/reading-exams/p3-low-100.js","assets/generated/reading-exams/p3-low-12.js","assets/generated/reading-exams/p3-low-151.js","assets/generated/reading-exams/p3-low-153.js","assets/generated/reading-exams/p3-low-158.js","assets/generated/reading-exams/p3-low-163.js","assets/generated/reading-exams/p3-low-165.js","assets/generated/reading-exams/p3-low-166.js","assets/generated/reading-exams/p3-low-172.js","assets/generated/reading-exams/p3-low-175.js","assets/generated/reading-exams/p3-low-186.js","assets/generated/reading-exams/p3-low-187.js","assets/generated/reading-exams/p3-low-190.js","assets/generated/reading-exams/p3-low-198.js","assets/generated/reading-exams/p3-low-219.js","assets/generated/reading-exams/p3-low-240.js","assets/generated/reading-exams/p3-low-28.js","assets/generated/reading-exams/p3-low-36.js","assets/generated/reading-exams/p3-low-38.js","assets/generated/reading-exams/p3-low-42.js","assets/generated/reading-exams/p3-low-43.js","assets/generated/reading-exams/p3-low-44.js","assets/generated/reading-exams/p3-low-54.js","assets/generated/reading-exams/p3-low-55.js","assets/generated/reading-exams/p3-low-56.js","assets/generated/reading-exams/p3-low-59.js","assets/generated/reading-exams/p3-low-71.js","assets/generated/reading-exams/p3-low-74.js","assets/generated/reading-exams/p3-low-76.js","assets/generated/reading-exams/p3-low-78.js","assets/generated/reading-exams/p3-low-83.js","assets/generated/reading-exams/p3-low-85.js","assets/generated/reading-exams/p3-low-88.js","assets/generated/reading-exams/p3-low-95.js","assets/generated/reading-exams/p3-low-97.js","assets/generated/reading-exams/p3-low-98.js","assets/generated/reading-exams/p3-low-999.js","assets/generated/reading-exams/p3-medium-152.js","assets/generated/reading-exams/p3-medium-154.js","assets/generated/reading-exams/p3-medium-155.js","assets/generated/reading-exams/p3-medium-162.js","assets/generated/reading-exams/p3-medium-168.js","assets/generated/reading-exams/p3-medium-169.js","assets/generated/reading-exams/p3-medium-176.js","assets/generated/reading-exams/p3-medium-177.js","assets/generated/reading-exams/p3-medium-179.js","assets/generated/reading-exams/p3-medium-18.js","assets/generated/reading-exams/p3-medium-183.js","assets/generated/reading-exams/p3-medium-185.js","assets/generated/reading-exams/p3-medium-188.js","assets/generated/reading-exams/p3-medium-191.js","assets/generated/reading-exams/p3-medium-197.js","assets/generated/reading-exams/p3-medium-22.js","assets/generated/reading-exams/p3-medium-241.js","assets/generated/reading-exams/p3-medium-244.js","assets/generated/reading-exams/p3-medium-248.js","assets/generated/reading-exams/p3-medium-66.js","assets/generated/reading-explanations/p1-high-01.js","assets/generated/reading-explanations/p1-high-05.js","assets/generated/reading-explanations/p1-high-101.js","assets/generated/reading-explanations/p1-high-105.js","assets/generated/reading-explanations/p1-high-110.js","assets/generated/reading-explanations/p1-high-118.js","assets/generated/reading-explanations/p1-high-171.js","assets/generated/reading-explanations/p1-high-194.js","assets/generated/reading-explanations/p1-high-200.js","assets/generated/reading-explanations/p1-high-211.js","assets/generated/reading-explanations/p1-high-216.js","assets/generated/reading-explanations/p1-high-227.js","assets/generated/reading-explanations/p1-high-229.js","assets/generated/reading-explanations/p1-high-230.js","assets/generated/reading-explanations/p1-high-231.js","assets/generated/reading-explanations/p1-high-24.js","assets/generated/reading-explanations/p1-high-240.js","assets/generated/reading-explanations/p1-high-254.js","assets/generated/reading-explanations/p1-high-257.js","assets/generated/reading-explanations/p1-high-27.js","assets/generated/reading-explanations/p1-high-31.js","assets/generated/reading-explanations/p1-high-79.js","assets/generated/reading-explanations/p1-high-82.js","assets/generated/reading-explanations/p1-high-90.js","assets/generated/reading-explanations/p1-high-92.js","assets/generated/reading-explanations/p1-low-02.js","assets/generated/reading-explanations/p1-low-106.js","assets/generated/reading-explanations/p1-low-107.js","assets/generated/reading-explanations/p1-low-108.js","assets/generated/reading-explanations/p1-low-109.js","assets/generated/reading-explanations/p1-low-11.js","assets/generated/reading-explanations/p1-low-111.js","assets/generated/reading-explanations/p1-low-112.js","assets/generated/reading-explanations/p1-low-113.js","assets/generated/reading-explanations/p1-low-114.js","assets/generated/reading-explanations/p1-low-116.js","assets/generated/reading-explanations/p1-low-127.js","assets/generated/reading-explanations/p1-low-13.js","assets/generated/reading-explanations/p1-low-138.js","assets/generated/reading-explanations/p1-low-149.js","assets/generated/reading-explanations/p1-low-160.js","assets/generated/reading-explanations/p1-low-223.js","assets/generated/reading-explanations/p1-low-30.js","assets/generated/reading-explanations/p1-low-34.js","assets/generated/reading-explanations/p1-low-35.js","assets/generated/reading-explanations/p1-low-40.js","assets/generated/reading-explanations/p1-low-45.js","assets/generated/reading-explanations/p1-low-46.js","assets/generated/reading-explanations/p1-low-47.js","assets/generated/reading-explanations/p1-low-48.js","assets/generated/reading-explanations/p1-low-52.js","assets/generated/reading-explanations/p1-low-53.js","assets/generated/reading-explanations/p1-low-61.js","assets/generated/reading-explanations/p1-low-67.js","assets/generated/reading-explanations/p1-low-68.js","assets/generated/reading-explanations/p1-low-69.js","assets/generated/reading-explanations/p1-low-70.js","assets/generated/reading-explanations/p1-low-72.js","assets/generated/reading-explanations/p1-low-80.js","assets/generated/reading-explanations/p1-low-81.js","assets/generated/reading-explanations/p1-low-84.js","assets/generated/reading-explanations/p1-low-99.js","assets/generated/reading-explanations/p1-medium-115.js","assets/generated/reading-explanations/p1-medium-117.js","assets/generated/reading-explanations/p1-medium-119.js","assets/generated/reading-explanations/p1-medium-182.js","assets/generated/reading-explanations/p1-medium-20.js","assets/generated/reading-explanations/p1-medium-246.js","assets/generated/reading-explanations/p1-medium-247.js","assets/generated/reading-explanations/p1-medium-249.js","assets/generated/reading-explanations/p1-medium-251.js","assets/generated/reading-explanations/p1-medium-29.js","assets/generated/reading-explanations/p1-medium-33.js","assets/generated/reading-explanations/p1-medium-57.js","assets/generated/reading-explanations/p1-medium-60.js","assets/generated/reading-explanations/p1-medium-63.js","assets/generated/reading-explanations/p2-high-09.js","assets/generated/reading-explanations/p2-high-120.js","assets/generated/reading-explanations/p2-high-123.js","assets/generated/reading-explanations/p2-high-124.js","assets/generated/reading-explanations/p2-high-128.js","assets/generated/reading-explanations/p2-high-130.js","assets/generated/reading-explanations/p2-high-131.js","assets/generated/reading-explanations/p2-high-133.js","assets/generated/reading-explanations/p2-high-134.js","assets/generated/reading-explanations/p2-high-136.js","assets/generated/reading-explanations/p2-high-137.js","assets/generated/reading-explanations/p2-high-139.js","assets/generated/reading-explanations/p2-high-14.js","assets/generated/reading-explanations/p2-high-141.js","assets/generated/reading-explanations/p2-high-145.js","assets/generated/reading-explanations/p2-high-16.js","assets/generated/reading-explanations/p2-high-17.js","assets/generated/reading-explanations/p2-high-19.js","assets/generated/reading-explanations/p2-high-201.js","assets/generated/reading-explanations/p2-high-21.js","assets/generated/reading-explanations/p2-high-225.js","assets/generated/reading-explanations/p2-high-23.js","assets/generated/reading-explanations/p2-high-232.js","assets/generated/reading-explanations/p2-high-233.js","assets/generated/reading-explanations/p2-high-234.js","assets/generated/reading-explanations/p2-high-235.js","assets/generated/reading-explanations/p2-high-236.js","assets/generated/reading-explanations/p2-high-239.js","assets/generated/reading-explanations/p2-high-25.js","assets/generated/reading-explanations/p2-high-250.js","assets/generated/reading-explanations/p2-high-91.js","assets/generated/reading-explanations/p2-low-06.js","assets/generated/reading-explanations/p2-low-08.js","assets/generated/reading-explanations/p2-low-102.js","assets/generated/reading-explanations/p2-low-103.js","assets/generated/reading-explanations/p2-low-104.js","assets/generated/reading-explanations/p2-low-122.js","assets/generated/reading-explanations/p2-low-125.js","assets/generated/reading-explanations/p2-low-132.js","assets/generated/reading-explanations/p2-low-135.js","assets/generated/reading-explanations/p2-low-140.js","assets/generated/reading-explanations/p2-low-142.js","assets/generated/reading-explanations/p2-low-143.js","assets/generated/reading-explanations/p2-low-147.js","assets/generated/reading-explanations/p2-low-148.js","assets/generated/reading-explanations/p2-low-222.js","assets/generated/reading-explanations/p2-low-240.js","assets/generated/reading-explanations/p2-low-242.js","assets/generated/reading-explanations/p2-low-252.js","assets/generated/reading-explanations/p2-low-253.js","assets/generated/reading-explanations/p2-low-37.js","assets/generated/reading-explanations/p2-low-39.js","assets/generated/reading-explanations/p2-low-41.js","assets/generated/reading-explanations/p2-low-49.js","assets/generated/reading-explanations/p2-low-50.js","assets/generated/reading-explanations/p2-low-51.js","assets/generated/reading-explanations/p2-low-62.js","assets/generated/reading-explanations/p2-low-64.js","assets/generated/reading-explanations/p2-low-65.js","assets/generated/reading-explanations/p2-low-73.js","assets/generated/reading-explanations/p2-low-75.js","assets/generated/reading-explanations/p2-low-77.js","assets/generated/reading-explanations/p2-low-87.js","assets/generated/reading-explanations/p2-low-94.js","assets/generated/reading-explanations/p2-low-96.js","assets/generated/reading-explanations/p2-medium-10.js","assets/generated/reading-explanations/p2-medium-121.js","assets/generated/reading-explanations/p2-medium-126.js","assets/generated/reading-explanations/p2-medium-129.js","assets/generated/reading-explanations/p2-medium-144.js","assets/generated/reading-explanations/p2-medium-146.js","assets/generated/reading-explanations/p2-medium-209.js","assets/generated/reading-explanations/p2-medium-213.js","assets/generated/reading-explanations/p2-medium-217.js","assets/generated/reading-explanations/p2-medium-243.js","assets/generated/reading-explanations/p2-medium-245.js","assets/generated/reading-explanations/p2-medium-248.js","assets/generated/reading-explanations/p2-medium-58.js","assets/generated/reading-explanations/p2-medium-86.js","assets/generated/reading-explanations/p2-medium-93.js","assets/generated/reading-explanations/p3-high-03.js","assets/generated/reading-explanations/p3-high-04.js","assets/generated/reading-explanations/p3-high-15.js","assets/generated/reading-explanations/p3-high-150.js","assets/generated/reading-explanations/p3-high-156.js","assets/generated/reading-explanations/p3-high-157.js","assets/generated/reading-explanations/p3-high-159.js","assets/generated/reading-explanations/p3-high-161.js","assets/generated/reading-explanations/p3-high-164.js","assets/generated/reading-explanations/p3-high-167.js","assets/generated/reading-explanations/p3-high-170.js","assets/generated/reading-explanations/p3-high-173.js","assets/generated/reading-explanations/p3-high-174.js","assets/generated/reading-explanations/p3-high-178.js","assets/generated/reading-explanations/p3-high-180.js","assets/generated/reading-explanations/p3-high-181.js","assets/generated/reading-explanations/p3-high-184.js","assets/generated/reading-explanations/p3-high-189.js","assets/generated/reading-explanations/p3-high-192.js","assets/generated/reading-explanations/p3-high-204.js","assets/generated/reading-explanations/p3-high-206.js","assets/generated/reading-explanations/p3-high-212.js","assets/generated/reading-explanations/p3-high-218.js","assets/generated/reading-explanations/p3-high-221.js","assets/generated/reading-explanations/p3-high-228.js","assets/generated/reading-explanations/p3-high-229.js","assets/generated/reading-explanations/p3-high-255.js","assets/generated/reading-explanations/p3-high-256.js","assets/generated/reading-explanations/p3-high-32.js","assets/generated/reading-explanations/p3-high-89.js","assets/generated/reading-explanations/p3-low-07.js","assets/generated/reading-explanations/p3-low-078.js","assets/generated/reading-explanations/p3-low-100.js","assets/generated/reading-explanations/p3-low-12.js","assets/generated/reading-explanations/p3-low-151.js","assets/generated/reading-explanations/p3-low-153.js","assets/generated/reading-explanations/p3-low-158.js","assets/generated/reading-explanations/p3-low-163.js","assets/generated/reading-explanations/p3-low-165.js","assets/generated/reading-explanations/p3-low-166.js","assets/generated/reading-explanations/p3-low-172.js","assets/generated/reading-explanations/p3-low-175.js","assets/generated/reading-explanations/p3-low-186.js","assets/generated/reading-explanations/p3-low-187.js","assets/generated/reading-explanations/p3-low-190.js","assets/generated/reading-explanations/p3-low-198.js","assets/generated/reading-explanations/p3-low-219.js","assets/generated/reading-explanations/p3-low-28.js","assets/generated/reading-explanations/p3-low-36.js","assets/generated/reading-explanations/p3-low-38.js","assets/generated/reading-explanations/p3-low-42.js","assets/generated/reading-explanations/p3-low-43.js","assets/generated/reading-explanations/p3-low-44.js","assets/generated/reading-explanations/p3-low-54.js","assets/generated/reading-explanations/p3-low-55.js","assets/generated/reading-explanations/p3-low-56.js","assets/generated/reading-explanations/p3-low-59.js","assets/generated/reading-explanations/p3-low-71.js","assets/generated/reading-explanations/p3-low-74.js","assets/generated/reading-explanations/p3-low-76.js","assets/generated/reading-explanations/p3-low-78.js","assets/generated/reading-explanations/p3-low-83.js","assets/generated/reading-explanations/p3-low-85.js","assets/generated/reading-explanations/p3-low-88.js","assets/generated/reading-explanations/p3-low-95.js","assets/generated/reading-explanations/p3-low-97.js","assets/generated/reading-explanations/p3-low-98.js","assets/generated/reading-explanations/p3-low-999.js","assets/generated/reading-explanations/p3-medium-152.js","assets/generated/reading-explanations/p3-medium-154.js","assets/generated/reading-explanations/p3-medium-155.js","assets/generated/reading-explanations/p3-medium-162.js","assets/generated/reading-explanations/p3-medium-168.js","assets/generated/reading-explanations/p3-medium-169.js","assets/generated/reading-explanations/p3-medium-176.js","assets/generated/reading-explanations/p3-medium-177.js","assets/generated/reading-explanations/p3-medium-179.js","assets/generated/reading-explanations/p3-medium-18.js","assets/generated/reading-explanations/p3-medium-183.js","assets/generated/reading-explanations/p3-medium-185.js","assets/generated/reading-explanations/p3-medium-188.js","assets/generated/reading-explanations/p3-medium-191.js","assets/generated/reading-explanations/p3-medium-197.js","assets/generated/reading-explanations/p3-medium-22.js","assets/generated/reading-explanations/p3-medium-241.js","assets/generated/reading-explanations/p3-medium-244.js","assets/generated/reading-explanations/p3-medium-248.js","assets/generated/reading-explanations/p3-medium-66.js"]});
 /* Generated by scripts/build-bundles.mjs. Do not edit by hand. */
 
 /* ===== js/i18n/i18n.js ===== */
@@ -459,6 +459,88 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "license.purpose": "Dự án ra đời để mọi người tự do sử dụng, học hỏi và cải tiến, không phải để bán lại kiếm lời bất chính.",
         "license.tencentDocs": "Tencent Docs (dự án gốc):",
         "license.title": "Lưu ý khi dùng dự án mã nguồn mở",
+        "lrs.duration.minutesOnly": "{m} phút",
+        "lrs.ev.locate": "Bấm để tới câu {q}",
+        "lrs.fb.answerPrefix": "Đáp án: ",
+        "lrs.fb.correct": "✓ Đúng",
+        "lrs.fb.halfRight": "đúng 1/2",
+        "lrs.fb.locate": "📍 Lời thoại",
+        "lrs.fb.locateQ": "📍 Lời thoại Q{q}",
+        "lrs.fb.locateTitle": "Tìm căn cứ của câu này trong lời thoại bên phải",
+        "lrs.fb.locateUnit": "📍 Tới lời thoại Q{label}",
+        "lrs.fb.noScore": "Bản ghi cũ không lưu kết quả chấm",
+        "lrs.fb.pairAllRight": "✓ Đúng cả 2/2",
+        "lrs.fb.pairHalf": "◐ Đúng 1/2",
+        "lrs.fb.unanswered": "Chưa trả lời",
+        "lrs.fb.wrong": "Sai",
+        "lrs.fb.youChose": "Bạn chọn {answer}",
+        "lrs.filter.all": "Tất cả ({count})",
+        "lrs.filter.aria": "Lọc câu hỏi",
+        "lrs.filter.wrong": "Chỉ câu sai ({count})",
+        "lrs.font.larger": "Tăng cỡ chữ lời thoại",
+        "lrs.font.smaller": "Giảm cỡ chữ lời thoại",
+        "lrs.lightbox.close": "Đóng (Esc)",
+        "lrs.marks.all": "Mọi điểm hỏi",
+        "lrs.marks.hide": "Ẩn điểm hỏi",
+        "lrs.marks.hideTitle": "Ẩn gạch chân điểm hỏi trước khi làm để không lộ đáp án",
+        "lrs.marks.show": "Hiện điểm hỏi",
+        "lrs.marks.toggleTitle": "Bật hoặc tắt tô sáng điểm hỏi",
+        "lrs.marks.toggleWrongTitle": "Tô sáng mọi điểm hỏi hoặc chỉ câu sai",
+        "lrs.marks.wrongOnly": "Chỉ câu sai",
+        "lrs.meta.completedAt": "Hoàn thành lúc {date}",
+        "lrs.meta.duration": "Thời gian {duration}",
+        "lrs.meta.readOnly": "Chỉ xem lại · giữ kết quả chấm lúc đó",
+        "lrs.mistake.next": "Câu sai sau →",
+        "lrs.mistake.nextTitle": "Câu sai tiếp theo",
+        "lrs.mistake.position": "Câu sai {n}/{total}",
+        "lrs.mistake.prev": "← Câu sai trước",
+        "lrs.mistake.prevTitle": "Câu sai trước đó",
+        "lrs.mistake.start": "Xem các câu sai →",
+        "lrs.part.allRight": "Đúng hết",
+        "lrs.part.dialogue": "Hội thoại · Dialogue",
+        "lrs.part.incomplete": "Chấm chưa đủ",
+        "lrs.part.monologue": "Độc thoại · Monologue",
+        "lrs.part.wrongCount": "{count} sai",
+        "lrs.pause": "Đoạn ghi âm tạm dừng · Pause",
+        "lrs.pill.label": "Tới câu:",
+        "lrs.pill.locateQ": "Tới câu {q}",
+        "lrs.pill.locateUnit": "Tới Q{label}",
+        "lrs.replay.badge": "📜 Xem lại bài đã làm",
+        "lrs.replay.close": "Đóng xem lại",
+        "lrs.resizer.aria": "Kéo để chỉnh độ rộng hai cột, bấm đúp để đặt lại 50/50",
+        "lrs.resizer.title": "Kéo để chỉnh độ rộng · bấm đúp về 50/50",
+        "lrs.results.jump": "Bảng đáp án",
+        "lrs.row.locate": "Bấm để tới câu {q} và căn cứ trong lời thoại",
+        "lrs.scan.caption": "Trang scan bản gốc",
+        "lrs.scan.fit": "Vừa khung",
+        "lrs.scan.hint": "Bấm vào trang scan bất kỳ để phóng to toàn màn hình",
+        "lrs.scan.none": "Chưa có ảnh scan bản gốc",
+        "lrs.script.badge": "Đối chiếu lời thoại",
+        "lrs.search.close": "Đóng tìm kiếm",
+        "lrs.search.next": "Kết quả sau",
+        "lrs.search.placeholder": "Tìm từ khoá trong lời thoại của Part này...",
+        "lrs.search.prev": "Kết quả trước",
+        "lrs.search.title": "Tìm từ khoá trong lời thoại",
+        "lrs.search.zero": "0 kết quả",
+        "lrs.split.close": "Đóng chia đôi lời thoại",
+        "lrs.split.hide": "Ẩn lời thoại",
+        "lrs.split.open": "Mở đối chiếu lời thoại",
+        "lrs.split.show": "Đối chiếu lời thoại",
+        "lrs.summary.allRight": "Đúng hết 🎉",
+        "lrs.summary.unknown": "{count} câu không lưu kết quả chấm",
+        "lrs.summary.wrongPrefix": "Câu sai / chưa trả lời: ",
+        "lrs.summary.wrongSuffix": " câu",
+        "lrs.tab.questions": "Câu hỏi và chấm điểm",
+        "lrs.tab.transcript": "Lời thoại bài nghe",
+        "lrs.verdict.chose": "Bạn chọn:",
+        "lrs.verdict.correctLabel": "Đáp án:",
+        "lrs.verdict.correctTitle": "Đáp án đúng",
+        "lrs.verdict.filled": "Bạn điền:",
+        "lrs.verdict.jump": "Tới câu {label}",
+        "lrs.verdict.yourAnswer": "Câu trả lời của bạn",
+        "lrs.view.aria": "Chế độ xem lời thoại",
+        "lrs.view.scan": "Bản scan",
+        "lrs.view.text": "Bản chữ",
         "main.browse.categoryError": "Có lỗi khi mở danh mục",
         "main.browse.listeningNotLoaded": "Chưa tải thư viện đề Nghe",
         "main.bulk.confirm": "Xóa {count} bản ghi đã chọn? Không thể hoàn tác.",
@@ -1197,6 +1279,88 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "license.purpose": "The project exists to be freely used, studied and improved, not as a tool for unfair profit.",
         "license.tencentDocs": "Tencent Docs (original project):",
         "license.title": "Open-source usage notice",
+        "lrs.duration.minutesOnly": "{m} min",
+        "lrs.ev.locate": "Click to go to question {q}",
+        "lrs.fb.answerPrefix": "Answer: ",
+        "lrs.fb.correct": "✓ Correct",
+        "lrs.fb.halfRight": "1/2 right",
+        "lrs.fb.locate": "📍 Transcript",
+        "lrs.fb.locateQ": "📍 Transcript Q{q}",
+        "lrs.fb.locateTitle": "Find the evidence for this question in the transcript on the right",
+        "lrs.fb.locateUnit": "📍 Go to transcript Q{label}",
+        "lrs.fb.noScore": "This old record has no saved grading",
+        "lrs.fb.pairAllRight": "✓ 2/2 all right",
+        "lrs.fb.pairHalf": "◐ 1/2 right",
+        "lrs.fb.unanswered": "Not answered",
+        "lrs.fb.wrong": "Wrong",
+        "lrs.fb.youChose": "You chose {answer}",
+        "lrs.filter.all": "All ({count})",
+        "lrs.filter.aria": "Question filter",
+        "lrs.filter.wrong": "Wrong only ({count})",
+        "lrs.font.larger": "Larger transcript text",
+        "lrs.font.smaller": "Smaller transcript text",
+        "lrs.lightbox.close": "Close (Esc)",
+        "lrs.marks.all": "All answer points",
+        "lrs.marks.hide": "Hide answer points",
+        "lrs.marks.hideTitle": "Hide the answer-point underlines before you practise, so nothing is given away",
+        "lrs.marks.show": "Show answer points",
+        "lrs.marks.toggleTitle": "Toggle answer-point highlights",
+        "lrs.marks.toggleWrongTitle": "Highlight all answer points or only wrong questions",
+        "lrs.marks.wrongOnly": "Wrong only",
+        "lrs.meta.completedAt": "Completed {date}",
+        "lrs.meta.duration": "Time {duration}",
+        "lrs.meta.readOnly": "Read-only review · original grading kept",
+        "lrs.mistake.next": "Next mistake →",
+        "lrs.mistake.nextTitle": "Next wrong question",
+        "lrs.mistake.position": "Mistake {n}/{total}",
+        "lrs.mistake.prev": "← Previous mistake",
+        "lrs.mistake.prevTitle": "Previous wrong question",
+        "lrs.mistake.start": "Review mistakes →",
+        "lrs.part.allRight": "All right",
+        "lrs.part.dialogue": "Dialogue",
+        "lrs.part.incomplete": "Grading incomplete",
+        "lrs.part.monologue": "Monologue",
+        "lrs.part.wrongCount": "{count} wrong",
+        "lrs.pause": "Pause in the recording",
+        "lrs.pill.label": "Go to question:",
+        "lrs.pill.locateQ": "Go to question {q}",
+        "lrs.pill.locateUnit": "Go to Q{label}",
+        "lrs.replay.badge": "📜 Past attempt review",
+        "lrs.replay.close": "Close review",
+        "lrs.resizer.aria": "Drag to resize the two columns, double-click to reset to 50/50",
+        "lrs.resizer.title": "Drag to resize · double-click for 50/50",
+        "lrs.results.jump": "Answer sheet",
+        "lrs.row.locate": "Click to go to question {q} and its transcript evidence",
+        "lrs.scan.caption": "Original scan page",
+        "lrs.scan.fit": "Fit",
+        "lrs.scan.hint": "Click any scan page to view it full screen",
+        "lrs.scan.none": "No original scans yet",
+        "lrs.script.badge": "Transcript",
+        "lrs.search.close": "Close search",
+        "lrs.search.next": "Next match",
+        "lrs.search.placeholder": "Search this part's transcript...",
+        "lrs.search.prev": "Previous match",
+        "lrs.search.title": "Search the transcript",
+        "lrs.search.zero": "0 matches",
+        "lrs.split.close": "Close transcript split view",
+        "lrs.split.hide": "Hide transcript",
+        "lrs.split.open": "Open transcript side by side",
+        "lrs.split.show": "Show transcript",
+        "lrs.summary.allRight": "All correct 🎉",
+        "lrs.summary.unknown": "{count} questions have no saved grading",
+        "lrs.summary.wrongPrefix": "Wrong or unanswered: ",
+        "lrs.summary.wrongSuffix": "",
+        "lrs.tab.questions": "Questions and grading",
+        "lrs.tab.transcript": "Transcript",
+        "lrs.verdict.chose": "You chose:",
+        "lrs.verdict.correctLabel": "Answer:",
+        "lrs.verdict.correctTitle": "Correct answer",
+        "lrs.verdict.filled": "You wrote:",
+        "lrs.verdict.jump": "Go to question {label}",
+        "lrs.verdict.yourAnswer": "Your answer",
+        "lrs.view.aria": "Transcript view mode",
+        "lrs.view.scan": "Original scan",
+        "lrs.view.text": "Text",
         "main.browse.categoryError": "Something went wrong while browsing the category",
         "main.browse.listeningNotLoaded": "The listening library has not loaded yet",
         "main.bulk.confirm": "Delete the {count} selected records? This cannot be undone.",
@@ -1935,6 +2099,88 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "license.purpose": "本项目的初衷是自由使用、学习与改进，而不是作为倒卖工具获取不正当收益。",
         "license.tencentDocs": "腾讯文档：",
         "license.title": "开源项目使用须知",
+        "lrs.duration.minutesOnly": "{m}分",
+        "lrs.ev.locate": "点击定位第 {q} 题",
+        "lrs.fb.answerPrefix": "正解: ",
+        "lrs.fb.correct": "✓ 正确",
+        "lrs.fb.halfRight": "对 1/2",
+        "lrs.fb.locate": "📍 原文",
+        "lrs.fb.locateQ": "📍 原文 Q{q}",
+        "lrs.fb.locateTitle": "在右侧原文中定位该题依据",
+        "lrs.fb.locateUnit": "📍 定位原文 Q{label}",
+        "lrs.fb.noScore": "历史记录未保存判分",
+        "lrs.fb.pairAllRight": "✓ 2/2 全对",
+        "lrs.fb.pairHalf": "◐ 对 1/2",
+        "lrs.fb.unanswered": "未作答",
+        "lrs.fb.wrong": "错",
+        "lrs.fb.youChose": "你选 {answer}",
+        "lrs.filter.all": "全部 ({count})",
+        "lrs.filter.aria": "题目筛选",
+        "lrs.filter.wrong": "仅看错题 ({count})",
+        "lrs.font.larger": "放大原文字号",
+        "lrs.font.smaller": "缩小原文字号",
+        "lrs.lightbox.close": "关闭 (Esc)",
+        "lrs.marks.all": "全部考点",
+        "lrs.marks.hide": "隐藏考点",
+        "lrs.marks.hideTitle": "做题前可隐藏官方 Q 考点下划线防止剧透",
+        "lrs.marks.show": "显示考点",
+        "lrs.marks.toggleTitle": "切换考点高亮显示",
+        "lrs.marks.toggleWrongTitle": "切换显示全部考点高亮或仅高亮错题",
+        "lrs.marks.wrongOnly": "仅标错题",
+        "lrs.meta.completedAt": "完成于 {date}",
+        "lrs.meta.duration": "用时 {duration}",
+        "lrs.meta.readOnly": "只读复盘 · 保留当时判分",
+        "lrs.mistake.next": "下一错题 →",
+        "lrs.mistake.nextTitle": "下一道错题",
+        "lrs.mistake.position": "错题 {n}/{total}",
+        "lrs.mistake.prev": "← 上一错题",
+        "lrs.mistake.prevTitle": "上一道错题",
+        "lrs.mistake.start": "开始看错题 →",
+        "lrs.part.allRight": "全对",
+        "lrs.part.dialogue": "对话 Dialogue",
+        "lrs.part.incomplete": "判分不完整",
+        "lrs.part.monologue": "独白 Monologue",
+        "lrs.part.wrongCount": "{count}错",
+        "lrs.pause": "录音中段停顿 · Pause",
+        "lrs.pill.label": "定位题号:",
+        "lrs.pill.locateQ": "定位第 {q} 题",
+        "lrs.pill.locateUnit": "定位 Q{label}",
+        "lrs.replay.badge": "📜 历史原卷复盘",
+        "lrs.replay.close": "关闭复盘",
+        "lrs.resizer.aria": "拖动调整左右栏宽度，双击重置 50/50",
+        "lrs.resizer.title": "拖动调整宽度 · 双击还原 50/50",
+        "lrs.results.jump": "答题总表",
+        "lrs.row.locate": "点击定位第 {q} 题和原文依据",
+        "lrs.scan.caption": "原版扫描页",
+        "lrs.scan.fit": "适配",
+        "lrs.scan.hint": "点击任意扫描页可全屏放大查看",
+        "lrs.scan.none": "暂无原版扫描图",
+        "lrs.script.badge": "原文对照",
+        "lrs.search.close": "关闭搜索",
+        "lrs.search.next": "下一处",
+        "lrs.search.placeholder": "在当前 Part 原文中搜索关键词...",
+        "lrs.search.prev": "上一处",
+        "lrs.search.title": "搜索原文关键词",
+        "lrs.search.zero": "0 处",
+        "lrs.split.close": "收起原文分屏",
+        "lrs.split.hide": "收起原文",
+        "lrs.split.open": "打开原文对照",
+        "lrs.split.show": "对照原文",
+        "lrs.summary.allRight": "全部正确 🎉",
+        "lrs.summary.unknown": "{count} 题未保存判分",
+        "lrs.summary.wrongPrefix": "错题 / 未答 ",
+        "lrs.summary.wrongSuffix": " 题",
+        "lrs.tab.questions": "题目与批改",
+        "lrs.tab.transcript": "听力原文",
+        "lrs.verdict.chose": "你选:",
+        "lrs.verdict.correctLabel": "正解:",
+        "lrs.verdict.correctTitle": "正确答案",
+        "lrs.verdict.filled": "你填:",
+        "lrs.verdict.jump": "跳到第 {label} 题",
+        "lrs.verdict.yourAnswer": "你的答案",
+        "lrs.view.aria": "原文视图模式",
+        "lrs.view.scan": "原版扫描",
+        "lrs.view.text": "精排文本",
         "main.browse.categoryError": "浏览类别时出现错误",
         "main.browse.listeningNotLoaded": "听力题库尚未加载",
         "main.bulk.confirm": "确定要删除选中的 {count} 条记录吗？此操作不可恢复。",
@@ -17428,6 +17674,16 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
 (function initListeningReviewStudio(global) {
   'use strict';
 
+  function lrsT(key, params, fallback) {
+    var i18n = global && global.AppI18n;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    var template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, function (match, name) {
+      return params[name] !== undefined && params[name] !== null ? String(params[name]) : match;
+    });
+  }
+
   if (global.__LISTENING_REVIEW_STUDIO_LOADED__) return;
   global.__LISTENING_REVIEW_STUDIO_LOADED__ = true;
 
@@ -17625,8 +17881,8 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     mobileSwitcher.className = 'lrs-mobile-switcher';
     mobileSwitcher.id = 'lrs-mobile-switcher';
     mobileSwitcher.innerHTML = [
-      '<button type="button" class="lrs-mobile-tab active" data-lrs-mobile-tab="questions" data-answer-ignore="true">题目与批改</button>',
-      '<button type="button" class="lrs-mobile-tab" data-lrs-mobile-tab="transcript" data-answer-ignore="true">听力原文</button>'
+      '<button type="button" class="lrs-mobile-tab active" data-lrs-mobile-tab="questions" data-answer-ignore="true">' + lrsT('lrs.tab.questions', null, '题目与批改') + '</button>',
+      '<button type="button" class="lrs-mobile-tab" data-lrs-mobile-tab="transcript" data-answer-ignore="true">' + lrsT('lrs.tab.transcript', null, '听力原文') + '</button>'
     ].join('');
     shell.parentNode.insertBefore(mobileSwitcher, shell);
 
@@ -17651,8 +17907,8 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     resizer.id = 'lrs-resizer';
     resizer.setAttribute('role', 'separator');
     resizer.setAttribute('aria-orientation', 'vertical');
-    resizer.setAttribute('aria-label', '拖动调整左右栏宽度，双击重置 50/50');
-    resizer.title = '拖动调整宽度 · 双击还原 50/50';
+    resizer.setAttribute('aria-label', lrsT('lrs.resizer.aria', null, '拖动调整左右栏宽度，双击重置 50/50'));
+    resizer.title = lrsT('lrs.resizer.title', null, '拖动调整宽度 · 双击还原 50/50');
     resizer.tabIndex = 0;
     shell.appendChild(resizer);
 
@@ -17676,32 +17932,32 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
       '<div class="lrs-script-header">',
       '  <div class="lrs-script-header-row">',
       '    <div class="lrs-script-title-wrap">',
-      '      <span class="lrs-script-badge">原文对照</span>',
+      '      <span class="lrs-script-badge">' + lrsT('lrs.script.badge', null, '原文对照') + '</span>',
       '      <span class="lrs-script-title" id="lrs-script-title">Audioscript</span>',
       '    </div>',
       '    <div class="lrs-script-tools">',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-font-dec" title="缩小原文字号" data-answer-ignore="true">A-</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-font-dec" title="' + lrsT('lrs.font.smaller', null, '缩小原文字号') + '" data-answer-ignore="true">A-</button>',
       '      <span class="lrs-font-readout" id="lrs-font-readout">' + state.scriptFontPx + 'px</span>',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-font-inc" title="放大原文字号" data-answer-ignore="true">A+</button>',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-marks-toggle" title="切换考点高亮显示" data-answer-ignore="true">全部考点</button>',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-search-toggle" title="搜索原文关键词" data-answer-ignore="true">🔍</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-font-inc" title="' + lrsT('lrs.font.larger', null, '放大原文字号') + '" data-answer-ignore="true">A+</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-marks-toggle" title="' + lrsT('lrs.marks.toggleTitle', null, '切换考点高亮显示') + '" data-answer-ignore="true">' + lrsT('lrs.marks.all', null, '全部考点') + '</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-search-toggle" title="' + lrsT('lrs.search.title', null, '搜索原文关键词') + '" data-answer-ignore="true">🔍</button>',
       hasStructuredText
-        ? '<div class="lrs-seg-group" role="group" aria-label="原文视图模式">' +
-          '  <button type="button" class="lrs-seg-btn active" data-lrs-view="text" data-answer-ignore="true">精排文本</button>' +
-          '  <button type="button" class="lrs-seg-btn" data-lrs-view="scan" data-answer-ignore="true">原版扫描</button>' +
+        ? '<div class="lrs-seg-group" role="group" aria-label="' + lrsT('lrs.view.aria', null, '原文视图模式') + '">' +
+          '  <button type="button" class="lrs-seg-btn active" data-lrs-view="text" data-answer-ignore="true">' + lrsT('lrs.view.text', null, '精排文本') + '</button>' +
+          '  <button type="button" class="lrs-seg-btn" data-lrs-view="scan" data-answer-ignore="true">' + lrsT('lrs.view.scan', null, '原版扫描') + '</button>' +
           '</div>'
         : '',
-      '      <button type="button" class="lrs-icon-btn" id="lrs-close-split" title="收起原文分屏" data-answer-ignore="true">✕</button>',
+      '      <button type="button" class="lrs-icon-btn" id="lrs-close-split" title="' + lrsT('lrs.split.close', null, '收起原文分屏') + '" data-answer-ignore="true">✕</button>',
       '    </div>',
       '  </div>',
       partTabsHtml,
       '  <div class="lrs-q-jump-strip" id="lrs-q-jump-strip"></div>',
       '  <div class="lrs-search-bar" id="lrs-search-bar">',
-      '    <input type="search" class="lrs-search-input" id="lrs-search-input" placeholder="在当前 Part 原文中搜索关键词..." data-answer-ignore="true" />',
+      '    <input type="search" class="lrs-search-input" id="lrs-search-input" placeholder="' + lrsT('lrs.search.placeholder', null, '在当前 Part 原文中搜索关键词...') + '" data-answer-ignore="true" />',
       '    <span class="lrs-search-count" id="lrs-search-count"></span>',
-      '    <button type="button" class="lrs-icon-btn" id="lrs-search-prev" title="上一处" data-answer-ignore="true">↑</button>',
-      '    <button type="button" class="lrs-icon-btn" id="lrs-search-next" title="下一处" data-answer-ignore="true">↓</button>',
-      '    <button type="button" class="lrs-icon-btn" id="lrs-search-close" title="关闭搜索" data-answer-ignore="true">✕</button>',
+      '    <button type="button" class="lrs-icon-btn" id="lrs-search-prev" title="' + lrsT('lrs.search.prev', null, '上一处') + '" data-answer-ignore="true">↑</button>',
+      '    <button type="button" class="lrs-icon-btn" id="lrs-search-next" title="' + lrsT('lrs.search.next', null, '下一处') + '" data-answer-ignore="true">↓</button>',
+      '    <button type="button" class="lrs-icon-btn" id="lrs-search-close" title="' + lrsT('lrs.search.close', null, '关闭搜索') + '" data-answer-ignore="true">✕</button>',
       '  </div>',
       '</div>',
       '<div class="lrs-script-body" id="lrs-script-body">',
@@ -17718,8 +17974,8 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     lightbox.id = 'lrs-lightbox';
     lightbox.innerHTML = [
       '<div class="lrs-lightbox-bar">',
-      '  <span id="lrs-lightbox-caption">原版扫描页</span>',
-      '  <button type="button" class="lrs-btn" id="lrs-lightbox-close" data-answer-ignore="true">关闭 (Esc)</button>',
+      '  <span id="lrs-lightbox-caption">' + lrsT('lrs.scan.caption', null, '原版扫描页') + '</span>',
+      '  <button type="button" class="lrs-btn" id="lrs-lightbox-close" data-answer-ignore="true">' + lrsT('lrs.lightbox.close', null, '关闭 (Esc)') + '</button>',
       '</div>',
       '<div class="lrs-lightbox-stage" id="lrs-lightbox-stage"><img id="lrs-lightbox-img" alt="Original scan zoom" /></div>'
     ].join('');
@@ -17773,7 +18029,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
       heading.className = 'lrs-part-heading';
       heading.dataset.partFullTitle = 'Part ' + part.part + ' · ' + (part.title || '');
       heading.innerHTML = '<span class="lrs-part-heading-sub">Official Audioscript · Part ' + part.part + ' · Questions ' + range.start + '–' + range.end + '</span>' +
-        '<span class="lrs-part-heading-sub">' + (part.kind === 'dialogue' ? '对话 Dialogue' : '独白 Monologue') + '</span>';
+        '<span class="lrs-part-heading-sub">' + (part.kind === 'dialogue' ? lrsT('lrs.part.dialogue', null, '对话 Dialogue') : lrsT('lrs.part.monologue', null, '独白 Monologue')) + '</span>';
       partEl.appendChild(heading);
 
       var speakerMap = Object.create(null);
@@ -17784,7 +18040,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         if (block.type === 'pause') {
           var pauseEl = doc.createElement('div');
           pauseEl.className = 'lrs-pause-divider';
-          pauseEl.textContent = block.label || '录音中段停顿 · Pause';
+          pauseEl.textContent = block.label || lrsT('lrs.pause', null, '录音中段停顿 · Pause');
           partEl.appendChild(pauseEl);
           return;
         }
@@ -17829,18 +18085,18 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
 
       var imgs = Array.isArray(part.images) ? part.images : [];
       var toolbarHtml = '<div class="lrs-scan-toolbar">' +
-        '<span>点击任意扫描页可全屏放大查看</span>' +
+        '<span>' + lrsT('lrs.scan.hint', null, '点击任意扫描页可全屏放大查看') + '</span>' +
         '<div class="lrs-scan-zoom-wrap">' +
         '  <button type="button" class="lrs-icon-btn" data-lrs-scan-zoom="-15" data-answer-ignore="true">－</button>' +
         '  <span class="lrs-font-readout" data-lrs-scan-readout>' + state.scanZoomPct + '%</span>' +
         '  <button type="button" class="lrs-icon-btn" data-lrs-scan-zoom="15" data-answer-ignore="true">＋</button>' +
-        '  <button type="button" class="lrs-icon-btn" data-lrs-scan-reset data-answer-ignore="true">适配</button>' +
+        '  <button type="button" class="lrs-icon-btn" data-lrs-scan-reset data-answer-ignore="true">' + lrsT('lrs.scan.fit', null, '适配') + '</button>' +
         '</div></div>';
       var imgsHtml = imgs.length
         ? '<div class="lrs-scan-list">' + imgs.map(function (src, i) {
             return '<img class="lrs-scan-img" src="' + escapeHtml(src) + '" alt="Part ' + part.part + ' Audioscript page ' + (i + 1) + '" loading="lazy" decoding="async" />';
           }).join('') + '</div>'
-        : '<p style="color:var(--lrs-muted);text-align:center;padding:32px 0;">暂无原版扫描图</p>';
+        : '<p style="color:var(--lrs-muted);text-align:center;padding:32px 0;">' + lrsT('lrs.scan.none', null, '暂无原版扫描图') + '</p>';
 
       scanPartEl.innerHTML = toolbarHtml + imgsHtml;
       ui.scanHost.appendChild(scanPartEl);
@@ -17869,7 +18125,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
       qList.forEach(function (n) { qsCollector.push(n); });
       var qLabel = formatQListLabel(qList);
       var primaryQ = Math.min.apply(null, qList);
-      return '<mark class="lrs-ev" data-q-list="' + qList.join(',') + '" data-primary-q="' + primaryQ + '" data-q-label="' + escapeHtml(qLabel) + '" tabindex="0" title="点击定位第 ' + qList.join('、') + ' 题">' +
+      return '<mark class="lrs-ev" data-q-list="' + qList.join(',') + '" data-primary-q="' + primaryQ + '" data-q-label="' + escapeHtml(qLabel) + '" tabindex="0" title="' + lrsT('lrs.ev.locate', { q: qList.join('、') }, '点击定位第 {q} 题') + '">' +
         '<span class="lrs-ev-badge">' + escapeHtml(qLabel) + '</span>' +
         '<span class="lrs-ev-text">' + escapeHtml(seg.t) + '</span>' +
         '</mark>';
@@ -17917,16 +18173,16 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
   function syncHeaderTranscriptButton(doc, state) {
     var inlineBtn = doc.getElementById('open-transcript-inline-btn');
     if (inlineBtn) {
-      inlineBtn.textContent = state.splitOpen ? '收起原文' : '对照原文';
+      inlineBtn.textContent = state.splitOpen ? lrsT('lrs.split.hide', null, '收起原文') : lrsT('lrs.split.show', null, '对照原文');
       inlineBtn.classList.toggle('active', state.splitOpen);
     }
     var reviewBtn = doc.getElementById('review-transcript-btn');
     if (reviewBtn) {
-      reviewBtn.textContent = state.splitOpen ? '收起原文分屏' : '打开原文对照';
+      reviewBtn.textContent = state.splitOpen ? lrsT('lrs.split.close', null, '收起原文分屏') : lrsT('lrs.split.open', null, '打开原文对照');
     }
     var toggleSplitReviewBtn = doc.getElementById('lrs-toggle-split-btn');
     if (toggleSplitReviewBtn) {
-      toggleSplitReviewBtn.textContent = state.splitOpen ? '收起原文' : '对照原文';
+      toggleSplitReviewBtn.textContent = state.splitOpen ? lrsT('lrs.split.hide', null, '收起原文') : lrsT('lrs.split.show', null, '对照原文');
       toggleSplitReviewBtn.classList.toggle('lrs-btn-primary', !state.splitOpen);
     }
   }
@@ -17999,7 +18255,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         renderedPairs[unit.key] = true;
         var cls = unit.status === 'unknown' ? '' : unit.status === 'correct' ? ' is-correct' : (unit.status === 'partial' ? ' is-partial' : ' is-incorrect');
         var activeCls = state.focusedUnitKey === unit.key ? ' is-active' : '';
-        pills.push('<button type="button" class="lrs-q-pill' + cls + activeCls + '" data-lrs-jump-q="' + unit.primaryQ + '" data-answer-ignore="true" title="定位 Q' + unit.label + '">' + escapeHtml(unit.shortLabel) + '</button>');
+        pills.push('<button type="button" class="lrs-q-pill' + cls + activeCls + '" data-lrs-jump-q="' + unit.primaryQ + '" data-answer-ignore="true" title="' + lrsT('lrs.pill.locateUnit', { label: unit.label }, '定位 Q{label}') + '">' + escapeHtml(unit.shortLabel) + '</button>');
         return;
       }
       var statusCls = '';
@@ -18007,10 +18263,10 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         statusCls = unit.status === 'unknown' ? '' : unit.status === 'correct' ? ' is-correct' : ' is-incorrect';
       }
       var active = unit && state.focusedUnitKey === unit.key ? ' is-active' : '';
-      pills.push('<button type="button" class="lrs-q-pill' + statusCls + active + '" data-lrs-jump-q="' + qNum + '" data-answer-ignore="true" title="定位第 ' + qNum + ' 题">Q' + qNum + '</button>');
+      pills.push('<button type="button" class="lrs-q-pill' + statusCls + active + '" data-lrs-jump-q="' + qNum + '" data-answer-ignore="true" title="' + lrsT('lrs.pill.locateQ', { q: qNum }, '定位第 {q} 题') + '">Q' + qNum + '</button>');
     });
 
-    ui.qJumpStrip.innerHTML = '<span class="lrs-q-jump-label">定位题号:</span>' + pills.join('');
+    ui.qJumpStrip.innerHTML = '<span class="lrs-q-jump-label">' + lrsT('lrs.pill.label', null, '定位题号:') + '</span>' + pills.join('');
   }
 
   /* ========================================================================
@@ -18276,39 +18532,39 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
       if (!fb) return;
       if (unit.isCorrect === null) {
         fb.className = 'inline-feedback';
-        fb.textContent = '历史记录未保存判分';
+        fb.textContent = lrsT('lrs.fb.noScore', null, '历史记录未保存判分');
         return;
       }
 
       if (unit.isPair) {
         if (unit.status === 'correct') {
           fb.className = 'inline-feedback ok';
-          fb.innerHTML = '<span class="lrs-fb-chip is-ok">✓ 2/2 全对</span>' +
-            '<button type="button" class="lrs-locate-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">📍 原文</button>';
+          fb.innerHTML = '<span class="lrs-fb-chip is-ok">' + lrsT('lrs.fb.pairAllRight', null, '✓ 2/2 全对') + '</span>' +
+            '<button type="button" class="lrs-locate-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">' + lrsT('lrs.fb.locate', null, '📍 原文') + '</button>';
         } else {
           var chipCls = unit.status === 'partial' ? 'is-partial' : 'is-err';
-          var labelTxt = unit.status === 'partial' ? '◐ 对 1/2' : '✗ 0/2';
-          var userTxt = unit.userRaw ? (' · 你选 ' + escapeHtml(unit.userRaw)) : ' · 未作答';
+          var labelTxt = unit.status === 'partial' ? lrsT('lrs.fb.pairHalf', null, '◐ 对 1/2') : '✗ 0/2';
+          var userTxt = unit.userRaw ? (' · ' + lrsT('lrs.fb.youChose', { answer: escapeHtml(unit.userRaw) }, '你选 {answer}')) : ' · ' + lrsT('lrs.fb.unanswered', null, '未作答');
           fb.className = 'inline-feedback err';
           fb.innerHTML = '<span class="lrs-fb-chip ' + chipCls + '">' + labelTxt + userTxt + '</span>' +
-            '<span class="lrs-fb-ans">正解: ' + escapeHtml(unit.correctRaw) + '</span>' +
-            '<button type="button" class="lrs-locate-btn is-err-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">📍 定位原文 Q' + escapeHtml(unit.label) + '</button>';
+            '<span class="lrs-fb-ans">' + lrsT('lrs.fb.answerPrefix', null, '正解: ') + '' + escapeHtml(unit.correctRaw) + '</span>' +
+            '<button type="button" class="lrs-locate-btn is-err-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">' + lrsT('lrs.fb.locateUnit', { label: escapeHtml(unit.label) }, '📍 定位原文 Q{label}') + '</button>';
         }
         return;
       }
 
       if (unit.isCorrect) {
         fb.className = 'inline-feedback ok';
-        var okText = unit.isText ? '✓' : '✓ 正确';
+        var okText = unit.isText ? '✓' : lrsT('lrs.fb.correct', null, '✓ 正确');
         fb.innerHTML = '<span class="lrs-fb-chip is-ok">' + okText + '</span>' +
-          '<button type="button" class="lrs-locate-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true" title="在右侧原文中定位该题依据">📍 原文</button>';
+          '<button type="button" class="lrs-locate-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true" title="' + lrsT('lrs.fb.locateTitle', null, '在右侧原文中定位该题依据') + '">' + lrsT('lrs.fb.locate', null, '📍 原文') + '</button>';
       } else {
-        var wrongLabel = unit.userRaw ? (unit.isSingle ? ('✗ 你选 ' + unit.userRaw) : '✗ 错') : '✗ 未作答';
+        var wrongLabel = unit.userRaw ? (unit.isSingle ? ('✗ ' + lrsT('lrs.fb.youChose', { answer: unit.userRaw }, '你选 {answer}')) : '✗ ' + lrsT('lrs.fb.wrong', null, '错')) : '✗ ' + lrsT('lrs.fb.unanswered', null, '未作答');
         var ansText = unit.isSingle ? unit.correctDisplay : unit.correctRaw;
         fb.className = 'inline-feedback err';
         fb.innerHTML = '<span class="lrs-fb-chip is-err">' + escapeHtml(wrongLabel) + '</span>' +
-          '<span class="lrs-fb-ans">正解: ' + escapeHtml(ansText) + '</span>' +
-          '<button type="button" class="lrs-locate-btn is-err-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">📍 原文 Q' + unit.primaryQ + '</button>';
+          '<span class="lrs-fb-ans">' + lrsT('lrs.fb.answerPrefix', null, '正解: ') + '' + escapeHtml(ansText) + '</span>' +
+          '<button type="button" class="lrs-locate-btn is-err-btn" data-lrs-locate="' + unit.primaryQ + '" data-answer-ignore="true">' + lrsT('lrs.fb.locateQ', { q: unit.primaryQ }, '📍 原文 Q{q}') + '</button>';
       }
     });
 
@@ -18325,7 +18581,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
       tr.dataset.jumpQ = String(rowData.q);
       tr.classList.toggle('lrs-row-correct', Boolean(rowData.isCorrect));
       tr.classList.toggle('lrs-row-incorrect', rowData.isCorrect === false);
-      tr.title = '点击定位第 ' + rowData.q + ' 题和原文依据';
+      tr.title = lrsT('lrs.row.locate', { q: rowData.q }, '点击定位第 {q} 题和原文依据');
     });
   }
 
@@ -18336,10 +18592,10 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     var wrongCount = g.wrongCount;
     var mistakeUnitsCount = g.mistakes.length;
     var summaryHtml = g.unknownCount > 0
-      ? '<span class="lrs-mistake-summary">' + g.unknownCount + ' 题未保存判分</span>'
+      ? '<span class="lrs-mistake-summary">' + lrsT('lrs.summary.unknown', { count: g.unknownCount }, '{count} 题未保存判分') + '</span>'
       : wrongCount === 0
-      ? '<span class="lrs-mistake-summary"><strong class="is-ok">全部正确 🎉</strong></span>'
-      : '<span class="lrs-mistake-summary">错题 / 未答 <strong class="is-err">' + wrongCount + '</strong> 题</span>';
+      ? '<span class="lrs-mistake-summary"><strong class="is-ok">' + lrsT('lrs.summary.allRight', null, '全部正确 🎉') + '</strong></span>'
+      : '<span class="lrs-mistake-summary">' + lrsT('lrs.summary.wrongPrefix', null, '错题 / 未答 ') + '<strong class="is-err">' + wrongCount + '</strong>' + lrsT('lrs.summary.wrongSuffix', null, ' 题') + '</span>';
 
     var bandHtml = g.band
       ? '<span class="lrs-band-pill">Band ' + escapeHtml(g.band) + '</span>'
@@ -18352,9 +18608,9 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         var pOk = pRows.filter(function (r) { return r.isCorrect; }).length;
         var pWrong = pRows.filter(function (r) { return r.isCorrect === false; }).length;
         var pUnknown = pRows.some(function (r) { return r.isCorrect === null; });
-        var badge = pUnknown ? '<span>判分不完整</span>' : pWrong > 0
-          ? '<span class="lrs-part-chip-err">' + pWrong + '错</span>'
-          : '<span class="lrs-part-chip-ok">全对</span>';
+        var badge = pUnknown ? '<span>' + lrsT('lrs.part.incomplete', null, '判分不完整') + '</span>' : pWrong > 0
+          ? '<span class="lrs-part-chip-err">' + lrsT('lrs.part.wrongCount', { count: pWrong }, '{count}错') + '</span>'
+          : '<span class="lrs-part-chip-ok">' + lrsT('lrs.part.allRight', null, '全对') + '</span>';
         return '<button type="button" class="lrs-part-chip' + (p === state.activePart ? ' active' : '') +
           '" data-lrs-part-chip="' + p + '" data-answer-ignore="true">Part ' + p + ' · ' + pOk + '/' + pRows.length + ' ' + badge + '</button>';
       });
@@ -18362,28 +18618,28 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     }
 
     var stepperLabel = mistakeUnitsCount > 0
-      ? (state.mistakeCursor >= 0 ? ('错题 ' + (state.mistakeCursor + 1) + '/' + mistakeUnitsCount) : '开始看错题 →')
+      ? (state.mistakeCursor >= 0 ? lrsT('lrs.mistake.position', { n: state.mistakeCursor + 1, total: mistakeUnitsCount }, '错题 {n}/{total}') : lrsT('lrs.mistake.start', null, '开始看错题 →'))
       : '';
 
     var stepperHtml = mistakeUnitsCount > 0
-      ? '<button type="button" class="lrs-btn" id="lrs-prev-mistake" title="上一道错题" data-answer-ignore="true">← 上一错题</button>' +
-        '<button type="button" class="lrs-btn lrs-btn-err" id="lrs-next-mistake" title="下一道错题" data-answer-ignore="true">' + escapeHtml(stepperLabel) + '</button>'
+      ? '<button type="button" class="lrs-btn" id="lrs-prev-mistake" title="' + lrsT('lrs.mistake.prevTitle', null, '上一道错题') + '" data-answer-ignore="true">' + lrsT('lrs.mistake.prev', null, '← 上一错题') + '</button>' +
+        '<button type="button" class="lrs-btn lrs-btn-err" id="lrs-next-mistake" title="' + lrsT('lrs.mistake.nextTitle', null, '下一道错题') + '" data-answer-ignore="true">' + escapeHtml(stepperLabel) + '</button>'
       : '';
 
     var replayBannerHtml = '';
     if (state.isHistoricalReplay) {
       var meta = state.replayMeta || {};
       var metaBits = [];
-      if (meta.dateLabel) metaBits.push('完成于 ' + meta.dateLabel);
-      if (meta.durationLabel) metaBits.push('用时 ' + meta.durationLabel);
-      metaBits.push('只读复盘 · 保留当时判分');
+      if (meta.dateLabel) metaBits.push(lrsT('lrs.meta.completedAt', { date: meta.dateLabel }, '完成于 {date}'));
+      if (meta.durationLabel) metaBits.push(lrsT('lrs.meta.duration', { duration: meta.durationLabel }, '用时 {duration}'));
+      metaBits.push(lrsT('lrs.meta.readOnly', null, '只读复盘 · 保留当时判分'));
       replayBannerHtml = [
         '<div class="lrs-replay-banner" id="lrs-replay-banner">',
         '  <div class="lrs-replay-banner-left">',
-        '    <span class="lrs-replay-pill">📜 历史原卷复盘</span>',
+        '    <span class="lrs-replay-pill">' + lrsT('lrs.replay.badge', null, '📜 历史原卷复盘') + '</span>',
         '    <span class="lrs-replay-meta">' + escapeHtml(metaBits.join(' · ')) + '</span>',
         '  </div>',
-        '  <button type="button" class="lrs-btn lrs-replay-close-btn" id="lrs-close-replay-btn" data-answer-ignore="true">关闭复盘</button>',
+        '  <button type="button" class="lrs-btn lrs-replay-close-btn" id="lrs-close-replay-btn" data-answer-ignore="true">' + lrsT('lrs.replay.close', null, '关闭复盘') + '</button>',
         '</div>'
       ].join('\n');
     }
@@ -18397,13 +18653,13 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
       summaryHtml,
       '  </div>',
       '  <div class="lrs-review-actions">',
-      '    <div class="lrs-seg-group" role="group" aria-label="题目筛选">',
-      '      <button type="button" class="lrs-seg-btn' + (state.filterMode === 'all' ? ' active' : '') + '" data-lrs-filter="all" data-answer-ignore="true">全部 (' + g.totalCount + ')</button>',
-      '      <button type="button" class="lrs-seg-btn is-wrong-tab' + (state.filterMode === 'wrong' ? ' active' : '') + '" data-lrs-filter="wrong" data-answer-ignore="true"' + (wrongCount === 0 ? ' disabled' : '') + '>仅看错题 (' + wrongCount + ')</button>',
+      '    <div class="lrs-seg-group" role="group" aria-label="' + lrsT('lrs.filter.aria', null, '题目筛选') + '">',
+      '      <button type="button" class="lrs-seg-btn' + (state.filterMode === 'all' ? ' active' : '') + '" data-lrs-filter="all" data-answer-ignore="true">' + lrsT('lrs.filter.all', { count: g.totalCount }, '全部 ({count})') + '</button>',
+      '      <button type="button" class="lrs-seg-btn is-wrong-tab' + (state.filterMode === 'wrong' ? ' active' : '') + '" data-lrs-filter="wrong" data-answer-ignore="true"' + (wrongCount === 0 ? ' disabled' : '') + '>' + lrsT('lrs.filter.wrong', { count: wrongCount }, '仅看错题 ({count})') + '</button>',
       '    </div>',
       stepperHtml,
-      '    <button type="button" class="lrs-btn" id="lrs-jump-results" data-answer-ignore="true">答题总表</button>',
-      '    <button type="button" class="lrs-btn' + (state.splitOpen ? '' : ' lrs-btn-primary') + '" id="lrs-toggle-split-btn" data-answer-ignore="true">' + (state.splitOpen ? '收起原文' : '对照原文') + '</button>',
+      '    <button type="button" class="lrs-btn" id="lrs-jump-results" data-answer-ignore="true">' + lrsT('lrs.results.jump', null, '答题总表') + '</button>',
+      '    <button type="button" class="lrs-btn' + (state.splitOpen ? '' : ' lrs-btn-primary') + '" id="lrs-toggle-split-btn" data-answer-ignore="true">' + (state.splitOpen ? lrsT('lrs.split.hide', null, '收起原文') : lrsT('lrs.split.show', null, '对照原文')) + '</button>',
       '  </div>',
       '</div>',
       partChipsHtml
@@ -18465,17 +18721,17 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
       card.dataset.verdictQ = String(unit.primaryQ);
 
       var badgeText = unit.status === 'partial'
-        ? ('◐ Q' + unit.label + ' · 对 1/2')
+        ? ('◐ Q' + unit.label + ' · ' + lrsT('lrs.fb.halfRight', null, '对 1/2'))
         : ('✗ Q' + unit.label);
 
-      var userPrefix = (unit.isSingle || unit.isPair) ? '你选:' : '你填:';
+      var userPrefix = (unit.isSingle || unit.isPair) ? lrsT('lrs.verdict.chose', null, '你选:') : lrsT('lrs.verdict.filled', null, '你填:');
       var userText = unit.userDisplay || unit.userRaw;
       var userSpan = userText
-        ? '<span class="lrs-verdict-user" title="你的答案"><span class="lrs-verdict-user-label">' + userPrefix + '</span><span class="lrs-verdict-user-val">' + escapeHtml(userText) + '</span></span>'
-        : '<span class="lrs-verdict-user is-empty">未作答</span>';
+        ? '<span class="lrs-verdict-user" title="' + lrsT('lrs.verdict.yourAnswer', null, '你的答案') + '"><span class="lrs-verdict-user-label">' + userPrefix + '</span><span class="lrs-verdict-user-val">' + escapeHtml(userText) + '</span></span>'
+        : '<span class="lrs-verdict-user is-empty">' + lrsT('lrs.fb.unanswered', null, '未作答') + '</span>';
 
       var correctText = unit.correctDisplay || unit.correctRaw;
-      var correctSpan = '<span class="lrs-verdict-correct" title="正确答案"><span class="lrs-verdict-correct-label">正解:</span><span>' + escapeHtml(correctText) + '</span></span>';
+      var correctSpan = '<span class="lrs-verdict-correct" title="' + lrsT('lrs.verdict.correctTitle', null, '正确答案') + '"><span class="lrs-verdict-correct-label">' + lrsT('lrs.verdict.correctLabel', null, '正解:') + '</span><span>' + escapeHtml(correctText) + '</span></span>';
 
       card.innerHTML = [
         '<span class="lrs-verdict-q">' + escapeHtml(badgeText) + '</span>',
@@ -18484,7 +18740,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         '  <span class="lrs-verdict-arrow">→</span>',
         correctSpan,
         '</span>',
-        '<button type="button" class="lrs-verdict-jump" data-lrs-jump-left="' + unit.primaryQ + '" data-answer-ignore="true">跳到第 ' + escapeHtml(unit.label) + ' 题 ↗</button>'
+        '<button type="button" class="lrs-verdict-jump" data-lrs-jump-left="' + unit.primaryQ + '" data-answer-ignore="true">' + lrsT('lrs.verdict.jump', { label: escapeHtml(unit.label) }, '跳到第 {label} 题') + ' ↗</button>'
       ].join('');
 
       host.appendChild(card);
@@ -18497,7 +18753,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         if (!dot) return;
         var wrongInPart = g.rows.filter(function (r) { return partOfQuestion(r.q) === p && r.isCorrect === false; }).length;
         if (wrongInPart > 0) {
-          dot.textContent = wrongInPart + '错';
+          dot.textContent = lrsT('lrs.part.wrongCount', { count: wrongInPart }, '{count}错');
           dot.hidden = false;
         } else {
           dot.textContent = '';
@@ -18610,8 +18866,8 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     if (!nextBtn || !state.grading || !state.grading.mistakes.length) return;
     var total = state.grading.mistakes.length;
     nextBtn.textContent = state.mistakeCursor >= 0
-      ? ('错题 ' + (state.mistakeCursor + 1) + '/' + total + ' →')
-      : '下一错题 →';
+      ? (lrsT('lrs.mistake.position', { n: state.mistakeCursor + 1, total: total }, '错题 {n}/{total}') + ' →')
+      : lrsT('lrs.mistake.next', null, '下一错题 →');
   }
 
   function setFilterMode(doc, ui, state, mode) {
@@ -18635,15 +18891,15 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     if (state.isReviewing) {
       ui.rightPane.classList.remove('lrs-hide-marks');
       ui.rightPane.classList.toggle('lrs-only-wrong-marks', state.onlyWrongMarks);
-      ui.marksToggle.textContent = state.onlyWrongMarks ? '仅标错题' : '全部考点';
+      ui.marksToggle.textContent = state.onlyWrongMarks ? lrsT('lrs.marks.wrongOnly', null, '仅标错题') : lrsT('lrs.marks.all', null, '全部考点');
       ui.marksToggle.classList.toggle('active', state.onlyWrongMarks);
-      ui.marksToggle.title = '切换显示全部考点高亮或仅高亮错题';
+      ui.marksToggle.title = lrsT('lrs.marks.toggleWrongTitle', null, '切换显示全部考点高亮或仅高亮错题');
     } else {
       ui.rightPane.classList.remove('lrs-only-wrong-marks');
       ui.rightPane.classList.toggle('lrs-hide-marks', state.hideMarksPreSubmit);
-      ui.marksToggle.textContent = state.hideMarksPreSubmit ? '显示考点' : '隐藏考点';
+      ui.marksToggle.textContent = state.hideMarksPreSubmit ? lrsT('lrs.marks.show', null, '显示考点') : lrsT('lrs.marks.hide', null, '隐藏考点');
       ui.marksToggle.classList.toggle('active', !state.hideMarksPreSubmit);
-      ui.marksToggle.title = '做题前可隐藏官方 Q 考点下划线防止剧透';
+      ui.marksToggle.title = lrsT('lrs.marks.hideTitle', null, '做题前可隐藏官方 Q 考点下划线防止剧透');
     }
   }
 
@@ -18726,7 +18982,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     if (state.searchMatches.length) {
       jumpSearchMatch(ui, state, 0);
     } else if (ui.searchCount) {
-      ui.searchCount.textContent = '0 处';
+      ui.searchCount.textContent = lrsT('lrs.search.zero', null, '0 处');
     }
   }
 
@@ -19147,8 +19403,8 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     var rounded = Math.round(total);
     var mins = Math.floor(rounded / 60);
     var secs = rounded % 60;
-    if (mins <= 0) return secs + '秒';
-    return mins + '分' + (secs > 0 ? (secs + '秒') : '');
+    if (mins <= 0) return lrsT('common.duration.seconds', { s: secs }, '{s}秒');
+    return (secs > 0 ? lrsT('common.duration.minutesSeconds', { m: mins, s: secs }, '{m}分{s}秒') : lrsT('lrs.duration.minutesOnly', { m: mins }, '{m}分'));
   }
 
   function syncNativeAnswerUi(doc, config) {
@@ -19226,7 +19482,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
   function openLightbox(ui, src, caption) {
     if (!ui.lightbox || !ui.lightboxImg || !src) return;
     ui.lightboxImg.src = src;
-    if (ui.lightboxCaption) ui.lightboxCaption.textContent = caption || '原版扫描页';
+    if (ui.lightboxCaption) ui.lightboxCaption.textContent = caption || lrsT('lrs.scan.caption', null, '原版扫描页');
     ui.lightbox.classList.add('open');
   }
 
