@@ -2,6 +2,20 @@
 
 /* ===== js/boot-fallbacks.js ===== */
 (function () {
+  function bootT(key, params, fallback) {
+    var i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') {
+      return i18n.t(key, params, fallback);
+    }
+    var template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') {
+      return template;
+    }
+    return template.replace(/\{(\w+)\}/g, function (match, name) {
+      return params[name] !== undefined && params[name] !== null ? String(params[name]) : match;
+    });
+  }
+
   function ensureCompatPatch(global) {
     if (!global || (global.CompatPatch && typeof global.CompatPatch.register === 'function')) {
       return global && global.CompatPatch ? global.CompatPatch : null;
@@ -274,9 +288,9 @@
           if (searchClearButton) searchClearButton.hidden = true;
         }
         if (typeof window.setBrowseTitle === 'function') {
-          window.setBrowseTitle('题库浏览');
+          window.setBrowseTitle(bootT('nav.library', null, '题库浏览'));
         } else {
-          var t = document.getElementById('browse-title'); if (t) t.textContent = '题库浏览';
+          var t = document.getElementById('browse-title'); if (t) t.textContent = bootT('nav.library', null, '题库浏览');
         }
       }
       var browseRefresh = null;
@@ -556,18 +570,18 @@
 
   async function _fallbackRestoreBackupById(backupId) {
     if (!backupId) {
-      window.showMessage && window.showMessage('无效的备份ID', 'error');
+      window.showMessage && window.showMessage(bootT('backup.invalidId', null, '无效的备份ID'), 'error');
       return;
     }
 
-    if (!confirm('确定要恢复备份 ' + backupId + ' 吗？当前数据将被覆盖。')) {
+    if (!confirm(bootT('backup.confirmRestore', { id: backupId }, '确定要恢复备份 {id} 吗？当前数据将被覆盖。'))) {
       return;
     }
 
     try {
-      window.showMessage && window.showMessage('正在恢复备份...', 'info');
+      window.showMessage && window.showMessage(bootT('backup.restoring', null, '正在恢复备份...'), 'info');
       await window.AppData.backups.restore(backupId);
-      window.showMessage && window.showMessage('备份恢复成功', 'success');
+      window.showMessage && window.showMessage(bootT('backup.restored', null, '备份恢复成功'), 'success');
       setTimeout(function () {
         try {
           if (typeof window.showBackupList === 'function') {
@@ -579,7 +593,7 @@
       }, 1000);
     } catch (error) {
       console.error('[Fallback] 恢复备份失败:', error);
-      window.showMessage && window.showMessage('备份恢复失败: ' + (error && error.message ? error.message : error), 'error');
+      window.showMessage && window.showMessage(bootT('backup.restoreFailed', { error: (error && error.message ? error.message : error) }, '备份恢复失败: {error}'), 'error');
     }
   }
 
@@ -655,20 +669,20 @@
     closeBtn.type = 'button';
     closeBtn.className = 'close-btn-lite';
     closeBtn.innerHTML = '&times;';
-    closeBtn.ariaLabel = '关闭';
+    closeBtn.ariaLabel = bootT('common.close', null, '关闭');
     closeBtn.addEventListener('click', () => document.body.removeChild(overlay));
 
     const title = document.createElement('h4');
-    title.textContent = '选择导入模式';
+    title.textContent = bootT('import.modeTitle', null, '选择导入模式');
     const desc = document.createElement('p');
-    desc.textContent = '请选择适合当前场景的数据导入策略';
+    desc.textContent = bootT('import.modeDesc', null, '请选择适合当前场景的数据导入策略');
 
     const options = document.createElement('div');
     options.className = 'import-mode-options-lite';
 
     const defs = [
-      { mode: 'merge', icon: '📥', title: '增量导入', text: '合并新数据，保留现有记录。适合日常更新。' },
-      { mode: 'replace', icon: '⚠️', title: '覆盖练习记录', text: '仅用文件中的练习记录替换现有记录；提交前会显示删除数量。' }
+      { mode: 'merge', icon: '📥', title: bootT('import.merge.title', null, '增量导入'), text: bootT('import.merge.text', null, '合并新数据，保留现有记录。适合日常更新。') },
+      { mode: 'replace', icon: '⚠️', title: bootT('import.replace.title', null, '覆盖练习记录'), text: bootT('import.replace.text', null, '仅用文件中的练习记录替换现有记录；提交前会显示删除数量。') }
     ];
 
     defs.forEach((def) => {
@@ -829,7 +843,7 @@
     const reader = new FileReader();
     reader.onerror = () => {
       reportFailure(reader.error, 'not-committed');
-      window.showMessage && window.showMessage('文件读取失败', 'error');
+      window.showMessage && window.showMessage(bootT('import.readFailed', null, '文件读取失败'), 'error');
     };
     reader.onabort = () => { try { window.AppOperationDiagnostics?.breadcrumb('import', 'import', 'cancelled', { operation: operationId }); } catch (_) { } };
     reader.onload = async () => {
@@ -838,7 +852,7 @@
         data = JSON.parse(reader.result);
       } catch (error) {
         reportFailure(error, 'not-committed');
-        window.showMessage && window.showMessage('文件格式无效，需为 JSON', 'error');
+        window.showMessage && window.showMessage(bootT('import.invalidJson', null, '文件格式无效，需为 JSON'), 'error');
         return;
       }
       try {
@@ -847,17 +861,17 @@
         if (preview.destructive) {
           const practice = preview.practice || {};
           const summary = [
-            '这次导入会删除现有数据。',
-            `练习记录：现有 ${Number(practice.existingCount) || 0} 条 → 导入后 ${Number(practice.finalCount) || 0} 条`,
-            `将删除 ${Number(practice.removedCount) || 0} 条。`
+            bootT('import.willDelete', null, '这次导入会删除现有数据。'),
+            bootT('import.recordsChange', { before: Number(practice.existingCount) || 0, after: Number(practice.finalCount) || 0 }, '练习记录：现有 {before} 条 → 导入后 {after} 条'),
+            bootT('import.willRemove', { count: Number(practice.removedCount) || 0 }, '将删除 {count} 条。')
           ];
           if (Array.isArray(preview.clearedKeys) && preview.clearedKeys.length) {
-            summary.push(`将清空数据域：${preview.clearedKeys.join('、')}`);
+            summary.push(bootT('import.willClear', { keys: preview.clearedKeys.join('、') }, '将清空数据域：{keys}'));
           }
-          summary.push('', '是否确认继续？');
+          summary.push('', bootT('import.confirmContinue', null, '是否确认继续？'));
           if (!window.confirm(summary.join('\n'))) {
             try { window.AppOperationDiagnostics?.breadcrumb('import', 'import', 'cancelled', { operation: operationId }); } catch (_) { }
-            window.showMessage && window.showMessage('已取消导入，现有数据未改变', 'info');
+            window.showMessage && window.showMessage(bootT('import.cancelled', null, '已取消导入，现有数据未改变'), 'info');
             return;
           }
         }
@@ -870,11 +884,11 @@
         importCommitted = true;
         try { window.AppOperationDiagnostics?.breadcrumb('import', 'storage-confirmed', 'succeeded', { operation: operationId }); } catch (_) { }
         try { await window.AppData.backups.recordImport({ type: preview.format, keys: preview.keys, backupId: backup.id, practice: preview.practice }); } catch (historyError) { console.warn('[Fallback] 导入历史记录失败:', historyError); }
-        window.showMessage && window.showMessage(`导入成功：新增 ${result.importedCount || 0} 条，跳过 ${result.skippedCount || 0} 条。`, 'success');
+        window.showMessage && window.showMessage(bootT('import.success', { added: result.importedCount || 0, skipped: result.skippedCount || 0 }, '导入成功：新增 {added} 条，跳过 {skipped} 条。'), 'success');
       } catch (error) {
         reportFailure(error, importCommitted ? 'committed' : undefined);
         console.error('[importData] failed', error);
-        window.showMessage && window.showMessage('导入失败：' + (error && error.message ? error.message : error), 'error');
+        window.showMessage && window.showMessage(bootT('import.failed', { error: (error && error.message ? error.message : error) }, '导入失败：{error}'), 'error');
       }
     };
     try { reader.readAsText(inputFile, 'utf-8'); } catch (error) { reportFailure(error, 'not-committed'); }
@@ -884,12 +898,12 @@
     window.exportAllData = async function () {
       try {
         await _fallbackExportAllData();
-        window.showMessage && window.showMessage('数据导出成功', 'success');
+        window.showMessage && window.showMessage(bootT('export.success', null, '数据导出成功'), 'success');
       } catch (error) {
         try { window.AppOperationDiagnostics?.failure({ code: 'DATA_EXPORT_FAILED', module: 'export',
           action: 'export', error }); } catch (_) { }
         console.error('[Fallback] 数据导出失败:', error);
-        window.showMessage && window.showMessage('数据导出失败: ' + (error && error.message ? error.message : error), 'error');
+        window.showMessage && window.showMessage(bootT('export.failed', { error: (error && error.message ? error.message : error) }, '数据导出失败: {error}'), 'error');
       }
     };
   }
@@ -922,18 +936,18 @@
     window.createManualBackup = async function () {
       try {
         var backup = await window.AppData.backups.create({ type: 'manual' });
-        window.showMessage && window.showMessage('备份创建成功: ' + (backup && backup.id ? backup.id : ''), 'success');
+        window.showMessage && window.showMessage(bootT('backup.created', { id: backup && backup.id ? backup.id : '' }, '备份创建成功: {id}'), 'success');
         try { if (typeof window.showBackupList === 'function') { window.showBackupList(); } } catch (_) { }
       } catch (error) {
         if (_fallbackIsQuotaExceeded(error)) {
           try {
             await _fallbackExportAllData();
-            window.showMessage && window.showMessage('存储不足：已将数据导出为文件', 'warning');
+            window.showMessage && window.showMessage(bootT('backup.quotaExported', null, '存储不足：已将数据导出为文件'), 'warning');
           } catch (exportErr) {
-            window.showMessage && window.showMessage('备份失败且导出失败: ' + (exportErr && exportErr.message ? exportErr.message : exportErr), 'error');
+            window.showMessage && window.showMessage(bootT('backup.backupAndExportFailed', { error: (exportErr && exportErr.message ? exportErr.message : exportErr) }, '备份失败且导出失败: {error}'), 'error');
           }
         } else {
-          window.showMessage && window.showMessage('备份创建失败: ' + (error && error.message ? error.message : error), 'error');
+          window.showMessage && window.showMessage(bootT('backup.createFailed', { error: (error && error.message ? error.message : error) }, '备份创建失败: {error}'), 'error');
         }
       }
     };
@@ -947,7 +961,7 @@
         backups = await window.AppData.backups.list();
       } catch (error) {
         console.warn('[Fallback] 获取备份列表失败:', error);
-        window.showMessage && window.showMessage('无法获取备份列表', 'error');
+        window.showMessage && window.showMessage(bootT('backup.listFailed', null, '无法获取备份列表'), 'error');
         return;
       }
 
@@ -967,8 +981,8 @@
           return [
             create('div', { className: 'backup-list-empty' }, [
               create('div', { className: 'backup-list-empty-icon', ariaHidden: 'true' }, '📂'),
-              create('p', { className: 'backup-list-empty-text' }, '暂无备份记录。'),
-              create('p', { className: 'backup-list-empty-hint' }, '创建手动备份后将显示在此列表中。')
+              create('p', { className: 'backup-list-empty-text' }, bootT('backup.emptyText', null, '暂无备份记录。')),
+              create('p', { className: 'backup-list-empty-hint' }, bootT('backup.emptyHint', null, '创建手动备份后将显示在此列表中。'))
             ])
           ];
         }
@@ -990,7 +1004,7 @@
                 type: 'button',
                 className: 'btn data-mgmt-btn backup-entry-restore',
                 dataset: { backupAction: 'restore', backupId: backup.id }
-              }, '恢复')
+              }, bootT('backup.restore', null, '恢复'))
             ])
           ]);
         });
@@ -1008,13 +1022,13 @@
         create('div', { className: 'theme-modal-header shui-secondary-modal__header' }, [
           create('div', { className: 'shui-secondary-modal__title-group' }, [
             create('div', { className: 'shui-secondary-modal__eyebrow' }, 'BACKUP'),
-            create('h3', { id: 'backup-list-title' }, '备份列表')
+            create('h3', { id: 'backup-list-title' }, bootT('backup.listTitle', null, '备份列表'))
           ]),
           create('button', {
             type: 'button',
             className: 'theme-modal-close backup-modal-close',
             dataset: { backupAction: 'close-modal' },
-            ariaLabel: '关闭备份列表'
+            ariaLabel: bootT('backup.closeList', null, '关闭备份列表')
           }, '\u00d7')
         ]),
         create('div', { className: 'theme-modal-body shui-secondary-modal__body backup-list-body' }, buildEntries())
@@ -1030,7 +1044,7 @@
         document.body.appendChild(overlay);
       }
       if (!Array.isArray(backups) || backups.length === 0) {
-        window.showMessage && window.showMessage('暂无备份记录', 'info');
+        window.showMessage && window.showMessage(bootT('backup.empty', null, '暂无备份记录'), 'info');
       }
     };
 
@@ -1079,7 +1093,7 @@
         configs = [];
       }
       if (!Array.isArray(configs) || configs.length === 0) {
-        if (window.showMessage) showMessage('暂无题库配置记录', 'info');
+        if (window.showMessage) showMessage(bootT('library.config.empty', null, '暂无题库配置记录'), 'info');
         return;
       }
 
@@ -1119,7 +1133,7 @@
       header.className = 'library-config-panel__header';
       var title = document.createElement('h3');
       title.className = 'library-config-panel__title';
-      title.textContent = '📚 题库配置列表';
+      title.textContent = '📚 ' + bootT('library.config.listAria', null, '题库配置列表');
       header.appendChild(title);
       panel.appendChild(header);
 
@@ -1135,15 +1149,15 @@
         var info = document.createElement('div');
         info.className = 'library-config-panel__info';
         var titleLine = document.createElement('div');
-        titleLine.textContent = (isDefault ? '默认题库' : (cfg.name || cfg.key));
+        titleLine.textContent = (isDefault ? bootT('library.defaultName', null, '默认题库') : (cfg.name || cfg.key));
         info.appendChild(titleLine);
 
         var meta = document.createElement('div');
         meta.className = 'library-config-panel__meta';
         try {
-          meta.textContent = new Date(cfg.timestamp).toLocaleString() + ' · ' + (cfg.examCount || 0) + ' 个题目';
+          meta.textContent = new Date(cfg.timestamp).toLocaleString() + ' · ' + bootT('main.library.examCount', { count: cfg.examCount || 0 }, '{count} 个题目');
         } catch (err) {
-          meta.textContent = (cfg.examCount || 0) + ' 个题目';
+          meta.textContent = bootT('main.library.examCount', { count: cfg.examCount || 0 }, '{count} 个题目');
         }
         info.appendChild(meta);
 
@@ -1155,7 +1169,7 @@
         switchBtn.dataset.configAction = 'switch';
         switchBtn.dataset.configKey = cfg.key || '';
         if (isActive) switchBtn.disabled = true;
-        switchBtn.textContent = '切换';
+        switchBtn.textContent = bootT('main.library.switch', null, '切换');
         actions.appendChild(switchBtn);
 
         if (!isDefault) {
@@ -1165,7 +1179,7 @@
           deleteBtn.dataset.configAction = 'delete';
           deleteBtn.dataset.configKey = cfg.key || '';
           if (isActive) deleteBtn.disabled = true;
-          deleteBtn.textContent = '删除';
+          deleteBtn.textContent = bootT('common.delete', null, '删除');
           actions.appendChild(deleteBtn);
         }
 
@@ -1182,7 +1196,7 @@
       closeBtn.type = 'button';
       closeBtn.className = 'btn btn-secondary library-config-panel__close';
       closeBtn.dataset.configAction = 'close';
-      closeBtn.textContent = '关闭';
+      closeBtn.textContent = bootT('common.close', null, '关闭');
       footer.appendChild(closeBtn);
       panel.appendChild(footer);
 
@@ -1204,12 +1218,12 @@
 
   function _fallbackReasonLabel(reason) {
     var map = {
-      'insufficient-listening-signals': '听力题源信号不足',
-      'missing-answer-or-scoring-path': '缺少答案或评分链路',
-      'missing-listening-page-signals': '缺少听力页面结构',
-      'looks-like-reading': '疑似阅读题源',
-      'looks-like-listening': '疑似听力题源',
-      unknown: '未知原因'
+      'insufficient-listening-signals': bootT('import.reason.insufficientListening', null, '听力题源信号不足'),
+      'missing-answer-or-scoring-path': bootT('import.reason.missingAnswer', null, '缺少答案或评分链路'),
+      'missing-listening-page-signals': bootT('import.reason.missingListeningPage', null, '缺少听力页面结构'),
+      'looks-like-reading': bootT('import.reason.looksReading', null, '疑似阅读题源'),
+      'looks-like-listening': bootT('import.reason.looksListening', null, '疑似听力题源'),
+      unknown: bootT('import.reason.unknown', null, '未知原因')
     };
     return map[reason] || reason || map.unknown;
   }
@@ -1244,8 +1258,8 @@
     container.className = 'library-loader-report library-loader-report--' + (report.status || 'info');
 
     var title = report.status === 'success'
-      ? '导入完成'
-      : (report.status === 'empty' ? '未识别到可用题源' : '导入报告');
+      ? bootT('import.report.done', null, '导入完成')
+      : (report.status === 'empty' ? bootT('import.report.empty', null, '未识别到可用题源') : bootT('import.report.title', null, '导入报告'));
     container.appendChild(_fallbackCreateElement('div', { className: 'library-loader-report__title' }, title));
 
     if (report.message) {
@@ -1253,19 +1267,19 @@
     }
 
     var stats = _fallbackCreateElement('div', { className: 'library-loader-report-stats' });
-    _fallbackAppendReportStat(stats, '识别题目', report.accepted);
-    _fallbackAppendReportStat(stats, '排除候选', report.rejected);
-    _fallbackAppendReportStat(stats, '扫描 HTML', report.html);
-    _fallbackAppendReportStat(stats, '音频文件', report.audio);
+    _fallbackAppendReportStat(stats, bootT('import.report.accepted', null, '识别题目'), report.accepted);
+    _fallbackAppendReportStat(stats, bootT('import.report.rejected', null, '排除候选'), report.rejected);
+    _fallbackAppendReportStat(stats, bootT('import.report.html', null, '扫描 HTML'), report.html);
+    _fallbackAppendReportStat(stats, bootT('import.report.audio', null, '音频文件'), report.audio);
     if (report.merge) {
-      _fallbackAppendReportStat(stats, '新增', report.merge.added);
-      _fallbackAppendReportStat(stats, '更新', report.merge.updated);
+      _fallbackAppendReportStat(stats, bootT('import.report.added', null, '新增'), report.merge.added);
+      _fallbackAppendReportStat(stats, bootT('import.report.updated', null, '更新'), report.merge.updated);
     }
     container.appendChild(stats);
 
     if (report.runtime && report.runtime.html > 0) {
       container.appendChild(_fallbackCreateElement('p', { className: 'library-loader-report__note' },
-        '外部文件夹题源已用当前会话 Blob URL 打开；刷新浏览器后如原路径不可访问，请重新加载该文件夹。'
+        bootT('import.report.blobNotice', null, '外部文件夹题源已用当前会话 Blob URL 打开；刷新浏览器后如原路径不可访问，请重新加载该文件夹。')
       ));
     }
 
@@ -1330,7 +1344,7 @@
                 libraryAction: 'trigger-input',
                 libraryTarget: prefix + '-full-input'
               }
-            }, '创建全量配置'),
+            }, bootT('library.loader.full', null, '创建全量配置')),
             create('button', {
               type: 'button',
               className: 'btn data-mgmt-btn library-loader-secondary',
@@ -1339,7 +1353,7 @@
                 libraryAction: 'trigger-input',
                 libraryTarget: prefix + '-inc-input'
               }
-            }, '创建增量配置')
+            }, bootT('library.loader.incremental', null, '创建增量配置'))
           ]),
           create('input', {
             type: 'file',
@@ -1383,26 +1397,26 @@
       var header = create('div', { className: 'theme-modal-header library-loader-header shui-secondary-modal__header' }, [
         create('div', { className: 'library-loader-title-group shui-secondary-modal__title-group' }, [
           create('div', { className: 'library-loader-eyebrow shui-secondary-modal__eyebrow' }, 'LIBRARY IMPORT'),
-          create('h3', { className: 'modal-title', id: 'library-loader-title' }, '加载题库')
+          create('h3', { className: 'modal-title', id: 'library-loader-title' }, bootT('browse.empty.loadLibrary', null, '加载题库'))
         ]),
         create('button', {
           type: 'button',
           className: 'theme-modal-close library-loader-close',
-          ariaLabel: '关闭',
+          ariaLabel: bootT('common.close', null, '关闭'),
           dataset: { libraryAction: 'close' }
         }, '\u00d7')
       ]);
 
       var body = create('div', { className: 'theme-modal-body library-loader-body shui-secondary-modal__body' }, [
         create('div', { className: 'library-loader-grid' }, [
-          createLoaderCard('reading', '阅读题库', '从所选文件夹递归识别 HTML/PDF 题源。', '全量只替换阅读索引；增量只追加或更新新阅读题。'),
-          createLoaderCard('listening', '听力题库', '从任意层级识别带答案链路的听力 HTML 和音频。', '全量只替换听力索引；增量只追加或更新新听力题。')
+          createLoaderCard('reading', bootT('library.loader.reading.title', null, '阅读题库'), bootT('library.loader.reading.desc', null, '从所选文件夹递归识别 HTML/PDF 题源。'), bootT('library.loader.reading.note', null, '全量只替换阅读索引；增量只追加或更新新阅读题。')),
+          createLoaderCard('listening', bootT('library.loader.listening.title', null, '听力题库'), bootT('library.loader.listening.desc', null, '从任意层级识别带答案链路的听力 HTML 和音频。'), bootT('library.loader.listening.note', null, '全量只替换听力索引；增量只追加或更新新听力题。'))
         ]),
         create('div', { className: 'library-loader-instructions' }, [
-          create('div', { className: 'library-loader-instructions-title' }, '配置隔离'),
+          create('div', { className: 'library-loader-instructions-title' }, bootT('library.loader.isolationTitle', null, '配置隔离')),
           create('ul', { className: 'library-loader-instructions-list' }, [
-            create('li', null, '每次导入都会创建新的题库配置，旧配置和练习记录保持不动。'),
-            create('li', null, '阅读与听力索引独立更新，另一类型从当前配置继承。')
+            create('li', null, bootT('library.loader.isolation1', null, '每次导入都会创建新的题库配置，旧配置和练习记录保持不动。')),
+            create('li', null, bootT('library.loader.isolation2', null, '阅读与听力索引独立更新，另一类型从当前配置继承。'))
           ])
         ]),
         create('div', {
@@ -1498,7 +1512,7 @@
               rejected: 0,
               html: 0,
               audio: 0,
-              message: error && error.message ? error.message : '题库上传失败'
+              message: error && error.message ? error.message : bootT('library.upload.failed', null, '题库上传失败')
             }, overlay.querySelector('#library-loader-report'));
             input.value = '';
             return;
@@ -1718,32 +1732,32 @@
       var type = options && options.type;
       var mode = options && options.mode === 'incremental' ? 'incremental' : 'full';
       if (type !== 'reading' && type !== 'listening') {
-        window.showMessage && window.showMessage('未知的题库类型', 'error');
+        window.showMessage && window.showMessage(bootT('library.upload.unknownType', null, '未知的题库类型'), 'error');
         return _fallbackBuildUploadReport(null, {
           status: 'error',
-          message: '未知的题库类型'
+          message: bootT('library.upload.unknownType', null, '未知的题库类型')
         });
       }
       if (!Array.isArray(files) || files.length === 0) {
-        window.showMessage && window.showMessage('请选择包含题目的文件夹', 'warning');
+        window.showMessage && window.showMessage(bootT('library.upload.chooseFolder', null, '请选择包含题目的文件夹'), 'warning');
         return _fallbackBuildUploadReport(null, {
           status: 'empty',
-          message: '请选择包含题目的文件夹'
+          message: bootT('library.upload.chooseFolder', null, '请选择包含题目的文件夹')
         });
       }
 
       var label = mode === 'incremental' ? ('增量-' + new Date().toISOString().slice(0, 10)) : '';
 
-      window.showMessage && window.showMessage('正在递归扫描文件并识别题源...', 'info');
+      window.showMessage && window.showMessage(bootT('library.upload.scanning', null, '正在递归扫描文件并识别题源...'), 'info');
       var discoveryResult;
       try {
         discoveryResult = await _fallbackDiscoverLibraryEntries(files, type, label);
       } catch (error) {
         console.error('[Fallback] 题库内容识别失败:', error);
-        window.showMessage && window.showMessage('题库识别失败：' + (error && error.message ? error.message : '未知错误'), 'error');
+        window.showMessage && window.showMessage(bootT('library.upload.detectFailedWith', { error: error && error.message ? error.message : bootT('common.unknownError', null, '未知错误') }, '题库识别失败：{error}'), 'error');
         return _fallbackBuildUploadReport(null, {
           status: 'error',
-          message: error && error.message ? error.message : '题库识别失败'
+          message: error && error.message ? error.message : bootT('library.upload.detectFailed', null, '题库识别失败')
         });
       }
 
@@ -1753,9 +1767,9 @@
       if (!Array.isArray(additions) || additions.length === 0) {
         var rejectedCount = discoveryResult && discoveryResult.stats ? discoveryResult.stats.rejected : 0;
         var hint = type === 'listening'
-          ? '未检测到有效听力HTML：需要同时包含听力页面结构和答案/评分/桥接链路。'
-          : '从所选文件中未检测到任何阅读题目。';
-        window.showMessage && window.showMessage(hint + (rejectedCount ? ' 已排除 ' + rejectedCount + ' 个候选文件。' : ''), 'warning');
+          ? bootT('library.upload.noListening', null, '未检测到有效听力HTML：需要同时包含听力页面结构和答案/评分/桥接链路。')
+          : bootT('library.upload.noReading', null, '从所选文件中未检测到任何阅读题目。');
+        window.showMessage && window.showMessage(hint + (rejectedCount ? bootT('library.upload.rejected', { count: rejectedCount }, ' 已排除 {count} 个候选文件。') : ''), 'warning');
         return _fallbackBuildUploadReport(discoveryResult, {
           status: 'empty',
           message: hint
@@ -1776,8 +1790,8 @@
             activate: true
           });
           var importMessage = created.applied
-            ? '新的题库配置已创建并激活：识别 ' + additions.length + ' 个题目'
-            : '新的题库配置已创建；已保留较新的当前题库选择';
+            ? bootT('library.upload.activatedCount', { count: additions.length }, '新的题库配置已创建并激活：识别 {count} 个题目')
+            : bootT('library.upload.keptNewer', null, '新的题库配置已创建；已保留较新的当前题库选择');
           window.showMessage && window.showMessage(importMessage, created.applied ? 'success' : 'info');
           return _fallbackBuildUploadReport(discoveryResult, {
             status: 'success',
@@ -1790,7 +1804,7 @@
           });
         } catch (managerError) {
           console.warn('[Fallback] LibraryManager 导入配置创建失败:', managerError);
-          var managerMessage = '题库导入失败：' + (managerError && managerError.message ? managerError.message : '未知错误');
+          var managerMessage = bootT('library.upload.importFailed', { error: managerError && managerError.message ? managerError.message : bootT('common.unknownError', null, '未知错误') }, '题库导入失败：{error}');
           window.showMessage && window.showMessage(managerMessage, 'error');
           return _fallbackBuildUploadReport(discoveryResult, {
             status: 'error',
@@ -1848,18 +1862,18 @@
         var configName = (type === 'reading' ? '阅读' : '听力') + '全量-' + new Date().toLocaleString();
         try {
           await saveAndApply(targetKey, configName, true);
-          window.showMessage && window.showMessage('新的题库配置已创建并激活：识别 ' + additions.length + ' 个题目', 'success');
+          window.showMessage && window.showMessage(bootT('library.upload.activatedCount', { count: additions.length }, '新的题库配置已创建并激活：识别 {count} 个题目'), 'success');
           return _fallbackBuildUploadReport(discoveryResult, {
             status: 'success',
             mode: mode,
             configKey: targetKey,
             configName: configName,
             merge: mergeResult,
-            message: '新的题库配置已创建并激活'
+            message: bootT('library.upload.activated', null, '新的题库配置已创建并激活')
           });
         } catch (applyErr) {
           console.warn('[Fallback] 应用新题库失败，尝试刷新页面', applyErr);
-          window.showMessage && window.showMessage('新的题库已保存，正在刷新界面...', 'warning');
+          window.showMessage && window.showMessage(bootT('library.upload.savedRefreshing', null, '新的题库已保存，正在刷新界面...'), 'warning');
           setTimeout(function () { try { location.reload(); } catch (_) { } }, 500);
           return _fallbackBuildUploadReport(discoveryResult, {
             status: 'warning',
@@ -1867,7 +1881,7 @@
             configKey: targetKey,
             configName: configName,
             merge: mergeResult,
-            message: '新的题库已保存，界面刷新后生效'
+            message: bootT('library.upload.savedAfterRefresh', null, '新的题库已保存，界面刷新后生效')
           });
         }
       }
@@ -1880,14 +1894,14 @@
       if (document.getElementById('browse-view') && document.getElementById('browse-view').classList.contains('active') && typeof window.loadExamList === 'function') {
         try { window.loadExamList(); } catch (_) { }
       }
-      window.showMessage && window.showMessage('新的增量题库配置已创建并激活：新增/更新 ' + additions.length + ' 个题目', 'success');
+      window.showMessage && window.showMessage(bootT('library.upload.incrementalActivated', { count: additions.length }, '新的增量题库配置已创建并激活：新增/更新 {count} 个题目'), 'success');
       return _fallbackBuildUploadReport(discoveryResult, {
         status: 'success',
         mode: mode,
         configKey: targetKeyInc,
         configName: configNameInc,
         merge: mergeResult,
-        message: '新的增量题库配置已创建并激活'
+        message: bootT('library.upload.incrementalActivatedShort', null, '新的增量题库配置已创建并激活')
       });
     };
   }
