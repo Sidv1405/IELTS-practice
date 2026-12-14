@@ -2,11 +2,19 @@
  * Markdown 导出器
  * 用于将练习数据导出为 Markdown 格式
  */
+function mdExportT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 class MarkdownExporter {
     normalizeTitle(rawTitle) {
-        if (!rawTitle) return '未知题目';
+        if (!rawTitle) return mdExportT('md.unknownTitle', null, '未知题目');
         const title = String(rawTitle).trim();
-        if (!title) return '未知题目';
+        if (!title) return mdExportT('md.unknownTitle', null, '未知题目');
 
         // 兼容类似 "IELTS Listening Practice - Part 4 Leatherback Turtles" 的标题
         const practiceMatch = title.match(/ielts\s+listening\s+practice\s*-\s*part\s*\d+\s*[:\-]?\s*(.+)$/i);
@@ -117,7 +125,7 @@ class MarkdownExporter {
                 // 设置超时机制
                 const timeout = setTimeout(() => {
                     this.hideProgressIndicator();
-                    reject(new Error('导出超时，请尝试减少数据量'));
+                    reject(new Error(mdExportT('md.timeout', null, '导出超时，请尝试减少数据量')));
                 }, 30000); // 30秒超时
                 
                 // 使用setTimeout避免阻塞UI
@@ -155,7 +163,7 @@ class MarkdownExporter {
         try {
             let practiceRecords = [];
             
-            this.updateProgress('正在加载数据...');
+            this.updateProgress(mdExportT('md.progress.loading', null, '正在加载数据...'));
             
             // 让出控制权
             await new Promise(resolve => setTimeout(resolve, 10));
@@ -164,7 +172,7 @@ class MarkdownExporter {
             practiceRecords = await this.getPracticeRecordsUnified();
             
             if (practiceRecords.length === 0) {
-                throw new Error('没有练习记录可导出');
+                throw new Error(mdExportT('md.noRecords', null, '没有练习记录可导出'));
             }
 
             console.log(`[MarkdownExporter] 找到 ${practiceRecords.length} 条记录`);
@@ -172,7 +180,7 @@ class MarkdownExporter {
             // 限制记录数量避免卡死
             // 不再强制截断，保留全部记录（当前数据量约160条）
 
-            this.updateProgress('正在处理数据...');
+            this.updateProgress(mdExportT('md.progress.processing', null, '正在处理数据...'));
             await new Promise(resolve => setTimeout(resolve, 10));
             
             // 使用数据一致性管理器确保数据质量
@@ -192,7 +200,7 @@ class MarkdownExporter {
                 console.log('[MarkdownExporter] 修复后质量报告:', postFixReport);
             }
 
-            this.updateProgress('正在生成内容...');
+            this.updateProgress(mdExportT('md.progress.generating', null, '正在生成内容...'));
             await new Promise(resolve => setTimeout(resolve, 10));
             
             // 按日期分组记录
@@ -201,7 +209,7 @@ class MarkdownExporter {
             // 生成 Markdown 内容
             const markdownContent = await this.generateMarkdownContentAsync(recordsByDate);
             
-            this.updateProgress('正在下载文件...');
+            this.updateProgress(mdExportT('md.progress.downloading', null, '正在下载文件...'));
             await new Promise(resolve => setTimeout(resolve, 10));
             
             // 下载文件
@@ -242,7 +250,7 @@ class MarkdownExporter {
             // 每处理一批就让出控制权
             if (i + batchSize < practiceRecords.length) {
                 await new Promise(resolve => setTimeout(resolve, 10));
-                this.updateProgress(`正在处理数据... (${Math.min(i + batchSize, practiceRecords.length)}/${practiceRecords.length})`);
+                this.updateProgress(mdExportT('md.progress.processing', null, '正在处理数据...') + ` (${Math.min(i + batchSize, practiceRecords.length)}/${practiceRecords.length})`);
             }
         }
         
@@ -266,7 +274,7 @@ class MarkdownExporter {
         return {
             ...record,
             examInfo: exam || {},
-            title: record.title || metadata.examTitle || exam?.title || '未知题目',
+            title: record.title || metadata.examTitle || exam?.title || mdExportT('md.unknownTitle', null, '未知题目'),
             category: record.category || metadata.category || exam?.category || 'Unknown',
             frequency: record.frequency || metadata.frequency || exam?.frequency || 'unknown'
         };
@@ -325,8 +333,8 @@ class MarkdownExporter {
      * 异步生成 Markdown 内容
      */
     async generateMarkdownContentAsync(recordsByDate) {
-        let markdown = '# 练习记录导出\n\n';
-        markdown += `导出时间: ${new Date().toLocaleString()}\n\n`;
+        let markdown = '# ' + mdExportT('md.heading', null, '练习记录导出') + '\n\n';
+        markdown += mdExportT('md.exportedAt', { time: new Date().toLocaleString() }, '导出时间: {time}') + '\n\n';
         
         // 按日期排序（最新的在前）
         const sortedDates = Object.keys(recordsByDate).sort((a, b) => b.localeCompare(a));
@@ -339,7 +347,7 @@ class MarkdownExporter {
             const records = recordsByDate[date];
             
             // 更新进度
-            this.updateProgress(`正在处理 ${date} 的记录... (${i + 1}/${datesToProcess.length})`);
+            this.updateProgress(mdExportT('md.progress.date', { date }, '正在处理 {date} 的记录...') + ` (${i + 1}/${datesToProcess.length})`);
             
             // 添加日期标题
             markdown += `## ${date}\n\n`;
@@ -355,7 +363,7 @@ class MarkdownExporter {
                     markdown += '\n\n'; // 记录之间空两行
                 } catch (error) {
                     console.warn('[MarkdownExporter] 生成记录Markdown失败:', error);
-                    markdown += `### 记录处理失败: ${record.id || 'unknown'}\n\n`;
+                    markdown += '### ' + mdExportT('md.recordFailed', { id: record.id || 'unknown' }, '记录处理失败: {id}') + '\n\n';
                 }
                 
                 // 每处理5条记录就让出控制权
@@ -375,8 +383,8 @@ class MarkdownExporter {
      * 生成 Markdown 内容（同步版本，保持兼容性）
      */
     generateMarkdownContent(recordsByDate) {
-        let markdown = '# 练习记录导出\n\n';
-        markdown += `导出时间: ${new Date().toLocaleString()}\n\n`;
+        let markdown = '# ' + mdExportT('md.heading', null, '练习记录导出') + '\n\n';
+        markdown += mdExportT('md.exportedAt', { time: new Date().toLocaleString() }, '导出时间: {time}') + '\n\n';
         
         // 按日期排序（最新的在前）
         const sortedDates = Object.keys(recordsByDate).sort((a, b) => b.localeCompare(a));
@@ -410,7 +418,7 @@ class MarkdownExporter {
             || metadata.title
             || title
             || record.examId
-            || '未知题目'
+            || mdExportT('md.unknownTitle', null, '未知题目')
         );
         const categoryLabel = metadata.category || category || 'Unknown';
         const frequencyLabel = metadata.frequency || frequency || 'unknown';
@@ -418,15 +426,15 @@ class MarkdownExporter {
         
         // 标题行
         const heading = passageLabel
-            ? `${passageLabel}: ${metadata.examTitle || metadata.title || title || record.examTitle || record.examId || record.suiteId || '未知题目'}`
+            ? `${passageLabel}: ${metadata.examTitle || metadata.title || title || record.examTitle || record.examId || record.suiteId || mdExportT('md.unknownTitle', null, '未知题目')}`
             : `${categoryLabel}-${frequencyLabel}-${displayTitle}`;
-        let markdown = `${'#'.repeat(Math.min(level, 6))} ${this.escapeMarkdownText(heading)} ${metrics.correct}/${metrics.total} (${metrics.percentage}${metrics.percentage === '未知' ? '' : '%'})\n\n`;
-        markdown += `**用时:** ${this.formatDuration(this.resolveDuration(record))}\n\n`;
+        let markdown = `${'#'.repeat(Math.min(level, 6))} ${this.escapeMarkdownText(heading)} ${metrics.correct}/${metrics.total} (${metrics.percentage}${typeof metrics.percentage === 'number' ? '%' : ''})\n\n`;
+        markdown += `**${mdExportT('md.duration', null, '用时')}:** ${this.formatDuration(this.resolveDuration(record))}\n\n`;
 
         const passages = this.getExportPassages(record);
         if (passages.length) {
             passages.forEach((passage, index) => {
-                markdown += this.generateRecordMarkdown(passage, level + 1, `第${index + 1}篇`) + '\n';
+                markdown += this.generateRecordMarkdown(passage, level + 1, mdExportT('md.passageN', { n: index + 1 }, '第{n}篇')) + '\n';
             });
             // Old suites may retain answers only in the root aggregate. Keep
             // uncovered scoped rows, but do not repeat copies of child answers.
@@ -451,7 +459,7 @@ class MarkdownExporter {
                 .filter(entry => !entry.sourceEntryKey
                     || !covered.get(entry.sourceEntryKey)?.has(entry.canonicalKey.split('::').pop()));
             if (remaining.length) {
-                markdown += `${'#'.repeat(Math.min(level + 1, 6))} 历史聚合答案明细\n\n`;
+                markdown += `${'#'.repeat(Math.min(level + 1, 6))} ${mdExportT('md.aggregateDetails', null, '历史聚合答案明细')}\n\n`;
                 markdown += this.generateScopedTables(remaining, level + 2);
             }
             return markdown;
@@ -462,9 +470,9 @@ class MarkdownExporter {
             markdown += this.generateAnswerTable(record.realData || {}, record);
         } else {
             // 如果没有详细数据，显示基本信息
-            markdown += `**分数:** ${metrics.correct}/${metrics.total}\n`;
-            markdown += `**准确率:** ${metrics.percentage}${metrics.percentage === '未知' ? '' : '%'}\n`;
-            markdown += '\n未保存逐题答案明细。\n';
+            markdown += `**${mdExportT('md.score', null, '分数')}:** ${metrics.correct}/${metrics.total}\n`;
+            markdown += `**${mdExportT('md.accuracy', null, '准确率')}:** ${metrics.percentage}${typeof metrics.percentage === 'number' ? '%' : ''}\n`;
+            markdown += '\n' + mdExportT('md.noDetails', null, '未保存逐题答案明细。') + '\n';
         }
         
         return markdown;
@@ -529,8 +537,8 @@ class MarkdownExporter {
     }
 
     formatDuration(duration) {
-        if (duration === null) return '未知（未保存）';
-        return `${duration.seconds}秒${duration.source === 'passages' ? '（各篇合计）' : ''}`;
+        if (duration === null) return mdExportT('md.durationUnknown', null, '未知（未保存）');
+        return mdExportT('md.seconds', { n: duration.seconds }, '{n}秒') + (duration.source === 'passages' ? mdExportT('md.passagesTotal', null, '（各篇合计）') : '');
     }
 
     escapeMarkdownText(value) {
@@ -539,10 +547,10 @@ class MarkdownExporter {
 
     resolveScoreMetrics(record) {
         const counts = window.AnswerComparisonUtils.resolveRecordCounts(record);
-        const correct = counts.correct ?? '未知';
-        const total = counts.total ?? '未知';
+        const correct = counts.correct ?? mdExportT('md.unknown', null, '未知');
+        const total = counts.total ?? mdExportT('md.unknown', null, '未知');
         const percentage = counts.correct !== null && counts.total !== null && counts.total > 0
-            ? Math.round(counts.correct / counts.total * 100) : '未知';
+            ? Math.round(counts.correct / counts.total * 100) : mdExportT('md.unknown', null, '未知');
         return { correct, total, percentage };
     }
 
@@ -579,7 +587,7 @@ class MarkdownExporter {
             return this.generateScopedTables(entries);
         } catch (error) {
             console.error('[MarkdownExporter] 生成答题表格失败:', error);
-            return '答题详情生成失败\n';
+            return mdExportT('md.detailsFailed', null, '答题详情生成失败') + '\n';
         }
     }
 
@@ -593,9 +601,9 @@ class MarkdownExporter {
         let markdown = '';
         for (const [scope, rows] of groups) {
             if (scope) {
-                markdown += `${'#'.repeat(Math.min(level, 6))} 篇章: ${this.escapeMarkdownText(scope)}\n\n`;
+                markdown += `${'#'.repeat(Math.min(level, 6))} ${mdExportT('md.passageScope', { scope: this.escapeMarkdownText(scope) }, '篇章: {scope}')}\n\n`;
             } else if (groups.size > 1) {
-                markdown += `${'#'.repeat(Math.min(level, 6))} 未归属篇章的答案\n\n`;
+                markdown += `${'#'.repeat(Math.min(level, 6))} ${mdExportT('md.unscoped', null, '未归属篇章的答案')}\n\n`;
             }
             markdown += '| Question | Your Answer | Correct Answer | Result |\n';
             markdown += '| -------- | ----------- | -------------- | ------ |\n';
@@ -774,7 +782,7 @@ class MarkdownExporter {
                             margin: 0 auto;
                         "></div>
                     </div>
-                    <div id="export-progress-text">正在准备导出...</div>
+                    <div id="export-progress-text">${mdExportT('md.progress.preparing', null, '正在准备导出...')}</div>
                 </div>
             </div>
             <style>
