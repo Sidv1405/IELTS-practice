@@ -8,6 +8,16 @@
 (function initExternalBackupService(global) {
     'use strict';
 
+    function backupT(key, params, fallback) {
+        var i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) {
+            return params[name] !== undefined && params[name] !== null ? String(params[name]) : match;
+        });
+    }
+
     if (global.ExternalBackupService && global.ExternalBackupService.__v2 === true) return;
 
     var DB_NAME = 'IELTSAtlasExternalBackupV2';
@@ -654,29 +664,29 @@
         });
         if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
         if (!supportsFileSystemAccess()) {
-            throw new Error('当前浏览器不支持绑定本地文件夹（请使用 Chrome/Edge 并通过 http(s) 或 localhost 打开）');
+            throw new Error(backupT('extBackup.err.unsupported', null, '当前浏览器不支持绑定本地文件夹（请使用 Chrome/Edge 并通过 http(s) 或 localhost 打开）'));
         }
         var handle = await global.showDirectoryPicker({
             id: 'ielts-atlas-external-backup',
             mode: 'readwrite',
             startIn: 'documents'
         });
-        if (!handle) throw new Error('未选择文件夹');
+        if (!handle) throw new Error(backupT('extBackup.err.noFolder', null, '未选择文件夹'));
         var afterPickerEpoch = await withDiskWriteLock(function () {
             return readResetEpochUnlocked();
         });
         if (afterPickerEpoch !== pickerEpoch || state.resetEpoch !== pickerEpoch) {
-            throw new Error('本地备份服务刚刚开始重置，请重新选择文件夹');
+            throw new Error(backupT('extBackup.err.resetStarted', null, '本地备份服务刚刚开始重置，请重新选择文件夹'));
         }
         if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
-        if (!await ensurePermission(handle, true)) throw new Error('未获得文件夹读写权限');
+        if (!await ensurePermission(handle, true)) throw new Error(backupT('extBackup.err.noReadWrite', null, '未获得文件夹读写权限'));
 
         var existingBackupFound = false;
         var meta = null;
         await withDiskWriteLock(async function () {
             var lockedEpoch = await readResetEpochUnlocked();
             if (lockedEpoch !== pickerEpoch || state.resetEpoch !== pickerEpoch) {
-                throw new Error('本地备份服务刚刚开始重置，请重新选择文件夹');
+                throw new Error(backupT('extBackup.err.resetStarted', null, '本地备份服务刚刚开始重置，请重新选择文件夹'));
             }
             if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
             // An unreadable or unsupported latest file must remain protected even
@@ -1112,9 +1122,9 @@
 
     async function readLatestPayload(interactive) {
         await ensureReady();
-        if (!state.directoryHandle) throw new Error('请先绑定备份文件夹');
+        if (!state.directoryHandle) throw new Error(backupT('extBackup.msg.bindFirst', null, '请先绑定备份文件夹'));
         if (!await ensurePermission(state.directoryHandle, interactive === true)) {
-            throw new Error('需要允许文件夹访问权限');
+            throw new Error(backupT('extBackup.msg.needPermission', null, '需要允许文件夹访问权限'));
         }
         var latest = await readValidatedV2File(
             state.directoryHandle,
@@ -1144,30 +1154,28 @@
         var cleared = Array.isArray(preview.clearedKeys) ? preview.clearedKeys : [];
         var practice = preview.practice || {};
         var lines = [
-            '将从本地磁盘备份覆盖恢复当前数据。',
-            '格式：' + (preview.format || 'unknown') + (preview.scope ? ' / ' + preview.scope : ''),
-            '数据域：' + (keys.length ? keys.join('、') : '无')
+            backupT('extBackup.confirm.intro', null, '将从本地磁盘备份覆盖恢复当前数据。'),
+            backupT('extBackup.confirm.format', { format: (preview.format || 'unknown') + (preview.scope ? ' / ' + preview.scope : '') }, '格式：{format}'),
+            backupT('extBackup.confirm.domains', { list: keys.length ? keys.join('、') : backupT('extBackup.confirm.none', null, '无') }, '数据域：{list}')
         ];
-        if (cleared.length) lines.push('将清空：' + cleared.join('、'));
+        if (cleared.length) lines.push(backupT('extBackup.confirm.cleared', { list: cleared.join('、') }, '将清空：{list}'));
         if (practice && Number.isFinite(Number(practice.finalCount))) {
-            lines.push('练习记录：现有 ' + (Number(practice.existingCount) || 0)
-                + ' 条 → 恢复后 ' + Number(practice.finalCount) + ' 条'
-                + '（删除 ' + (Number(practice.removedCount) || 0) + ' 条）');
+            lines.push(backupT('extBackup.confirm.practice', { existing: (Number(practice.existingCount) || 0), final: Number(practice.finalCount), removed: (Number(practice.removedCount) || 0) }, '练习记录：现有 {existing} 条 → 恢复后 {final} 条（删除 {removed} 条）'));
         }
         var diagnostics = preview.diagnostics || {};
         if (Array.isArray(diagnostics.missingKeys) && diagnostics.missingKeys.length) {
-            lines.push('备份缺失且将保留现状：' + diagnostics.missingKeys.join('、'));
+            lines.push(backupT('extBackup.confirm.missing', { list: diagnostics.missingKeys.join('、') }, '备份缺失且将保留现状：{list}'));
         }
         if (Array.isArray(diagnostics.repairedKeys) && diagnostics.repairedKeys.length) {
-            lines.push('已修复旧格式数据：' + diagnostics.repairedKeys.join('、'));
+            lines.push(backupT('extBackup.confirm.repaired', { list: diagnostics.repairedKeys.join('、') }, '已修复旧格式数据：{list}'));
         }
         if (Array.isArray(diagnostics.ignoredKeys) && diagnostics.ignoredKeys.length) {
-            lines.push('已隔离不安全数据：' + diagnostics.ignoredKeys.join('、'));
+            lines.push(backupT('extBackup.confirm.ignored', { list: diagnostics.ignoredKeys.join('、') }, '已隔离不安全数据：{list}'));
         }
         if (Array.isArray(preview.warnings) && preview.warnings.length) {
-            lines.push('警告：' + preview.warnings.join('；'));
+            lines.push(backupT('extBackup.confirm.warnings', { list: preview.warnings.join('；') }, '警告：{list}'));
         }
-        lines.push('', '恢复前会创建一个应用内安全快照。是否继续？');
+        lines.push('', backupT('extBackup.confirm.question', null, '恢复前会创建一个应用内安全快照。是否继续？'));
         return lines.join('\n');
     }
 
@@ -1389,16 +1397,16 @@
     }
 
     function formatStatusText(status) {
-        if (!status.supported) return '当前环境不支持文件夹绑定，请使用「导出到下载」和「导入数据」。';
-        if (!status.bound) return '未绑定本地备份文件夹。';
-        var parts = ['已绑定：' + (status.directoryName || '文件夹')];
-        if (status.awaitingRestore) parts.push('检测到已有备份，请先恢复');
-        if (!status.permissionGranted) parts.push('需要重新授权');
-        if (status.writing) parts.push('正在写入');
-        else if (status.lastWriteAt) parts.push('上次写入 ' + formatTime(status.lastWriteAt));
-        else parts.push('尚未写入');
-        if (status.dirty) parts.push('有未备份的新数据');
-        if (status.lastWriteError) parts.push('最近错误：' + status.lastWriteError);
+        if (!status.supported) return backupT('extBackup.status.unsupported', null, '当前环境不支持文件夹绑定，请使用「导出到下载」和「导入数据」。');
+        if (!status.bound) return backupT('extBackup.status.unbound', null, '未绑定本地备份文件夹。');
+        var parts = [backupT('extBackup.status.bound', { name: status.directoryName || backupT('extBackup.status.folder', null, '文件夹') }, '已绑定：{name}')];
+        if (status.awaitingRestore) parts.push(backupT('extBackup.status.awaitingRestore', null, '检测到已有备份，请先恢复'));
+        if (!status.permissionGranted) parts.push(backupT('extBackup.status.needReauth', null, '需要重新授权'));
+        if (status.writing) parts.push(backupT('extBackup.status.writing', null, '正在写入'));
+        else if (status.lastWriteAt) parts.push(backupT('extBackup.status.lastWrite', { time: formatTime(status.lastWriteAt) }, '上次写入 {time}'));
+        else parts.push(backupT('extBackup.status.neverWritten', null, '尚未写入'));
+        if (status.dirty) parts.push(backupT('extBackup.status.dirty', null, '有未备份的新数据'));
+        if (status.lastWriteError) parts.push(backupT('extBackup.status.lastError', { error: status.lastWriteError }, '最近错误：{error}'));
         return parts.join(' · ');
     }
 
@@ -1441,11 +1449,11 @@
         header.className = 'theme-modal-header external-backup-modal__header shui-secondary-modal__header';
         var title = global.document.createElement('h3');
         title.id = 'external-backup-title';
-        title.textContent = '本地磁盘备份';
+        title.textContent = backupT('extBackup.panel.title', null, '本地磁盘备份');
         var closeButton = global.document.createElement('button');
         closeButton.type = 'button';
         closeButton.className = 'theme-modal-close';
-        closeButton.setAttribute('aria-label', '关闭');
+        closeButton.setAttribute('aria-label', backupT('common.close', null, '关闭'));
         closeButton.innerHTML = '&times;';
         header.appendChild(title);
         header.appendChild(closeButton);
@@ -1457,26 +1465,26 @@
         panel.className = 'external-backup-panel external-backup-panel--modal';
         var description = global.document.createElement('p');
         description.className = 'external-backup-panel__desc';
-        description.textContent = '本地文件夹 JSON 副本独立保存在磁盘上，清理浏览器数据后仍可恢复。应用内备份保存在当前浏览器中，可能随站点数据一起丢失。绑定后会自动保存；需要重新授权时，请点击“立即保存到文件夹”。';
+        description.textContent = backupT('extBackup.panel.desc', null, '本地文件夹 JSON 副本独立保存在磁盘上，清理浏览器数据后仍可恢复。应用内备份保存在当前浏览器中，可能随站点数据一起丢失。绑定后会自动保存；需要重新授权时，请点击“立即保存到文件夹”。');
         var statusCard = global.document.createElement('div');
         statusCard.className = 'external-backup-status-card';
         var statusLabel = global.document.createElement('div');
         statusLabel.className = 'external-backup-status-card__label';
-        statusLabel.textContent = '当前状态';
+        statusLabel.textContent = backupT('extBackup.panel.statusLabel', null, '当前状态');
         var statusText = global.document.createElement('div');
         statusText.id = 'external-backup-status';
         statusText.className = 'external-backup-panel__status';
-        statusText.textContent = '状态加载中…';
+        statusText.textContent = backupT('extBackup.panel.statusLoading', null, '状态加载中…');
         statusCard.appendChild(statusLabel);
         statusCard.appendChild(statusText);
 
         var tips = global.document.createElement('ul');
         tips.className = 'external-backup-panel__tips';
         [
-            '支持 Chrome / Edge 的安全上下文；其他环境继续使用手动导出',
-            '备份文件包含练习、设置、词汇、题库配置等可迁移数据',
-            '距上次保存或提醒满三天后，会在首页或更多页面提醒；关闭提醒不代表已保存',
-            '磁盘 JSON 为明文文件，请妥善保管'
+            backupT('extBackup.tip.browsers', null, '支持 Chrome / Edge 的安全上下文；其他环境继续使用手动导出'),
+            backupT('extBackup.tip.contents', null, '备份文件包含练习、设置、词汇、题库配置等可迁移数据'),
+            backupT('extBackup.tip.reminder', null, '距上次保存或提醒满三天后，会在首页或更多页面提醒；关闭提醒不代表已保存'),
+            backupT('extBackup.tip.plaintext', null, '磁盘 JSON 为明文文件，请妥善保管')
         ].forEach(function (text) {
             var item = global.document.createElement('li');
             item.textContent = text;
@@ -1485,10 +1493,10 @@
 
         var actions = global.document.createElement('div');
         actions.className = 'external-backup-panel__actions';
-        var bindButton = makeButton('external-backup-bind-btn', '📁 绑定备份文件夹');
-        var writeButton = makeButton('external-backup-write-btn', '💾 立即保存到文件夹');
-        var restoreButton = makeButton('external-backup-restore-btn', '♻️ 从文件夹恢复');
-        var unbindButton = makeButton('external-backup-unbind-btn', '🔓 解除绑定');
+        var bindButton = makeButton('external-backup-bind-btn', backupT('extBackup.btn.bind', null, '📁 绑定备份文件夹'));
+        var writeButton = makeButton('external-backup-write-btn', backupT('extBackup.btn.write', null, '💾 立即保存到文件夹'));
+        var restoreButton = makeButton('external-backup-restore-btn', backupT('extBackup.btn.restore', null, '♻️ 从文件夹恢复'));
+        var unbindButton = makeButton('external-backup-unbind-btn', backupT('extBackup.btn.unbind', null, '🔓 解除绑定'));
         unbindButton.classList.add('external-backup-btn--ghost');
         actions.appendChild(bindButton);
         actions.appendChild(writeButton);
@@ -1513,61 +1521,61 @@
             try {
                 var bound = await bindDirectory({ writeNow: true });
                 if (bound.existingBackupFound) {
-                    notify('已绑定并检测到现有备份；为防止覆盖，请先从文件夹恢复', 'warning');
+                    notify(backupT('extBackup.msg.boundExisting', null, '已绑定并检测到现有备份；为防止覆盖，请先从文件夹恢复'), 'warning');
                 } else if (bound.writeResult && !bound.writeResult.success) {
-                    notify('文件夹已绑定，但首次写入失败', 'warning');
+                    notify(backupT('extBackup.msg.boundWriteFailed', null, '文件夹已绑定，但首次写入失败'), 'warning');
                 } else {
-                    notify('已绑定并写入：' + bound.directoryName, 'success');
+                    notify(backupT('extBackup.msg.boundWritten', { name: bound.directoryName }, '已绑定并写入：{name}'), 'success');
                 }
             } catch (error) {
                 reportTransfer('export', error, 'not-committed', error?.name === 'AbortError');
-                notify(error && error.name === 'AbortError' ? '已取消选择文件夹' : (error.message || '绑定失败'), error && error.name === 'AbortError' ? 'info' : 'error');
+                notify(error && error.name === 'AbortError' ? backupT('extBackup.msg.pickCancelled', null, '已取消选择文件夹') : (error.message || backupT('extBackup.msg.bindFailed', null, '绑定失败')), error && error.name === 'AbortError' ? 'info' : 'error');
             }
             refreshPanel();
         });
         writeButton.addEventListener('click', async function () {
             try {
                 var result = await writeToBoundDirectory({ interactive: true, force: true });
-                if (result.success) notify(result.skipped ? '备份内容无变化' : '已写入 ' + result.filename, 'success');
-                else if (result.reason === 'unbound') notify('请先绑定备份文件夹', 'warning');
-                else if (result.reason === 'restore_required') notify('检测到现有备份，请先从文件夹恢复，避免覆盖', 'warning');
-                else if (result.reason === 'permission_denied') notify('需要允许文件夹访问权限', 'warning');
-                else notify('写入失败：' + (result.error && result.error.message || result.reason), 'error');
+                if (result.success) notify(result.skipped ? backupT('extBackup.msg.unchanged', null, '备份内容无变化') : backupT('extBackup.msg.written', { file: result.filename }, '已写入 {file}'), 'success');
+                else if (result.reason === 'unbound') notify(backupT('extBackup.msg.bindFirst', null, '请先绑定备份文件夹'), 'warning');
+                else if (result.reason === 'restore_required') notify(backupT('extBackup.msg.restoreFirst', null, '检测到现有备份，请先从文件夹恢复，避免覆盖'), 'warning');
+                else if (result.reason === 'permission_denied') notify(backupT('extBackup.msg.needPermission', null, '需要允许文件夹访问权限'), 'warning');
+                else notify(backupT('extBackup.msg.writeFailed', { error: (result.error && result.error.message || result.reason) }, '写入失败：{error}'), 'error');
             } catch (error) {
-                notify('写入失败：' + (error && error.message ? error.message : String(error)), 'error');
+                notify(backupT('extBackup.msg.writeFailed', { error: (error && error.message ? error.message : String(error)) }, '写入失败：{error}'), 'error');
             }
         });
         restoreButton.addEventListener('click', async function () {
             try {
                 var restored = await restoreFromLatest();
                 if (restored.success) {
-                    notify('已从本地磁盘备份恢复', 'success');
+                    notify(backupT('extBackup.msg.restored', null, '已从本地磁盘备份恢复'), 'success');
                     if (typeof global.syncPracticeRecords === 'function') {
                         Promise.resolve(global.syncPracticeRecords({ forceRender: true })).catch(function () {});
                     }
                 } else if (restored.reason === 'metadata_persistence_failed' && restored.restored) {
-                    notify('数据已恢复，但备份安全状态保存失败；请保持页面开启并重试恢复', 'error');
+                    notify(backupT('extBackup.msg.restoredMetaFailed', null, '数据已恢复，但备份安全状态保存失败；请保持页面开启并重试恢复'), 'error');
                     if (typeof global.syncPracticeRecords === 'function') {
                         Promise.resolve(global.syncPracticeRecords({ forceRender: true })).catch(function () {});
                     }
                 } else if (restored.reason === 'cancelled') {
-                    notify('已取消恢复', 'info');
+                    notify(backupT('extBackup.msg.restoreCancelled', null, '已取消恢复'), 'info');
                 }
             } catch (error) {
-                notify(error && error.message ? error.message : '恢复失败', 'error');
+                notify(error && error.message ? error.message : backupT('extBackup.msg.restoreFailed', null, '恢复失败'), 'error');
             }
         });
         unbindButton.addEventListener('click', async function () {
             var confirmed = true;
             try {
-                confirmed = global.confirm('解除绑定后将停止自动写入；磁盘上的 JSON 文件不会删除。确定？');
+                confirmed = global.confirm(backupT('extBackup.confirm.unbind', null, '解除绑定后将停止自动写入；磁盘上的 JSON 文件不会删除。确定？'));
             } catch (_) { /* ignore */ }
             if (!confirmed) return;
             try {
                 await unbindDirectory();
-                notify('已解除本地备份文件夹绑定', 'info');
+                notify(backupT('extBackup.msg.unbound', null, '已解除本地备份文件夹绑定'), 'info');
             } catch (error) {
-                notify(error && error.message ? error.message : '解除绑定失败', 'error');
+                notify(error && error.message ? error.message : backupT('extBackup.msg.unbindFailed', null, '解除绑定失败'), 'error');
             }
         });
         return modal;
@@ -1651,23 +1659,26 @@
         return status.permissionGranted ? null : 'reauthorize';
     }
 
-    var BANNER_COPY = {
-        'reauthorize': {
-            title: '本地备份权限已失效',
-            detail: '浏览器已收回文件夹访问权限，练习数据暂时无法写入磁盘备份。',
-            action: '恢复备份权限'
-        },
-        'reauthorize-restore': {
-            title: '本地备份权限已失效',
-            detail: '该文件夹里已有备份，恢复权限后请先「从备份恢复」，不会自动覆盖。',
-            action: '恢复备份权限'
-        },
-        'restore': {
-            title: '检测到已有备份',
-            detail: '为避免覆盖磁盘上的备份，自动写入已暂停，请先完成一次恢复。',
-            action: '打开备份面板'
-        }
-    };
+    // Built on each use so the text follows the active language.
+    function getBannerCopy() {
+        return {
+            'reauthorize': {
+                title: backupT('extBackup.banner.permLost', null, '本地备份权限已失效'),
+                detail: backupT('extBackup.banner.permLostDetail', null, '浏览器已收回文件夹访问权限，练习数据暂时无法写入磁盘备份。'),
+                action: backupT('extBackup.banner.reauth', null, '恢复备份权限')
+            },
+            'reauthorize-restore': {
+                title: backupT('extBackup.banner.permLost', null, '本地备份权限已失效'),
+                detail: backupT('extBackup.banner.permLostRestoreDetail', null, '该文件夹里已有备份，恢复权限后请先「从备份恢复」，不会自动覆盖。'),
+                action: backupT('extBackup.banner.reauth', null, '恢复备份权限')
+            },
+            'restore': {
+                title: backupT('extBackup.banner.existing', null, '检测到已有备份'),
+                detail: backupT('extBackup.banner.existingDetail', null, '为避免覆盖磁盘上的备份，自动写入已暂停，请先完成一次恢复。'),
+                action: backupT('extBackup.banner.openPanel', null, '打开备份面板')
+            }
+        };
+    }
 
     function getGlobalBannerStack() {
         var stack = global.document.getElementById(BANNER_STACK_ID);
@@ -1690,7 +1701,7 @@
             if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
             return;
         }
-        var copy = BANNER_COPY[mode];
+        var copy = getBannerCopy()[mode];
         var banner = existing;
         if (!banner) {
             banner = global.document.createElement('div');
@@ -1698,7 +1709,7 @@
             banner.className = 'app-global-banner app-global-banner--backup';
             banner.setAttribute('role', 'region');
             banner.setAttribute('aria-live', 'polite');
-            banner.setAttribute('aria-label', '本地备份状态');
+            banner.setAttribute('aria-label', backupT('extBackup.banner.aria', null, '本地备份状态'));
             getGlobalBannerStack().appendChild(banner);
             banner.addEventListener('click', handleBannerClick);
         }
@@ -1739,16 +1750,16 @@
         reauthorize().then(function (result) {
             if (result && result.success) {
                 notify(result.reason === 'restore_required'
-                    ? '备份权限已恢复，请先从备份恢复数据'
-                    : '备份权限已恢复', 'success');
+                    ? backupT('extBackup.msg.reauthRestore', null, '备份权限已恢复，请先从备份恢复数据')
+                    : backupT('extBackup.msg.reauthOk', null, '备份权限已恢复'), 'success');
             } else if (result && result.reason === 'activation_lost') {
-                notify('请再点一次「恢复备份权限」', 'warning');
+                notify(backupT('extBackup.msg.reauthAgain', null, '请再点一次「恢复备份权限」'), 'warning');
             } else {
-                notify('未获得文件夹访问权限', 'warning');
+                notify(backupT('extBackup.msg.noPermission', null, '未获得文件夹访问权限'), 'warning');
             }
         }).catch(function (error) {
             if (global.console && console.warn) console.warn('[ExternalBackup v2] reauthorize failed:', error);
-            notify('恢复备份权限失败', 'error');
+            notify(backupT('extBackup.msg.reauthFailed', null, '恢复备份权限失败'), 'error');
         }).finally(function () {
             target.disabled = false;
             refreshPanel();
@@ -1770,9 +1781,9 @@
         }
         var entry = global.document.getElementById(ENTRY_ID);
         if (entry) {
-            entry.textContent = !status.bound ? '📁 本地磁盘备份'
-                : !status.permissionGranted ? '📁 本地备份 · 需授权'
-                    : status.dirty ? '📁 本地备份 · 待更新' : '📁 本地备份 · 已就绪';
+            entry.textContent = !status.bound ? backupT('extBackup.entry.unbound', null, '📁 本地磁盘备份')
+                : !status.permissionGranted ? backupT('extBackup.entry.needAuth', null, '📁 本地备份 · 需授权')
+                    : status.dirty ? backupT('extBackup.entry.dirty', null, '📁 本地备份 · 待更新') : backupT('extBackup.entry.ready', null, '📁 本地备份 · 已就绪');
             entry.dataset.state = statusElement && statusElement.dataset.state || 'unbound';
         }
         var bindButton = global.document.getElementById('external-backup-bind-btn');
@@ -1784,7 +1795,7 @@
         // 一次写入就会把它覆盖掉。这里改成明确的恢复引导。
         if (writeButton) {
             writeButton.disabled = !status.bound || status.writing || status.awaitingRestore;
-            writeButton.title = status.awaitingRestore ? '检测到已有备份，请先完成恢复' : '';
+            writeButton.title = status.awaitingRestore ? backupT('extBackup.write.blockedTitle', null, '检测到已有备份，请先完成恢复') : '';
         }
         if (restoreButton) restoreButton.disabled = !status.bound || status.writing;
         if (unbindButton) unbindButton.disabled = !status.bound || status.writing;
@@ -1929,7 +1940,7 @@
         async assertSyncDestination(directory) {
             const handle = await readStoredValue(HANDLE_KEY);
             if (handle && await directory.resolve(handle) !== null) {
-                throw new Error('这个同步目录包含本地磁盘备份的位置，请选择独立的 OneDrive 同步目录');
+                throw new Error(backupT('extBackup.err.syncOverlap', null, '这个同步目录包含本地磁盘备份的位置，请选择独立的 OneDrive 同步目录'));
             }
         },
         unbindDirectory: unbindDirectory,
