@@ -595,7 +595,7 @@
             if (!exam) {
                 if (options && options.requireRecordProvenance) {
                     closeOwnedProvisionalWindow();
-                    throw new Error('历史记录的题库来源不可用');
+                    throw new Error(sessionT('session.err.historySource', null, '历史记录的题库来源不可用'));
                 }
                 let examIndex;
                 try {
@@ -4445,7 +4445,7 @@
                         || mergedMetadata.title
                         || record.title
                         || recordMetadata.examTitle
-                        || `回顾题目 ${index + 1}`,
+                        || sessionT('session.reviewItem', { n: index + 1 }, '回顾题目 {n}'),
                     answers,
                     correctAnswerMap: correctAnswers,
                     correctAnswers,
@@ -4517,10 +4517,10 @@
 
         async _resolveReviewExamDefinition(entry) {
             if (!entry || typeof entry !== 'object' || !entry.examId) {
-                throw new Error('历史记录缺少题目标识');
+                throw new Error(sessionT('session.err.historyNoId', null, '历史记录缺少题目标识'));
             }
             if (typeof window.resolveExamForPracticeRecord !== 'function') {
-                throw new Error('历史记录题库解析器不可用');
+                throw new Error(sessionT('session.err.historyResolver', null, '历史记录题库解析器不可用'));
             }
             const exam = await window.resolveExamForPracticeRecord(entry);
             if (exam) return exam;
@@ -5369,7 +5369,7 @@
             if (!firstEntry || !firstEntry.examId) {
                 store.delete(session.sessionId);
                 closeReserved();
-                throw new Error('无法解析首题题目标识');
+                throw new Error(sessionT('session.err.firstId', null, '无法解析首题题目标识'));
             }
 
             let examDefinition;
@@ -6766,7 +6766,7 @@
 
                 const exam = await findExamDefinition(examId);
                 if (!exam) {
-                    throw new Error(`无法找到题目信息: ${examId}`);
+                    throw new Error(sessionT('session.err.examMissing', { id: examId }, '无法找到题目信息: {id}'));
                 }
 
                 const metadata = Object.assign({}, realData?.metadata || {}, {
@@ -6995,7 +6995,7 @@
             const resultContent = `
                 <div class="exam-result-modal">
                     <div class="result-header">
-                        <h3>练习完成</h3>
+                        <h3>${sessionT('session.result.done', null, '练习完成')}</h3>
                         <div class="result-score ${accuracy >= 80 ? 'excellent' : accuracy >= 60 ? 'good' : 'needs-improvement'}">
                             ${accuracy}%
                         </div>
@@ -7004,31 +7004,31 @@
                         <h4>${exam.title}</h4>
                         <div class="result-stats">
                             <div class="result-stat">
-                                <span class="stat-label">正确率</span>
+                                <span class="stat-label">${sessionT('session.result.accuracy', null, '正确率')}</span>
                                 <span class="stat-value">${accuracy}%</span>
                             </div>
                             <div class="result-stat">
-                                <span class="stat-label">用时</span>
+                                <span class="stat-label">${sessionT('md.duration', null, '用时')}</span>
                                 <span class="stat-value">${duration}</span>
                             </div>
                             <div class="result-stat">
-                                <span class="stat-label">题目数</span>
+                                <span class="stat-label">${sessionT('session.result.total', null, '题目数')}</span>
                                 <span class="stat-value">${resultData.totalQuestions || exam.totalQuestions || 0}</span>
                             </div>
                             <div class="result-stat">
-                                <span class="stat-label">正确数</span>
+                                <span class="stat-label">${sessionT('session.result.correct', null, '正确数')}</span>
                                 <span class="stat-value">${resultData.correctAnswers || 0}</span>
                             </div>
                         </div>
                         <div class="result-actions">
                             <button class="btn btn-primary" onclick="window.app.openExam('${examId}')">
-                                再次练习
+                                ${sessionT('session.result.again', null, '再次练习')}
                             </button>
                             <button class="btn btn-secondary" onclick="window.app.navigateToView('analysis')">
-                                查看分析
+                                ${sessionT('session.result.analysis', null, '查看分析')}
                             </button>
                             <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">
-                                关闭
+                                ${sessionT('common.close', null, '关闭')}
                             </button>
                         </div>
                     </div>
@@ -7196,7 +7196,7 @@
             const resultContent = `
                 <div class="practice-result-modal">
                     <div class="result-header">
-                        <h3>练习完成</h3>
+                        <h3>${sessionT('session.result.done', null, '练习完成')}</h3>
                         <div class="result-score ${accuracy >= 80 ? 'excellent' : accuracy >= 60 ? 'good' : 'needs-improvement'}">
                             ${accuracy}%
                         </div>
@@ -7205,25 +7205,25 @@
                         <h4>${exam.title}</h4>
                         <div class="result-stats">
                             <div class="result-stat">
-                                <span class="stat-label">正确率</span>
+                                <span class="stat-label">${sessionT('session.result.accuracy', null, '正确率')}</span>
                                 <span class="stat-value">${accuracy}%</span>
                             </div>
                             <div class="result-stat">
-                                <span class="stat-label">用时</span>
+                                <span class="stat-label">${sessionT('md.duration', null, '用时')}</span>
                                 <span class="stat-value">${duration}</span>
                             </div>
                             <div class="result-stat">
-                                <span class="stat-label">题目数</span>
+                                <span class="stat-label">${sessionT('session.result.total', null, '题目数')}</span>
                                 <span class="stat-value">${practiceRecord.totalQuestions || 0}</span>
                             </div>
                             <div class="result-stat">
-                                <span class="stat-label">正确数</span>
+                                <span class="stat-label">${sessionT('session.result.correct', null, '正确数')}</span>
                                 <span class="stat-value">${practiceRecord.correctAnswers || 0}</span>
                             </div>
                         </div>
                         ${practiceRecord.questionTypePerformance && Object.keys(practiceRecord.questionTypePerformance).length > 0 ? `
                             <div class="question-type-performance">
-                                <h5>题型表现</h5>
+                                <h5>${sessionT('session.result.byType', null, '题型表现')}</h5>
                                 <div class="type-performance-list">
                                     ${Object.entries(practiceRecord.questionTypePerformance).map(([type, perf]) => `
                                         <div class="type-performance-item">
@@ -7237,13 +7237,13 @@
                         ` : ''}
                         <div class="result-actions">
                             <button class="btn btn-primary" onclick="window.app.openExam('${examId}')">
-                                再次练习
+                                ${sessionT('session.result.again', null, '再次练习')}
                             </button>
                             <button class="btn btn-secondary" onclick="window.app.navigateToView('practice')">
-                                查看记录
+                                ${sessionT('session.result.records', null, '查看记录')}
                             </button>
                             <button class="btn btn-outline" onclick="this.closest('.modal-overlay').remove()">
-                                关闭
+                                ${sessionT('common.close', null, '关闭')}
                             </button>
                         </div>
                     </div>
@@ -7271,7 +7271,7 @@
                 'flow-chart': '流程图',
                 'table-completion': '表格填空'
             };
-            return typeMap[type] || type;
+            return typeMap[type] ? sessionT('questionType.' + type, null, typeMap[type]) : type;
         },
 
         // createReturnNavigation 方法已删除
@@ -7295,7 +7295,7 @@
             const sessionsContent = `
                 <div class="active-sessions-modal">
                     <div class="sessions-header">
-                        <h3>活动练习会话 (${activeSessions.length})</h3>
+                        <h3>${sessionT('session.active.title', { count: activeSessions.length }, '活动练习会话 ({count})')}</h3>
                         <button class="close-sessions" onclick="this.closest('.modal-overlay').remove()">×</button>
                     </div>
                     <div class="sessions-body">
@@ -7306,18 +7306,18 @@
                 return `
                                 <div class="session-item">
                                     <div class="session-info">
-                                        <h4>${exam ? exam.title : '未知题目'}</h4>
+                                        <h4>${exam ? exam.title : sessionT('md.unknownTitle', null, '未知题目')}</h4>
                                         <div class="session-meta">
-                                            <span>开始时间: ${this.formatDate(session.startTime, 'HH:mm')}</span>
-                                            <span>已用时: ${this.formatDuration(Math.floor(duration / 1000))}</span>
+                                            <span>${sessionT('session.active.started', { time: this.formatDate(session.startTime, 'HH:mm') }, '开始时间: {time}')}</span>
+                                            <span>${sessionT('session.active.elapsed', { time: this.formatDuration(Math.floor(duration / 1000)) }, '已用时: {time}')}</span>
                                         </div>
                                     </div>
                                     <div class="session-actions">
                                         <button class="btn btn-sm btn-primary" onclick="window.app.focusExamWindow('${session.examId}')">
-                                            切换到窗口
+                                            ${sessionT('session.active.focus', null, '切换到窗口')}
                                         </button>
                                         <button class="btn btn-sm btn-secondary" onclick="window.app.closeExamSession('${session.examId}')">
-                                            结束会话
+                                            ${sessionT('session.active.end', null, '结束会话')}
                                         </button>
                                     </div>
                                 </div>
@@ -7326,10 +7326,10 @@
                     </div>
                     <div class="sessions-footer">
                         <button class="btn btn-outline" onclick="window.app.closeAllExamSessions()">
-                            结束所有会话
+                            ${sessionT('session.active.endAll', null, '结束所有会话')}
                         </button>
                         <button class="btn btn-secondary" onclick="this.closest('.modal-overlay').remove()">
-                            关闭
+                            ${sessionT('common.close', null, '关闭')}
                         </button>
                     </div>
                 </div>
