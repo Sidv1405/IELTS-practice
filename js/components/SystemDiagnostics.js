@@ -1,3 +1,11 @@
+function sysDiagT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 /**
  * 系统诊断和修复工具
  * 合并了索引验证、通信测试、通信恢复和错误修复功能
@@ -53,7 +61,7 @@ class SystemDiagnostics {
                     title: exam.title,
                     path: fullPath,
                     status: 'success',
-                    message: '文件存在且可访问'
+                    message: sysDiagT('sysdiag.fileOk', null, '文件存在且可访问')
                 };
             } else {
                 this.failureCount++;
@@ -62,7 +70,7 @@ class SystemDiagnostics {
                     title: exam.title,
                     path: fullPath,
                     status: 'error',
-                    message: `HTTP ${response.status}: 文件不存在或无法访问`
+                    message: sysDiagT('sysdiag.fileMissing', { status: response.status }, 'HTTP {status}: 文件不存在或无法访问')
                 };
             }
         } catch (error) {
@@ -72,7 +80,7 @@ class SystemDiagnostics {
                 title: exam.title,
                 path: fullPath,
                 status: 'error',
-                message: `网络错误: ${error.message}`
+                message: sysDiagT('sysdiag.networkError', { message: error.message }, '网络错误: {message}')
             };
         }
     }
@@ -131,7 +139,7 @@ class SystemDiagnostics {
             return {
                 examId,
                 success: false,
-                error: '题目不存在于索引中',
+                error: sysDiagT('sysdiag.notInIndex', null, '题目不存在于索引中'),
                 timestamp: Date.now()
             };
         }
@@ -150,7 +158,7 @@ class SystemDiagnostics {
                     examId,
                     examTitle: exam.title,
                     success: false,
-                    error: '无法打开题目窗口，请检查弹窗设置',
+                    error: sysDiagT('sysdiag.popupBlocked', null, '无法打开题目窗口，请检查弹窗设置'),
                     timestamp: Date.now()
                 };
             }
@@ -164,7 +172,7 @@ class SystemDiagnostics {
                     examId,
                     examTitle: exam.title,
                     success: false,
-                    error: '题目窗口意外关闭',
+                    error: sysDiagT('sysdiag.windowClosed', null, '题目窗口意外关闭'),
                     timestamp: Date.now()
                 };
             }
@@ -192,7 +200,7 @@ class SystemDiagnostics {
                         examId,
                         examTitle: exam.title,
                         success: false,
-                        error: '通信测试超时',
+                        error: sysDiagT('sysdiag.commTimeout', null, '通信测试超时'),
                         timestamp: Date.now()
                     });
                 }, timeout);
@@ -515,7 +523,7 @@ class SystemDiagnostics {
                 results.push({
                     examId: issue.exam.id,
                     fixed: false,
-                    error: `未找到修复策略: ${issue.type}`
+                    error: sysDiagT('sysdiag.noFix', { type: issue.type }, '未找到修复策略: {type}')
                 });
             }
         }
@@ -555,7 +563,7 @@ class SystemDiagnostics {
                 console.error('[SystemDiagnostics] 索引验证失败:', error);
                 diagnosticReport.issues.push({
                     type: 'validation_error',
-                    message: `索引验证失败: ${error.message}`
+                    message: sysDiagT('sysdiag.indexFailed', { message: error.message }, '索引验证失败: {message}')
                 });
             }
         }
@@ -580,12 +588,12 @@ class SystemDiagnostics {
                 if (summary.successRate < 50) {
                     issues.push({
                         type: 'critical',
-                        message: `超过50%的题目文件无法访问，成功率仅${summary.successRate}%`
+                        message: sysDiagT('sysdiag.mostMissing', { rate: summary.successRate }, '超过50%的题目文件无法访问，成功率仅{rate}%')
                     });
                 } else if (summary.successRate < 80) {
                     issues.push({
                         type: 'warning',
-                        message: `部分题目文件无法访问，成功率为${summary.successRate}%`
+                        message: sysDiagT('sysdiag.someMissing', { rate: summary.successRate }, '部分题目文件无法访问，成功率为{rate}%')
                     });
                 }
             }
@@ -596,7 +604,7 @@ class SystemDiagnostics {
             if (summary.failed > 0) {
                 issues.push({
                     type: 'communication_error',
-                    message: `${summary.failed}个题目通信测试失败`
+                    message: sysDiagT('sysdiag.commFailed', { count: summary.failed }, '{count}个题目通信测试失败')
                 });
             }
         }
@@ -613,14 +621,14 @@ class SystemDiagnostics {
         if (report.indexValidation && report.indexValidation.failedExams.length > 0) {
             recommendations.push({
                 type: 'file_check',
-                message: '检查题目文件路径和文件是否存在',
+                message: sysDiagT('sysdiag.recPaths', null, '检查题目文件路径和文件是否存在'),
                 action: 'verify_file_paths'
             });
 
             if (report.communicationTest && report.communicationTest.summary.failed > 0) {
                 recommendations.push({
                     type: 'communication_config',
-                    message: '检查浏览器弹窗设置和跨窗口通信配置',
+                    message: sysDiagT('sysdiag.recPopups', null, '检查浏览器弹窗设置和跨窗口通信配置'),
                     action: 'check_browser_settings'
                 });
             }
@@ -644,22 +652,22 @@ class SystemDiagnostics {
     generateReportHTML(report) {
         return `
             <div class="system-diagnostics-report">
-                <h3>系统诊断报告</h3>
-                <p><strong>诊断时间:</strong> ${new Date(report.timestamp).toLocaleString()}</p>
+                <h3>${sysDiagT('sysdiag.report', null, '系统诊断报告')}</h3>
+                <p><strong>${sysDiagT('sysdiag.time', null, '诊断时间:')}</strong> ${new Date(report.timestamp).toLocaleString(typeof window !== 'undefined' && window.AppI18n && window.AppI18n.getLocale ? window.AppI18n.getLocale() : undefined)}</p>
 
                 ${report.indexValidation ? `
                 <div class="validation-results">
-                    <h4>索引验证结果</h4>
-                    <p>总计: ${report.indexValidation.summary.total} |
-                       成功: ${report.indexValidation.summary.success} |
-                       失败: ${report.indexValidation.summary.failed} |
-                       成功率: ${report.indexValidation.summary.successRate}%</p>
+                    <h4>${sysDiagT('sysdiag.indexResults', null, '索引验证结果')}</h4>
+                    <p>${sysDiagT('sysdiag.total', null, '总计:')} ${report.indexValidation.summary.total} |
+                       ${sysDiagT('sysdiag.success', null, '成功:')} ${report.indexValidation.summary.success} |
+                       ${sysDiagT('sysdiag.failed', null, '失败:')} ${report.indexValidation.summary.failed} |
+                       ${sysDiagT('sysdiag.rate', null, '成功率:')} ${report.indexValidation.summary.successRate}%</p>
                 </div>
                 ` : ''}
 
                 ${report.issues.length > 0 ? `
                 <div class="issues">
-                    <h4>发现的问题</h4>
+                    <h4>${sysDiagT('sysdiag.issues', null, '发现的问题')}</h4>
                     <ul>
                         ${report.issues.map(issue => `<li class="issue-${issue.type}">${issue.message}</li>`).join('')}
                     </ul>
@@ -668,7 +676,7 @@ class SystemDiagnostics {
 
                 ${report.recommendations.length > 0 ? `
                 <div class="recommendations">
-                    <h4>建议</h4>
+                    <h4>${sysDiagT('sysdiag.recs', null, '建议')}</h4>
                     <ul>
                         ${report.recommendations.map(rec => `<li>${rec.message}</li>`).join('')}
                     </ul>
