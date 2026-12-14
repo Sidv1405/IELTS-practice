@@ -1,5 +1,14 @@
 (function installReadingTiming(global) {
     'use strict';
+
+    function rtT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     const clone = value => value == null ? null : JSON.parse(JSON.stringify(value));
     const integer = value => Number.isSafeInteger(value) && value >= 0;
     const text = value => typeof value === 'string' && value.trim().length > 0;
@@ -202,12 +211,13 @@
     }
 
     function format(ms) {
-        if (!integer(ms)) return '不可用';
-        if (ms > 0 && ms < 1000) return '不足 1 秒';
+        if (!integer(ms)) return rtT('timing.unavailable', null, '不可用');
+        if (ms > 0 && ms < 1000) return rtT('timing.underSecond', null, '不足 1 秒');
         const seconds = Math.floor(ms / 1000);
-        return seconds >= 60 ? `${Math.floor(seconds / 60)} 分 ${seconds % 60} 秒` : `${seconds} 秒`;
+        return seconds >= 60 ? rtT('timing.minSec', { m: Math.floor(seconds / 60), s: seconds % 60 }, '{m} 分 {s} 秒') : rtT('timing.sec', { s: seconds }, '{s} 秒');
     }
     const help = '仅累计阅读页可见、窗口有焦点且练习运行时的前台时长。题目选择只表示时间关联，不代表注意力或思考时间；无操作时仍可能累计。操作文章或通用笔记会取消关联。后台、失焦、暂停、复盘及关闭页面的时间不计入。多题共用题组不拆分。每 5 秒及状态切换时请求保存，恢复可能丢失未保存尾段，超过 5 秒的未观测间隔会被舍弃。显示取整，合计使用原始毫秒。';
+    const helpText = () => rtT('timing.help', null, help);
     const escape = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     const label = unit => unit.questionIds.map(q => /^q/i.test(q) ? q.toUpperCase() : `Q${q}`).join('、');
     function render(record) {
@@ -215,13 +225,13 @@
         if (suite) {
             const total = aggregate(record.suiteEntries);
             const totals = total.measuredChildren
-                ? `已测总时长 ${format(total.totalMs)}；已关联 ${format(total.totalMs - total.unallocatedMs)}；未分配 ${format(total.unallocatedMs)}`
-                : '总时长不可用：无可靠计时数据';
-            return `<section class="reading-timing-record"><h4>阅读前台关联时长</h4><p>已计时篇章 ${total.measuredChildren}；不可用 ${total.unavailable}${total.partial ? ' · 部分计时' : ''}。${totals}。</p><p>${help}</p>${record.suiteEntries.map(entry => `<details><summary>${escape(entry.title || entry.examId || '篇章')}</summary>${render(entry)}</details>`).join('')}</section>`;
+                ? rtT('timing.suite.totals', { total: format(total.totalMs), linked: format(total.totalMs - total.unallocatedMs), unallocated: format(total.unallocatedMs) }, '已测总时长 {total}；已关联 {linked}；未分配 {unallocated}')
+                : rtT('timing.suite.noData', null, '总时长不可用：无可靠计时数据');
+            return `<section class="reading-timing-record"><h4>${rtT('timing.title', null, '阅读前台关联时长')}</h4><p>${rtT('timing.suite.counts', { measured: total.measuredChildren, unavailable: total.unavailable }, '已计时篇章 {measured}；不可用 {unavailable}')}${total.partial ? ' · ' + rtT('timing.partial', null, '部分计时') : ''}${rtT('timing.suite.totalsWrap', { totals }, '。{totals}。')}</p><p>${helpText()}</p>${record.suiteEntries.map(entry => `<details><summary>${escape(entry.title || entry.examId || rtT('timing.article', null, '篇章'))}</summary>${render(entry)}</details>`).join('')}</section>`;
         }
         const value = extract(record);
-        if (!value) return '<section class="reading-timing-record"><h4>阅读前台关联时长</h4><p>不可用：无可靠计时数据。不会从整场用时估算分题时间。</p></section>';
-        return `<section class="reading-timing-record"><h4>阅读前台关联时长${value.partialReasons.length ? ' · 部分计时' : ''}</h4><p>${help}</p>${value.partialReasons.length ? '<p>仅展示已恢复或已观测的累计时间，未覆盖的时段不可用。</p>' : ''}<p>已测总时长：${format(value.totalMs)}；已关联：${format(value.totalMs - value.unallocatedMs)}；未分配前台时长：${format(value.unallocatedMs)}</p><table class="answer-table"><thead><tr><th>计时单位</th><th>关联前台时长</th></tr></thead><tbody>${value.units.map(unit => `<tr><td>${unit.kind === 'group' ? '题组' : '题目'} ${escape(label(unit))}${unit.kind === 'group' ? `<small>（${unit.questionIds.map(q => `${escape(q)} 计入本题组`).join('；')}）</small>` : ''}</td><td>${format(unit.durationMs)}</td></tr>`).join('')}${value.unsupportedQuestionIds.map(q => `<tr><td>${escape(q)}</td><td>不可用：无法可靠关联</td></tr>`).join('')}</tbody></table></section>`;
+        if (!value) return `<section class="reading-timing-record"><h4>${rtT('timing.title', null, '阅读前台关联时长')}</h4><p>${rtT('timing.single.noData', null, '不可用：无可靠计时数据。不会从整场用时估算分题时间。')}</p></section>`;
+        return `<section class="reading-timing-record"><h4>${rtT('timing.title', null, '阅读前台关联时长')}${value.partialReasons.length ? ' · ' + rtT('timing.partial', null, '部分计时') : ''}</h4><p>${helpText()}</p>${value.partialReasons.length ? '<p>' + rtT('timing.partialNote', null, '仅展示已恢复或已观测的累计时间，未覆盖的时段不可用。') + '</p>' : ''}<p>${rtT('timing.single.totals', { total: format(value.totalMs), linked: format(value.totalMs - value.unallocatedMs), unallocated: format(value.unallocatedMs) }, '已测总时长：{total}；已关联：{linked}；未分配前台时长：{unallocated}')}</p><table class="answer-table"><thead><tr><th>${rtT('timing.col.unit', null, '计时单位')}</th><th>${rtT('timing.col.duration', null, '关联前台时长')}</th></tr></thead><tbody>${value.units.map(unit => `<tr><td>${unit.kind === 'group' ? rtT('timing.group', null, '题组') : rtT('timing.question', null, '题目')} ${escape(label(unit))}${unit.kind === 'group' ? `<small>（${unit.questionIds.map(q => rtT('timing.inGroup', { q: escape(q) }, '{q} 计入本题组')).join('；')}）</small>` : ''}</td><td>${format(unit.durationMs)}</td></tr>`).join('')}${value.unsupportedQuestionIds.map(q => `<tr><td>${escape(q)}</td><td>${rtT('timing.unlinkable', null, '不可用：无法可靠关联')}</td></tr>`).join('')}</tbody></table></section>`;
     }
 
     global.ReadingTiming = Object.freeze({ normalize, mapping, Meter, extract, summary, aggregate, sameSource, format, help, label });

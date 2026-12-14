@@ -1,5 +1,14 @@
 (function defineDiagnosticBootstrap(global) {
     'use strict';
+    function bootDiagT(key, params, fallback) {
+        try {
+            const i18n = global && global.AppI18n;
+            if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        } catch (_) { }
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
     if (global.AppDiagnosticBootstrap) return;
 
     let installed;
@@ -436,15 +445,15 @@
                     const reference = doc.createElement('p');
                     const button = doc.createElement('button');
                     button.type = 'button';
-                    button.textContent = '导出诊断';
+                    button.textContent = bootDiagT('bootdiag.export', null, '导出诊断');
                     const details = doc.createElement('details');
                     const summary = doc.createElement('summary');
-                    summary.textContent = '查看或复制诊断文本';
+                    summary.textContent = bootDiagT('bootdiag.view', null, '查看或复制诊断文本');
                     const text = doc.createElement('textarea');
                     text.readOnly = true;
                     text.rows = 8;
                     text.style.cssText = 'display:block;width:100%;color:#17202a;background:#fff;font:12px monospace;';
-                    text.setAttribute('aria-label', '诊断文本');
+                    text.setAttribute('aria-label', bootDiagT('bootdiag.text', null, '诊断文本'));
                     details.appendChild(summary);
                     details.appendChild(text);
                     details.addEventListener('toggle', function refreshText() {
@@ -494,9 +503,9 @@
                 }
                 panel.root.style.position = 'fixed';
                 panel.root.setAttribute('role', 'alert');
-                panel.heading.textContent = '应用启动失败';
-                panel.explanation.textContent = '请保留此页面，并导出诊断信息以便排查。诊断信息不包含答案，也不是练习备份。';
-                panel.reference.textContent = '事件编号：' + startupId;
+                panel.heading.textContent = bootDiagT('bootdiag.failed', null, '应用启动失败');
+                panel.explanation.textContent = bootDiagT('bootdiag.keepPage', null, '请保留此页面，并导出诊断信息以便排查。诊断信息不包含答案，也不是练习备份。');
+                panel.reference.textContent = bootDiagT('bootdiag.eventId', { id: startupId }, '事件编号：{id}');
                 panel.exportedText = null;
                 if (panel.details.open) panel.text.value = exportText();
             } catch (_) {
@@ -504,7 +513,7 @@
                 // One plain-text attempt, with no logger, reporter call, timers, or retry loop.
                 try {
                     const pre = global.document.createElement('pre');
-                    pre.textContent = '应用启动失败。事件编号：' + startupId + '\n' + exportText();
+                    pre.textContent = bootDiagT('bootdiag.failedWithId', { id: startupId }, '应用启动失败。事件编号：{id}') + '\n' + exportText();
                     global.document.body.appendChild(pre);
                 } catch (_) { }
             } finally { internal = false; }
@@ -560,9 +569,9 @@
                     if (panel) {
                         panel.root.style.position = 'static';
                         panel.root.setAttribute('role', 'region');
-                        panel.root.setAttribute('aria-label', '启动故障诊断');
-                        panel.heading.textContent = '启动故障记录';
-                        panel.explanation.textContent = '应用已完成启动，诊断信息保留供排查。诊断信息不包含答案，也不是练习备份。';
+                        panel.root.setAttribute('aria-label', bootDiagT('bootdiag.regionAria', null, '启动故障诊断'));
+                        panel.heading.textContent = bootDiagT('bootdiag.recordTitle', null, '启动故障记录');
+                        panel.explanation.textContent = bootDiagT('bootdiag.recovered', null, '应用已完成启动，诊断信息保留供排查。诊断信息不包含答案，也不是练习备份。');
                     }
                 } catch (_) { }
             },

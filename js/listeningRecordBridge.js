@@ -1,5 +1,13 @@
 (function () {
   'use strict';
+  function lrbT(key, params, fallback) {
+    var i18n = null;
+    try { i18n = window.AppI18n || (window.parent && window.parent !== window ? window.parent.AppI18n : null) || (window.opener ? window.opener.AppI18n : null); } catch (_) { i18n = window.AppI18n || null; }
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    var template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, function (match, name) { return params[name] !== undefined && params[name] !== null ? String(params[name]) : match; });
+  }
   if (window.__listeningBridgeGetState) return;
 
   var TAG = '[ListeningBridge]';
@@ -1515,14 +1523,14 @@
     if (host) {
       host.textContent = '';
       var title = doc.createElement('h3');
-      title.textContent = '历史原卷复盘 · 只读';
+      title.textContent = lrbT('listening.review.title', null, '历史原卷复盘 · 只读');
       host.appendChild(title);
       var table = doc.createElement('table');
       table.className = 'results-table';
       var body = doc.createElement('tbody');
       rows.forEach(function (row) {
         var tr = doc.createElement('tr');
-        [row.q, row.userAnswer, row.correctAnswer, row.isCorrect === null ? '未保存判分' : (row.isCorrect ? '✓' : '✗')].forEach(function (value) {
+        [row.q, row.userAnswer, row.correctAnswer, row.isCorrect === null ? lrbT('listening.review.noScore', null, '未保存判分') : (row.isCorrect ? '✓' : '✗')].forEach(function (value) {
           var cell = doc.createElement('td');
           cell.textContent = Array.isArray(value) ? value.join(', ') : String(value == null ? '' : value);
           tr.appendChild(cell);
@@ -1555,20 +1563,20 @@
     if (!nav) {
       nav = doc.createElement('nav');
       nav.id = 'listening-review-nav';
-      nav.setAttribute('aria-label', '历史套题导航');
+      nav.setAttribute('aria-label', lrbT('listening.review.navAria', null, '历史套题导航'));
       doc.body.insertBefore(nav, doc.body.firstChild);
     }
     nav.hidden = total <= 1;
     nav.textContent = '';
     var label = doc.createElement('span');
-    label.textContent = '历史条目 ' + (index + 1) + ' / ' + total + ' · ' + (context.title || state.examId);
+    label.textContent = lrbT('listening.review.position', { n: index + 1, total: total, title: context.title || state.examId }, '历史条目 {n} / {total} · {title}');
     nav.appendChild(label);
     ['prev', 'next'].forEach(function (direction) {
       var button = doc.createElement('button');
       var targetIndex = index + (direction === 'prev' ? -1 : 1);
       button.type = 'button';
       button.dataset.reviewNav = direction;
-      button.textContent = direction === 'prev' ? '上一条' : '下一条';
+      button.textContent = direction === 'prev' ? lrbT('listening.review.prev', null, '上一条') : lrbT('listening.review.next', null, '下一条');
       button.disabled = targetIndex < 0 || targetIndex >= total
         || !(direction === 'prev' ? context.canPrev : context.canNext);
       button.addEventListener('click', function () {

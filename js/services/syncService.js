@@ -1,5 +1,14 @@
 (function installFolderSyncService(global) {
     'use strict';
+
+    function fssT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     if (global.FolderSyncService) return;
     const adapter = global.SyncFolderAdapter, model = global.FolderSyncModel;
     const LOCK = 'ielts-atlas-external-backup-write'; // Shares the existing full-reset barrier.
@@ -23,7 +32,7 @@
     }
     function announce(type) { try { channel?.postMessage({ type }); } catch (_) { /* best effort */ } }
     function withLock(task, background = false) {
-        if (!global.navigator?.locks?.request) throw new Error('当前浏览器缺少安全的跨标签页锁，请使用桌面 Chrome / Edge');
+        if (!global.navigator?.locks?.request) throw new Error(fssT('sync.err.noLocks', null, '当前浏览器缺少安全的跨标签页锁，请使用桌面 Chrome / Edge'));
         return global.navigator.locks.request(LOCK, { mode: 'exclusive', ...(background ? { ifAvailable: true } : {}) },
             lock => lock ? task() : { skipped: true });
     }
@@ -36,7 +45,7 @@
         binding = await adapter.binding();
         const state = await refresh();
         if (!binding || !state.enabled) return;
-        if (binding.spaceId !== state.spaceId) throw new Error('本机绑定与数据空间不一致，请重新连接');
+        if (binding.spaceId !== state.spaceId) throw new Error(fssT('sync.err.bindingMismatch', null, '本机绑定与数据空间不一致，请重新连接'));
         const permission = await adapter.permission(binding.directory);
         emit({ permission });
         if (permission !== 'granted') return;
@@ -55,8 +64,8 @@
         const published = written.length;
         const known = await global.AppData.folderSync.known();
         const scan = await adapter.scan(root, async (operation, hash) => {
-            if (suspended) throw new Error('本机同步已暂停');
-            if (operation.spaceId !== state.spaceId) throw new Error('该日志不属于当前数据空间');
+            if (suspended) throw new Error(fssT('sync.err.localPaused', null, '本机同步已暂停'));
+            if (operation.spaceId !== state.spaceId) throw new Error(fssT('sync.err.foreignLogThis', null, '该日志不属于当前数据空间'));
             if (known[operation.id] === hash) return;
             await global.AppData.folderSync.receive(operation);
             known[operation.id] = hash;
@@ -94,12 +103,12 @@
             const current = await global.AppData.folderSync.status();
             const backup = global.ExternalBackupService;
             const space = await adapter.openWorkspace(selected, async () => {
-                if (current.spaceId) throw new Error('本机已有同步空间，请选择原同步文件夹并等待 OneDrive 下载完成');
+                if (current.spaceId) throw new Error(fssT('sync.err.hasSpace', null, '本机已有同步空间，请选择原同步文件夹并等待 OneDrive 下载完成'));
                 await backup?.assertSyncDestination?.(selected);
-                return global.confirm('这个专用文件夹为空。仅在首次启用、确认 OneDrive 已完成下载时创建。同步日志将以明文写入文件夹，确定创建空间吗？');
+                return global.confirm(fssT('sync.confirm.createSpace', null, '这个专用文件夹为空。仅在首次启用、确认 OneDrive 已完成下载时创建。同步日志将以明文写入文件夹，确定创建空间吗？'));
             });
             if (space.existing) await backup?.assertSyncDestination?.(space.directory);
-            if (current.enabled && current.spaceId !== space.spaceId) throw new Error('请先断开当前空间，再连接其他空间');
+            if (current.enabled && current.spaceId !== space.spaceId) throw new Error(fssT('sync.err.switchSpace', null, '请先断开当前空间，再连接其他空间'));
             const previous = await adapter.binding();
             const next = { directory: space.directory, spaceId: space.spaceId, name: space.name };
             await adapter.binding(next);
@@ -118,7 +127,7 @@
     // Starts requestPermission directly inside the click handler, before any asynchronous read.
     function reauthorize() {
         if (recovery) return recovery;
-        if (!binding?.directory) return Promise.reject(new Error('请先连接同步文件夹'));
+        if (!binding?.directory) return Promise.reject(new Error(fssT('sync.err.connectFirst', null, '请先连接同步文件夹')));
         resumeAttempted = true;
         emit({ recovering: true });
         let request;
@@ -126,7 +135,7 @@
         catch (error) { request = Promise.reject(error); }
         recovery = Promise.resolve(request).then(async permission => {
             emit({ permission, ...(permission === 'granted' ? { errors: [] } : {}) });
-            if (permission !== 'granted') throw new Error('尚未获得同步文件夹读写权限');
+            if (permission !== 'granted') throw new Error(fssT('sync.err.noPermission', null, '尚未获得同步文件夹读写权限'));
             announce('binding-changed');
             // A worker may already have observed prompt; finish it, then run with the new grant.
             if (running) await running.catch(() => {});
@@ -174,7 +183,7 @@
                     const latest = await global.AppData.folderSync.status();
                     if (!latest.pending) break;
                     if (!result?.published || latest.pending >= pending) {
-                        throw new Error('还有未写入 OneDrive 文件夹的记录，请连接原空间并同步后再清理本机');
+                        throw new Error(fssT('sync.err.unsyncedBeforeClear', null, '还有未写入 OneDrive 文件夹的记录，请连接原空间并同步后再清理本机'));
                     }
                     pending = latest.pending;
                 }

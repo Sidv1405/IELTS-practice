@@ -1,6 +1,15 @@
 (function installDataKernel(global) {
     'use strict';
 
+    function dkT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     if (global.AppData) return;
 
     const catalog = global.__AppDataV2Catalog;
@@ -665,7 +674,7 @@
                     const barrier = tx.objectStore(SYSTEM_STORE).get(folderSyncModel().RESET_KEY);
                     barrier.onerror = () => fail(barrier.error);
                     barrier.onsuccess = () => {
-                        if (barrier.result) fail(validation('本机正在清理数据，请等待清理完成后重新打开网页'));
+                        if (barrier.result) fail(validation(dkT('data.err.clearing', null, '本机正在清理数据，请等待清理完成后重新打开网页')));
                         else apply();
                     };
                 };
@@ -790,7 +799,7 @@
             .concat(ENTITY_STORES.map(store => ({ store, request: tx.objectStore(store).getAll() })));
         let remaining = reads.length;
         for (const read of reads) {
-            read.request.onerror = () => fail(read.request.error || validation('同步快照读取失败'));
+            read.request.onerror = () => fail(read.request.error || validation(dkT('data.err.syncSnapshot', null, '同步快照读取失败')));
             read.request.onsuccess = () => {
                 try {
                     if (read.logicalKey) {
@@ -820,7 +829,7 @@
         const model = folderSyncModel();
         if (!model || !relevant) { complete(); return; }
         const request = tx.objectStore(SYSTEM_STORE).get(model.STATE_KEY);
-        request.onerror = () => fail(request.error || validation('同步队列读取失败'));
+        request.onerror = () => fail(request.error || validation(dkT('data.err.syncQueue', null, '同步队列读取失败')));
         request.onsuccess = () => {
             try {
                 const row = request.result;
@@ -1515,7 +1524,7 @@
         async folderSyncAction(action, input = {}, project = null) {
             this._assertReady();
             const model = folderSyncModel();
-            if (!model) throw validation('同步模块未加载，请更新所有网页文件');
+            if (!model) throw validation(dkT('data.err.syncModel', null, '同步模块未加载，请更新所有网页文件'));
             if (['status', 'pending', 'known'].includes(action)) {
                 const state = await this.read(model.STATE_KEY);
                 if (action === 'status') return { result: model.status(state) };
@@ -1532,7 +1541,7 @@
             const receipt = await this.driver.atomic(Object.assign(spec, { apply: (tx, _journalRow, _journal, done, fail) => {
                 const reject = error => fail(error instanceof AppDataError ? error : validation(error.message || String(error)));
                 const request = tx.objectStore(SYSTEM_STORE).get(model.STATE_KEY);
-                request.onerror = () => reject(request.error || validation('同步状态读取失败'));
+                request.onerror = () => reject(request.error || validation(dkT('data.err.syncState', null, '同步状态读取失败')));
                 request.onsuccess = () => {
                     try {
                         const row = request.result;
@@ -1556,9 +1565,9 @@
                             try {
                                 let apply = false;
                                 if (action === 'connect') {
-                                    if (state.enabled && state.spaceId !== command.spaceId) throw validation('请先断开当前数据空间');
+                                    if (state.enabled && state.spaceId !== command.spaceId) throw validation(dkT('data.err.disconnectFirst', null, '请先断开当前数据空间'));
                                     if (state.pending?.length && state.spaceId !== command.spaceId) {
-                                        throw validation('原空间仍有未写入的学习记录，请重新连接原文件夹并先同步');
+                                        throw validation(dkT('data.err.pendingInOldSpace', null, '原空间仍有未写入的学习记录，请重新连接原文件夹并先同步'));
                                     }
                                     if (state.spaceId !== command.spaceId || !state.version) state = model.newState(command.spaceId, command.preferences === true);
                                     state.enabled = true;
@@ -1570,7 +1579,7 @@
                                         model.capture(state, original, opId);
                                         apply = state.preferences;
                                     } else {
-                                        if (!state.enabled) throw validation('同步已暂停');
+                                        if (!state.enabled) throw validation(dkT('data.err.syncPaused', null, '同步已暂停'));
                                         // Reconcile any local write before observing incoming versions.
                                         model.capture(state, original, opId);
                                         if (action === 'receive') {
@@ -1579,11 +1588,11 @@
                                         }
                                         else if (action === 'approveDelete') {
                                             const operation = state.blocked?.[command.id];
-                                            if (!operation) throw validation('批量删除请求已变化，请刷新');
+                                            if (!operation) throw validation(dkT('data.err.batchDeleteChanged', null, '批量删除请求已变化，请刷新'));
                                             model.receive(state, operation, true); apply = true;
                                         }
                                         else if (action === 'resolve') { model.resolve(state, command.key, command.headId); apply = true; }
-                                        else throw validation('未知同步操作');
+                                        else throw validation(dkT('data.err.unknownOp', null, '未知同步操作'));
                                     }
                                 }
                                 const revisions = {};
@@ -1594,7 +1603,7 @@
                                     for (const [key, data] of Object.entries(next.documents)) {
                                         if (model.equal(data, original.documents[key])) continue;
                                         const entry = lookupEntry(key), normalized = canonicalizeJson(entry.normalize(data));
-                                        if (!entry.validate(normalized)) throw validation('同步文档格式无效：' + key);
+                                        if (!entry.validate(normalized)) throw validation(dkT('data.err.badDoc', { key }, '同步文档格式无效：{key}'));
                                         const envelope = makeEnvelope(entry, normalized, { revision: incrementCounter(original.revisions[key] || 0, key), operationId: opId, normalized: true });
                                         tx.objectStore(storeFor(key)).put({ logicalKey: key, envelope: canonicalizeJson(envelope) });
                                         revisions[key] = envelope.revision; docs.push({ logicalKey: key });

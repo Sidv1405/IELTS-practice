@@ -4,6 +4,15 @@
 (function (global) {
     'use strict';
 
+    function bpuT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     let browsePreferencesCache = null;
     let browsePreferencesReady = null;
     let browsePreferencesHydrated = false;
@@ -726,7 +735,7 @@
         const isEnabled = !!enabled;
         trigger.classList.toggle('active', isEnabled);
         trigger.setAttribute('aria-pressed', isEnabled ? 'true' : 'false');
-        trigger.setAttribute('title', isEnabled ? '列表位置记录：已开启' : '列表位置记录：已关闭');
+        trigger.setAttribute('title', isEnabled ? bpuT('browse.listPosition.on', null, '列表位置记录：已开启') : bpuT('browse.listPosition.off', null, '列表位置记录：已关闭'));
     }
 
     function setBrowseTitle(text) {
@@ -740,7 +749,7 @@
         const normalizedCategory = normalizeCategoryKey(category);
         const normalizedType = normalizeExamType(type);
         if (normalizedCategory === 'all' && normalizedType === 'all') {
-            return '题库浏览';
+            return bpuT('nav.library', null, '题库浏览');
         }
 
         const parts = [];
@@ -748,9 +757,9 @@
             parts.push(normalizedCategory);
         }
         if (normalizedType !== 'all') {
-            parts.push(normalizedType === 'reading' ? '阅读' : '听力');
+            parts.push(normalizedType === 'reading' ? bpuT('common.reading', null, '阅读') : bpuT('common.listening', null, '听力'));
         }
-        parts.push('题库浏览');
+        parts.push(bpuT('nav.library', null, '题库浏览'));
         return parts.join(' ');
     }
 
@@ -786,8 +795,8 @@
             updateBrowsePreferenceIndicator(next.autoScrollEnabled);
             if (showMessage && typeof global.showMessage === 'function') {
                 const message = next.autoScrollEnabled
-                    ? '已开启列表位置记录，将自动恢复到上次答题的位置'
-                    : '已关闭列表位置记录';
+                    ? bpuT('browse.listPosition.enabledMsg', null, '已开启列表位置记录，将自动恢复到上次答题的位置')
+                    : bpuT('browse.listPosition.disabledMsg', null, '已关闭列表位置记录');
                 global.showMessage(message, 'info');
             }
             closePanel();
