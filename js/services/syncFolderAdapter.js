@@ -1,6 +1,15 @@
 /* Local directory transport. OneDrive itself transports these files between computers. */
 (function installSyncFolderAdapter(global) {
     'use strict';
+
+    function sfaT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     const model = global.FolderSyncModel;
     const DB = 'IELTSAtlasExternalBackupV2', STORE = 'binding', KEY = 'onedrive-static-sync-binding-v1';
     const MAX_BYTES = 32 * 1024 * 1024;
@@ -11,7 +20,7 @@
     const remember = (path, signature) => cache.set(path, { signature, readAt: Date.now() });
     function supported() { return global.isSecureContext !== false && typeof global.showDirectoryPicker === 'function' && !!global.navigator?.locks; }
     function pick() {
-        if (!supported()) throw new Error('请使用桌面 Chrome / Edge；若直接打开文件不支持，请通过固定 localhost 地址打开');
+        if (!supported()) throw new Error(sfaT('sync.folder.unsupported', null, '请使用桌面 Chrome / Edge；若直接打开文件不支持，请通过固定 localhost 地址打开'));
         // Invoke before awaiting anything: directory selection needs the original click activation.
         return global.showDirectoryPicker({ id: 'ielts-atlas-onedrive-sync', mode: 'readwrite', startIn: 'documents' });
     }
@@ -29,7 +38,7 @@
                 const store = tx.objectStore(STORE);
                 const request = write ? (value === null ? store.delete(KEY) : store.put(value, KEY)) : store.get(KEY);
                 tx.oncomplete = () => resolve(write ? value : request.result || null);
-                tx.onerror = tx.onabort = () => reject(tx.error || new Error('同步文件夹绑定保存失败'));
+                tx.onerror = tx.onabort = () => reject(tx.error || new Error(sfaT('sync.folder.bindSaveFailed', null, '同步文件夹绑定保存失败')));
             });
         } finally { db.close(); }
     }
@@ -63,7 +72,7 @@
                     }
                     catch (error) { reject(error); }
                 };
-                tx.onabort = tx.onerror = () => reject(tx.error || new Error('无法建立数据清理屏障'));
+                tx.onabort = tx.onerror = () => reject(tx.error || new Error(sfaT('sync.folder.barrierFailed', null, '无法建立数据清理屏障')));
             });
         } finally { db.close(); }
     }
@@ -76,10 +85,10 @@
         return handle.queryPermission({ mode: 'readwrite' });
     }
     async function parseFile(file) {
-        if (!file.size || file.size > MAX_BYTES) throw new Error('同步文件为空或超过 32 MB，请保留文件并检查');
+        if (!file.size || file.size > MAX_BYTES) throw new Error(sfaT('sync.folder.badSize', null, '同步文件为空或超过 32 MB，请保留文件并检查'));
         const text = await file.text();
         let value;
-        try { value = JSON.parse(text); } catch (_) { throw new Error('同步文件尚未完整下载或 JSON 损坏，将自动重试'); }
+        try { value = JSON.parse(text); } catch (_) { throw new Error(sfaT('sync.folder.incomplete', null, '同步文件尚未完整下载或 JSON 损坏，将自动重试')); }
         model.safeJson(value);
         return value;
     }
@@ -90,44 +99,44 @@
     async function readOperationFile(file) {
         const envelope = await parseFile(file);
         if (envelope.format !== model.FORMAT + '-file' || envelope.version !== envelope.operation?.version) {
-            throw new Error('同步日志格式不兼容，请更新两台电脑上的项目');
+            throw new Error(sfaT('sync.folder.logIncompatible', null, '同步日志格式不兼容，请更新两台电脑上的项目'));
         }
         model.validateOperation(envelope.operation);
-        if (envelope.sha256 !== model.digest(envelope.operation)) throw new Error('同步日志摘要校验失败');
+        if (envelope.sha256 !== model.digest(envelope.operation)) throw new Error(sfaT('sync.folder.digestFailed', null, '同步日志摘要校验失败'));
         return envelope;
     }
     async function writeJson(dir, name, value, expectedHash) {
         const text = JSON.stringify(value);
-        if (new TextEncoder().encode(text).length > MAX_BYTES) throw new Error('单条同步操作超过 32 MB，已保留待发送队列');
+        if (new TextEncoder().encode(text).length > MAX_BYTES) throw new Error(sfaT('sync.folder.opTooLarge', null, '单条同步操作超过 32 MB，已保留待发送队列'));
         const marker = name === 'workspace.json';
         if (marker) {
             try {
                 await dir.getFileHandle(name);
-                throw new Error('同步空间已出现，请重新连接；不会覆盖原有空间');
+                throw new Error(sfaT('sync.folder.spaceAppeared', null, '同步空间已出现，请重新连接；不会覆盖原有空间'));
             } catch (error) { if (error.name !== 'NotFoundError') throw error; }
         }
         const file = await dir.getFileHandle(name, { create: true });
         const writer = await file.createWritable({ mode: 'exclusive' });
         try {
-            if (marker && (await file.getFile()).size) throw new Error('同步空间已出现，请重新连接；不会覆盖原有空间');
+            if (marker && (await file.getFile()).size) throw new Error(sfaT('sync.folder.spaceAppeared', null, '同步空间已出现，请重新连接；不会覆盖原有空间'));
             if (expectedHash !== undefined) {
                 const current = await file.getFile();
                 const actual = current.size ? (await readOperationFile(current)).sha256 : null;
-                if (actual !== expectedHash) throw new Error('同步文件已变化，稍后会重试');
+                if (actual !== expectedHash) throw new Error(sfaT('sync.folder.fileChanged', null, '同步文件已变化，稍后会重试'));
             }
             await writer.write(text); await writer.close();
         }
         catch (error) { try { await writer.abort(); } catch (_) { /* already closed */ } throw error; }
         const storedFile = await file.getFile();
         const stored = await parseFile(storedFile);
-        if (!model.equal(stored, value)) throw new Error('同步文件回读校验失败，稍后会重试');
+        if (!model.equal(stored, value)) throw new Error(sfaT('sync.folder.readbackFailed', null, '同步文件回读校验失败，稍后会重试'));
         return fileSignature(storedFile);
     }
     function assertWorkspace(value, expected) {
         if (!value || value.format !== model.FORMAT || value.version !== model.VERSION || !model.identifier(value.spaceId)) {
-            throw new Error('空间标记不完整或格式不兼容，请等待下载并确认所有电脑使用同版本静态版。原有空间会保留。');
+            throw new Error(sfaT('sync.folder.markerBad', null, '空间标记不完整或格式不兼容，请等待下载并确认所有电脑使用同版本静态版。原有空间会保留。'));
         }
-        if (expected && value.spaceId !== expected) throw new Error('文件夹的数据空间标识已改变，请重新连接；本机记录仍然保留');
+        if (expected && value.spaceId !== expected) throw new Error(sfaT('sync.folder.spaceChanged', null, '文件夹的数据空间标识已改变，请重新连接；本机记录仍然保留'));
         return value;
     }
     async function openWorkspace(selected, confirmCreate = () => false) {
@@ -143,15 +152,15 @@
         if (child) {
             const existing = await found(child);
             if (existing) return { directory: child, spaceId: existing.spaceId, name: child.name, existing: true };
-            throw new Error('未找到 user-data 的空间标记。已有空间请等待 OneDrive 下载完成，首次使用请直接选择空的专用目录。');
+            throw new Error(sfaT('sync.folder.noMarker', null, '未找到 user-data 的空间标记。已有空间请等待 OneDrive 下载完成，首次使用请直接选择空的专用目录。'));
         }
         async function requireEmpty() {
             for await (const entry of selected.values()) {
-                throw new Error('文件夹已有内容或尚未完整下载。请直接选择空的专用目录，或等待已有空间下载完成。');
+                throw new Error(sfaT('sync.folder.notEmpty', null, '文件夹已有内容或尚未完整下载。请直接选择空的专用目录，或等待已有空间下载完成。'));
             }
         }
         await requireEmpty();
-        if (typeof confirmCreate !== 'function' || !await confirmCreate()) throw new Error('已取消初始化，本机学习记录仍保留');
+        if (typeof confirmCreate !== 'function' || !await confirmCreate()) throw new Error(sfaT('sync.folder.initCancelled', null, '已取消初始化，本机学习记录仍保留'));
         // OneDrive may have downloaded the existing marker while confirmation was open.
         const late = await found(selected);
         if (late) return { directory: selected, spaceId: late.spaceId, name: selected.name, existing: true };
@@ -171,7 +180,7 @@
         const withinSync = saved?.directory && await saved.directory.resolve(directory) !== null;
         const marker = await readJson(directory, 'workspace.json').catch(() => null);
         if (withinSync || marker?.format === model.FORMAT) {
-            throw new Error('请为本地磁盘备份选择另一个文件夹，避免将整份备份写进 OneDrive 同步空间');
+            throw new Error(sfaT('sync.folder.separateBackup', null, '请为本地磁盘备份选择另一个文件夹，避免将整份备份写进 OneDrive 同步空间'));
         }
     }
     async function publishReview(folder, envelope, change) {
@@ -194,7 +203,7 @@
             try { previous = await readOperationFile(file); }
             catch (_) { continue; } // Leave incomplete or damaged files intact.
             if (previous.operation.id === operation.id) {
-                if (!model.equal(previous, envelope)) throw new Error('同一复习日志 ID 对应不同内容，已保留队列');
+                if (!model.equal(previous, envelope)) throw new Error(sfaT('sync.folder.reviewIdReused', null, '同一复习日志 ID 对应不同内容，已保留队列'));
                 remember(path, fileSignature(file));
                 return;
             }
@@ -226,7 +235,7 @@
                 return;
             }
             if (existing?.format === model.FORMAT + '-file' && existing.sha256 === model.digest(existing.operation)) {
-                throw new Error('日志文件名已存在但内容不同，已保留队列：' + name);
+                throw new Error(sfaT('sync.folder.nameClash', { name }, '日志文件名已存在但内容不同，已保留队列：{name}'));
             }
             // Only an own pending filename is repaired, preserving the incomplete bytes for recovery.
             const recovery = await folder.getFileHandle(name + '.incomplete-' + model.uuid() + '.txt', { create: true });
