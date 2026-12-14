@@ -104,6 +104,21 @@
                 font-size: 18px;
                 line-height: 1;
             }
+            #${BUBBLE_ID} .vocab-head-actions {
+                display: flex;
+                gap: 6px;
+            }
+            #${BUBBLE_ID} .vocab-speak {
+                width: 28px;
+                height: 28px;
+                border: 1px solid rgba(148, 163, 184, 0.55);
+                border-radius: 6px;
+                background: transparent;
+                color: inherit;
+                cursor: pointer;
+                font-size: 14px;
+                line-height: 1;
+            }
             #${BUBBLE_ID} .vocab-section {
                 margin-top: 8px;
             }
@@ -227,6 +242,13 @@
                 closeBubble();
                 return;
             }
+            const speakButton = event.target instanceof HTMLElement
+                ? event.target.closest('[data-vocab-speak]')
+                : null;
+            if (speakButton) {
+                global.WordPronunciation?.speak(speakButton.dataset.vocabSpeak);
+                return;
+            }
             const addButton = event.target instanceof HTMLElement
                 ? event.target.closest('[data-vocab-add]')
                 : null;
@@ -333,7 +355,12 @@
                     <h4 class="vocab-term">${escapeHtml(term || lookup.requested || rhdT('dict.highlightTerm', null, '高亮词'))}</h4>
                     ${meta ? `<div class="vocab-meta">${escapeHtml(meta)}</div>` : ''}
                 </div>
-                <button class="vocab-close" type="button" data-vocab-close aria-label="${rhdT('common.close', null, '关闭')}">×</button>
+                <div class="vocab-head-actions">
+                    ${found && (term || lookup.requested) && global.WordPronunciation?.isAvailable?.()
+                        ? `<button class="vocab-speak" type="button" data-vocab-speak="${escapeHtml(term || lookup.requested)}" aria-label="${rhdT('rv.speak', null, '发音')}" title="${rhdT('rv.speak', null, '发音')}">🔊</button>`
+                        : ''}
+                    <button class="vocab-close" type="button" data-vocab-close aria-label="${rhdT('common.close', null, '关闭')}">×</button>
+                </div>
             </div>
             ${body}
             <div class="vocab-actions">

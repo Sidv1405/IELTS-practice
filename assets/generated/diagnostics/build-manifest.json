@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "appVersion": "0.6.4",
-  "buildId": "sha256:2b161504916c1aee1b2c69ac8717dc3dfc42118454e4a35e7f12e0806ecf8d8a",
+  "buildId": "sha256:ebb8e02fef51a6de5dc5c6a6c64b363ba617b505c72151903d01fa731a9bfdd0",
   "mappingPath": "assets/generated/diagnostics/build-manifest.json",
   "readingResources": [
     "assets/generated/reading-exams/p1-high-01.js",
@@ -698,7 +698,7 @@
     },
     {
       "path": "js/bundles/reading-page.bundle.js",
-      "sha256": "904c67351ec404663e6eca9e84b2862c2963c7a76854301d9d683e92b416a669"
+      "sha256": "10657f9150d706379b9acd42bd793d4befa4773ed7b2a8eaebf9992bb7495b1b"
     },
     {
       "path": "js/bundles/reading-tools.bundle.js",
@@ -1504,49 +1504,49 @@
       {
         "source": "js/runtime/reviewHighlightDictionary.js",
         "startLine": 20474,
-        "endLine": 21213,
+        "endLine": 21240,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/practiceTimerPreferences.js",
-        "startLine": 21217,
-        "endLine": 21305,
+        "startLine": 21244,
+        "endLine": 21332,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/wordPronunciation.js",
-        "startLine": 21309,
-        "endLine": 21330,
+        "startLine": 21336,
+        "endLine": 21357,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabContent.js",
-        "startLine": 21334,
-        "endLine": 21536,
+        "startLine": 21361,
+        "endLine": 21563,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabAnchors.js",
-        "startLine": 21540,
-        "endLine": 21801,
+        "startLine": 21567,
+        "endLine": 21828,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabReader.js",
-        "startLine": 21805,
-        "endLine": 23801,
+        "startLine": 21832,
+        "endLine": 23828,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingTimingController.js",
-        "startLine": 23805,
-        "endLine": 24171,
+        "startLine": 23832,
+        "endLine": 24198,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/unifiedReadingPage.js",
-        "startLine": 24175,
-        "endLine": 33215,
+        "startLine": 24202,
+        "endLine": 33242,
         "sourceStartLine": 1
       }
     ],
