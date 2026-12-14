@@ -132,7 +132,7 @@ try {
     assertContains(source, 'function calculatePracticeHeatmapData(records, monthDate)', '热力图数据聚合函数应存在');
     assertContains(source, 'aggregatePracticeHeatmapSets(records, monthStart)', '热力图应按套数聚合练习记录');
     assertContains(source, "event.target.closest('[data-practice-heatmap-month]')", '月份按钮事件应单独绑定');
-    assertContains(source, 'button.dataset.tooltip = cell.label', '热力图块应写入悬浮提示文案');
+    assertContains(source, "button.dataset.tooltip = viewT('stats.heatmap.cell', { date: cell.label", '热力图块应写入悬浮提示文案');
     assertContains(source, 'button.style.gridColumn = String(cell.weekday + 1);', '热力图应按星期横向铺开');
     assertContains(source, 'button.style.gridRow = String(cell.week + 1);', '热力图应按周数纵向换行');
     assertNotContains(source, 'button.style.gridColumn = String(cell.week + 1);', '热力图不能继续使用竖向周列布局');
