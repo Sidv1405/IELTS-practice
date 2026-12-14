@@ -24,6 +24,13 @@
     const plain = value => !!value && typeof value === 'object' && !Array.isArray(value);
     const absent = () => ({ exists: false });
     const present = value => ({ exists: true, value: copy(value) });
+    function smT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
     function fail(message) { const error = new Error(message); error.code = 'VALIDATION'; throw error; }
     function stable(value) {
         if (value === null || typeof value !== 'object') return JSON.stringify(value);
@@ -32,18 +39,18 @@
     }
     const equal = (left, right) => left === right || stable(left) === stable(right);
     function safeJson(value, depth = 0) {
-        if (depth > 90) fail('同步数据嵌套过深');
+        if (depth > 90) fail(smT('sync.err.tooDeep', null, '同步数据嵌套过深'));
         if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
         if (typeof value === 'number' && Number.isFinite(value)) return;
-        if (!value || typeof value !== 'object') fail('同步数据不是有效 JSON');
+        if (!value || typeof value !== 'object') fail(smT('sync.err.notJson', null, '同步数据不是有效 JSON'));
         for (const key of Object.keys(value)) {
-            if (['__proto__', 'prototype', 'constructor'].includes(key)) fail('同步数据包含不安全的属性');
+            if (['__proto__', 'prototype', 'constructor'].includes(key)) fail(smT('sync.err.unsafeKey', null, '同步数据包含不安全的属性'));
             safeJson(value[key], depth + 1);
         }
     }
     function identifier(value) { return typeof value === 'string' && /^[a-zA-Z0-9_-]{8,100}$/.test(value); }
     function uuid() {
-        if (!global.crypto || typeof global.crypto.randomUUID !== 'function') fail('当前环境不支持安全的同步身份生成，请使用 Chrome / Edge 或 localhost');
+        if (!global.crypto || typeof global.crypto.randomUUID !== 'function') fail(smT('sync.err.noCrypto', null, '当前环境不支持安全的同步身份生成，请使用 Chrome / Edge 或 localhost'));
         return global.crypto.randomUUID();
     }
     // SHA-256 over canonical UTF-8 JSON, synchronous so it can run inside IDB transactions.
@@ -246,14 +253,14 @@
         for (const [id, summary] of layers.practiceSummaries) {
             const bundle = { practiceSummaries: summary };
             for (const store of STORES.slice(1)) {
-                if (!layers[store].has(id)) fail('练习记录实体层不完整，无法同步：' + id);
+                if (!layers[store].has(id)) fail(smT('sync.err.practiceLayer', { id }, '练习记录实体层不完整，无法同步：{id}'));
                 bundle[store] = layers[store].get(id);
             }
             result['practice/' + id] = present(practiceLayer(bundle));
         }
         for (const key of ['practice.reviewPlans', 'goals.items']) for (const row of docs[key] || []) {
             const id = row.id || row.goalId;
-            if (!id) fail('同步集合缺少稳定 ID：' + key);
+            if (!id) fail(smT('sync.err.noStableId', { key }, '同步集合缺少稳定 ID：{key}'));
             result[key + '/' + id] = present(row);
         }
         Object.assign(result, splitVocabulary(vocabValue(docs)));
@@ -279,29 +286,29 @@
             || /^(practice|practice\.reviewPlans|goals\.items)\/.{1,2000}$/.test(key);
     }
     function validateUnit(key, wrapped) {
-        if (!validUnitKey(key) || !plain(wrapped) || typeof wrapped.exists !== 'boolean') fail('不支持的同步实体');
+        if (!validUnitKey(key) || !plain(wrapped) || typeof wrapped.exists !== 'boolean') fail(smT('sync.err.unsupportedUnit', null, '不支持的同步实体'));
         if (!wrapped.exists) return;
-        if (!own(wrapped, 'value')) fail('同步实体缺少内容');
+        if (!own(wrapped, 'value')) fail(smT('sync.err.noValue', null, '同步实体缺少内容'));
         const value = wrapped.value;
         if (key.startsWith('practice/')) {
             const id = key.slice(9);
             if (!plain(value) || STORES.some(store => !plain(value[store])
-                || value[store][store === 'practiceSummaries' ? 'id' : 'recordId'] !== id)) fail('同步练习身份或实体层不匹配');
-            if (!equal(value, practiceLayer(value))) fail('同步练习包含本机文件路径或地址');
+                || value[store][store === 'practiceSummaries' ? 'id' : 'recordId'] !== id)) fail(smT('sync.err.practiceMismatch', null, '同步练习身份或实体层不匹配'));
+            if (!equal(value, practiceLayer(value))) fail(smT('sync.err.practiceLocalPath', null, '同步练习包含本机文件路径或地址'));
         } else if (key === 'vocabulary') {
             if (!plain(value) || !Array.isArray(value.words) || !plain(value.lists) || !plain(value.state)
-                || (own(value, 'config') && !plain(value.config))) fail('同步词汇格式无效');
+                || (own(value, 'config') && !plain(value.config))) fail(smT('sync.err.vocabFormat', null, '同步词汇格式无效'));
             if (global.ReadingVocabularyModel) global.ReadingVocabularyModel.createSnapshot({
                 words: value.words, lists: value.lists, ...(value.state.reading ? { reading: value.state.reading } : {})
             });
         } else {
-            if (!plain(value)) fail('同步实体格式无效');
+            if (!plain(value)) fail(smT('sync.err.unitFormat', null, '同步实体格式无效'));
             if (key.startsWith(PROGRESS_PREFIX) && Object.keys(value).some(field => field !== 'updatedAt' && !own(REVIEW_DEFAULTS, field))) {
-                fail('同步复习进度格式无效');
+                fail(smT('sync.err.reviewFormat', null, '同步复习进度格式无效'));
             }
             if (key.startsWith('practice.reviewPlans/') && (!value.recordId || key !== 'practice.reviewPlans/' + value.id)
                 || key.startsWith('goals.items/') && key !== 'goals.items/' + (value.id || value.goalId)) {
-                fail('同步集合实体身份不匹配');
+                fail(smT('sync.err.collectionMismatch', null, '同步集合实体身份不匹配'));
             }
         }
     }
@@ -331,14 +338,14 @@
         state.units[change.key] = unit;
     }
     function newState(spaceId, preferences = false) {
-        if (!identifier(spaceId)) fail('数据空间 ID 无效');
+        if (!identifier(spaceId)) fail(smT('sync.err.badSpaceId', null, '数据空间 ID 无效'));
         return { format: FORMAT, version: VERSION, vocabLayout: OPERATION_VERSION, enabled: true, spaceId, writerId: uuid(), seq: 0, preferences,
             units: {}, materialized: {}, pending: [], seen: {}, blocked: {} };
     }
     function assertState(state) {
         if (!state || state.format !== FORMAT || state.version !== VERSION || !identifier(state.spaceId) || !identifier(state.writerId)
             || !Number.isSafeInteger(state.seq) || !plain(state.units) || !plain(state.materialized)
-            || !Array.isArray(state.pending) || !plain(state.seen)) fail('同步状态版本无效，请升级所有电脑上的网页');
+            || !Array.isArray(state.pending) || !plain(state.seen)) fail(smT('sync.err.stateVersion', null, '同步状态版本无效，请升级所有电脑上的网页'));
     }
     function splitLegacyChange(change, retainUnchanged) {
         if (change.key !== 'vocabulary') return [change];
@@ -431,7 +438,7 @@
             return;
         }
         state.seq++;
-        if (!Number.isSafeInteger(state.seq)) fail('同步序号已超出范围');
+        if (!Number.isSafeInteger(state.seq)) fail(smT('sync.err.seqRange', null, '同步序号已超出范围'));
         const id = state.writerId + '-' + String(state.seq).padStart(12, '0');
         const changes = entries.map(([key, value]) => {
             const unit = state.units[key];
@@ -484,31 +491,31 @@
             || !identifier(operation.spaceId) || !identifier(operation.writerId)
             || !Number.isSafeInteger(operation.seq) || operation.seq < 1
             || operation.id !== operation.writerId + '-' + String(operation.seq).padStart(12, '0')
-            || !Array.isArray(operation.changes) || !operation.changes.length || operation.changes.length > 20000) fail('不支持或损坏的同步日志');
+            || !Array.isArray(operation.changes) || !operation.changes.length || operation.changes.length > 20000) fail(smT('sync.err.badLog', null, '不支持或损坏的同步日志'));
         const keys = new Set();
         for (const change of operation.changes) {
             if (operation.version === VERSION && (change.key === 'vocabConfig'
                 || (typeof change.key === 'string' && change.key.startsWith(PROGRESS_PREFIX)))) {
-                fail('同步日志版本与词汇实体不匹配');
+                fail(smT('sync.err.logVocabMismatch', null, '同步日志版本与词汇实体不匹配'));
             }
-            if (keys.has(change.key)) fail('同步日志包含重复实体'); keys.add(change.key);
+            if (keys.has(change.key)) fail(smT('sync.err.duplicateUnit', null, '同步日志包含重复实体')); keys.add(change.key);
             validateUnit(change.key, change.value); validateUnit(change.key, change.base);
             if (!plain(change.clock) || Object.keys(change.clock).length > 1000 || change.clock[operation.writerId] !== operation.seq
-                || Object.entries(change.clock).some(([writer, n]) => !identifier(writer) || !Number.isSafeInteger(n) || n < 1)) fail('同步因果版本无效');
+                || Object.entries(change.clock).some(([writer, n]) => !identifier(writer) || !Number.isSafeInteger(n) || n < 1)) fail(smT('sync.err.badClock', null, '同步因果版本无效'));
         }
         return operation;
     }
     function receive(state, operation, allowLargeDelete = false) {
         assertState(state); validateOperation(operation);
-        if (operation.spaceId !== state.spaceId) fail('日志不属于当前数据空间');
+        if (operation.spaceId !== state.spaceId) fail(smT('sync.err.foreignLog', null, '日志不属于当前数据空间'));
         const hash = digest(operation);
         if (own(state.seen, operation.id)) {
-            if (state.seen[operation.id] !== hash) fail('相同同步操作 ID 对应不同内容，已停止应用该文件');
+            if (state.seen[operation.id] !== hash) fail(smT('sync.err.idReused', null, '相同同步操作 ID 对应不同内容，已停止应用该文件'));
             return { state, duplicate: true };
         }
         if (retiredReview(state, operation.writerId, operation.seq)) return { state, duplicate: true };
         state.blocked = state.blocked || {};
-        if (state.blocked[operation.id] && digest(state.blocked[operation.id]) !== hash) fail('待确认日志的内容发生变化');
+        if (state.blocked[operation.id] && digest(state.blocked[operation.id]) !== hash) fail(smT('sync.err.pendingChanged', null, '待确认日志的内容发生变化'));
         const deleting = operation.changes.filter(change => change.key.startsWith('practice/')
             && !change.value.exists && state.units[change.key]?.value.exists);
         const count = Object.entries(state.units).filter(([key, unit]) => key.startsWith('practice/') && unit.value.exists).length;
@@ -526,7 +533,7 @@
         upgradeVocabulary(state);
         const unit = state.units[key];
         const head = unit?.heads.find(item => item.id === headId);
-        if (!unit?.conflict || !head) fail('冲突已经变化，请刷新后重新选择');
+        if (!unit?.conflict || !head) fail(smT('sync.err.conflictChanged', null, '冲突已经变化，请刷新后重新选择'));
         publish(state, [[key, head.value]], 'conflict-resolution', true);
     }
     function toSnapshot(state, original) {
