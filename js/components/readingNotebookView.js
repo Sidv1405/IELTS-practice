@@ -1,6 +1,14 @@
 (function initReadingNotebookView(global) {
     'use strict';
 
+    function nbT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     function escapeHtml(value) {
         return String(value == null ? '' : value)
             .replace(/&/g, '&amp;')
@@ -11,9 +19,9 @@
     }
 
     function formatDate(value) {
-        if (!value) return '未记录来源';
+        if (!value) return nbT('nb.noSource', null, '未记录来源');
         const date = new Date(value);
-        if (Number.isNaN(date.getTime())) return '未记录来源';
+        if (Number.isNaN(date.getTime())) return nbT('nb.noSource', null, '未记录来源');
         return new Intl.DateTimeFormat('zh-CN', {
             year: 'numeric', month: '2-digit', day: '2-digit'
         }).format(date);
@@ -220,44 +228,44 @@
                 <div class="reading-notebook-layout">
                     <header class="reading-notebook-topbar">
                         <div class="reading-notebook-heading">
-                            <button type="button" class="shui-glass-btn reading-notebook-back-btn" data-action="notebook-back" title="返回阅读书架">
-                                <span aria-hidden="true">←</span><span>返回书架</span>
+                            <button type="button" class="shui-glass-btn reading-notebook-back-btn" data-action="notebook-back" title="${nbT('nb.back.title', null, '返回阅读书架')}">
+                                <span aria-hidden="true">←</span><span>${nbT('nb.back', null, '返回书架')}</span>
                             </button>
                             <div>
-                                <h2 class="reading-notebook-title">📖 我的生词本</h2>
-                                <p class="reading-notebook-subtitle">集中查看精读时收录的词语，随时复习、朗读或导出。</p>
+                                <h2 class="reading-notebook-title">📖 ${nbT('shelf.notebook', null, '我的生词本')}</h2>
+                                <p class="reading-notebook-subtitle">${nbT('nb.subtitle', null, '集中查看精读时收录的词语，随时复习、朗读或导出。')}</p>
                             </div>
                         </div>
                         <div class="reading-notebook-actions">
-                            <button type="button" class="shui-glass-btn" data-action="notebook-export" ${disabled} title="导出全部精读生词 TXT">
-                                ↓ 导出全部精读生词 TXT
+                            <button type="button" class="shui-glass-btn" data-action="notebook-export" ${disabled} title="${nbT('nb.exportAll.title', null, '导出全部精读生词 TXT')}">
+                                ↓ ${nbT('nb.exportAll.title', null, '导出全部精读生词 TXT')}
                             </button>
-                            <button type="button" class="shui-glass-btn reading-notebook-danger-btn" data-action="notebook-clear" ${disabled} title="清空全部生词">
-                                清空生词
+                            <button type="button" class="shui-glass-btn reading-notebook-danger-btn" data-action="notebook-clear" ${disabled} title="${nbT('nb.clear.title', null, '清空全部生词')}">
+                                ${nbT('nb.clear', null, '清空生词')}
                             </button>
                         </div>
                     </header>
 
-                    ${this.state.loading ? '<p class="reading-notebook-status" role="status">正在加载生词本…</p>' : ''}
+                    ${this.state.loading ? '<p class="reading-notebook-status" role="status">' + nbT('nb.loading', null, '正在加载生词本…') + '</p>' : ''}
                     ${this.state.error ? `
                         <div class="reading-notebook-status reading-notebook-status--error" role="alert">
-                            <span>生词本加载失败，请重试。</span>
-                            <button type="button" class="shui-glass-btn" data-action="notebook-retry">重试</button>
+                            <span>${nbT('nb.loadFailed', null, '生词本加载失败，请重试。')}</span>
+                            <button type="button" class="shui-glass-btn" data-action="notebook-retry">${nbT('rv.retry', null, '重试')}</button>
                         </div>
                     ` : ''}
 
-                    <section class="reading-notebook-stats" aria-label="生词本统计">
+                    <section class="reading-notebook-stats" aria-label="${nbT('nb.stats.aria', null, '生词本统计')}">
                         <div class="reading-notebook-stat">
                             <span class="reading-notebook-stat__value">${stats.words}</span>
-                            <span class="reading-notebook-stat__label">不重复生词</span>
+                            <span class="reading-notebook-stat__label">${nbT('shelf.stat.uniqueWords', null, '不重复生词')}</span>
                         </div>
                         <div class="reading-notebook-stat">
                             <span class="reading-notebook-stat__value">${stats.articles}</span>
-                            <span class="reading-notebook-stat__label">关联篇目</span>
+                            <span class="reading-notebook-stat__label">${nbT('nb.stat.articles', null, '关联篇目')}</span>
                         </div>
                         <div class="reading-notebook-stat">
                             <span class="reading-notebook-stat__value reading-notebook-stat__value--date">${escapeHtml(formatDate(stats.latest))}</span>
-                            <span class="reading-notebook-stat__label">最近收录</span>
+                            <span class="reading-notebook-stat__label">${nbT('nb.stat.latest', null, '最近收录')}</span>
                         </div>
                     </section>
 
@@ -265,9 +273,9 @@
                         <div class="reading-notebook-toolbar">
                             <label class="reading-notebook-search">
                                 <span aria-hidden="true">⌕</span>
-                                <input type="search" data-action="notebook-search" value="${escapeHtml(this.state.searchQuery)}" placeholder="搜索单词、篇目或例句…" aria-label="搜索生词本" />
+                                <input type="search" data-action="notebook-search" value="${escapeHtml(this.state.searchQuery)}" placeholder="${nbT('nb.search.placeholder', null, '搜索单词、篇目或例句…')}" aria-label="${nbT('nb.search.aria', null, '搜索生词本')}" />
                             </label>
-                            <span class="reading-notebook-count">${entries.length}${this.state.searchQuery ? ` / ${stats.words}` : ''} 个词</span>
+                            <span class="reading-notebook-count">${nbT('nb.count', { count: entries.length + (this.state.searchQuery ? ' / ' + stats.words : '') }, '{count} 个词')}</span>
                         </div>
                         <div class="reading-notebook-list">
                             ${this.renderEntries(entries, hasData)}
@@ -285,8 +293,8 @@
                 return `
                     <div class="reading-notebook-empty">
                         <div class="reading-notebook-empty__icon">📝</div>
-                        <h3>${this.state.searchQuery ? '没有匹配的生词' : '生词本还是空的'}</h3>
-                        <p>${this.state.searchQuery ? '换一个关键词试试。' : '在阅读文章或题目中划选单词，就会出现在这里。'}</p>
+                        <h3>${this.state.searchQuery ? nbT('nb.empty.noMatch', null, '没有匹配的生词') : nbT('nb.empty.title', null, '生词本还是空的')}</h3>
+                        <p>${this.state.searchQuery ? nbT('nb.empty.tryOther', null, '换一个关键词试试。') : nbT('nb.empty.hint', null, '在阅读文章或题目中划选单词，就会出现在这里。')}</p>
                     </div>
                 `;
             }
@@ -302,19 +310,19 @@
                         <div class="reading-notebook-entry__main">
                             <div class="reading-notebook-entry__heading">
                                 <h3>${escapeHtml(item.word)}</h3>
-                                <button type="button" class="shui-glass-btn reading-notebook-speak-btn" data-action="notebook-speak" data-word="${escapeHtml(item.word)}" title="朗读 ${escapeHtml(item.word)}" aria-label="朗读 ${escapeHtml(item.word)}">🔊</button>
+                                <button type="button" class="shui-glass-btn reading-notebook-speak-btn" data-action="notebook-speak" data-word="${escapeHtml(item.word)}" title="${nbT('nb.speak', { word: escapeHtml(item.word) }, '朗读 {word}')}" aria-label="${nbT('nb.speak', { word: escapeHtml(item.word) }, '朗读 {word}')}">🔊</button>
                             </div>
                             ${item.context ? `<p class="reading-notebook-entry__context">“${escapeHtml(item.context)}”</p>` : ''}
                             <div class="reading-notebook-entry__meta">
                                 ${sourceList.map(source => `<span>${escapeHtml(source)}</span>`).join('')}
-                                ${extraSources ? `<span>+${extraSources} 篇</span>` : ''}
+                                ${extraSources ? `<span>${nbT('nb.extraSources', { count: extraSources }, '+{count} 篇')}</span>` : ''}
                             </div>
                         </div>
-                        <button type="button" class="shui-glass-btn reading-notebook-delete-btn" data-action="notebook-delete" data-word-id="${escapeHtml(item.id)}" title="从我的生词本移除">移除</button>
+                        <button type="button" class="shui-glass-btn reading-notebook-delete-btn" data-action="notebook-delete" data-word-id="${escapeHtml(item.id)}" title="${nbT('nb.delete.title', null, '从我的生词本移除')}">${nbT('nb.delete', null, '移除')}</button>
                     </article>
                 `;
             }).join('') + (entries.length > limit
-                ? `<button type="button" class="shui-glass-btn" data-action="notebook-load-more">继续显示（已显示 ${limit} / ${entries.length}）</button>` : '');
+                ? `<button type="button" class="shui-glass-btn" data-action="notebook-load-more">${nbT('nb.loadMore', { shown: limit, total: entries.length }, '继续显示（已显示 {shown} / {total}）')}</button>` : '');
         },
 
         bindEvents(root) {
@@ -369,10 +377,10 @@
             if (!button || button.disabled || !global.ReadingVocabStore) return;
             button.disabled = true;
             try {
-                const result = await global.ReadingVocabStore.exportTxt(null, null, '全部精读生词');
-                this.showToast(result ? `已导出 ${result.count} 个生词` : '暂无精读生词可导出');
+                const result = await global.ReadingVocabStore.exportTxt(null, null, nbT('rv.tab.all', null, '全部精读生词'));
+                this.showToast(result ? nbT('nb.exported', { count: result.count }, '已导出 {count} 个生词') : nbT('shelf.toast.nothingToExport', null, '暂无精读生词可导出'));
             } catch (error) {
-                this.showToast(error?.code === 'BACKEND_UNAVAILABLE' ? '生词读取失败，请刷新页面后重试' : '导出失败，请重试');
+                this.showToast(error?.code === 'BACKEND_UNAVAILABLE' ? nbT('nb.readFailedReload', null, '生词读取失败，请刷新页面后重试') : nbT('nb.exportFailed', null, '导出失败，请重试'));
             } finally {
                 button.disabled = false;
             }
@@ -381,15 +389,15 @@
         async clearAll(button) {
             if (!button || button.disabled || !global.ReadingVocabStore) return;
             if (!(global.ReadingVocabStore.getAll?.() || []).length) {
-                this.showToast('生词本已经是空的了');
+                this.showToast(nbT('nb.alreadyEmpty', null, '生词本已经是空的了'));
                 return;
             }
             button.disabled = true;
             try {
                 await global.ReadingVocabStore.clear();
-                this.showToast('全部生词已清空');
+                this.showToast(nbT('nb.cleared', null, '全部生词已清空'));
             } catch (error) {
-                this.showToast(error?.code === 'BACKEND_UNAVAILABLE' ? '存储暂不可用，请刷新页面后重试' : '清空失败，请重试');
+                this.showToast(error?.code === 'BACKEND_UNAVAILABLE' ? nbT('nb.storageUnavailable', null, '存储暂不可用，请刷新页面后重试') : nbT('nb.clearFailed', null, '清空失败，请重试'));
             } finally {
                 button.disabled = false;
             }
@@ -401,9 +409,9 @@
             button.disabled = true;
             try {
                 await global.ReadingVocabStore.remove(id);
-                this.showToast('已从我的生词本移除');
+                this.showToast(nbT('nb.deleted', null, '已从我的生词本移除'));
             } catch (error) {
-                this.showToast(error?.code === 'BACKEND_UNAVAILABLE' ? '存储暂不可用，请刷新页面后重试' : '移除失败，请重试');
+                this.showToast(error?.code === 'BACKEND_UNAVAILABLE' ? nbT('nb.storageUnavailable', null, '存储暂不可用，请刷新页面后重试') : nbT('nb.deleteFailed', null, '移除失败，请重试'));
                 button.disabled = false;
             }
         },
