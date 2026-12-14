@@ -1,3 +1,11 @@
+function pheT(key, params, fallback) {
+    const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
+    if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+    const template = String(fallback == null ? key : fallback);
+    if (!params || typeof params !== 'object') return template;
+    return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+}
+
 /**
  * 练习历史增强器
  * 为练习历史组件添加 Markdown 导出和详情弹窗功能
@@ -118,7 +126,7 @@ class PracticeHistoryEnhancer {
                         }
                         return String(html).replace(
                             /<h4([^>]*\bclass=(["'])(?=[^"']*\brecord-title\b)[^"']*\2[^>]*)>([\s\S]*?)<\/h4>/i,
-                            `<h4$1 data-record-id="${safeId}" onclick="window.practiceHistoryEnhancer.showRecordDetails(this.dataset.recordId)" title="点击查看详情">$3</h4>`
+                            `<h4$1 data-record-id="${safeId}" onclick="window.practiceHistoryEnhancer.showRecordDetails(this.dataset.recordId)" title="${pheT('history.viewDetails', null, '点击查看详情')}">$3</h4>`
                         );
                     };
                 }
@@ -182,7 +190,7 @@ class PracticeHistoryEnhancer {
             <div id="export-dialog" class="modal-overlay">
                 <div class="modal-container" style="max-width: 500px;">
                     <div class="modal-header">
-                        <h3 class="modal-title">导出练习记录</h3>
+                        <h3 class="modal-title">${pheT('history.export.title', null, '导出练习记录')}</h3>
                         <button class="modal-close" onclick="document.getElementById('export-dialog').remove()">
                             <i class="fas fa-times"></i>
                         </button>
@@ -190,20 +198,20 @@ class PracticeHistoryEnhancer {
                     
                     <div class="modal-body">
                         <div class="export-options">
-                            <h4>选择导出格式：</h4>
+                            <h4>${pheT('history.export.choose', null, '选择导出格式：')}</h4>
                             <div class="format-options">
                                 <label class="format-option">
                                     <input type="radio" name="export-format" value="json" checked>
                                     <div class="option-content">
-                                        <strong>JSON 格式</strong>
-                                        <p>完整的数据格式，可用于备份和导入</p>
+                                        <strong>${pheT('history.export.json', null, 'JSON 格式')}</strong>
+                                        <p>${pheT('history.export.jsonDesc', null, '完整的数据格式，可用于备份和导入')}</p>
                                     </div>
                                 </label>
                                 <label class="format-option">
                                     <input type="radio" name="export-format" value="markdown">
                                     <div class="option-content">
-                                        <strong>Markdown 格式</strong>
-                                        <p>易读的文档格式，包含详细的答题表格</p>
+                                        <strong>${pheT('history.export.md', null, 'Markdown 格式')}</strong>
+                                        <p>${pheT('history.export.mdDesc', null, '易读的文档格式，包含详细的答题表格')}</p>
                                     </div>
                                 </label>
                             </div>
@@ -212,10 +220,10 @@ class PracticeHistoryEnhancer {
                     
                     <div class="modal-footer">
                         <button class="btn btn-secondary" onclick="document.getElementById('export-dialog').remove()">
-                            取消
+                            ${pheT('common.cancel', null, '取消')}
                         </button>
                         <button class="btn btn-primary" onclick="window.practiceHistoryEnhancer.performExport()">
-                            <i class="fas fa-download"></i> 导出
+                            <i class="fas fa-download"></i> ${pheT('shelf.action.export', null, '导出')}
                         </button>
                     </div>
                 </div>
@@ -242,7 +250,7 @@ class PracticeHistoryEnhancer {
 
         } catch (error) {
             console.error('导出失败:', error);
-            window.showMessage('导出失败: ' + error.message, 'error');
+            window.showMessage(pheT('history.export.failed', { message: error.message }, '导出失败: {message}'), 'error');
         }
     }
 
@@ -251,13 +259,13 @@ class PracticeHistoryEnhancer {
      */
     async exportAsMarkdown() {
         if (!window.MarkdownExporter) {
-            throw new Error('MarkdownExporter 未加载');
+            throw new Error(pheT('history.export.noMd', null, 'MarkdownExporter 未加载'));
         }
         
         const exporter = new MarkdownExporter();
         await exporter.exportToMarkdown();
         
-        window.showMessage('Markdown 格式导出成功', 'success');
+        window.showMessage(pheT('history.export.mdDone', null, 'Markdown 格式导出成功'), 'success');
     }
 
     /**
@@ -267,7 +275,7 @@ class PracticeHistoryEnhancer {
         try {
             const practiceRecords = await window.AppData.practice.list({ projection: 'light' });
             if (!Array.isArray(practiceRecords) || practiceRecords.length === 0) {
-                throw new Error('没有练习记录可导出');
+                throw new Error(pheT('history.export.none', null, '没有练习记录可导出'));
             }
             const data = await window.AppData.backups.export({ domains: ['practice'] });
 
@@ -282,7 +290,7 @@ class PracticeHistoryEnhancer {
             URL.revokeObjectURL(url);
             
             if (window.showMessage) {
-                window.showMessage('JSON 格式导出成功', 'success');
+                window.showMessage(pheT('history.export.jsonDone', null, 'JSON 格式导出成功'), 'success');
             }
             
         } catch (error) {
@@ -312,22 +320,22 @@ class PracticeHistoryEnhancer {
             const record = await this.fetchRecordById(recordId);
             
             if (!record) {
-                throw new Error('记录不存在');
+                throw new Error(pheT('record.notFound', null, '记录不存在'));
             }
             
             // 使用练习记录弹窗组件显示详情
             if (window.practiceRecordModal) {
                 window.practiceRecordModal.show(record);
             } else {
-                throw new Error('PracticeRecordModal 组件未加载');
+                throw new Error(pheT('history.noModal', null, 'PracticeRecordModal 组件未加载'));
             }
             
         } catch (error) {
             console.error('显示记录详情失败:', error);
             if (window.showMessage) {
-                window.showMessage('无法显示记录详情: ' + error.message, 'error');
+                window.showMessage(pheT('history.detailFailed', { message: error.message }, '无法显示记录详情: {message}'), 'error');
             } else {
-                alert('无法显示记录详情: ' + error.message);
+                alert(pheT('history.detailFailed', { message: error.message }, '无法显示记录详情: {message}'));
             }
         }
     }
