@@ -17866,7 +17866,7 @@ class BrowseStateManager {
         if (typeof window.DOM !== 'undefined' && window.DOM.delegate) {
             // 监听导航按钮点击
             window.DOM.delegate('click', '.nav-btn', function(e) {
-                if (this.textContent.includes('题库浏览')) {
+                if (this.dataset.view === 'browse' || this.textContent.includes('题库浏览')) {
                     window.browseStateManager.handleBrowseNavigation();
                 }
             });
@@ -17876,7 +17876,7 @@ class BrowseStateManager {
             // 降级到传统监听器
             document.addEventListener('click', (event) => {
                 const navBtn = event.target.closest('.nav-btn');
-                if (navBtn && navBtn.textContent.includes('题库浏览')) {
+                if (navBtn && (navBtn.dataset.view === 'browse' || navBtn.textContent.includes('题库浏览'))) {
                     this.handleBrowseNavigation();
                 }
             });
