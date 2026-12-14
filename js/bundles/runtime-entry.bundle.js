@@ -415,10 +415,12 @@
         "backup.restoreFailed": "Khôi phục bản sao lưu thất bại: {error}",
         "backup.restored": "Đã khôi phục bản sao lưu",
         "backup.restoring": "Đang khôi phục bản sao lưu...",
+        "boot.degraded": "Khởi động gặp lỗi, đã chuyển sang chế độ giản lược",
         "boot.initResources": "Đang chuẩn bị tài nguyên...",
         "boot.libraryLoaded": "Đã nạp thư viện đề",
         "boot.loadingIndex": "Đang tải chỉ mục thư viện đề",
         "boot.parsingLibrary": "Đang phân tích dữ liệu thư viện đề",
+        "boot.ready": "Hệ thống đã sẵn sàng",
         "boot.waking": "Đang khởi động IELTS Atlas...",
         "bootdiag.eventId": "Mã sự kiện: {id}",
         "bootdiag.export": "Xuất chẩn đoán",
@@ -615,6 +617,8 @@
         "diag.unknown": "không rõ",
         "dict.add": "Thêm vào sổ từ",
         "dict.added": "Đã thêm",
+        "dict.err.loadFailed": "Không tải được từ điển, hãy thử lại",
+        "dict.err.notReady": "Từ điển chưa sẵn sàng, hãy thử lại",
         "dict.highlightTerm": "Từ tô sáng",
         "dict.label.en": "Nghĩa tiếng Anh",
         "dict.label.example": "Câu ví dụ",
@@ -946,6 +950,7 @@
         "listening.review.noScore": "Chưa lưu kết quả chấm",
         "listening.review.position": "Mục {n} / {total} · {title}",
         "listening.review.prev": "Mục trước",
+        "listening.review.timerTitle": "Thời gian làm bài trước đây (chế độ xem lại)",
         "listening.review.title": "Xem lại bài đã làm · Chỉ xem",
         "lrs.duration.minutesOnly": "{m} phút",
         "lrs.ev.locate": "Bấm để tới câu {q}",
@@ -2451,10 +2456,12 @@
         "backup.restoreFailed": "Backup restore failed: {error}",
         "backup.restored": "Backup restored",
         "backup.restoring": "Restoring backup...",
+        "boot.degraded": "Startup problem; reduced mode is on",
         "boot.initResources": "Preparing resources...",
         "boot.libraryLoaded": "Library loaded",
         "boot.loadingIndex": "Loading the library index",
         "boot.parsingLibrary": "Parsing library data",
+        "boot.ready": "Ready",
         "boot.waking": "Starting IELTS Atlas...",
         "bootdiag.eventId": "Event ID: {id}",
         "bootdiag.export": "Export diagnostics",
@@ -2651,6 +2658,8 @@
         "diag.unknown": "unknown",
         "dict.add": "Add to notebook",
         "dict.added": "Added",
+        "dict.err.loadFailed": "Couldn't load the dictionary; try again",
+        "dict.err.notReady": "The dictionary isn't ready; try again",
         "dict.highlightTerm": "Highlighted word",
         "dict.label.en": "English definition",
         "dict.label.example": "Example",
@@ -2982,6 +2991,7 @@
         "listening.review.noScore": "Score not saved",
         "listening.review.position": "Entry {n} / {total} · {title}",
         "listening.review.prev": "Previous",
+        "listening.review.timerTitle": "Past attempt duration (review mode)",
         "listening.review.title": "Past attempt review · Read-only",
         "lrs.duration.minutesOnly": "{m} min",
         "lrs.ev.locate": "Click to go to question {q}",
@@ -4487,10 +4497,12 @@
         "backup.restoreFailed": "备份恢复失败: {error}",
         "backup.restored": "备份恢复成功",
         "backup.restoring": "正在恢复备份...",
+        "boot.degraded": "启动异常，已启用降级模式",
         "boot.initResources": "初始化资源...",
         "boot.libraryLoaded": "题库装载完成",
         "boot.loadingIndex": "加载题库索引",
         "boot.parsingLibrary": "解析题库数据",
+        "boot.ready": "系统就绪",
         "boot.waking": "正在唤醒 IELTS Atlas...",
         "bootdiag.eventId": "事件编号：{id}",
         "bootdiag.export": "导出诊断",
@@ -4687,6 +4699,8 @@
         "diag.unknown": "未知",
         "dict.add": "加入生词本",
         "dict.added": "已加入",
+        "dict.err.loadFailed": "词典加载失败，请重试",
+        "dict.err.notReady": "词典未就绪，请重试",
         "dict.highlightTerm": "高亮词",
         "dict.label.en": "英文释义",
         "dict.label.example": "例句",
@@ -5018,6 +5032,7 @@
         "listening.review.noScore": "未保存判分",
         "listening.review.position": "历史条目 {n} / {total} · {title}",
         "listening.review.prev": "上一条",
+        "listening.review.timerTitle": "历史练习用时（复盘模式）",
         "listening.review.title": "历史原卷复盘 · 只读",
         "lrs.duration.minutesOnly": "{m}分",
         "lrs.ev.locate": "点击定位第 {q} 题",
@@ -7022,6 +7037,15 @@
 (function bootScreenModule(global) {
     'use strict';
 
+    function bootScreenT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     var overlay = null;
     var progressBar = null;
     var progressText = null;
@@ -7082,13 +7106,13 @@
     }
 
     function complete() {
-        setStage('系统就绪', 100);
+        setStage(bootScreenT('boot.ready', null, '系统就绪'), 100);
         setTimeout(hideOverlay, 480);
     }
 
     function fail(errorMessage, error) {
         try { global.AppDiagnostics?.startupFailed(error || new Error('Application startup failed.')); } catch (_) { }
-        setStage(errorMessage || '启动异常，已启用降级模式', 100);
+        setStage(errorMessage || bootScreenT('boot.degraded', null, '启动异常，已启用降级模式'), 100);
         setTimeout(hideOverlay, 800);
     }
 
