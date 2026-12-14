@@ -1,6 +1,14 @@
 (function initReviewHighlightDictionary(global) {
     'use strict';
 
+    function rhdT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     const STYLE_ID = 'review-highlight-dictionary-style';
     const BUBBLE_ID = 'review-highlight-dictionary-bubble';
     const INTERACTIVE_CLASS = 'review-dictionary-highlight';
@@ -244,8 +252,8 @@
             <div class="vocab-part">
                 <div class="vocab-term">${escapeHtml(part.term || part.lemma || part.requested)}</div>
                 ${meta ? `<div class="vocab-meta">${escapeHtml(meta)}</div>` : ''}
-                ${part.zh ? `<div class="vocab-section"><div class="vocab-label">中文释义</div><div class="vocab-text">${escapeHtml(part.zh)}</div></div>` : ''}
-                ${part.en ? `<div class="vocab-section"><div class="vocab-label">英文释义</div><div class="vocab-text">${escapeHtml(part.en)}</div></div>` : ''}
+                ${part.zh ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.zh', null, '中文释义')}</div><div class="vocab-text">${escapeHtml(part.zh)}</div></div>` : ''}
+                ${part.en ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.en', null, '英文释义')}</div><div class="vocab-text">${escapeHtml(part.en)}</div></div>` : ''}
             </div>
         `;
     }
@@ -254,7 +262,7 @@
         const found = lookup && lookup.found;
         const term = cleanText((lookup && (lookup.term || lookup.requested)) || '');
         const meta = found && !Array.isArray(lookup.parts)
-            ? [lookup.phonetic ? `/${lookup.phonetic}/` : '', lookup.pos || '', lookup.sourceLabel || '本地词典']
+            ? [lookup.phonetic ? `/${lookup.phonetic}/` : '', lookup.pos || '', lookup.sourceLabel || rhdT('dict.localSource', null, '本地词典')]
                 .filter(Boolean)
                 .join(' · ')
             : '';
@@ -264,30 +272,30 @@
         const body = !found
             ? `
                 <div class="vocab-section">
-                    <div class="vocab-label">本地词典</div>
-                    <div class="vocab-text">未收录该高亮内容。可先加入阅读高亮生词，后续手动补充释义。</div>
+                    <div class="vocab-label">${rhdT('dict.localSource', null, '本地词典')}</div>
+                    <div class="vocab-text">${rhdT('dict.notFound', null, '未收录该高亮内容。可先加入阅读高亮生词，后续手动补充释义。')}</div>
                 </div>
             `
             : (Array.isArray(lookup.parts) && lookup.parts.length
                 ? lookup.parts.map(renderPart).join('')
                 : `
-                    ${lookup.zh ? `<div class="vocab-section"><div class="vocab-label">中文释义</div><div class="vocab-text">${escapeHtml(lookup.zh)}</div></div>` : ''}
-                    ${lookup.en ? `<div class="vocab-section"><div class="vocab-label">英文释义</div><div class="vocab-text">${escapeHtml(lookup.en)}</div></div>` : ''}
-                    ${lookup.example ? `<div class="vocab-section"><div class="vocab-label">例句</div><div class="vocab-text">${escapeHtml(lookup.example)}</div></div>` : ''}
-                    ${sourceLine ? `<div class="vocab-section"><div class="vocab-label">来源</div><div class="vocab-text">${escapeHtml(sourceLine)}</div></div>` : ''}
+                    ${lookup.zh ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.zh', null, '中文释义')}</div><div class="vocab-text">${escapeHtml(lookup.zh)}</div></div>` : ''}
+                    ${lookup.en ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.en', null, '英文释义')}</div><div class="vocab-text">${escapeHtml(lookup.en)}</div></div>` : ''}
+                    ${lookup.example ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.example', null, '例句')}</div><div class="vocab-text">${escapeHtml(lookup.example)}</div></div>` : ''}
+                    ${sourceLine ? `<div class="vocab-section"><div class="vocab-label">${rhdT('dict.label.source', null, '来源')}</div><div class="vocab-text">${escapeHtml(sourceLine)}</div></div>` : ''}
                 `);
 
         return `
             <div class="vocab-bubble-head">
                 <div>
-                    <h4 class="vocab-term">${escapeHtml(term || lookup.requested || '高亮词')}</h4>
+                    <h4 class="vocab-term">${escapeHtml(term || lookup.requested || rhdT('dict.highlightTerm', null, '高亮词'))}</h4>
                     ${meta ? `<div class="vocab-meta">${escapeHtml(meta)}</div>` : ''}
                 </div>
-                <button class="vocab-close" type="button" data-vocab-close aria-label="关闭">×</button>
+                <button class="vocab-close" type="button" data-vocab-close aria-label="${rhdT('common.close', null, '关闭')}">×</button>
             </div>
             ${body}
             <div class="vocab-actions">
-                <button class="vocab-add" type="button" data-vocab-add disabled>正在读取…</button>
+                <button class="vocab-add" type="button" data-vocab-add disabled>${rhdT('dict.reading', null, '正在读取…')}</button>
             </div>
         `;
     }
@@ -322,12 +330,12 @@
         activePopup = popup;
         const bubble = ensureBubble();
         if (!getLookupService() && typeof global.ensureReadingDictionary === 'function') {
-            bubble.textContent = '正在加载词典…';
+            bubble.textContent = rhdT('dict.loading', null, '正在加载词典…');
             positionBubble(bubble, highlight);
             global.ensureReadingDictionary().then(() => {
                 if (isActivePopup(popup)) openBubble(highlight);
             }).catch(() => {
-                if (isActivePopup(popup)) bubble.textContent = '词典加载失败，请再次点击生词重试。';
+                if (isActivePopup(popup)) bubble.textContent = rhdT('dict.loadFailed', null, '词典加载失败，请再次点击生词重试。');
             });
         } else {
             popup.lookup = lookupTerm(term);
@@ -480,7 +488,7 @@
         if (!isActivePopup(popup)) return;
         const button = popup.button;
         popup.state = 'loading';
-        button.textContent = '正在读取…';
+        button.textContent = rhdT('dict.reading', null, '正在读取…');
         button.title = '';
         button.disabled = true;
         try {
@@ -501,14 +509,14 @@
             const collected = model.query(snapshot, { articleId }).terms.some(entry => entry.term.id === termId);
             if (!isActivePopup(popup)) return;
             popup.state = collected ? 'collected' : 'uncollected';
-            button.textContent = collected ? '已加入' : '加入生词本';
+            button.textContent = collected ? rhdT('dict.added', null, '已加入') : rhdT('dict.add', null, '加入生词本');
             button.disabled = collected;
         } catch (error) {
             if (!isActivePopup(popup)) return;
             const unavailable = error && error.code === 'BACKEND_UNAVAILABLE';
             popup.state = unavailable ? 'reload-required' : 'read-failed';
-            button.textContent = unavailable ? '请刷新页面后重试' : '读取失败，点击重试';
-            button.title = unavailable ? button.textContent : '无法确认收藏状态，请点击重试。';
+            button.textContent = unavailable ? rhdT('dict.reloadPage', null, '请刷新页面后重试') : rhdT('dict.readFailed', null, '读取失败，点击重试');
+            button.title = unavailable ? button.textContent : rhdT('dict.statusUnknown', null, '无法确认收藏状态，请点击重试。');
             button.disabled = unavailable;
         }
     }
@@ -606,7 +614,7 @@
         }
         popup.state = 'saving';
         if (button instanceof HTMLButtonElement) {
-            button.textContent = '保存中…';
+            button.textContent = rhdT('dict.saving', null, '保存中…');
             button.disabled = true;
         }
         const hostOutcome = postVocabPayload(payload);
@@ -622,9 +630,9 @@
         if (isActivePopup(popup) && button instanceof HTMLButtonElement) {
             popup.state = persisted ? 'collected' : 'save-failed';
             const unavailable = errorCode === 'BACKEND_UNAVAILABLE';
-            button.textContent = persisted ? '已加入' : unavailable
-                ? (hostOutcome ? '请刷新主页并重开阅读页后重试' : '请刷新页面后重试')
-                : '保存失败';
+            button.textContent = persisted ? rhdT('dict.added', null, '已加入') : unavailable
+                ? (hostOutcome ? rhdT('dict.reloadHost', null, '请刷新主页并重开阅读页后重试') : rhdT('dict.reloadPage', null, '请刷新页面后重试'))
+                : rhdT('dict.saveFailed', null, '保存失败');
             button.title = !persisted && unavailable ? button.textContent : '';
             button.disabled = persisted;
         }
@@ -644,7 +652,7 @@
                 if (enabled) {
                     node.setAttribute('tabindex', '0');
                     node.setAttribute('role', 'button');
-                    node.setAttribute('aria-label', `查看释义：${cleanText(node.textContent)}`);
+                    node.setAttribute('aria-label', rhdT('dict.viewMeaning', { text: cleanText(node.textContent) }, '查看释义：{text}'));
                 } else {
                     node.removeAttribute('tabindex');
                     node.removeAttribute('role');
