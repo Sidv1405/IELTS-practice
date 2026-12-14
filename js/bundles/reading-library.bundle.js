@@ -1329,7 +1329,7 @@
                     await global.AppLazyLoader.ensureGroup('reading-tools');
                 }
                 if (!global.ReadingVocabStore || typeof global.ReadingVocabStore.init !== 'function') {
-                    throw new Error('生词本模块尚未就绪');
+                    throw new Error(nbT('nb.err.notReady', null, '生词本模块尚未就绪'));
                 }
                 await global.ReadingVocabStore.init();
                 if (sequence !== this._loadSequence) return;
