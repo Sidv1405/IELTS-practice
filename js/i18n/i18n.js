@@ -11,7 +11,7 @@
  * - Static HTML uses data-i18n="key" (text) and data-i18n-attr="attr:key;attr:key".
  *   When a key is missing in every dictionary, the element keeps its original text.
  * - The chosen locale is persisted through AppData.preferences (data kernel v2),
- *   never through raw localStorage, so it is backed up with other preferences.
+ *   never through raw browser storage, so it is backed up with other preferences.
  */
 (function installAppI18n(global) {
     'use strict';

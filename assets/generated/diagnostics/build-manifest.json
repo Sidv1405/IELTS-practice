@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "appVersion": "0.6.4",
-  "buildId": "sha256:51554478a986377515b52de2f8c223533430818a2a5b674d871d4eb1083ca146",
+  "buildId": "sha256:d0ebbcd0ffbc3edd1342a3bd153230713179abbd5327b6216c111c29893359e9",
   "mappingPath": "assets/generated/diagnostics/build-manifest.json",
   "readingResources": [
     "assets/generated/reading-exams/p1-high-01.js",
@@ -678,7 +678,7 @@
     },
     {
       "path": "js/bundles/listening-wrapper.bundle.js",
-      "sha256": "fe24d7ffa62de5e99571c1d9448c872b13891f50f872e7f31e41dd1a0a0a44c7"
+      "sha256": "81e30e0544823a98e8b9e0a06aabf8e4088749dda3b708bc9a43d63a47980b33"
     },
     {
       "path": "js/bundles/more.bundle.js",
@@ -698,7 +698,7 @@
     },
     {
       "path": "js/bundles/reading-page.bundle.js",
-      "sha256": "3be78ab4cb1c4aff12f7c3bc5829e0535cc35a014cdd3b3751ba3ad91db1f50b"
+      "sha256": "ed359df687b494e76bea70f79b252d2343831f31fca2dd6fa2d8949b79617922"
     },
     {
       "path": "js/bundles/reading-tools.bundle.js",
@@ -706,7 +706,7 @@
     },
     {
       "path": "js/bundles/runtime-entry.bundle.js",
-      "sha256": "a33dacfdb4736d2cad23b0184828024fe733f1d082b3a2e506876bfb03fa1cdc"
+      "sha256": "8138f61195660d0b6f0f917d5a65732bfa72c5b5cea632491496cebbc8b7fdd9"
     },
     {
       "path": "js/bundles/session.bundle.js",
