@@ -1117,6 +1117,16 @@
 (function initMiniGames(global) {
     'use strict';
 
+    function miniT(key, params, fallback) {
+        var i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) {
+            return params[name] !== undefined && params[name] !== null ? String(params[name]) : match;
+        });
+    }
+
     var DEFAULT_VOCAB_SPARK_WORDS = [
         { word: 'meticulous', meaning: '一丝不苟的' },
         { word: 'resilient', meaning: '有韧性的' },
@@ -1247,7 +1257,7 @@
                     throw error;
                 }
                 if (!vocabSparkFallbackNoticeShown && typeof global.showMessage === 'function') {
-                    global.showMessage('词汇表加载失败，已使用内置词库', 'warning');
+                    global.showMessage(miniT('mini.lexicon.fallback', null, '词汇表加载失败，已使用内置词库'), 'warning');
                     vocabSparkFallbackNoticeShown = true;
                 }
                 resetVocabSparkDeck();
@@ -1328,7 +1338,7 @@
 
         if (!modal || !questionEl || !feedbackEl || !progressEl || !inputWrapper || !answerInput || !nextBtn) {
             if (typeof global.showMessage === 'function') {
-                global.showMessage('小游戏容器缺失', 'error');
+                global.showMessage(miniT('mini.containerMissing', null, '小游戏容器缺失'), 'error');
             }
             return;
         }
@@ -1339,7 +1349,7 @@
         modal.removeAttribute('hidden');
         modal.classList.add('active');
 
-        questionEl.textContent = '词库加载中，请稍候...';
+        questionEl.textContent = miniT('mini.loading', null, '词库加载中，请稍候...');
         questionEl.classList.remove('reveal');
         inputWrapper.classList.remove('hidden');
         answerInput.value = '';
@@ -1347,7 +1357,7 @@
         answerInput.classList.remove('is-error');
         feedbackEl.textContent = '';
         progressEl.textContent = '';
-        nextBtn.textContent = '下一题';
+        nextBtn.textContent = miniT('mini.next', null, '下一题');
         nextBtn.disabled = true;
         nextBtn.dataset.gameAction = 'next';
 
@@ -1376,7 +1386,7 @@
         } catch (error) {
             console.error('[VocabSpark] 初始化失败:', error);
             if (typeof global.showMessage === 'function') {
-                global.showMessage('词汇挑战初始化失败，请稍后重试', 'error');
+                global.showMessage(miniT('mini.initFailed', null, '词汇挑战初始化失败，请稍后重试'), 'error');
             }
             closeMiniGame();
         }
@@ -1418,11 +1428,11 @@
         answerInput.focus();
 
         feedbackEl.textContent = initial
-            ? '请根据中文释义输入英文单词'
-            : '继续输入下一题的英文拼写';
+            ? miniT('mini.prompt.first', null, '请根据中文释义输入英文单词')
+            : miniT('mini.prompt.next', null, '继续输入下一题的英文拼写');
 
-        progressEl.textContent = '第 ' + (vocabSparkState.completed + 1) + ' / ' + vocabSparkState.total + ' 题';
-        nextBtn.textContent = '下一题';
+        progressEl.textContent = miniT('mini.progress', { current: vocabSparkState.completed + 1, total: vocabSparkState.total }, '第 {current} / {total} 题');
+        nextBtn.textContent = miniT('mini.next', null, '下一题');
         nextBtn.disabled = false;
         nextBtn.dataset.gameAction = 'next';
     }
@@ -1441,16 +1451,16 @@
 
         clearVocabSparkRevealTimer();
 
-        questionEl.textContent = '🎉 恭喜完成词汇火花挑战！';
+        questionEl.textContent = '🎉 ' + miniT('mini.done.title', null, '恭喜完成词汇火花挑战！');
         questionEl.classList.remove('reveal');
         inputWrapper.classList.add('hidden');
         answerInput.disabled = true;
         answerInput.value = '';
         answerInput.classList.remove('is-error');
 
-        feedbackEl.textContent = '本轮共答对 ' + vocabSparkState.score + ' / ' + vocabSparkState.total + ' 题';
+        feedbackEl.textContent = miniT('mini.done.score', { score: vocabSparkState.score, total: vocabSparkState.total }, '本轮共答对 {score} / {total} 题');
         progressEl.textContent = '';
-        nextBtn.textContent = '再来一局';
+        nextBtn.textContent = miniT('mini.playAgain', null, '再来一局');
         nextBtn.disabled = false;
         nextBtn.dataset.gameAction = 'restart';
         vocabSparkState.phase = 'summary';
@@ -1473,7 +1483,7 @@
         var raw = answerInput.value || '';
         var normalized = raw.trim();
         if (!normalized) {
-            feedbackEl.textContent = '请先输入与释义对应的英文单词。';
+            feedbackEl.textContent = miniT('mini.enterFirst', null, '请先输入与释义对应的英文单词。');
             answerInput.focus();
             return;
         }
@@ -1483,7 +1493,7 @@
             vocabSparkState.queue.shift();
             vocabSparkState.completed += 1;
             vocabSparkState.score += 1;
-            feedbackEl.textContent = '✅ 正确，继续下一题！';
+            feedbackEl.textContent = '✅ ' + miniT('mini.correct', null, '正确，继续下一题！');
             answerInput.value = '';
             answerInput.classList.remove('is-error');
 
@@ -1498,12 +1508,12 @@
             return;
         }
 
-        feedbackEl.textContent = '❌ 正确拼写：' + expected;
+        feedbackEl.textContent = '❌ ' + miniT('mini.correctSpelling', { word: expected }, '正确拼写：{word}');
         answerInput.classList.add('is-error');
         answerInput.disabled = true;
         nextBtn.disabled = true;
         questionEl.classList.add('reveal');
-        questionEl.textContent = '正确拼写：' + expected;
+        questionEl.textContent = miniT('mini.correctSpelling', { word: expected }, '正确拼写：{word}');
         vocabSparkState.phase = 'revealing';
 
         clearVocabSparkRevealTimer();
@@ -1518,7 +1528,7 @@
             answerInput.value = '';
             answerInput.classList.remove('is-error');
             answerInput.focus();
-            feedbackEl.textContent = '再试一次，把拼写牢记于心。';
+            feedbackEl.textContent = miniT('mini.tryAgain', null, '再试一次，把拼写牢记于心。');
             nextBtn.disabled = false;
             vocabSparkState.phase = 'answering';
         }, 3000);
@@ -1563,7 +1573,7 @@
         var answerInput = document.getElementById('mini-game-answer');
 
         if (questionEl) {
-            questionEl.textContent = '准备好点燃词汇力了吗？';
+            questionEl.textContent = miniT('mini.ready', null, '准备好点燃词汇力了吗？');
             questionEl.classList.remove('reveal');
         }
         if (feedbackEl) {
@@ -1618,7 +1628,7 @@
         }
 
         if (typeof global.showMessage === 'function') {
-            global.showMessage('小游戏即将上线，敬请期待', 'info');
+            global.showMessage(miniT('mini.comingSoon', null, '小游戏即将上线，敬请期待'), 'info');
         }
     }
 

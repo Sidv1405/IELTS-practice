@@ -1,4 +1,4 @@
-globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"sha256:068e3a77aca8d934f05d5f84eda53786555e32489859f2d7f50e2ce283fe70bc","mappingPath":"assets/generated/diagnostics/build-manifest.json","readingResources":["assets/generated/reading-exams/p1-high-01.js","assets/generated/reading-exams/p1-high-05.js","assets/generated/reading-exams/p1-high-101.js","assets/generated/reading-exams/p1-high-105.js","assets/generated/reading-exams/p1-high-110.js","assets/generated/reading-exams/p1-high-118.js","assets/generated/reading-exams/p1-high-171.js","assets/generated/reading-exams/p1-high-194.js","assets/generated/reading-exams/p1-high-200.js","assets/generated/reading-exams/p1-high-211.js","assets/generated/reading-exams/p1-high-216.js","assets/generated/reading-exams/p1-high-227.js","assets/generated/reading-exams/p1-high-229.js","assets/generated/reading-exams/p1-high-230.js","assets/generated/reading-exams/p1-high-231.js","assets/generated/reading-exams/p1-high-24.js","assets/generated/reading-exams/p1-high-240.js","assets/generated/reading-exams/p1-high-254.js","assets/generated/reading-exams/p1-high-257.js","assets/generated/reading-exams/p1-high-27.js","assets/generated/reading-exams/p1-high-31.js","assets/generated/reading-exams/p1-high-79.js","assets/generated/reading-exams/p1-high-82.js","assets/generated/reading-exams/p1-high-90.js","assets/generated/reading-exams/p1-high-92.js","assets/generated/reading-exams/p1-low-02.js","assets/generated/reading-exams/p1-low-106.js","assets/generated/reading-exams/p1-low-107.js","assets/generated/reading-exams/p1-low-108.js","assets/generated/reading-exams/p1-low-109.js","assets/generated/reading-exams/p1-low-11.js","assets/generated/reading-exams/p1-low-111.js","assets/generated/reading-exams/p1-low-112.js","assets/generated/reading-exams/p1-low-113.js","assets/generated/reading-exams/p1-low-114.js","assets/generated/reading-exams/p1-low-116.js","assets/generated/reading-exams/p1-low-127.js","assets/generated/reading-exams/p1-low-13.js","assets/generated/reading-exams/p1-low-138.js","assets/generated/reading-exams/p1-low-149.js","assets/generated/reading-exams/p1-low-160.js","assets/generated/reading-exams/p1-low-223.js","assets/generated/reading-exams/p1-low-30.js","assets/generated/reading-exams/p1-low-34.js","assets/generated/reading-exams/p1-low-35.js","assets/generated/reading-exams/p1-low-40.js","assets/generated/reading-exams/p1-low-45.js","assets/generated/reading-exams/p1-low-46.js","assets/generated/reading-exams/p1-low-47.js","assets/generated/reading-exams/p1-low-48.js","assets/generated/reading-exams/p1-low-52.js","assets/generated/reading-exams/p1-low-53.js","assets/generated/reading-exams/p1-low-61.js","assets/generated/reading-exams/p1-low-67.js","assets/generated/reading-exams/p1-low-68.js","assets/generated/reading-exams/p1-low-69.js","assets/generated/reading-exams/p1-low-70.js","assets/generated/reading-exams/p1-low-72.js","assets/generated/reading-exams/p1-low-80.js","assets/generated/reading-exams/p1-low-81.js","assets/generated/reading-exams/p1-low-84.js","assets/generated/reading-exams/p1-low-99.js","assets/generated/reading-exams/p1-medium-115.js","assets/generated/reading-exams/p1-medium-117.js","assets/generated/reading-exams/p1-medium-119.js","assets/generated/reading-exams/p1-medium-182.js","assets/generated/reading-exams/p1-medium-20.js","assets/generated/reading-exams/p1-medium-246.js","assets/generated/reading-exams/p1-medium-247.js","assets/generated/reading-exams/p1-medium-249.js","assets/generated/reading-exams/p1-medium-251.js","assets/generated/reading-exams/p1-medium-29.js","assets/generated/reading-exams/p1-medium-33.js","assets/generated/reading-exams/p1-medium-57.js","assets/generated/reading-exams/p1-medium-60.js","assets/generated/reading-exams/p1-medium-63.js","assets/generated/reading-exams/p2-high-09.js","assets/generated/reading-exams/p2-high-120.js","assets/generated/reading-exams/p2-high-123.js","assets/generated/reading-exams/p2-high-124.js","assets/generated/reading-exams/p2-high-128.js","assets/generated/reading-exams/p2-high-130.js","assets/generated/reading-exams/p2-high-131.js","assets/generated/reading-exams/p2-high-133.js","assets/generated/reading-exams/p2-high-134.js","assets/generated/reading-exams/p2-high-136.js","assets/generated/reading-exams/p2-high-137.js","assets/generated/reading-exams/p2-high-139.js","assets/generated/reading-exams/p2-high-14.js","assets/generated/reading-exams/p2-high-141.js","assets/generated/reading-exams/p2-high-145.js","assets/generated/reading-exams/p2-high-16.js","assets/generated/reading-exams/p2-high-17.js","assets/generated/reading-exams/p2-high-19.js","assets/generated/reading-exams/p2-high-201.js","assets/generated/reading-exams/p2-high-21.js","assets/generated/reading-exams/p2-high-225.js","assets/generated/reading-exams/p2-high-23.js","assets/generated/reading-exams/p2-high-232.js","assets/generated/reading-exams/p2-high-233.js","assets/generated/reading-exams/p2-high-234.js","assets/generated/reading-exams/p2-high-235.js","assets/generated/reading-exams/p2-high-236.js","assets/generated/reading-exams/p2-high-239.js","assets/generated/reading-exams/p2-high-25.js","assets/generated/reading-exams/p2-high-250.js","assets/generated/reading-exams/p2-high-91.js","assets/generated/reading-exams/p2-low-06.js","assets/generated/reading-exams/p2-low-08.js","assets/generated/reading-exams/p2-low-102.js","assets/generated/reading-exams/p2-low-103.js","assets/generated/reading-exams/p2-low-104.js","assets/generated/reading-exams/p2-low-122.js","assets/generated/reading-exams/p2-low-125.js","assets/generated/reading-exams/p2-low-132.js","assets/generated/reading-exams/p2-low-135.js","assets/generated/reading-exams/p2-low-140.js","assets/generated/reading-exams/p2-low-142.js","assets/generated/reading-exams/p2-low-143.js","assets/generated/reading-exams/p2-low-147.js","assets/generated/reading-exams/p2-low-148.js","assets/generated/reading-exams/p2-low-222.js","assets/generated/reading-exams/p2-low-240.js","assets/generated/reading-exams/p2-low-242.js","assets/generated/reading-exams/p2-low-252.js","assets/generated/reading-exams/p2-low-253.js","assets/generated/reading-exams/p2-low-37.js","assets/generated/reading-exams/p2-low-39.js","assets/generated/reading-exams/p2-low-41.js","assets/generated/reading-exams/p2-low-49.js","assets/generated/reading-exams/p2-low-50.js","assets/generated/reading-exams/p2-low-51.js","assets/generated/reading-exams/p2-low-62.js","assets/generated/reading-exams/p2-low-64.js","assets/generated/reading-exams/p2-low-65.js","assets/generated/reading-exams/p2-low-73.js","assets/generated/reading-exams/p2-low-75.js","assets/generated/reading-exams/p2-low-77.js","assets/generated/reading-exams/p2-low-87.js","assets/generated/reading-exams/p2-low-94.js","assets/generated/reading-exams/p2-low-96.js","assets/generated/reading-exams/p2-medium-10.js","assets/generated/reading-exams/p2-medium-121.js","assets/generated/reading-exams/p2-medium-126.js","assets/generated/reading-exams/p2-medium-129.js","assets/generated/reading-exams/p2-medium-144.js","assets/generated/reading-exams/p2-medium-146.js","assets/generated/reading-exams/p2-medium-209.js","assets/generated/reading-exams/p2-medium-213.js","assets/generated/reading-exams/p2-medium-217.js","assets/generated/reading-exams/p2-medium-243.js","assets/generated/reading-exams/p2-medium-245.js","assets/generated/reading-exams/p2-medium-248.js","assets/generated/reading-exams/p2-medium-58.js","assets/generated/reading-exams/p2-medium-86.js","assets/generated/reading-exams/p2-medium-93.js","assets/generated/reading-exams/p3-high-03.js","assets/generated/reading-exams/p3-high-04.js","assets/generated/reading-exams/p3-high-15.js","assets/generated/reading-exams/p3-high-150.js","assets/generated/reading-exams/p3-high-156.js","assets/generated/reading-exams/p3-high-157.js","assets/generated/reading-exams/p3-high-159.js","assets/generated/reading-exams/p3-high-161.js","assets/generated/reading-exams/p3-high-164.js","assets/generated/reading-exams/p3-high-167.js","assets/generated/reading-exams/p3-high-170.js","assets/generated/reading-exams/p3-high-173.js","assets/generated/reading-exams/p3-high-174.js","assets/generated/reading-exams/p3-high-178.js","assets/generated/reading-exams/p3-high-180.js","assets/generated/reading-exams/p3-high-181.js","assets/generated/reading-exams/p3-high-184.js","assets/generated/reading-exams/p3-high-189.js","assets/generated/reading-exams/p3-high-192.js","assets/generated/reading-exams/p3-high-204.js","assets/generated/reading-exams/p3-high-206.js","assets/generated/reading-exams/p3-high-212.js","assets/generated/reading-exams/p3-high-218.js","assets/generated/reading-exams/p3-high-221.js","assets/generated/reading-exams/p3-high-228.js","assets/generated/reading-exams/p3-high-229.js","assets/generated/reading-exams/p3-high-255.js","assets/generated/reading-exams/p3-high-256.js","assets/generated/reading-exams/p3-high-32.js","assets/generated/reading-exams/p3-high-89.js","assets/generated/reading-exams/p3-low-07.js","assets/generated/reading-exams/p3-low-078.js","assets/generated/reading-exams/p3-low-100.js","assets/generated/reading-exams/p3-low-12.js","assets/generated/reading-exams/p3-low-151.js","assets/generated/reading-exams/p3-low-153.js","assets/generated/reading-exams/p3-low-158.js","assets/generated/reading-exams/p3-low-163.js","assets/generated/reading-exams/p3-low-165.js","assets/generated/reading-exams/p3-low-166.js","assets/generated/reading-exams/p3-low-172.js","assets/generated/reading-exams/p3-low-175.js","assets/generated/reading-exams/p3-low-186.js","assets/generated/reading-exams/p3-low-187.js","assets/generated/reading-exams/p3-low-190.js","assets/generated/reading-exams/p3-low-198.js","assets/generated/reading-exams/p3-low-219.js","assets/generated/reading-exams/p3-low-240.js","assets/generated/reading-exams/p3-low-28.js","assets/generated/reading-exams/p3-low-36.js","assets/generated/reading-exams/p3-low-38.js","assets/generated/reading-exams/p3-low-42.js","assets/generated/reading-exams/p3-low-43.js","assets/generated/reading-exams/p3-low-44.js","assets/generated/reading-exams/p3-low-54.js","assets/generated/reading-exams/p3-low-55.js","assets/generated/reading-exams/p3-low-56.js","assets/generated/reading-exams/p3-low-59.js","assets/generated/reading-exams/p3-low-71.js","assets/generated/reading-exams/p3-low-74.js","assets/generated/reading-exams/p3-low-76.js","assets/generated/reading-exams/p3-low-78.js","assets/generated/reading-exams/p3-low-83.js","assets/generated/reading-exams/p3-low-85.js","assets/generated/reading-exams/p3-low-88.js","assets/generated/reading-exams/p3-low-95.js","assets/generated/reading-exams/p3-low-97.js","assets/generated/reading-exams/p3-low-98.js","assets/generated/reading-exams/p3-low-999.js","assets/generated/reading-exams/p3-medium-152.js","assets/generated/reading-exams/p3-medium-154.js","assets/generated/reading-exams/p3-medium-155.js","assets/generated/reading-exams/p3-medium-162.js","assets/generated/reading-exams/p3-medium-168.js","assets/generated/reading-exams/p3-medium-169.js","assets/generated/reading-exams/p3-medium-176.js","assets/generated/reading-exams/p3-medium-177.js","assets/generated/reading-exams/p3-medium-179.js","assets/generated/reading-exams/p3-medium-18.js","assets/generated/reading-exams/p3-medium-183.js","assets/generated/reading-exams/p3-medium-185.js","assets/generated/reading-exams/p3-medium-188.js","assets/generated/reading-exams/p3-medium-191.js","assets/generated/reading-exams/p3-medium-197.js","assets/generated/reading-exams/p3-medium-22.js","assets/generated/reading-exams/p3-medium-241.js","assets/generated/reading-exams/p3-medium-244.js","assets/generated/reading-exams/p3-medium-248.js","assets/generated/reading-exams/p3-medium-66.js","assets/generated/reading-explanations/p1-high-01.js","assets/generated/reading-explanations/p1-high-05.js","assets/generated/reading-explanations/p1-high-101.js","assets/generated/reading-explanations/p1-high-105.js","assets/generated/reading-explanations/p1-high-110.js","assets/generated/reading-explanations/p1-high-118.js","assets/generated/reading-explanations/p1-high-171.js","assets/generated/reading-explanations/p1-high-194.js","assets/generated/reading-explanations/p1-high-200.js","assets/generated/reading-explanations/p1-high-211.js","assets/generated/reading-explanations/p1-high-216.js","assets/generated/reading-explanations/p1-high-227.js","assets/generated/reading-explanations/p1-high-229.js","assets/generated/reading-explanations/p1-high-230.js","assets/generated/reading-explanations/p1-high-231.js","assets/generated/reading-explanations/p1-high-24.js","assets/generated/reading-explanations/p1-high-240.js","assets/generated/reading-explanations/p1-high-254.js","assets/generated/reading-explanations/p1-high-257.js","assets/generated/reading-explanations/p1-high-27.js","assets/generated/reading-explanations/p1-high-31.js","assets/generated/reading-explanations/p1-high-79.js","assets/generated/reading-explanations/p1-high-82.js","assets/generated/reading-explanations/p1-high-90.js","assets/generated/reading-explanations/p1-high-92.js","assets/generated/reading-explanations/p1-low-02.js","assets/generated/reading-explanations/p1-low-106.js","assets/generated/reading-explanations/p1-low-107.js","assets/generated/reading-explanations/p1-low-108.js","assets/generated/reading-explanations/p1-low-109.js","assets/generated/reading-explanations/p1-low-11.js","assets/generated/reading-explanations/p1-low-111.js","assets/generated/reading-explanations/p1-low-112.js","assets/generated/reading-explanations/p1-low-113.js","assets/generated/reading-explanations/p1-low-114.js","assets/generated/reading-explanations/p1-low-116.js","assets/generated/reading-explanations/p1-low-127.js","assets/generated/reading-explanations/p1-low-13.js","assets/generated/reading-explanations/p1-low-138.js","assets/generated/reading-explanations/p1-low-149.js","assets/generated/reading-explanations/p1-low-160.js","assets/generated/reading-explanations/p1-low-223.js","assets/generated/reading-explanations/p1-low-30.js","assets/generated/reading-explanations/p1-low-34.js","assets/generated/reading-explanations/p1-low-35.js","assets/generated/reading-explanations/p1-low-40.js","assets/generated/reading-explanations/p1-low-45.js","assets/generated/reading-explanations/p1-low-46.js","assets/generated/reading-explanations/p1-low-47.js","assets/generated/reading-explanations/p1-low-48.js","assets/generated/reading-explanations/p1-low-52.js","assets/generated/reading-explanations/p1-low-53.js","assets/generated/reading-explanations/p1-low-61.js","assets/generated/reading-explanations/p1-low-67.js","assets/generated/reading-explanations/p1-low-68.js","assets/generated/reading-explanations/p1-low-69.js","assets/generated/reading-explanations/p1-low-70.js","assets/generated/reading-explanations/p1-low-72.js","assets/generated/reading-explanations/p1-low-80.js","assets/generated/reading-explanations/p1-low-81.js","assets/generated/reading-explanations/p1-low-84.js","assets/generated/reading-explanations/p1-low-99.js","assets/generated/reading-explanations/p1-medium-115.js","assets/generated/reading-explanations/p1-medium-117.js","assets/generated/reading-explanations/p1-medium-119.js","assets/generated/reading-explanations/p1-medium-182.js","assets/generated/reading-explanations/p1-medium-20.js","assets/generated/reading-explanations/p1-medium-246.js","assets/generated/reading-explanations/p1-medium-247.js","assets/generated/reading-explanations/p1-medium-249.js","assets/generated/reading-explanations/p1-medium-251.js","assets/generated/reading-explanations/p1-medium-29.js","assets/generated/reading-explanations/p1-medium-33.js","assets/generated/reading-explanations/p1-medium-57.js","assets/generated/reading-explanations/p1-medium-60.js","assets/generated/reading-explanations/p1-medium-63.js","assets/generated/reading-explanations/p2-high-09.js","assets/generated/reading-explanations/p2-high-120.js","assets/generated/reading-explanations/p2-high-123.js","assets/generated/reading-explanations/p2-high-124.js","assets/generated/reading-explanations/p2-high-128.js","assets/generated/reading-explanations/p2-high-130.js","assets/generated/reading-explanations/p2-high-131.js","assets/generated/reading-explanations/p2-high-133.js","assets/generated/reading-explanations/p2-high-134.js","assets/generated/reading-explanations/p2-high-136.js","assets/generated/reading-explanations/p2-high-137.js","assets/generated/reading-explanations/p2-high-139.js","assets/generated/reading-explanations/p2-high-14.js","assets/generated/reading-explanations/p2-high-141.js","assets/generated/reading-explanations/p2-high-145.js","assets/generated/reading-explanations/p2-high-16.js","assets/generated/reading-explanations/p2-high-17.js","assets/generated/reading-explanations/p2-high-19.js","assets/generated/reading-explanations/p2-high-201.js","assets/generated/reading-explanations/p2-high-21.js","assets/generated/reading-explanations/p2-high-225.js","assets/generated/reading-explanations/p2-high-23.js","assets/generated/reading-explanations/p2-high-232.js","assets/generated/reading-explanations/p2-high-233.js","assets/generated/reading-explanations/p2-high-234.js","assets/generated/reading-explanations/p2-high-235.js","assets/generated/reading-explanations/p2-high-236.js","assets/generated/reading-explanations/p2-high-239.js","assets/generated/reading-explanations/p2-high-25.js","assets/generated/reading-explanations/p2-high-250.js","assets/generated/reading-explanations/p2-high-91.js","assets/generated/reading-explanations/p2-low-06.js","assets/generated/reading-explanations/p2-low-08.js","assets/generated/reading-explanations/p2-low-102.js","assets/generated/reading-explanations/p2-low-103.js","assets/generated/reading-explanations/p2-low-104.js","assets/generated/reading-explanations/p2-low-122.js","assets/generated/reading-explanations/p2-low-125.js","assets/generated/reading-explanations/p2-low-132.js","assets/generated/reading-explanations/p2-low-135.js","assets/generated/reading-explanations/p2-low-140.js","assets/generated/reading-explanations/p2-low-142.js","assets/generated/reading-explanations/p2-low-143.js","assets/generated/reading-explanations/p2-low-147.js","assets/generated/reading-explanations/p2-low-148.js","assets/generated/reading-explanations/p2-low-222.js","assets/generated/reading-explanations/p2-low-240.js","assets/generated/reading-explanations/p2-low-242.js","assets/generated/reading-explanations/p2-low-252.js","assets/generated/reading-explanations/p2-low-253.js","assets/generated/reading-explanations/p2-low-37.js","assets/generated/reading-explanations/p2-low-39.js","assets/generated/reading-explanations/p2-low-41.js","assets/generated/reading-explanations/p2-low-49.js","assets/generated/reading-explanations/p2-low-50.js","assets/generated/reading-explanations/p2-low-51.js","assets/generated/reading-explanations/p2-low-62.js","assets/generated/reading-explanations/p2-low-64.js","assets/generated/reading-explanations/p2-low-65.js","assets/generated/reading-explanations/p2-low-73.js","assets/generated/reading-explanations/p2-low-75.js","assets/generated/reading-explanations/p2-low-77.js","assets/generated/reading-explanations/p2-low-87.js","assets/generated/reading-explanations/p2-low-94.js","assets/generated/reading-explanations/p2-low-96.js","assets/generated/reading-explanations/p2-medium-10.js","assets/generated/reading-explanations/p2-medium-121.js","assets/generated/reading-explanations/p2-medium-126.js","assets/generated/reading-explanations/p2-medium-129.js","assets/generated/reading-explanations/p2-medium-144.js","assets/generated/reading-explanations/p2-medium-146.js","assets/generated/reading-explanations/p2-medium-209.js","assets/generated/reading-explanations/p2-medium-213.js","assets/generated/reading-explanations/p2-medium-217.js","assets/generated/reading-explanations/p2-medium-243.js","assets/generated/reading-explanations/p2-medium-245.js","assets/generated/reading-explanations/p2-medium-248.js","assets/generated/reading-explanations/p2-medium-58.js","assets/generated/reading-explanations/p2-medium-86.js","assets/generated/reading-explanations/p2-medium-93.js","assets/generated/reading-explanations/p3-high-03.js","assets/generated/reading-explanations/p3-high-04.js","assets/generated/reading-explanations/p3-high-15.js","assets/generated/reading-explanations/p3-high-150.js","assets/generated/reading-explanations/p3-high-156.js","assets/generated/reading-explanations/p3-high-157.js","assets/generated/reading-explanations/p3-high-159.js","assets/generated/reading-explanations/p3-high-161.js","assets/generated/reading-explanations/p3-high-164.js","assets/generated/reading-explanations/p3-high-167.js","assets/generated/reading-explanations/p3-high-170.js","assets/generated/reading-explanations/p3-high-173.js","assets/generated/reading-explanations/p3-high-174.js","assets/generated/reading-explanations/p3-high-178.js","assets/generated/reading-explanations/p3-high-180.js","assets/generated/reading-explanations/p3-high-181.js","assets/generated/reading-explanations/p3-high-184.js","assets/generated/reading-explanations/p3-high-189.js","assets/generated/reading-explanations/p3-high-192.js","assets/generated/reading-explanations/p3-high-204.js","assets/generated/reading-explanations/p3-high-206.js","assets/generated/reading-explanations/p3-high-212.js","assets/generated/reading-explanations/p3-high-218.js","assets/generated/reading-explanations/p3-high-221.js","assets/generated/reading-explanations/p3-high-228.js","assets/generated/reading-explanations/p3-high-229.js","assets/generated/reading-explanations/p3-high-255.js","assets/generated/reading-explanations/p3-high-256.js","assets/generated/reading-explanations/p3-high-32.js","assets/generated/reading-explanations/p3-high-89.js","assets/generated/reading-explanations/p3-low-07.js","assets/generated/reading-explanations/p3-low-078.js","assets/generated/reading-explanations/p3-low-100.js","assets/generated/reading-explanations/p3-low-12.js","assets/generated/reading-explanations/p3-low-151.js","assets/generated/reading-explanations/p3-low-153.js","assets/generated/reading-explanations/p3-low-158.js","assets/generated/reading-explanations/p3-low-163.js","assets/generated/reading-explanations/p3-low-165.js","assets/generated/reading-explanations/p3-low-166.js","assets/generated/reading-explanations/p3-low-172.js","assets/generated/reading-explanations/p3-low-175.js","assets/generated/reading-explanations/p3-low-186.js","assets/generated/reading-explanations/p3-low-187.js","assets/generated/reading-explanations/p3-low-190.js","assets/generated/reading-explanations/p3-low-198.js","assets/generated/reading-explanations/p3-low-219.js","assets/generated/reading-explanations/p3-low-28.js","assets/generated/reading-explanations/p3-low-36.js","assets/generated/reading-explanations/p3-low-38.js","assets/generated/reading-explanations/p3-low-42.js","assets/generated/reading-explanations/p3-low-43.js","assets/generated/reading-explanations/p3-low-44.js","assets/generated/reading-explanations/p3-low-54.js","assets/generated/reading-explanations/p3-low-55.js","assets/generated/reading-explanations/p3-low-56.js","assets/generated/reading-explanations/p3-low-59.js","assets/generated/reading-explanations/p3-low-71.js","assets/generated/reading-explanations/p3-low-74.js","assets/generated/reading-explanations/p3-low-76.js","assets/generated/reading-explanations/p3-low-78.js","assets/generated/reading-explanations/p3-low-83.js","assets/generated/reading-explanations/p3-low-85.js","assets/generated/reading-explanations/p3-low-88.js","assets/generated/reading-explanations/p3-low-95.js","assets/generated/reading-explanations/p3-low-97.js","assets/generated/reading-explanations/p3-low-98.js","assets/generated/reading-explanations/p3-low-999.js","assets/generated/reading-explanations/p3-medium-152.js","assets/generated/reading-explanations/p3-medium-154.js","assets/generated/reading-explanations/p3-medium-155.js","assets/generated/reading-explanations/p3-medium-162.js","assets/generated/reading-explanations/p3-medium-168.js","assets/generated/reading-explanations/p3-medium-169.js","assets/generated/reading-explanations/p3-medium-176.js","assets/generated/reading-explanations/p3-medium-177.js","assets/generated/reading-explanations/p3-medium-179.js","assets/generated/reading-explanations/p3-medium-18.js","assets/generated/reading-explanations/p3-medium-183.js","assets/generated/reading-explanations/p3-medium-185.js","assets/generated/reading-explanations/p3-medium-188.js","assets/generated/reading-explanations/p3-medium-191.js","assets/generated/reading-explanations/p3-medium-197.js","assets/generated/reading-explanations/p3-medium-22.js","assets/generated/reading-explanations/p3-medium-241.js","assets/generated/reading-explanations/p3-medium-244.js","assets/generated/reading-explanations/p3-medium-248.js","assets/generated/reading-explanations/p3-medium-66.js"]});
+globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"sha256:3380dc5c74aab7ab4edd9464cd213196178a6c0944cc7fb0e36d30f4253436ed","mappingPath":"assets/generated/diagnostics/build-manifest.json","readingResources":["assets/generated/reading-exams/p1-high-01.js","assets/generated/reading-exams/p1-high-05.js","assets/generated/reading-exams/p1-high-101.js","assets/generated/reading-exams/p1-high-105.js","assets/generated/reading-exams/p1-high-110.js","assets/generated/reading-exams/p1-high-118.js","assets/generated/reading-exams/p1-high-171.js","assets/generated/reading-exams/p1-high-194.js","assets/generated/reading-exams/p1-high-200.js","assets/generated/reading-exams/p1-high-211.js","assets/generated/reading-exams/p1-high-216.js","assets/generated/reading-exams/p1-high-227.js","assets/generated/reading-exams/p1-high-229.js","assets/generated/reading-exams/p1-high-230.js","assets/generated/reading-exams/p1-high-231.js","assets/generated/reading-exams/p1-high-24.js","assets/generated/reading-exams/p1-high-240.js","assets/generated/reading-exams/p1-high-254.js","assets/generated/reading-exams/p1-high-257.js","assets/generated/reading-exams/p1-high-27.js","assets/generated/reading-exams/p1-high-31.js","assets/generated/reading-exams/p1-high-79.js","assets/generated/reading-exams/p1-high-82.js","assets/generated/reading-exams/p1-high-90.js","assets/generated/reading-exams/p1-high-92.js","assets/generated/reading-exams/p1-low-02.js","assets/generated/reading-exams/p1-low-106.js","assets/generated/reading-exams/p1-low-107.js","assets/generated/reading-exams/p1-low-108.js","assets/generated/reading-exams/p1-low-109.js","assets/generated/reading-exams/p1-low-11.js","assets/generated/reading-exams/p1-low-111.js","assets/generated/reading-exams/p1-low-112.js","assets/generated/reading-exams/p1-low-113.js","assets/generated/reading-exams/p1-low-114.js","assets/generated/reading-exams/p1-low-116.js","assets/generated/reading-exams/p1-low-127.js","assets/generated/reading-exams/p1-low-13.js","assets/generated/reading-exams/p1-low-138.js","assets/generated/reading-exams/p1-low-149.js","assets/generated/reading-exams/p1-low-160.js","assets/generated/reading-exams/p1-low-223.js","assets/generated/reading-exams/p1-low-30.js","assets/generated/reading-exams/p1-low-34.js","assets/generated/reading-exams/p1-low-35.js","assets/generated/reading-exams/p1-low-40.js","assets/generated/reading-exams/p1-low-45.js","assets/generated/reading-exams/p1-low-46.js","assets/generated/reading-exams/p1-low-47.js","assets/generated/reading-exams/p1-low-48.js","assets/generated/reading-exams/p1-low-52.js","assets/generated/reading-exams/p1-low-53.js","assets/generated/reading-exams/p1-low-61.js","assets/generated/reading-exams/p1-low-67.js","assets/generated/reading-exams/p1-low-68.js","assets/generated/reading-exams/p1-low-69.js","assets/generated/reading-exams/p1-low-70.js","assets/generated/reading-exams/p1-low-72.js","assets/generated/reading-exams/p1-low-80.js","assets/generated/reading-exams/p1-low-81.js","assets/generated/reading-exams/p1-low-84.js","assets/generated/reading-exams/p1-low-99.js","assets/generated/reading-exams/p1-medium-115.js","assets/generated/reading-exams/p1-medium-117.js","assets/generated/reading-exams/p1-medium-119.js","assets/generated/reading-exams/p1-medium-182.js","assets/generated/reading-exams/p1-medium-20.js","assets/generated/reading-exams/p1-medium-246.js","assets/generated/reading-exams/p1-medium-247.js","assets/generated/reading-exams/p1-medium-249.js","assets/generated/reading-exams/p1-medium-251.js","assets/generated/reading-exams/p1-medium-29.js","assets/generated/reading-exams/p1-medium-33.js","assets/generated/reading-exams/p1-medium-57.js","assets/generated/reading-exams/p1-medium-60.js","assets/generated/reading-exams/p1-medium-63.js","assets/generated/reading-exams/p2-high-09.js","assets/generated/reading-exams/p2-high-120.js","assets/generated/reading-exams/p2-high-123.js","assets/generated/reading-exams/p2-high-124.js","assets/generated/reading-exams/p2-high-128.js","assets/generated/reading-exams/p2-high-130.js","assets/generated/reading-exams/p2-high-131.js","assets/generated/reading-exams/p2-high-133.js","assets/generated/reading-exams/p2-high-134.js","assets/generated/reading-exams/p2-high-136.js","assets/generated/reading-exams/p2-high-137.js","assets/generated/reading-exams/p2-high-139.js","assets/generated/reading-exams/p2-high-14.js","assets/generated/reading-exams/p2-high-141.js","assets/generated/reading-exams/p2-high-145.js","assets/generated/reading-exams/p2-high-16.js","assets/generated/reading-exams/p2-high-17.js","assets/generated/reading-exams/p2-high-19.js","assets/generated/reading-exams/p2-high-201.js","assets/generated/reading-exams/p2-high-21.js","assets/generated/reading-exams/p2-high-225.js","assets/generated/reading-exams/p2-high-23.js","assets/generated/reading-exams/p2-high-232.js","assets/generated/reading-exams/p2-high-233.js","assets/generated/reading-exams/p2-high-234.js","assets/generated/reading-exams/p2-high-235.js","assets/generated/reading-exams/p2-high-236.js","assets/generated/reading-exams/p2-high-239.js","assets/generated/reading-exams/p2-high-25.js","assets/generated/reading-exams/p2-high-250.js","assets/generated/reading-exams/p2-high-91.js","assets/generated/reading-exams/p2-low-06.js","assets/generated/reading-exams/p2-low-08.js","assets/generated/reading-exams/p2-low-102.js","assets/generated/reading-exams/p2-low-103.js","assets/generated/reading-exams/p2-low-104.js","assets/generated/reading-exams/p2-low-122.js","assets/generated/reading-exams/p2-low-125.js","assets/generated/reading-exams/p2-low-132.js","assets/generated/reading-exams/p2-low-135.js","assets/generated/reading-exams/p2-low-140.js","assets/generated/reading-exams/p2-low-142.js","assets/generated/reading-exams/p2-low-143.js","assets/generated/reading-exams/p2-low-147.js","assets/generated/reading-exams/p2-low-148.js","assets/generated/reading-exams/p2-low-222.js","assets/generated/reading-exams/p2-low-240.js","assets/generated/reading-exams/p2-low-242.js","assets/generated/reading-exams/p2-low-252.js","assets/generated/reading-exams/p2-low-253.js","assets/generated/reading-exams/p2-low-37.js","assets/generated/reading-exams/p2-low-39.js","assets/generated/reading-exams/p2-low-41.js","assets/generated/reading-exams/p2-low-49.js","assets/generated/reading-exams/p2-low-50.js","assets/generated/reading-exams/p2-low-51.js","assets/generated/reading-exams/p2-low-62.js","assets/generated/reading-exams/p2-low-64.js","assets/generated/reading-exams/p2-low-65.js","assets/generated/reading-exams/p2-low-73.js","assets/generated/reading-exams/p2-low-75.js","assets/generated/reading-exams/p2-low-77.js","assets/generated/reading-exams/p2-low-87.js","assets/generated/reading-exams/p2-low-94.js","assets/generated/reading-exams/p2-low-96.js","assets/generated/reading-exams/p2-medium-10.js","assets/generated/reading-exams/p2-medium-121.js","assets/generated/reading-exams/p2-medium-126.js","assets/generated/reading-exams/p2-medium-129.js","assets/generated/reading-exams/p2-medium-144.js","assets/generated/reading-exams/p2-medium-146.js","assets/generated/reading-exams/p2-medium-209.js","assets/generated/reading-exams/p2-medium-213.js","assets/generated/reading-exams/p2-medium-217.js","assets/generated/reading-exams/p2-medium-243.js","assets/generated/reading-exams/p2-medium-245.js","assets/generated/reading-exams/p2-medium-248.js","assets/generated/reading-exams/p2-medium-58.js","assets/generated/reading-exams/p2-medium-86.js","assets/generated/reading-exams/p2-medium-93.js","assets/generated/reading-exams/p3-high-03.js","assets/generated/reading-exams/p3-high-04.js","assets/generated/reading-exams/p3-high-15.js","assets/generated/reading-exams/p3-high-150.js","assets/generated/reading-exams/p3-high-156.js","assets/generated/reading-exams/p3-high-157.js","assets/generated/reading-exams/p3-high-159.js","assets/generated/reading-exams/p3-high-161.js","assets/generated/reading-exams/p3-high-164.js","assets/generated/reading-exams/p3-high-167.js","assets/generated/reading-exams/p3-high-170.js","assets/generated/reading-exams/p3-high-173.js","assets/generated/reading-exams/p3-high-174.js","assets/generated/reading-exams/p3-high-178.js","assets/generated/reading-exams/p3-high-180.js","assets/generated/reading-exams/p3-high-181.js","assets/generated/reading-exams/p3-high-184.js","assets/generated/reading-exams/p3-high-189.js","assets/generated/reading-exams/p3-high-192.js","assets/generated/reading-exams/p3-high-204.js","assets/generated/reading-exams/p3-high-206.js","assets/generated/reading-exams/p3-high-212.js","assets/generated/reading-exams/p3-high-218.js","assets/generated/reading-exams/p3-high-221.js","assets/generated/reading-exams/p3-high-228.js","assets/generated/reading-exams/p3-high-229.js","assets/generated/reading-exams/p3-high-255.js","assets/generated/reading-exams/p3-high-256.js","assets/generated/reading-exams/p3-high-32.js","assets/generated/reading-exams/p3-high-89.js","assets/generated/reading-exams/p3-low-07.js","assets/generated/reading-exams/p3-low-078.js","assets/generated/reading-exams/p3-low-100.js","assets/generated/reading-exams/p3-low-12.js","assets/generated/reading-exams/p3-low-151.js","assets/generated/reading-exams/p3-low-153.js","assets/generated/reading-exams/p3-low-158.js","assets/generated/reading-exams/p3-low-163.js","assets/generated/reading-exams/p3-low-165.js","assets/generated/reading-exams/p3-low-166.js","assets/generated/reading-exams/p3-low-172.js","assets/generated/reading-exams/p3-low-175.js","assets/generated/reading-exams/p3-low-186.js","assets/generated/reading-exams/p3-low-187.js","assets/generated/reading-exams/p3-low-190.js","assets/generated/reading-exams/p3-low-198.js","assets/generated/reading-exams/p3-low-219.js","assets/generated/reading-exams/p3-low-240.js","assets/generated/reading-exams/p3-low-28.js","assets/generated/reading-exams/p3-low-36.js","assets/generated/reading-exams/p3-low-38.js","assets/generated/reading-exams/p3-low-42.js","assets/generated/reading-exams/p3-low-43.js","assets/generated/reading-exams/p3-low-44.js","assets/generated/reading-exams/p3-low-54.js","assets/generated/reading-exams/p3-low-55.js","assets/generated/reading-exams/p3-low-56.js","assets/generated/reading-exams/p3-low-59.js","assets/generated/reading-exams/p3-low-71.js","assets/generated/reading-exams/p3-low-74.js","assets/generated/reading-exams/p3-low-76.js","assets/generated/reading-exams/p3-low-78.js","assets/generated/reading-exams/p3-low-83.js","assets/generated/reading-exams/p3-low-85.js","assets/generated/reading-exams/p3-low-88.js","assets/generated/reading-exams/p3-low-95.js","assets/generated/reading-exams/p3-low-97.js","assets/generated/reading-exams/p3-low-98.js","assets/generated/reading-exams/p3-low-999.js","assets/generated/reading-exams/p3-medium-152.js","assets/generated/reading-exams/p3-medium-154.js","assets/generated/reading-exams/p3-medium-155.js","assets/generated/reading-exams/p3-medium-162.js","assets/generated/reading-exams/p3-medium-168.js","assets/generated/reading-exams/p3-medium-169.js","assets/generated/reading-exams/p3-medium-176.js","assets/generated/reading-exams/p3-medium-177.js","assets/generated/reading-exams/p3-medium-179.js","assets/generated/reading-exams/p3-medium-18.js","assets/generated/reading-exams/p3-medium-183.js","assets/generated/reading-exams/p3-medium-185.js","assets/generated/reading-exams/p3-medium-188.js","assets/generated/reading-exams/p3-medium-191.js","assets/generated/reading-exams/p3-medium-197.js","assets/generated/reading-exams/p3-medium-22.js","assets/generated/reading-exams/p3-medium-241.js","assets/generated/reading-exams/p3-medium-244.js","assets/generated/reading-exams/p3-medium-248.js","assets/generated/reading-exams/p3-medium-66.js","assets/generated/reading-explanations/p1-high-01.js","assets/generated/reading-explanations/p1-high-05.js","assets/generated/reading-explanations/p1-high-101.js","assets/generated/reading-explanations/p1-high-105.js","assets/generated/reading-explanations/p1-high-110.js","assets/generated/reading-explanations/p1-high-118.js","assets/generated/reading-explanations/p1-high-171.js","assets/generated/reading-explanations/p1-high-194.js","assets/generated/reading-explanations/p1-high-200.js","assets/generated/reading-explanations/p1-high-211.js","assets/generated/reading-explanations/p1-high-216.js","assets/generated/reading-explanations/p1-high-227.js","assets/generated/reading-explanations/p1-high-229.js","assets/generated/reading-explanations/p1-high-230.js","assets/generated/reading-explanations/p1-high-231.js","assets/generated/reading-explanations/p1-high-24.js","assets/generated/reading-explanations/p1-high-240.js","assets/generated/reading-explanations/p1-high-254.js","assets/generated/reading-explanations/p1-high-257.js","assets/generated/reading-explanations/p1-high-27.js","assets/generated/reading-explanations/p1-high-31.js","assets/generated/reading-explanations/p1-high-79.js","assets/generated/reading-explanations/p1-high-82.js","assets/generated/reading-explanations/p1-high-90.js","assets/generated/reading-explanations/p1-high-92.js","assets/generated/reading-explanations/p1-low-02.js","assets/generated/reading-explanations/p1-low-106.js","assets/generated/reading-explanations/p1-low-107.js","assets/generated/reading-explanations/p1-low-108.js","assets/generated/reading-explanations/p1-low-109.js","assets/generated/reading-explanations/p1-low-11.js","assets/generated/reading-explanations/p1-low-111.js","assets/generated/reading-explanations/p1-low-112.js","assets/generated/reading-explanations/p1-low-113.js","assets/generated/reading-explanations/p1-low-114.js","assets/generated/reading-explanations/p1-low-116.js","assets/generated/reading-explanations/p1-low-127.js","assets/generated/reading-explanations/p1-low-13.js","assets/generated/reading-explanations/p1-low-138.js","assets/generated/reading-explanations/p1-low-149.js","assets/generated/reading-explanations/p1-low-160.js","assets/generated/reading-explanations/p1-low-223.js","assets/generated/reading-explanations/p1-low-30.js","assets/generated/reading-explanations/p1-low-34.js","assets/generated/reading-explanations/p1-low-35.js","assets/generated/reading-explanations/p1-low-40.js","assets/generated/reading-explanations/p1-low-45.js","assets/generated/reading-explanations/p1-low-46.js","assets/generated/reading-explanations/p1-low-47.js","assets/generated/reading-explanations/p1-low-48.js","assets/generated/reading-explanations/p1-low-52.js","assets/generated/reading-explanations/p1-low-53.js","assets/generated/reading-explanations/p1-low-61.js","assets/generated/reading-explanations/p1-low-67.js","assets/generated/reading-explanations/p1-low-68.js","assets/generated/reading-explanations/p1-low-69.js","assets/generated/reading-explanations/p1-low-70.js","assets/generated/reading-explanations/p1-low-72.js","assets/generated/reading-explanations/p1-low-80.js","assets/generated/reading-explanations/p1-low-81.js","assets/generated/reading-explanations/p1-low-84.js","assets/generated/reading-explanations/p1-low-99.js","assets/generated/reading-explanations/p1-medium-115.js","assets/generated/reading-explanations/p1-medium-117.js","assets/generated/reading-explanations/p1-medium-119.js","assets/generated/reading-explanations/p1-medium-182.js","assets/generated/reading-explanations/p1-medium-20.js","assets/generated/reading-explanations/p1-medium-246.js","assets/generated/reading-explanations/p1-medium-247.js","assets/generated/reading-explanations/p1-medium-249.js","assets/generated/reading-explanations/p1-medium-251.js","assets/generated/reading-explanations/p1-medium-29.js","assets/generated/reading-explanations/p1-medium-33.js","assets/generated/reading-explanations/p1-medium-57.js","assets/generated/reading-explanations/p1-medium-60.js","assets/generated/reading-explanations/p1-medium-63.js","assets/generated/reading-explanations/p2-high-09.js","assets/generated/reading-explanations/p2-high-120.js","assets/generated/reading-explanations/p2-high-123.js","assets/generated/reading-explanations/p2-high-124.js","assets/generated/reading-explanations/p2-high-128.js","assets/generated/reading-explanations/p2-high-130.js","assets/generated/reading-explanations/p2-high-131.js","assets/generated/reading-explanations/p2-high-133.js","assets/generated/reading-explanations/p2-high-134.js","assets/generated/reading-explanations/p2-high-136.js","assets/generated/reading-explanations/p2-high-137.js","assets/generated/reading-explanations/p2-high-139.js","assets/generated/reading-explanations/p2-high-14.js","assets/generated/reading-explanations/p2-high-141.js","assets/generated/reading-explanations/p2-high-145.js","assets/generated/reading-explanations/p2-high-16.js","assets/generated/reading-explanations/p2-high-17.js","assets/generated/reading-explanations/p2-high-19.js","assets/generated/reading-explanations/p2-high-201.js","assets/generated/reading-explanations/p2-high-21.js","assets/generated/reading-explanations/p2-high-225.js","assets/generated/reading-explanations/p2-high-23.js","assets/generated/reading-explanations/p2-high-232.js","assets/generated/reading-explanations/p2-high-233.js","assets/generated/reading-explanations/p2-high-234.js","assets/generated/reading-explanations/p2-high-235.js","assets/generated/reading-explanations/p2-high-236.js","assets/generated/reading-explanations/p2-high-239.js","assets/generated/reading-explanations/p2-high-25.js","assets/generated/reading-explanations/p2-high-250.js","assets/generated/reading-explanations/p2-high-91.js","assets/generated/reading-explanations/p2-low-06.js","assets/generated/reading-explanations/p2-low-08.js","assets/generated/reading-explanations/p2-low-102.js","assets/generated/reading-explanations/p2-low-103.js","assets/generated/reading-explanations/p2-low-104.js","assets/generated/reading-explanations/p2-low-122.js","assets/generated/reading-explanations/p2-low-125.js","assets/generated/reading-explanations/p2-low-132.js","assets/generated/reading-explanations/p2-low-135.js","assets/generated/reading-explanations/p2-low-140.js","assets/generated/reading-explanations/p2-low-142.js","assets/generated/reading-explanations/p2-low-143.js","assets/generated/reading-explanations/p2-low-147.js","assets/generated/reading-explanations/p2-low-148.js","assets/generated/reading-explanations/p2-low-222.js","assets/generated/reading-explanations/p2-low-240.js","assets/generated/reading-explanations/p2-low-242.js","assets/generated/reading-explanations/p2-low-252.js","assets/generated/reading-explanations/p2-low-253.js","assets/generated/reading-explanations/p2-low-37.js","assets/generated/reading-explanations/p2-low-39.js","assets/generated/reading-explanations/p2-low-41.js","assets/generated/reading-explanations/p2-low-49.js","assets/generated/reading-explanations/p2-low-50.js","assets/generated/reading-explanations/p2-low-51.js","assets/generated/reading-explanations/p2-low-62.js","assets/generated/reading-explanations/p2-low-64.js","assets/generated/reading-explanations/p2-low-65.js","assets/generated/reading-explanations/p2-low-73.js","assets/generated/reading-explanations/p2-low-75.js","assets/generated/reading-explanations/p2-low-77.js","assets/generated/reading-explanations/p2-low-87.js","assets/generated/reading-explanations/p2-low-94.js","assets/generated/reading-explanations/p2-low-96.js","assets/generated/reading-explanations/p2-medium-10.js","assets/generated/reading-explanations/p2-medium-121.js","assets/generated/reading-explanations/p2-medium-126.js","assets/generated/reading-explanations/p2-medium-129.js","assets/generated/reading-explanations/p2-medium-144.js","assets/generated/reading-explanations/p2-medium-146.js","assets/generated/reading-explanations/p2-medium-209.js","assets/generated/reading-explanations/p2-medium-213.js","assets/generated/reading-explanations/p2-medium-217.js","assets/generated/reading-explanations/p2-medium-243.js","assets/generated/reading-explanations/p2-medium-245.js","assets/generated/reading-explanations/p2-medium-248.js","assets/generated/reading-explanations/p2-medium-58.js","assets/generated/reading-explanations/p2-medium-86.js","assets/generated/reading-explanations/p2-medium-93.js","assets/generated/reading-explanations/p3-high-03.js","assets/generated/reading-explanations/p3-high-04.js","assets/generated/reading-explanations/p3-high-15.js","assets/generated/reading-explanations/p3-high-150.js","assets/generated/reading-explanations/p3-high-156.js","assets/generated/reading-explanations/p3-high-157.js","assets/generated/reading-explanations/p3-high-159.js","assets/generated/reading-explanations/p3-high-161.js","assets/generated/reading-explanations/p3-high-164.js","assets/generated/reading-explanations/p3-high-167.js","assets/generated/reading-explanations/p3-high-170.js","assets/generated/reading-explanations/p3-high-173.js","assets/generated/reading-explanations/p3-high-174.js","assets/generated/reading-explanations/p3-high-178.js","assets/generated/reading-explanations/p3-high-180.js","assets/generated/reading-explanations/p3-high-181.js","assets/generated/reading-explanations/p3-high-184.js","assets/generated/reading-explanations/p3-high-189.js","assets/generated/reading-explanations/p3-high-192.js","assets/generated/reading-explanations/p3-high-204.js","assets/generated/reading-explanations/p3-high-206.js","assets/generated/reading-explanations/p3-high-212.js","assets/generated/reading-explanations/p3-high-218.js","assets/generated/reading-explanations/p3-high-221.js","assets/generated/reading-explanations/p3-high-228.js","assets/generated/reading-explanations/p3-high-229.js","assets/generated/reading-explanations/p3-high-255.js","assets/generated/reading-explanations/p3-high-256.js","assets/generated/reading-explanations/p3-high-32.js","assets/generated/reading-explanations/p3-high-89.js","assets/generated/reading-explanations/p3-low-07.js","assets/generated/reading-explanations/p3-low-078.js","assets/generated/reading-explanations/p3-low-100.js","assets/generated/reading-explanations/p3-low-12.js","assets/generated/reading-explanations/p3-low-151.js","assets/generated/reading-explanations/p3-low-153.js","assets/generated/reading-explanations/p3-low-158.js","assets/generated/reading-explanations/p3-low-163.js","assets/generated/reading-explanations/p3-low-165.js","assets/generated/reading-explanations/p3-low-166.js","assets/generated/reading-explanations/p3-low-172.js","assets/generated/reading-explanations/p3-low-175.js","assets/generated/reading-explanations/p3-low-186.js","assets/generated/reading-explanations/p3-low-187.js","assets/generated/reading-explanations/p3-low-190.js","assets/generated/reading-explanations/p3-low-198.js","assets/generated/reading-explanations/p3-low-219.js","assets/generated/reading-explanations/p3-low-28.js","assets/generated/reading-explanations/p3-low-36.js","assets/generated/reading-explanations/p3-low-38.js","assets/generated/reading-explanations/p3-low-42.js","assets/generated/reading-explanations/p3-low-43.js","assets/generated/reading-explanations/p3-low-44.js","assets/generated/reading-explanations/p3-low-54.js","assets/generated/reading-explanations/p3-low-55.js","assets/generated/reading-explanations/p3-low-56.js","assets/generated/reading-explanations/p3-low-59.js","assets/generated/reading-explanations/p3-low-71.js","assets/generated/reading-explanations/p3-low-74.js","assets/generated/reading-explanations/p3-low-76.js","assets/generated/reading-explanations/p3-low-78.js","assets/generated/reading-explanations/p3-low-83.js","assets/generated/reading-explanations/p3-low-85.js","assets/generated/reading-explanations/p3-low-88.js","assets/generated/reading-explanations/p3-low-95.js","assets/generated/reading-explanations/p3-low-97.js","assets/generated/reading-explanations/p3-low-98.js","assets/generated/reading-explanations/p3-low-999.js","assets/generated/reading-explanations/p3-medium-152.js","assets/generated/reading-explanations/p3-medium-154.js","assets/generated/reading-explanations/p3-medium-155.js","assets/generated/reading-explanations/p3-medium-162.js","assets/generated/reading-explanations/p3-medium-168.js","assets/generated/reading-explanations/p3-medium-169.js","assets/generated/reading-explanations/p3-medium-176.js","assets/generated/reading-explanations/p3-medium-177.js","assets/generated/reading-explanations/p3-medium-179.js","assets/generated/reading-explanations/p3-medium-18.js","assets/generated/reading-explanations/p3-medium-183.js","assets/generated/reading-explanations/p3-medium-185.js","assets/generated/reading-explanations/p3-medium-188.js","assets/generated/reading-explanations/p3-medium-191.js","assets/generated/reading-explanations/p3-medium-197.js","assets/generated/reading-explanations/p3-medium-22.js","assets/generated/reading-explanations/p3-medium-241.js","assets/generated/reading-explanations/p3-medium-244.js","assets/generated/reading-explanations/p3-medium-248.js","assets/generated/reading-explanations/p3-medium-66.js"]});
 /* Generated by scripts/build-bundles.mjs. Do not edit by hand. */
 
 /* ===== js/i18n/i18n.js ===== */
@@ -688,6 +688,54 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "import.willClear": "Sẽ xoá sạch các mục dữ liệu: {keys}",
         "import.willDelete": "Lần nhập này sẽ xoá dữ liệu hiện có.",
         "import.willRemove": "Sẽ xoá {count} bản ghi.",
+        "incident.aria": "Thông báo lỗi thao tác",
+        "incident.copySummary": "Sao chép tóm tắt",
+        "incident.details": "Xem chi tiết",
+        "incident.dismiss": "Đóng thông báo",
+        "incident.dismissNotSaved": "Đóng thông báo (không có nghĩa đã lưu)",
+        "incident.eventId": "Mã sự kiện: {id}",
+        "incident.export": "Xuất chẩn đoán",
+        "incident.exportOrShow": "Xuất chẩn đoán hoặc hiện văn bản",
+        "incident.history.close": "Đóng lịch sử",
+        "incident.history.export": "Xuất lịch sử chẩn đoán đã lưu",
+        "incident.history.info": "Đang lưu {count} bản ghi, xếp theo thời gian ghi, đồng hồ giữa các cửa sổ có thể khác nhau. Lịch sử bị giới hạn dung lượng và thời hạn lưu nên có thể không đầy đủ. Đóng thông báo không xóa bản ghi chẩn đoán.",
+        "incident.history.loading": "Đang đọc các bản ghi chẩn đoán đã lưu…",
+        "incident.history.partial": "Tổng hợp chẩn đoán giữa các cửa sổ chưa đầy đủ, có thể xuất các bản ghi đã lưu ở trang này.",
+        "incident.history.title": "Lịch sử chẩn đoán",
+        "incident.history.view": "Xem lịch sử chẩn đoán",
+        "incident.notice": "Thông tin chẩn đoán không chứa đáp án và không phải bản sao lưu bài luyện. Đóng thông báo chỉ có nghĩa là đã xem, không có nghĩa thao tác đã thành công.",
+        "incident.op.committed": "Thao tác đã được xác nhận gửi, nhưng vẫn có lỗi cần xem.",
+        "incident.op.notCommitted": "Thao tác đã được xác nhận là chưa gửi.",
+        "incident.op.unknown": "Chưa xác nhận được kết quả thao tác.",
+        "incident.retry.busy": "Đang kiểm tra và thử lại thao tác gốc, hãy giữ trang này.",
+        "incident.retry.button": "Thử lại thao tác gốc an toàn",
+        "incident.retry.failed": "Thử lại không xác nhận được kết quả, hãy giữ trang này và xuất chẩn đoán.",
+        "incident.retry.unverified": "Thử lại chưa cho kết quả đã xác minh, hãy giữ trang này.",
+        "incident.sameCount": "{count} sự kiện cùng loại",
+        "incident.sameCountKept": "{count} sự kiện cùng loại; từng sự kiện vẫn lưu trong lịch sử chẩn đoán.",
+        "incident.save.committed": "{subject} đã được xác nhận lưu; thao tác liên quan vẫn có lỗi, hãy xem chi tiết.",
+        "incident.save.notCommitted": "{subject} đã được xác nhận là chưa lưu. Hãy giữ trang này.",
+        "incident.save.unknown": "{subject} chưa được xác nhận đã lưu. Hãy giữ trang này.",
+        "incident.seeHistory": "hãy xem lịch sử chẩn đoán",
+        "incident.subject.draft": "Bản nháp lần này",
+        "incident.subject.recovery": "Bản khôi phục lần này",
+        "incident.subject.save": "Lần lưu này",
+        "incident.subject.submit": "Lần nộp bài này",
+        "incident.summary.active": "Có lỗi thao tác cần xem.",
+        "incident.summary.closed": "Đã đóng thông báo, vẫn xem được lịch sử chẩn đoán.",
+        "incident.summary.hidden": "Còn {count} mục khác, hãy xem lịch sử chẩn đoán.",
+        "incident.technical": "Chi tiết kỹ thuật (chỉ văn bản)",
+        "incident.textAria": "Văn bản chẩn đoán có thể sao chép",
+        "incident.title.APP_BOOT_FAILED": "Ứng dụng khởi động thất bại",
+        "incident.title.DATA_EXPORT_FAILED": "Xuất dữ liệu thất bại",
+        "incident.title.DATA_IMPORT_FAILED": "Nhập dữ liệu thất bại",
+        "incident.title.PRACTICE_CHANNEL_TIMEOUT": "Hết thời gian kết nối với trang luyện",
+        "incident.title.PRACTICE_SAVE_FAILED": "Lỗi khi lưu bài luyện",
+        "incident.title.RECOVERY_SAVE_FAILED": "Lỗi khi lưu bản khôi phục",
+        "incident.title.RESOURCE_LOAD_FAILED": "Không tải được tài nguyên cần thiết",
+        "incident.title.UNEXPECTED_RUNTIME_ERROR": "Thao tác gặp lỗi",
+        "incident.uiUnavailable": "Giao diện chẩn đoán tạm thời không dùng được.",
+        "incident.unavailable": "Không có",
         "library.config.current": "Đang dùng",
         "library.config.default": "Mặc định",
         "library.config.empty": "Chưa có cấu hình thư viện nào",
@@ -913,6 +961,48 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "main.suite.title": "Chế độ bộ đề",
         "main.systemReady": "Hệ thống đã sẵn sàng",
         "main.vocabStoreNotReady": "Kho từ vựng chưa sẵn sàng",
+        "md.accuracy": "Tỷ lệ đúng",
+        "md.aggregateDetails": "Chi tiết đáp án tổng hợp cũ",
+        "md.detailsFailed": "Không tạo được chi tiết bài làm",
+        "md.duration": "Thời gian",
+        "md.durationUnknown": "Không rõ (chưa lưu)",
+        "md.exportedAt": "Thời gian xuất: {time}",
+        "md.heading": "Xuất lịch sử luyện tập",
+        "md.noDetails": "Không lưu chi tiết đáp án từng câu.",
+        "md.noRecords": "Không có bài luyện nào để xuất",
+        "md.passageN": "Bài {n}",
+        "md.passageScope": "Bài đọc: {scope}",
+        "md.passagesTotal": " (tổng các bài)",
+        "md.progress.date": "Đang xử lý bài ngày {date}...",
+        "md.progress.downloading": "Đang tải tệp xuống...",
+        "md.progress.generating": "Đang tạo nội dung...",
+        "md.progress.loading": "Đang tải dữ liệu...",
+        "md.progress.preparing": "Đang chuẩn bị xuất...",
+        "md.progress.processing": "Đang xử lý dữ liệu...",
+        "md.recordFailed": "Xử lý bản ghi thất bại: {id}",
+        "md.score": "Điểm",
+        "md.seconds": "{n} giây",
+        "md.timeout": "Xuất quá thời gian, hãy thử giảm lượng dữ liệu",
+        "md.unknown": "Không rõ",
+        "md.unknownTitle": "Đề không rõ",
+        "md.unscoped": "Đáp án không thuộc bài nào",
+        "mini.comingSoon": "Trò chơi này sắp ra mắt",
+        "mini.containerMissing": "Không tìm thấy khung trò chơi",
+        "mini.correct": "Đúng rồi, sang câu tiếp nhé!",
+        "mini.correctSpelling": "Cách viết đúng: {word}",
+        "mini.done.score": "Lượt này đúng {score} / {total} câu",
+        "mini.done.title": "Chúc mừng bạn đã hoàn thành thử thách Tia lửa từ vựng!",
+        "mini.enterFirst": "Hãy nhập từ tiếng Anh khớp với nghĩa trước đã.",
+        "mini.initFailed": "Không khởi động được thử thách từ vựng, hãy thử lại sau",
+        "mini.lexicon.fallback": "Không tải được danh sách từ, đang dùng bộ từ có sẵn",
+        "mini.loading": "Đang tải bộ từ, vui lòng đợi...",
+        "mini.next": "Câu tiếp",
+        "mini.playAgain": "Chơi lại",
+        "mini.progress": "Câu {current} / {total}",
+        "mini.prompt.first": "Nhập từ tiếng Anh đúng với nghĩa đã cho",
+        "mini.prompt.next": "Tiếp tục nhập cách viết tiếng Anh cho câu sau",
+        "mini.ready": "Sẵn sàng thử sức từ vựng chưa?",
+        "mini.tryAgain": "Thử lại lần nữa để nhớ cách viết.",
         "more.achievements.desc": "Xem huy hiệu và danh hiệu bạn đã mở khoá.",
         "more.achievements.title": "Thành tích",
         "more.bookshelf.desc": "Lưu các bài đã dùng sổ từ mới, hỗ trợ tìm theo nhóm, ôn nhanh và xuất file.",
@@ -1000,6 +1090,48 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "questionType.table-completion": "Điền bảng",
         "questionType.true-false-not-given": "True / False / Not Given",
         "questionType.yes-no-not-given": "Yes / No / Not Given",
+        "reading.answer.label": "Đáp án Q{n}",
+        "reading.answer.none": "Không có đáp án",
+        "reading.answer.unanswered": "Chưa trả lời",
+        "reading.display.aria": "Điều khiển hiển thị bài đọc",
+        "reading.display.highlights": "Hiện/ẩn tô sáng thường",
+        "reading.display.locators": "Hiện/ẩn vị trí đáp án",
+        "reading.display.notes": "Hiện/ẩn tô sáng ghi chú",
+        "reading.divider.passage": "Bài đọc {percent}%",
+        "reading.explain.heading": "Giải thích câu hỏi",
+        "reading.explain.paragraph": "Giải thích đoạn",
+        "reading.explain.question": "Giải thích Q{n}",
+        "reading.explain.typeTitle": "Giải thích dạng câu (Q{n})",
+        "reading.hint.reuseOptions": "Dạng câu hỏi này cho phép dùng một lựa chọn nhiều lần.",
+        "reading.loadFailed": "Tải thất bại. Hãy giữ trang này và xuất thông tin chẩn đoán.",
+        "reading.locator.title": "Vị trí Q{n}",
+        "reading.nav.hide": "Ẩn bảng câu hỏi",
+        "reading.nav.show": "Hiện bảng câu hỏi",
+        "reading.note.close": "Đóng ghi chú",
+        "reading.page.defaultTitle": "Luyện đọc IELTS",
+        "reading.reset": "Làm lại bài",
+        "reading.result.col.correct": "Đáp án đúng",
+        "reading.result.col.number": "Câu",
+        "reading.result.col.result": "Kết quả",
+        "reading.result.col.yours": "Bạn trả lời",
+        "reading.result.jumpAria": "Đi tới đoạn bằng chứng của câu {label}",
+        "reading.result.score": "Điểm {correct} / {total} · {percent}%",
+        "reading.result.title": "Kết quả làm bài",
+        "reading.review.next": "Câu sau",
+        "reading.review.prev": "Câu trước",
+        "reading.submit.confirmLast": "Xác nhận lần nộp trước",
+        "reading.submit.confirming": "Đang xác nhận lưu",
+        "reading.submit.restoreConfirm": "Khôi phục và xác nhận nộp",
+        "reading.submit.reviewMode": "Chế độ xem lại",
+        "reading.submit.saving": "Đang lưu bài làm",
+        "reading.subtitle.memorize": "Chế độ học thuộc đề",
+        "reading.subtitle.page": "Trang đọc",
+        "reading.subtitle.questions": "{count} câu",
+        "reading.timing.saveFailed": "Không lưu được thời gian làm bài, hãy thử nộp lại sau. Câu trả lời vẫn được giữ.",
+        "reading.vocab.addFailed": "Lưu thất bại, hãy mở lại bài này rồi thử lại",
+        "reading.vocab.addHighlights": "Thêm các đoạn tô sáng thường của bài vào sổ từ",
+        "reading.vocab.added": "Đã thêm {added} từ, bài này đã có sẵn {existing} từ",
+        "reading.vocab.noHighlights": "Bài này không có đoạn tô sáng thường nào để thêm",
         "records.bulkDelete": "Xoá nhiều",
         "records.clear": "Xoá lịch sử",
         "records.empty": "Chưa có bản ghi luyện tập",
@@ -2071,6 +2203,54 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "import.willClear": "These data areas will be cleared: {keys}",
         "import.willDelete": "This import will delete existing data.",
         "import.willRemove": "{count} will be deleted.",
+        "incident.aria": "Action problem notices",
+        "incident.copySummary": "Copy summary",
+        "incident.details": "View details",
+        "incident.dismiss": "Close notice",
+        "incident.dismissNotSaved": "Close notice (does not mean saved)",
+        "incident.eventId": "Event ID: {id}",
+        "incident.export": "Export diagnostics",
+        "incident.exportOrShow": "Export diagnostics or show text",
+        "incident.history.close": "Close history",
+        "incident.history.export": "Export the saved diagnostic history",
+        "incident.history.info": "{count} records kept, sorted by time recorded; clocks may differ between windows. History is limited by size and retention, so it may be incomplete. Closing notices does not delete diagnostic records.",
+        "incident.history.loading": "Reading the saved diagnostic records…",
+        "incident.history.partial": "The cross-window summary is incomplete; you can export the records kept on this page.",
+        "incident.history.title": "Diagnostic history",
+        "incident.history.view": "View diagnostic history",
+        "incident.notice": "Diagnostic information holds no answers and is not a practice backup. Closing the notice only means you have seen it, not that the action succeeded.",
+        "incident.op.committed": "The action is confirmed submitted, but there is still a problem to look at.",
+        "incident.op.notCommitted": "The action is confirmed not submitted.",
+        "incident.op.unknown": "The result of the action is not confirmed yet.",
+        "incident.retry.busy": "Checking and retrying the original action; keep this page open.",
+        "incident.retry.button": "Safely retry the original action",
+        "incident.retry.failed": "The retry could not confirm the result; keep this page open and export the diagnostics.",
+        "incident.retry.unverified": "The retry has no verified result yet; keep this page open.",
+        "incident.sameCount": "{count} similar events",
+        "incident.sameCountKept": "{count} similar events; each is kept in the diagnostic history.",
+        "incident.save.committed": "{subject} is confirmed saved; a related step still has a problem, see the details.",
+        "incident.save.notCommitted": "{subject} is confirmed not saved. Keep this page open.",
+        "incident.save.unknown": "{subject} is not yet confirmed saved. Keep this page open.",
+        "incident.seeHistory": "see the diagnostic history",
+        "incident.subject.draft": "This draft",
+        "incident.subject.recovery": "This recovery snapshot",
+        "incident.subject.save": "This save",
+        "incident.subject.submit": "This practice submission",
+        "incident.summary.active": "An action problem needs a look.",
+        "incident.summary.closed": "Notices closed; the diagnostic history is still available.",
+        "incident.summary.hidden": "{count} more; see the diagnostic history.",
+        "incident.technical": "Technical details (text only)",
+        "incident.textAria": "Copyable diagnostic text",
+        "incident.title.APP_BOOT_FAILED": "The app failed to start",
+        "incident.title.DATA_EXPORT_FAILED": "Data export failed",
+        "incident.title.DATA_IMPORT_FAILED": "Data import failed",
+        "incident.title.PRACTICE_CHANNEL_TIMEOUT": "Practice page connection timed out",
+        "incident.title.PRACTICE_SAVE_FAILED": "Problem saving practice",
+        "incident.title.RECOVERY_SAVE_FAILED": "Problem saving recovery snapshot",
+        "incident.title.RESOURCE_LOAD_FAILED": "Required resources failed to load",
+        "incident.title.UNEXPECTED_RUNTIME_ERROR": "The action ran into an error",
+        "incident.uiUnavailable": "The diagnostic screen is unavailable for now.",
+        "incident.unavailable": "Unavailable",
         "library.config.current": "Current",
         "library.config.default": "Default",
         "library.config.empty": "No library configurations yet",
@@ -2296,6 +2476,48 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "main.suite.title": "Full-test mode",
         "main.systemReady": "System ready",
         "main.vocabStoreNotReady": "Vocabulary store is not ready",
+        "md.accuracy": "Accuracy",
+        "md.aggregateDetails": "Aggregated answer details (older records)",
+        "md.detailsFailed": "Could not generate answer details",
+        "md.duration": "Time",
+        "md.durationUnknown": "Unknown (not saved)",
+        "md.exportedAt": "Exported: {time}",
+        "md.heading": "Practice record export",
+        "md.noDetails": "Per-question answers were not saved.",
+        "md.noRecords": "No practice records to export",
+        "md.passageN": "Passage {n}",
+        "md.passageScope": "Passage: {scope}",
+        "md.passagesTotal": " (sum of passages)",
+        "md.progress.date": "Processing records from {date}...",
+        "md.progress.downloading": "Downloading file...",
+        "md.progress.generating": "Generating content...",
+        "md.progress.loading": "Loading data...",
+        "md.progress.preparing": "Preparing export...",
+        "md.progress.processing": "Processing data...",
+        "md.recordFailed": "Record failed: {id}",
+        "md.score": "Score",
+        "md.seconds": "{n} s",
+        "md.timeout": "Export timed out; try exporting less data",
+        "md.unknown": "Unknown",
+        "md.unknownTitle": "Unknown exam",
+        "md.unscoped": "Answers without a passage",
+        "mini.comingSoon": "This mini-game is coming soon",
+        "mini.containerMissing": "The mini-game area is missing",
+        "mini.correct": "Correct, on to the next one!",
+        "mini.correctSpelling": "Correct spelling: {word}",
+        "mini.done.score": "{score} / {total} correct this round",
+        "mini.done.title": "You finished the Vocab Spark challenge!",
+        "mini.enterFirst": "Type the English word for the meaning first.",
+        "mini.initFailed": "The vocabulary challenge could not start; try again later",
+        "mini.lexicon.fallback": "The word list failed to load; using the built-in words",
+        "mini.loading": "Loading words, please wait...",
+        "mini.next": "Next",
+        "mini.playAgain": "Play again",
+        "mini.progress": "Question {current} / {total}",
+        "mini.prompt.first": "Type the English word that matches the meaning",
+        "mini.prompt.next": "Keep going: spell the next English word",
+        "mini.ready": "Ready to spark your vocabulary?",
+        "mini.tryAgain": "Try once more to lock in the spelling.",
         "more.achievements.desc": "See the badges and honors you have unlocked.",
         "more.achievements.title": "Achievements",
         "more.bookshelf.desc": "Passages where you used the word book, with category search, quick review and export.",
@@ -2383,6 +2605,48 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "questionType.table-completion": "Table completion",
         "questionType.true-false-not-given": "True / False / Not Given",
         "questionType.yes-no-not-given": "Yes / No / Not Given",
+        "reading.answer.label": "Q{n} answer",
+        "reading.answer.none": "No answer",
+        "reading.answer.unanswered": "Not answered",
+        "reading.display.aria": "Reading display controls",
+        "reading.display.highlights": "Show/hide plain highlights",
+        "reading.display.locators": "Show/hide answer locations",
+        "reading.display.notes": "Show/hide note highlights",
+        "reading.divider.passage": "Passage {percent}%",
+        "reading.explain.heading": "Question explanations",
+        "reading.explain.paragraph": "Paragraph notes",
+        "reading.explain.question": "Q{n} explanation",
+        "reading.explain.typeTitle": "Question type notes (Q{n})",
+        "reading.hint.reuseOptions": "Options in this question type may be used more than once.",
+        "reading.loadFailed": "Loading failed. Keep this page open and export the diagnostics.",
+        "reading.locator.title": "Q{n} location",
+        "reading.nav.hide": "Hide question panel",
+        "reading.nav.show": "Show question panel",
+        "reading.note.close": "Close note",
+        "reading.page.defaultTitle": "IELTS reading practice",
+        "reading.reset": "Reset test",
+        "reading.result.col.correct": "Correct answer",
+        "reading.result.col.number": "No.",
+        "reading.result.col.result": "Result",
+        "reading.result.col.yours": "Your answer",
+        "reading.result.jumpAria": "Go to the passage evidence for question {label}",
+        "reading.result.score": "Score {correct} / {total} · {percent}%",
+        "reading.result.title": "Results",
+        "reading.review.next": "Next question",
+        "reading.review.prev": "Previous question",
+        "reading.submit.confirmLast": "Confirm last submission",
+        "reading.submit.confirming": "Confirming save",
+        "reading.submit.restoreConfirm": "Restore and confirm submission",
+        "reading.submit.reviewMode": "Review mode",
+        "reading.submit.saving": "Saving answers",
+        "reading.subtitle.memorize": "Memorize mode",
+        "reading.subtitle.page": "Reading page",
+        "reading.subtitle.questions": "{count} questions",
+        "reading.timing.saveFailed": "The timer could not be saved; try submitting again later. Your answers are kept.",
+        "reading.vocab.addFailed": "Saving failed; reopen this passage and try again",
+        "reading.vocab.addHighlights": "Add this passage's plain highlights to the word notebook",
+        "reading.vocab.added": "Added {added}; {existing} were already saved for this passage",
+        "reading.vocab.noHighlights": "This passage has no plain highlights to add",
         "records.bulkDelete": "Delete selected",
         "records.clear": "Clear records",
         "records.empty": "No practice records yet",
@@ -3454,6 +3718,54 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "import.willClear": "将清空数据域：{keys}",
         "import.willDelete": "这次导入会删除现有数据。",
         "import.willRemove": "将删除 {count} 条。",
+        "incident.aria": "操作异常通知",
+        "incident.copySummary": "复制摘要",
+        "incident.details": "查看详情",
+        "incident.dismiss": "关闭提示",
+        "incident.dismissNotSaved": "关闭提示（不代表已保存）",
+        "incident.eventId": "事件编号：{id}",
+        "incident.export": "导出诊断",
+        "incident.exportOrShow": "导出诊断或显示文本",
+        "incident.history.close": "关闭历史",
+        "incident.history.export": "导出保留的诊断历史",
+        "incident.history.info": "保留 {count} 条记录，按记录时间排序，跨窗口时钟可能不同。历史受容量和保留期限限制，可能不完整。关闭提示不会删除诊断记录。",
+        "incident.history.loading": "正在读取保留的诊断记录…",
+        "incident.history.partial": "跨窗口诊断汇总不完整，可导出本页已保留的记录。",
+        "incident.history.title": "诊断历史",
+        "incident.history.view": "查看诊断历史",
+        "incident.notice": "诊断信息不包含答案，也不是练习备份。关闭提示仅表示已知悉，不代表操作成功。",
+        "incident.op.committed": "本次操作已确认提交，但仍有异常需要查看。",
+        "incident.op.notCommitted": "本次操作已确认未提交。",
+        "incident.op.unknown": "本次操作结果尚未确认。",
+        "incident.retry.busy": "正在检查并重试原操作，请保留此页面。",
+        "incident.retry.button": "安全重试原操作",
+        "incident.retry.failed": "重试未能确认结果，请保留此页面并导出诊断。",
+        "incident.retry.unverified": "重试尚未提供已验证的结果，请保留此页面。",
+        "incident.sameCount": "同类事件 {count} 次",
+        "incident.sameCountKept": "同类事件 {count} 次；各事件保留在诊断历史中。",
+        "incident.save.committed": "{subject}已确认保存；相关操作仍有异常，请查看详情。",
+        "incident.save.notCommitted": "{subject}已确认未保存。请保留此页面。",
+        "incident.save.unknown": "{subject}尚未确认保存。请保留此页面。",
+        "incident.seeHistory": "请查看诊断历史",
+        "incident.subject.draft": "本次草稿",
+        "incident.subject.recovery": "本次恢复快照",
+        "incident.subject.save": "本次保存",
+        "incident.subject.submit": "本次练习提交",
+        "incident.summary.active": "有操作异常需要查看。",
+        "incident.summary.closed": "提示已关闭，诊断历史仍可查看。",
+        "incident.summary.hidden": "另有 {count} 项，请查看诊断历史。",
+        "incident.technical": "技术详情（仅文本）",
+        "incident.textAria": "可复制的诊断文本",
+        "incident.title.APP_BOOT_FAILED": "应用启动失败",
+        "incident.title.DATA_EXPORT_FAILED": "数据导出失败",
+        "incident.title.DATA_IMPORT_FAILED": "数据导入失败",
+        "incident.title.PRACTICE_CHANNEL_TIMEOUT": "练习通信超时",
+        "incident.title.PRACTICE_SAVE_FAILED": "练习保存异常",
+        "incident.title.RECOVERY_SAVE_FAILED": "恢复快照保存异常",
+        "incident.title.RESOURCE_LOAD_FAILED": "所需资源加载失败",
+        "incident.title.UNEXPECTED_RUNTIME_ERROR": "操作遇到异常",
+        "incident.uiUnavailable": "诊断界面暂时不可用。",
+        "incident.unavailable": "不可用",
         "library.config.current": "当前",
         "library.config.default": "默认",
         "library.config.empty": "暂无题库配置记录",
@@ -3679,6 +3991,48 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "main.suite.title": "套题模式",
         "main.systemReady": "系统准备就绪",
         "main.vocabStoreNotReady": "VocabStore 未就绪",
+        "md.accuracy": "准确率",
+        "md.aggregateDetails": "历史聚合答案明细",
+        "md.detailsFailed": "答题详情生成失败",
+        "md.duration": "用时",
+        "md.durationUnknown": "未知（未保存）",
+        "md.exportedAt": "导出时间: {time}",
+        "md.heading": "练习记录导出",
+        "md.noDetails": "未保存逐题答案明细。",
+        "md.noRecords": "没有练习记录可导出",
+        "md.passageN": "第{n}篇",
+        "md.passageScope": "篇章: {scope}",
+        "md.passagesTotal": "（各篇合计）",
+        "md.progress.date": "正在处理 {date} 的记录...",
+        "md.progress.downloading": "正在下载文件...",
+        "md.progress.generating": "正在生成内容...",
+        "md.progress.loading": "正在加载数据...",
+        "md.progress.preparing": "正在准备导出...",
+        "md.progress.processing": "正在处理数据...",
+        "md.recordFailed": "记录处理失败: {id}",
+        "md.score": "分数",
+        "md.seconds": "{n}秒",
+        "md.timeout": "导出超时，请尝试减少数据量",
+        "md.unknown": "未知",
+        "md.unknownTitle": "未知题目",
+        "md.unscoped": "未归属篇章的答案",
+        "mini.comingSoon": "小游戏即将上线，敬请期待",
+        "mini.containerMissing": "小游戏容器缺失",
+        "mini.correct": "正确，继续下一题！",
+        "mini.correctSpelling": "正确拼写：{word}",
+        "mini.done.score": "本轮共答对 {score} / {total} 题",
+        "mini.done.title": "恭喜完成词汇火花挑战！",
+        "mini.enterFirst": "请先输入与释义对应的英文单词。",
+        "mini.initFailed": "词汇挑战初始化失败，请稍后重试",
+        "mini.lexicon.fallback": "词汇表加载失败，已使用内置词库",
+        "mini.loading": "词库加载中，请稍候...",
+        "mini.next": "下一题",
+        "mini.playAgain": "再来一局",
+        "mini.progress": "第 {current} / {total} 题",
+        "mini.prompt.first": "请根据中文释义输入英文单词",
+        "mini.prompt.next": "继续输入下一题的英文拼写",
+        "mini.ready": "准备好点燃词汇力了吗？",
+        "mini.tryAgain": "再试一次，把拼写牢记于心。",
         "more.achievements.desc": "查看你解锁的徽章和荣誉。",
         "more.achievements.title": "成就",
         "more.bookshelf.desc": "收录使用过生词本的题目，支持分类检索、快速复习与导出。",
@@ -3766,6 +4120,48 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         "questionType.table-completion": "表格填空",
         "questionType.true-false-not-given": "判断题",
         "questionType.yes-no-not-given": "观点判断",
+        "reading.answer.label": "Q{n} 答案",
+        "reading.answer.none": "无答案",
+        "reading.answer.unanswered": "未作答",
+        "reading.display.aria": "阅读显示控制",
+        "reading.display.highlights": "显示/隐藏普通高亮",
+        "reading.display.locators": "显示/隐藏答案定位",
+        "reading.display.notes": "显示/隐藏笔记高亮",
+        "reading.divider.passage": "原文 {percent}%",
+        "reading.explain.heading": "题目讲解",
+        "reading.explain.paragraph": "段落讲解",
+        "reading.explain.question": "Q{n} 讲解",
+        "reading.explain.typeTitle": "题型讲解（Q{n}）",
+        "reading.hint.reuseOptions": "该题型允许同一选项重复使用。",
+        "reading.loadFailed": "加载失败。请保留页面并导出诊断信息。",
+        "reading.locator.title": "Q{n} 定位",
+        "reading.nav.hide": "隐藏题卡",
+        "reading.nav.show": "显示题卡",
+        "reading.note.close": "关闭笔记",
+        "reading.page.defaultTitle": "IELTS 阅读练习",
+        "reading.reset": "重置测试",
+        "reading.result.col.correct": "正确答案",
+        "reading.result.col.number": "题号",
+        "reading.result.col.result": "结果",
+        "reading.result.col.yours": "你的答案",
+        "reading.result.jumpAria": "跳转到题号 {label} 的原文证据",
+        "reading.result.score": "得分 {correct} / {total} · {percent}%",
+        "reading.result.title": "答题结果",
+        "reading.review.next": "下一题",
+        "reading.review.prev": "上一题",
+        "reading.submit.confirmLast": "确认上次提交",
+        "reading.submit.confirming": "正在确认保存",
+        "reading.submit.restoreConfirm": "恢复并确认提交",
+        "reading.submit.reviewMode": "回顾模式",
+        "reading.submit.saving": "正在保存作答",
+        "reading.subtitle.memorize": "背题模式",
+        "reading.subtitle.page": "统一阅读页",
+        "reading.subtitle.questions": "{count} 题",
+        "reading.timing.saveFailed": "计时保存失败，请稍后重试提交。作答仍然保留。",
+        "reading.vocab.addFailed": "收藏失败，请重新打开本篇后重试",
+        "reading.vocab.addHighlights": "将本篇普通高亮加入生词本",
+        "reading.vocab.added": "新增 {added} 个，本篇已收录 {existing} 个",
+        "reading.vocab.noHighlights": "本篇没有可加入的普通高亮",
         "records.bulkDelete": "批量删除",
         "records.clear": "清除记录",
         "records.empty": "暂无练习记录",
@@ -7078,12 +7474,26 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
     'use strict';
 
     const LIMITS = Object.freeze({ notices: 5, dialogs: 5, groups: 20, identities: 200, aggregationMs: 60000 });
-    const NOTICE = '诊断信息不包含答案，也不是练习备份。关闭提示仅表示已知悉，不代表操作成功。';
+    function incT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+    function notice() { return incT('incident.notice', null, '诊断信息不包含答案，也不是练习备份。关闭提示仅表示已知悉，不代表操作成功。'); }
     const ID = /^evt_[a-f0-9]{32}_[1-9][0-9]{0,15}$/;
-    const TITLES = { APP_BOOT_FAILED: '应用启动失败', RESOURCE_LOAD_FAILED: '所需资源加载失败',
-        PRACTICE_SAVE_FAILED: '练习保存异常', RECOVERY_SAVE_FAILED: '恢复快照保存异常',
-        PRACTICE_CHANNEL_TIMEOUT: '练习通信超时', DATA_IMPORT_FAILED: '数据导入失败',
-        DATA_EXPORT_FAILED: '数据导出失败', UNEXPECTED_RUNTIME_ERROR: '操作遇到异常' };
+    // Getters so the titles follow the active interface language.
+    const TITLES = Object.freeze({
+        get APP_BOOT_FAILED() { return incT('incident.title.APP_BOOT_FAILED', null, '应用启动失败'); },
+        get RESOURCE_LOAD_FAILED() { return incT('incident.title.RESOURCE_LOAD_FAILED', null, '所需资源加载失败'); },
+        get PRACTICE_SAVE_FAILED() { return incT('incident.title.PRACTICE_SAVE_FAILED', null, '练习保存异常'); },
+        get RECOVERY_SAVE_FAILED() { return incT('incident.title.RECOVERY_SAVE_FAILED', null, '恢复快照保存异常'); },
+        get PRACTICE_CHANNEL_TIMEOUT() { return incT('incident.title.PRACTICE_CHANNEL_TIMEOUT', null, '练习通信超时'); },
+        get DATA_IMPORT_FAILED() { return incT('incident.title.DATA_IMPORT_FAILED', null, '数据导入失败'); },
+        get DATA_EXPORT_FAILED() { return incT('incident.title.DATA_EXPORT_FAILED', null, '数据导出失败'); },
+        get UNEXPECTED_RUNTIME_ERROR() { return incT('incident.title.UNEXPECTED_RUNTIME_ERROR', null, '操作遇到异常'); }
+    });
     function field(value, key) {
         try { return Object.getOwnPropertyDescriptor(value, key)?.value; } catch (_) { return undefined; }
     }
@@ -7092,16 +7502,16 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             || ['submit', 'save', 'save-draft', 'save-recovery'].includes(event.action);
     }
     function outcome(event, operation = event.persistence.operation) {
-        const subject = event.action === 'save-draft' ? '本次草稿'
-            : event.code === 'RECOVERY_SAVE_FAILED' || event.action === 'save-recovery' ? '本次恢复快照'
-                : event.action === 'submit' || event.code === 'PRACTICE_SAVE_FAILED' ? '本次练习提交' : '本次保存';
+        const subject = event.action === 'save-draft' ? incT('incident.subject.draft', null, '本次草稿')
+            : event.code === 'RECOVERY_SAVE_FAILED' || event.action === 'save-recovery' ? incT('incident.subject.recovery', null, '本次恢复快照')
+                : event.action === 'submit' || event.code === 'PRACTICE_SAVE_FAILED' ? incT('incident.subject.submit', null, '本次练习提交') : incT('incident.subject.save', null, '本次保存');
         if (isSave(event)) {
-            if (operation === 'committed') return subject + '已确认保存；相关操作仍有异常，请查看详情。';
-            if (operation === 'not-committed') return subject + '已确认未保存。请保留此页面。';
-            return subject + '尚未确认保存。请保留此页面。';
+            if (operation === 'committed') return incT('incident.save.committed', { subject }, '{subject}已确认保存；相关操作仍有异常，请查看详情。');
+            if (operation === 'not-committed') return incT('incident.save.notCommitted', { subject }, '{subject}已确认未保存。请保留此页面。');
+            return incT('incident.save.unknown', { subject }, '{subject}尚未确认保存。请保留此页面。');
         }
-        return operation === 'committed' ? '本次操作已确认提交，但仍有异常需要查看。'
-            : operation === 'not-committed' ? '本次操作已确认未提交。' : '本次操作结果尚未确认。';
+        return operation === 'committed' ? incT('incident.op.committed', null, '本次操作已确认提交，但仍有异常需要查看。')
+            : operation === 'not-committed' ? incT('incident.op.notCommitted', null, '本次操作已确认未提交。') : incT('incident.op.unknown', null, '本次操作结果尚未确认。');
     }
     function kind(event) {
         const requested = event.notification.kind;
@@ -7321,7 +7731,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             // Attempts belong to incidents/operations, not mutable presentation groups.
             const busy = this.attempts.has(item.id) || Array.from(this.attempts.values())
                 .some((attempt) => sameOperation(attempt.retry, retry));
-            if (busy) item.actionStatus = '正在检查并重试原操作，请保留此页面。';
+            if (busy) item.actionStatus = incT('incident.retry.busy', null, '正在检查并重试原操作，请保留此页面。');
             else if (item.busy) item.actionStatus = '';
             item.busy = busy;
             return retry;
@@ -7352,11 +7762,11 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 if (current?.key === key && current.count === 1 && bound?.run === retry.run
                     && bound.action === retry.action && sameOperation(bound, retry)) {
                     const operation = field(result, 'operation');
-                    if (failed) current.actionStatus = '重试未能确认结果，请保留此页面并导出诊断。';
+                    if (failed) current.actionStatus = incT('incident.retry.failed', null, '重试未能确认结果，请保留此页面并导出诊断。');
                     else if (field(result, 'verified') === true && ['committed', 'not-committed', 'unconfirmed'].includes(operation)) {
                         current.operation = operation;
                         current.actionStatus = outcome(current.event, operation);
-                    } else current.actionStatus = '重试尚未提供已验证的结果，请保留此页面。';
+                    } else current.actionStatus = incT('incident.retry.unverified', null, '重试尚未提供已验证的结果，请保留此页面。');
                 }
                 try { this.render(); } catch (_) { this.fallback(item.event); }
             }
@@ -7375,7 +7785,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 this.cardNodes.clear();
                 this.root = node('section', undefined, 'incident-notifications');
                 this.root.id = 'incident-notifications';
-                this.root.setAttribute('aria-label', '操作异常通知');
+                this.root.setAttribute('aria-label', incT('incident.aria', null, '操作异常通知'));
                 global.document.body.appendChild(this.root);
                 if (this.dialog) this.makeInert(this.root);
             }
@@ -7387,9 +7797,9 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 this.root.appendChild(this.announcement);
                 this.cards = node('div');
                 this.root.appendChild(this.cards);
-                this.historyButton = button('查看诊断历史', () => this.openHistory());
+                this.historyButton = button(incT('incident.history.view', null, '查看诊断历史'), () => this.openHistory());
                 this.root.appendChild(this.historyButton);
-                this.root.appendChild(button('关闭提示', () => {
+                this.root.appendChild(button(incT('incident.dismiss', null, '关闭提示'), () => {
                     for (const item of this.groups.values()) {
                         if (item.kind === 'persistent') item.dismissed = true;
                     }
@@ -7411,14 +7821,14 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 if (!entry) {
                     entry = { card: node('article', undefined, 'incident-notice'),
                         title: node('strong'), outcome: node('p'), reference: node('p', undefined, 'incident-reference'), item };
-                    entry.details = button('查看详情', () => this.open(entry.item));
+                    entry.details = button(incT('incident.details', null, '查看详情'), () => this.open(entry.item));
                     entry.details.setAttribute('data-incident', item.id);
                     [entry.title, entry.outcome, entry.reference, entry.details].forEach((child) => entry.card.appendChild(child));
                     this.cardNodes.set(item.id, entry);
                 }
                 entry.item = item;
                 const values = [TITLES[item.event.code], outcome(item.event, item.operation),
-                    '事件编号：' + item.id + (item.count > 1 ? ' · 同类事件 ' + item.count + ' 次' : '')];
+                    incT('incident.eventId', { id: item.id }, '事件编号：{id}') + (item.count > 1 ? ' · ' + incT('incident.sameCount', { count: item.count }, '同类事件 {count} 次') : '')];
                 [entry.title, entry.outcome, entry.reference].forEach((child, index) => {
                     if (child.textContent !== values[index]) child.textContent = values[index];
                 });
@@ -7428,7 +7838,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 if (focusId === item.id && global.document.activeElement !== entry.details) entry.details.focus();
             }
             const hidden = Math.max(0, active.length - LIMITS.notices) + this.overflow;
-            const text = active.length || this.overflow ? '有操作异常需要查看。' + (hidden ? '另有 ' + hidden + ' 项，请查看诊断历史。' : '') : '提示已关闭，诊断历史仍可查看。';
+            const text = active.length || this.overflow ? incT('incident.summary.active', null, '有操作异常需要查看。') + (hidden ? incT('incident.summary.hidden', { count: hidden }, '另有 {count} 项，请查看诊断历史。') : '') : incT('incident.summary.closed', null, '提示已关闭，诊断历史仍可查看。');
             if (this.announcement.textContent !== text) this.announcement.textContent = text;
             this.root.hidden = this.noticesDismissed && active.length === 0 && this.overflow === 0;
             this.refreshDialog();
@@ -7485,7 +7895,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             const heading = node('h2', title);
             heading.id = 'incident-dialog-title';
             heading.tabIndex = -1;
-            const description = node('p', NOTICE);
+            const description = node('p', notice());
             description.id = 'incident-dialog-description';
             panel.appendChild(heading);
             panel.appendChild(description);
@@ -7525,17 +7935,17 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 dialog.status.setAttribute('role', 'status');
                 dialog.panel.appendChild(dialog.status);
                 const technical = node('details');
-                technical.appendChild(node('summary', '技术详情（仅文本）'));
+                technical.appendChild(node('summary', incT('incident.technical', null, '技术详情（仅文本）')));
                 dialog.technical = node('pre');
                 technical.appendChild(dialog.technical);
                 dialog.panel.appendChild(technical);
                 dialog.text = this.exportTarget(dialog.panel);
                 const actions = node('div', undefined, 'incident-actions');
-                actions.appendChild(button('导出诊断', () => this.deliver(item.id, dialog.text, 'download')));
-                actions.appendChild(button('复制摘要', () => this.deliver(item.id, dialog.text, 'copySummary')));
-                dialog.retryButton = button('安全重试原操作', () => this.retry(item));
+                actions.appendChild(button(incT('incident.export', null, '导出诊断'), () => this.deliver(item.id, dialog.text, 'download')));
+                actions.appendChild(button(incT('incident.copySummary', null, '复制摘要'), () => this.deliver(item.id, dialog.text, 'copySummary')));
+                dialog.retryButton = button(incT('incident.retry.button', null, '安全重试原操作'), () => this.retry(item));
                 actions.appendChild(dialog.retryButton);
-                actions.appendChild(button('关闭提示（不代表已保存）', () => this.close()));
+                actions.appendChild(button(incT('incident.dismissNotSaved', null, '关闭提示（不代表已保存）'), () => this.close()));
                 dialog.panel.appendChild(actions);
                 this.refreshDialog();
                 dialog.heading.focus();
@@ -7555,7 +7965,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             }
             setText(dialog.technical, dialog.technicalText);
             setText(dialog.outcome, outcome(item.event, item.operation));
-            setText(dialog.reference, '事件编号：' + item.id + (item.count > 1 ? ' · 同类事件 ' + item.count + ' 次；各事件保留在诊断历史中。' : ''));
+            setText(dialog.reference, incT('incident.eventId', { id: item.id }, '事件编号：{id}') + (item.count > 1 ? ' · ' + incT('incident.sameCountKept', { count: item.count }, '同类事件 {count} 次；各事件保留在诊断历史中。') : ''));
             const hidden = !this.refreshRetry(item) || item.count !== 1 || (item.operation || item.event.persistence.operation) === 'committed';
             const disabled = item.busy || this.attempts.size >= LIMITS.groups;
             if (dialog.retryButton.hidden !== hidden) dialog.retryButton.hidden = hidden;
@@ -7568,7 +7978,7 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
             text.readOnly = true;
             text.rows = 6;
             text.hidden = true;
-            text.setAttribute('aria-label', '可复制的诊断文本');
+            text.setAttribute('aria-label', incT('incident.textAria', null, '可复制的诊断文本'));
             parent.appendChild(text);
             return text;
         }
@@ -7596,34 +8006,34 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
         minimalText(eventId) {
             try { if (this.reporter?.exportText) return this.reporter.exportText(eventId); } catch (_) { }
             const event = this.groups.get(eventId)?.event;
-            return NOTICE + '\n事件编号：' + (ID.test(eventId) ? eventId : '不可用') + (event ? '\n' + JSON.stringify(event) : '');
+            return notice() + '\n' + incT('incident.eventId', { id: ID.test(eventId) ? eventId : incT('incident.unavailable', null, '不可用') }, '事件编号：{id}') + (event ? '\n' + JSON.stringify(event) : '');
         }
 
         async openHistory() {
             if (this.dialog || this.startupActive()) return;
             try {
-                const dialog = this.shell('诊断历史', null);
-                const info = node('p', '正在读取保留的诊断记录…');
+                const dialog = this.shell(incT('incident.history.title', null, '诊断历史'), null);
+                const info = node('p', incT('incident.history.loading', null, '正在读取保留的诊断记录…'));
                 dialog.panel.appendChild(info);
                 const list = node('div', undefined, 'incident-history');
                 dialog.panel.appendChild(list);
                 const text = this.exportTarget(dialog.panel);
-                dialog.panel.appendChild(button('导出保留的诊断历史', () => this.deliver(null, text, 'download')));
-                dialog.panel.appendChild(button('关闭历史', () => this.close()));
+                dialog.panel.appendChild(button(incT('incident.history.export', null, '导出保留的诊断历史'), () => this.deliver(null, text, 'download')));
+                dialog.panel.appendChild(button(incT('incident.history.close', null, '关闭历史'), () => this.close()));
                 dialog.heading.focus();
                 let snapshot;
                 try { snapshot = await global.AppDiagnosticExport.snapshot(); } catch (_) { snapshot = this.reporter?.snapshot(); }
                 if (this.dialog !== dialog) return;
                 const events = (snapshot?.events || []).map((event) => this.normalizer.sanitizeEvent(event)).filter(Boolean)
                     .sort((a, b) => b.timestamp - a.timestamp || b.sequence - a.sequence || a.eventId.localeCompare(b.eventId));
-                info.textContent = '保留 ' + events.length + ' 条记录，按记录时间排序，跨窗口时钟可能不同。历史受容量和保留期限限制，可能不完整。关闭提示不会删除诊断记录。';
+                info.textContent = incT('incident.history.info', { count: events.length }, '保留 {count} 条记录，按记录时间排序，跨窗口时钟可能不同。历史受容量和保留期限限制，可能不完整。关闭提示不会删除诊断记录。');
                 if (snapshot?.transport?.aggregation === 'incomplete') {
-                    info.textContent += ' 跨窗口诊断汇总不完整，可导出本页已保留的记录。';
+                    info.textContent += ' ' + incT('incident.history.partial', null, '跨窗口诊断汇总不完整，可导出本页已保留的记录。');
                 }
                 // Paginate the bounded export snapshot; DOM size stays small even with 2,000 events.
                 let offset = 0;
-                const previous = button('上一页', () => { offset = Math.max(0, offset - 20); renderPage(); });
-                const more = button('下一页', () => { offset += 20; renderPage(); });
+                const previous = button(incT('common.prevPage', null, '上一页'), () => { offset = Math.max(0, offset - 20); renderPage(); });
+                const more = button(incT('common.nextPage', null, '下一页'), () => { offset += 20; renderPage(); });
                 const renderPage = () => {
                     list.replaceChildren();
                     for (const event of events.slice(offset, offset + 20)) {
@@ -7680,15 +8090,15 @@ globalThis.AppDiagnosticBuild = Object.freeze({"appVersion":"0.6.4","buildId":"s
                 if (!root) { root = node('section'); root.id = 'incident-minimal-fallback'; global.document.body.appendChild(root); }
                 root.setAttribute('role', 'alert');
                 root.style.cssText = 'position:fixed;inset:12px 12px auto;z-index:2147483646;max-height:85vh;overflow:auto;background:white;color:#17202a;padding:16px;border:2px solid #a11;font:16px/1.5 system-ui';
-                root.replaceChildren(node('p', (event ? TITLES[event.code] + '。' + outcome(event) : '诊断界面暂时不可用。') + NOTICE));
-                root.appendChild(node('p', '事件编号：' + (id || '请查看诊断历史')));
+                root.replaceChildren(node('p', (event ? TITLES[event.code] + '。' + outcome(event) : incT('incident.uiUnavailable', null, '诊断界面暂时不可用。')) + notice()));
+                root.appendChild(node('p', incT('incident.eventId', { id: id || incT('incident.seeHistory', null, '请查看诊断历史') }, '事件编号：{id}')));
                 const text = this.exportTarget(root);
                 text.hidden = false;
                 text.value = this.fallbackText;
                 text.style.cssText = 'display:block;width:100%;color:#17202a;background:white';
-                root.appendChild(button('导出诊断或显示文本', () => this.deliver(id, text, 'download')));
-                root.appendChild(button('导出保留的诊断历史', () => this.deliver(null, text, 'download')));
-                root.appendChild(button('关闭提示（不代表已保存）', () => {
+                root.appendChild(button(incT('incident.exportOrShow', null, '导出诊断或显示文本'), () => this.deliver(id, text, 'download')));
+                root.appendChild(button(incT('incident.history.export', null, '导出保留的诊断历史'), () => this.deliver(null, text, 'download')));
+                root.appendChild(button(incT('incident.dismissNotSaved', null, '关闭提示（不代表已保存）'), () => {
                     const item = this.groups.get(id);
                     if (item) item.dismissed = true;
                     this.queue = this.queue.filter((entry) => entry !== id);

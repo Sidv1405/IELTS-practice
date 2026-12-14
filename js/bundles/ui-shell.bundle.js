@@ -1046,12 +1046,26 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
     'use strict';
 
     const LIMITS = Object.freeze({ notices: 5, dialogs: 5, groups: 20, identities: 200, aggregationMs: 60000 });
-    const NOTICE = '诊断信息不包含答案，也不是练习备份。关闭提示仅表示已知悉，不代表操作成功。';
+    function incT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+    function notice() { return incT('incident.notice', null, '诊断信息不包含答案，也不是练习备份。关闭提示仅表示已知悉，不代表操作成功。'); }
     const ID = /^evt_[a-f0-9]{32}_[1-9][0-9]{0,15}$/;
-    const TITLES = { APP_BOOT_FAILED: '应用启动失败', RESOURCE_LOAD_FAILED: '所需资源加载失败',
-        PRACTICE_SAVE_FAILED: '练习保存异常', RECOVERY_SAVE_FAILED: '恢复快照保存异常',
-        PRACTICE_CHANNEL_TIMEOUT: '练习通信超时', DATA_IMPORT_FAILED: '数据导入失败',
-        DATA_EXPORT_FAILED: '数据导出失败', UNEXPECTED_RUNTIME_ERROR: '操作遇到异常' };
+    // Getters so the titles follow the active interface language.
+    const TITLES = Object.freeze({
+        get APP_BOOT_FAILED() { return incT('incident.title.APP_BOOT_FAILED', null, '应用启动失败'); },
+        get RESOURCE_LOAD_FAILED() { return incT('incident.title.RESOURCE_LOAD_FAILED', null, '所需资源加载失败'); },
+        get PRACTICE_SAVE_FAILED() { return incT('incident.title.PRACTICE_SAVE_FAILED', null, '练习保存异常'); },
+        get RECOVERY_SAVE_FAILED() { return incT('incident.title.RECOVERY_SAVE_FAILED', null, '恢复快照保存异常'); },
+        get PRACTICE_CHANNEL_TIMEOUT() { return incT('incident.title.PRACTICE_CHANNEL_TIMEOUT', null, '练习通信超时'); },
+        get DATA_IMPORT_FAILED() { return incT('incident.title.DATA_IMPORT_FAILED', null, '数据导入失败'); },
+        get DATA_EXPORT_FAILED() { return incT('incident.title.DATA_EXPORT_FAILED', null, '数据导出失败'); },
+        get UNEXPECTED_RUNTIME_ERROR() { return incT('incident.title.UNEXPECTED_RUNTIME_ERROR', null, '操作遇到异常'); }
+    });
     function field(value, key) {
         try { return Object.getOwnPropertyDescriptor(value, key)?.value; } catch (_) { return undefined; }
     }
@@ -1060,16 +1074,16 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
             || ['submit', 'save', 'save-draft', 'save-recovery'].includes(event.action);
     }
     function outcome(event, operation = event.persistence.operation) {
-        const subject = event.action === 'save-draft' ? '本次草稿'
-            : event.code === 'RECOVERY_SAVE_FAILED' || event.action === 'save-recovery' ? '本次恢复快照'
-                : event.action === 'submit' || event.code === 'PRACTICE_SAVE_FAILED' ? '本次练习提交' : '本次保存';
+        const subject = event.action === 'save-draft' ? incT('incident.subject.draft', null, '本次草稿')
+            : event.code === 'RECOVERY_SAVE_FAILED' || event.action === 'save-recovery' ? incT('incident.subject.recovery', null, '本次恢复快照')
+                : event.action === 'submit' || event.code === 'PRACTICE_SAVE_FAILED' ? incT('incident.subject.submit', null, '本次练习提交') : incT('incident.subject.save', null, '本次保存');
         if (isSave(event)) {
-            if (operation === 'committed') return subject + '已确认保存；相关操作仍有异常，请查看详情。';
-            if (operation === 'not-committed') return subject + '已确认未保存。请保留此页面。';
-            return subject + '尚未确认保存。请保留此页面。';
+            if (operation === 'committed') return incT('incident.save.committed', { subject }, '{subject}已确认保存；相关操作仍有异常，请查看详情。');
+            if (operation === 'not-committed') return incT('incident.save.notCommitted', { subject }, '{subject}已确认未保存。请保留此页面。');
+            return incT('incident.save.unknown', { subject }, '{subject}尚未确认保存。请保留此页面。');
         }
-        return operation === 'committed' ? '本次操作已确认提交，但仍有异常需要查看。'
-            : operation === 'not-committed' ? '本次操作已确认未提交。' : '本次操作结果尚未确认。';
+        return operation === 'committed' ? incT('incident.op.committed', null, '本次操作已确认提交，但仍有异常需要查看。')
+            : operation === 'not-committed' ? incT('incident.op.notCommitted', null, '本次操作已确认未提交。') : incT('incident.op.unknown', null, '本次操作结果尚未确认。');
     }
     function kind(event) {
         const requested = event.notification.kind;
@@ -1289,7 +1303,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
             // Attempts belong to incidents/operations, not mutable presentation groups.
             const busy = this.attempts.has(item.id) || Array.from(this.attempts.values())
                 .some((attempt) => sameOperation(attempt.retry, retry));
-            if (busy) item.actionStatus = '正在检查并重试原操作，请保留此页面。';
+            if (busy) item.actionStatus = incT('incident.retry.busy', null, '正在检查并重试原操作，请保留此页面。');
             else if (item.busy) item.actionStatus = '';
             item.busy = busy;
             return retry;
@@ -1320,11 +1334,11 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 if (current?.key === key && current.count === 1 && bound?.run === retry.run
                     && bound.action === retry.action && sameOperation(bound, retry)) {
                     const operation = field(result, 'operation');
-                    if (failed) current.actionStatus = '重试未能确认结果，请保留此页面并导出诊断。';
+                    if (failed) current.actionStatus = incT('incident.retry.failed', null, '重试未能确认结果，请保留此页面并导出诊断。');
                     else if (field(result, 'verified') === true && ['committed', 'not-committed', 'unconfirmed'].includes(operation)) {
                         current.operation = operation;
                         current.actionStatus = outcome(current.event, operation);
-                    } else current.actionStatus = '重试尚未提供已验证的结果，请保留此页面。';
+                    } else current.actionStatus = incT('incident.retry.unverified', null, '重试尚未提供已验证的结果，请保留此页面。');
                 }
                 try { this.render(); } catch (_) { this.fallback(item.event); }
             }
@@ -1343,7 +1357,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 this.cardNodes.clear();
                 this.root = node('section', undefined, 'incident-notifications');
                 this.root.id = 'incident-notifications';
-                this.root.setAttribute('aria-label', '操作异常通知');
+                this.root.setAttribute('aria-label', incT('incident.aria', null, '操作异常通知'));
                 global.document.body.appendChild(this.root);
                 if (this.dialog) this.makeInert(this.root);
             }
@@ -1355,9 +1369,9 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 this.root.appendChild(this.announcement);
                 this.cards = node('div');
                 this.root.appendChild(this.cards);
-                this.historyButton = button('查看诊断历史', () => this.openHistory());
+                this.historyButton = button(incT('incident.history.view', null, '查看诊断历史'), () => this.openHistory());
                 this.root.appendChild(this.historyButton);
-                this.root.appendChild(button('关闭提示', () => {
+                this.root.appendChild(button(incT('incident.dismiss', null, '关闭提示'), () => {
                     for (const item of this.groups.values()) {
                         if (item.kind === 'persistent') item.dismissed = true;
                     }
@@ -1379,14 +1393,14 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 if (!entry) {
                     entry = { card: node('article', undefined, 'incident-notice'),
                         title: node('strong'), outcome: node('p'), reference: node('p', undefined, 'incident-reference'), item };
-                    entry.details = button('查看详情', () => this.open(entry.item));
+                    entry.details = button(incT('incident.details', null, '查看详情'), () => this.open(entry.item));
                     entry.details.setAttribute('data-incident', item.id);
                     [entry.title, entry.outcome, entry.reference, entry.details].forEach((child) => entry.card.appendChild(child));
                     this.cardNodes.set(item.id, entry);
                 }
                 entry.item = item;
                 const values = [TITLES[item.event.code], outcome(item.event, item.operation),
-                    '事件编号：' + item.id + (item.count > 1 ? ' · 同类事件 ' + item.count + ' 次' : '')];
+                    incT('incident.eventId', { id: item.id }, '事件编号：{id}') + (item.count > 1 ? ' · ' + incT('incident.sameCount', { count: item.count }, '同类事件 {count} 次') : '')];
                 [entry.title, entry.outcome, entry.reference].forEach((child, index) => {
                     if (child.textContent !== values[index]) child.textContent = values[index];
                 });
@@ -1396,7 +1410,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 if (focusId === item.id && global.document.activeElement !== entry.details) entry.details.focus();
             }
             const hidden = Math.max(0, active.length - LIMITS.notices) + this.overflow;
-            const text = active.length || this.overflow ? '有操作异常需要查看。' + (hidden ? '另有 ' + hidden + ' 项，请查看诊断历史。' : '') : '提示已关闭，诊断历史仍可查看。';
+            const text = active.length || this.overflow ? incT('incident.summary.active', null, '有操作异常需要查看。') + (hidden ? incT('incident.summary.hidden', { count: hidden }, '另有 {count} 项，请查看诊断历史。') : '') : incT('incident.summary.closed', null, '提示已关闭，诊断历史仍可查看。');
             if (this.announcement.textContent !== text) this.announcement.textContent = text;
             this.root.hidden = this.noticesDismissed && active.length === 0 && this.overflow === 0;
             this.refreshDialog();
@@ -1453,7 +1467,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
             const heading = node('h2', title);
             heading.id = 'incident-dialog-title';
             heading.tabIndex = -1;
-            const description = node('p', NOTICE);
+            const description = node('p', notice());
             description.id = 'incident-dialog-description';
             panel.appendChild(heading);
             panel.appendChild(description);
@@ -1493,17 +1507,17 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 dialog.status.setAttribute('role', 'status');
                 dialog.panel.appendChild(dialog.status);
                 const technical = node('details');
-                technical.appendChild(node('summary', '技术详情（仅文本）'));
+                technical.appendChild(node('summary', incT('incident.technical', null, '技术详情（仅文本）')));
                 dialog.technical = node('pre');
                 technical.appendChild(dialog.technical);
                 dialog.panel.appendChild(technical);
                 dialog.text = this.exportTarget(dialog.panel);
                 const actions = node('div', undefined, 'incident-actions');
-                actions.appendChild(button('导出诊断', () => this.deliver(item.id, dialog.text, 'download')));
-                actions.appendChild(button('复制摘要', () => this.deliver(item.id, dialog.text, 'copySummary')));
-                dialog.retryButton = button('安全重试原操作', () => this.retry(item));
+                actions.appendChild(button(incT('incident.export', null, '导出诊断'), () => this.deliver(item.id, dialog.text, 'download')));
+                actions.appendChild(button(incT('incident.copySummary', null, '复制摘要'), () => this.deliver(item.id, dialog.text, 'copySummary')));
+                dialog.retryButton = button(incT('incident.retry.button', null, '安全重试原操作'), () => this.retry(item));
                 actions.appendChild(dialog.retryButton);
-                actions.appendChild(button('关闭提示（不代表已保存）', () => this.close()));
+                actions.appendChild(button(incT('incident.dismissNotSaved', null, '关闭提示（不代表已保存）'), () => this.close()));
                 dialog.panel.appendChild(actions);
                 this.refreshDialog();
                 dialog.heading.focus();
@@ -1523,7 +1537,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
             }
             setText(dialog.technical, dialog.technicalText);
             setText(dialog.outcome, outcome(item.event, item.operation));
-            setText(dialog.reference, '事件编号：' + item.id + (item.count > 1 ? ' · 同类事件 ' + item.count + ' 次；各事件保留在诊断历史中。' : ''));
+            setText(dialog.reference, incT('incident.eventId', { id: item.id }, '事件编号：{id}') + (item.count > 1 ? ' · ' + incT('incident.sameCountKept', { count: item.count }, '同类事件 {count} 次；各事件保留在诊断历史中。') : ''));
             const hidden = !this.refreshRetry(item) || item.count !== 1 || (item.operation || item.event.persistence.operation) === 'committed';
             const disabled = item.busy || this.attempts.size >= LIMITS.groups;
             if (dialog.retryButton.hidden !== hidden) dialog.retryButton.hidden = hidden;
@@ -1536,7 +1550,7 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
             text.readOnly = true;
             text.rows = 6;
             text.hidden = true;
-            text.setAttribute('aria-label', '可复制的诊断文本');
+            text.setAttribute('aria-label', incT('incident.textAria', null, '可复制的诊断文本'));
             parent.appendChild(text);
             return text;
         }
@@ -1564,34 +1578,34 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
         minimalText(eventId) {
             try { if (this.reporter?.exportText) return this.reporter.exportText(eventId); } catch (_) { }
             const event = this.groups.get(eventId)?.event;
-            return NOTICE + '\n事件编号：' + (ID.test(eventId) ? eventId : '不可用') + (event ? '\n' + JSON.stringify(event) : '');
+            return notice() + '\n' + incT('incident.eventId', { id: ID.test(eventId) ? eventId : incT('incident.unavailable', null, '不可用') }, '事件编号：{id}') + (event ? '\n' + JSON.stringify(event) : '');
         }
 
         async openHistory() {
             if (this.dialog || this.startupActive()) return;
             try {
-                const dialog = this.shell('诊断历史', null);
-                const info = node('p', '正在读取保留的诊断记录…');
+                const dialog = this.shell(incT('incident.history.title', null, '诊断历史'), null);
+                const info = node('p', incT('incident.history.loading', null, '正在读取保留的诊断记录…'));
                 dialog.panel.appendChild(info);
                 const list = node('div', undefined, 'incident-history');
                 dialog.panel.appendChild(list);
                 const text = this.exportTarget(dialog.panel);
-                dialog.panel.appendChild(button('导出保留的诊断历史', () => this.deliver(null, text, 'download')));
-                dialog.panel.appendChild(button('关闭历史', () => this.close()));
+                dialog.panel.appendChild(button(incT('incident.history.export', null, '导出保留的诊断历史'), () => this.deliver(null, text, 'download')));
+                dialog.panel.appendChild(button(incT('incident.history.close', null, '关闭历史'), () => this.close()));
                 dialog.heading.focus();
                 let snapshot;
                 try { snapshot = await global.AppDiagnosticExport.snapshot(); } catch (_) { snapshot = this.reporter?.snapshot(); }
                 if (this.dialog !== dialog) return;
                 const events = (snapshot?.events || []).map((event) => this.normalizer.sanitizeEvent(event)).filter(Boolean)
                     .sort((a, b) => b.timestamp - a.timestamp || b.sequence - a.sequence || a.eventId.localeCompare(b.eventId));
-                info.textContent = '保留 ' + events.length + ' 条记录，按记录时间排序，跨窗口时钟可能不同。历史受容量和保留期限限制，可能不完整。关闭提示不会删除诊断记录。';
+                info.textContent = incT('incident.history.info', { count: events.length }, '保留 {count} 条记录，按记录时间排序，跨窗口时钟可能不同。历史受容量和保留期限限制，可能不完整。关闭提示不会删除诊断记录。');
                 if (snapshot?.transport?.aggregation === 'incomplete') {
-                    info.textContent += ' 跨窗口诊断汇总不完整，可导出本页已保留的记录。';
+                    info.textContent += ' ' + incT('incident.history.partial', null, '跨窗口诊断汇总不完整，可导出本页已保留的记录。');
                 }
                 // Paginate the bounded export snapshot; DOM size stays small even with 2,000 events.
                 let offset = 0;
-                const previous = button('上一页', () => { offset = Math.max(0, offset - 20); renderPage(); });
-                const more = button('下一页', () => { offset += 20; renderPage(); });
+                const previous = button(incT('common.prevPage', null, '上一页'), () => { offset = Math.max(0, offset - 20); renderPage(); });
+                const more = button(incT('common.nextPage', null, '下一页'), () => { offset += 20; renderPage(); });
                 const renderPage = () => {
                     list.replaceChildren();
                     for (const event of events.slice(offset, offset + 20)) {
@@ -1648,15 +1662,15 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
                 if (!root) { root = node('section'); root.id = 'incident-minimal-fallback'; global.document.body.appendChild(root); }
                 root.setAttribute('role', 'alert');
                 root.style.cssText = 'position:fixed;inset:12px 12px auto;z-index:2147483646;max-height:85vh;overflow:auto;background:white;color:#17202a;padding:16px;border:2px solid #a11;font:16px/1.5 system-ui';
-                root.replaceChildren(node('p', (event ? TITLES[event.code] + '。' + outcome(event) : '诊断界面暂时不可用。') + NOTICE));
-                root.appendChild(node('p', '事件编号：' + (id || '请查看诊断历史')));
+                root.replaceChildren(node('p', (event ? TITLES[event.code] + '。' + outcome(event) : incT('incident.uiUnavailable', null, '诊断界面暂时不可用。')) + notice()));
+                root.appendChild(node('p', incT('incident.eventId', { id: id || incT('incident.seeHistory', null, '请查看诊断历史') }, '事件编号：{id}')));
                 const text = this.exportTarget(root);
                 text.hidden = false;
                 text.value = this.fallbackText;
                 text.style.cssText = 'display:block;width:100%;color:#17202a;background:white';
-                root.appendChild(button('导出诊断或显示文本', () => this.deliver(id, text, 'download')));
-                root.appendChild(button('导出保留的诊断历史', () => this.deliver(null, text, 'download')));
-                root.appendChild(button('关闭提示（不代表已保存）', () => {
+                root.appendChild(button(incT('incident.exportOrShow', null, '导出诊断或显示文本'), () => this.deliver(id, text, 'download')));
+                root.appendChild(button(incT('incident.history.export', null, '导出保留的诊断历史'), () => this.deliver(null, text, 'download')));
+                root.appendChild(button(incT('incident.dismissNotSaved', null, '关闭提示（不代表已保存）'), () => {
                     const item = this.groups.get(id);
                     if (item) item.dismissed = true;
                     this.queue = this.queue.filter((entry) => entry !== id);
