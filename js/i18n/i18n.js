@@ -26,6 +26,8 @@
         Object.freeze({ code: 'zh-CN', label: '简体中文', htmlLang: 'zh-CN' })
     ]);
     const ORIGINAL_TEXT = '__i18nOriginalText';
+    const LAST_TEXT = '__i18nLastText';
+    const LAST_ATTRS = '__i18nLastAttrs';
     const ORIGINAL_ATTRS = '__i18nOriginalAttrs';
 
     const dictionaries = Object.create(null);
@@ -106,15 +108,26 @@
         const key = element.getAttribute('data-i18n');
         if (key) {
             if (element[ORIGINAL_TEXT] === undefined) element[ORIGINAL_TEXT] = element.textContent;
-            const text = t(key, null, element[ORIGINAL_TEXT]);
-            if (element.textContent !== text) element.textContent = text;
+            // Other scripts may rewrite a label at runtime (counters, status text).
+            // Once that happens the element is theirs; re-applying must not undo it.
+            const lastText = element[LAST_TEXT];
+            if (lastText === undefined || element.textContent === lastText) {
+                const text = t(key, null, element[ORIGINAL_TEXT]);
+                if (element.textContent !== text) element.textContent = text;
+                element[LAST_TEXT] = text;
+            }
         }
         const attrSpec = element.getAttribute('data-i18n-attr');
         if (attrSpec) {
             const originals = element[ORIGINAL_ATTRS] || (element[ORIGINAL_ATTRS] = Object.create(null));
             parseAttrSpec(attrSpec).forEach(({ attr, key: attrKey }) => {
                 if (originals[attr] === undefined) originals[attr] = element.getAttribute(attr) || '';
-                element.setAttribute(attr, t(attrKey, null, originals[attr]));
+                const lastAttrs = element[LAST_ATTRS] || (element[LAST_ATTRS] = Object.create(null));
+                const current = element.getAttribute(attr) || '';
+                if (lastAttrs[attr] !== undefined && current !== lastAttrs[attr]) return;
+                const value = t(attrKey, null, originals[attr]);
+                if (current !== value) element.setAttribute(attr, value);
+                lastAttrs[attr] = value;
             });
         }
     }
