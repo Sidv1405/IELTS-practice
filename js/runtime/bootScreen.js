@@ -1,6 +1,15 @@
 (function bootScreenModule(global) {
     'use strict';
 
+    function bootScreenT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
+
     var overlay = null;
     var progressBar = null;
     var progressText = null;
@@ -61,13 +70,13 @@
     }
 
     function complete() {
-        setStage('系统就绪', 100);
+        setStage(bootScreenT('boot.ready', null, '系统就绪'), 100);
         setTimeout(hideOverlay, 480);
     }
 
     function fail(errorMessage, error) {
         try { global.AppDiagnostics?.startupFailed(error || new Error('Application startup failed.')); } catch (_) { }
-        setStage(errorMessage || '启动异常，已启用降级模式', 100);
+        setStage(errorMessage || bootScreenT('boot.degraded', null, '启动异常，已启用降级模式'), 100);
         setTimeout(hideOverlay, 800);
     }
 

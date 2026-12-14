@@ -1,5 +1,14 @@
 (function initListeningUnifiedWrapper(global) {
     'use strict';
+
+    function luwT(key, params, fallback) {
+        var i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) { return params[name] !== undefined && params[name] !== null ? String(params[name]) : match; });
+    }
+
     var diagnostics;
     var frameDiagnostics;
     var bridgeDeadline;
@@ -719,7 +728,7 @@
                 timer.textContent = fixedText;
                 state.lastTimerText = fixedText;
             }
-            timer.title = '历史练习用时（复盘模式）';
+            timer.title = luwT('listening.review.timerTitle', null, '历史练习用时（复盘模式）');
             timer.classList.remove('timer-expired');
             timer.classList.add('paused');
             timer.dataset.timerMode = 'review';
