@@ -35,8 +35,8 @@ assert.doesNotMatch(
 
 assert.match(
     vocabReaderSource,
-    /data-para="all">全文<\/button>/,
-    'Tab button must be 全文'
+    /data-para="all">\$\{rvT\('rv\.tab\.fullText', null, '全文'\)\}<\/button>/,
+    'Tab button must be 全文 (translated through rvT, 全文 is the fallback)'
 );
 
 // 4. 验证段落标题与标签使用英文缩写 Para A、Para B 等，而非中文“段落 A”

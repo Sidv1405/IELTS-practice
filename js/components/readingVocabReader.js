@@ -1,6 +1,14 @@
 (function initReadingVocabReader(global) {
     'use strict';
 
+    function rvT(key, params, fallback) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
+
     const DEFAULT_SOURCE = { kind: 'builtin', id: 'default' };
 
     function escapeHtml(value) {
@@ -233,7 +241,7 @@
                 this.reload().catch(error => {
                     console.warn('[ReadingVocabStore] Unable to refresh committed data:', error);
                     if (global.ReadingVocabReader?.currentExamId) {
-                        global.ReadingVocabReader.showToast('数据刷新失败，请重新打开生词本重试');
+                        global.ReadingVocabReader.showToast(rvT('rv.msg.refreshFailed', null, '数据刷新失败，请重新打开生词本重试'));
                     }
                 });
             });
@@ -358,7 +366,7 @@
         if (source.kind === 'builtin' && source.id === 'default') {
             return { exam: manifestEntryFor(examId) || {}, sourceLabel: '内置题库', generatedKey: examId };
         }
-        if (source.kind !== 'imported') throw new Error('原题库来源不可用，已保存的生词仍可查看或导出');
+        if (source.kind !== 'imported') throw new Error(rvT('rv.err.sourceUnavailable', null, '原题库来源不可用，已保存的生词仍可查看或导出'));
         const [index, storedConfigurations] = await Promise.all([
             global.AppData.library.getIndex(source.id),
             global.AppData.library.listConfigurations()
@@ -383,7 +391,7 @@
                 .filter(item => item.id !== source.id)
                 .map(item => global.AppData.library.getIndex(item.id)));
             if (otherIndexes.some(rows => rows.some(row => row?.sourceKind === 'file-picker' && row.importKey === exam.importKey))) {
-                return { exam: null, sourceLabel, unavailableReason: '多个题库使用同名会话文件，无法确认原文来源；已保存的生词仍可查看或导出' };
+                return { exam: null, sourceLabel, unavailableReason: rvT('rv.err.ambiguousSource', null, '多个题库使用同名会话文件，无法确认原文来源；已保存的生词仍可查看或导出') };
             }
         }
         // Only an explicit generated-reading reference may use the built-in
@@ -408,10 +416,10 @@
                 ? filename : `${path.replace(/\/?$/, '/')}${filename}`.replace(/^\//, ''), base).href;
         }
         if (!url || !/^(?:https?:|file:|blob:)/i.test(url)) {
-            throw new Error('原题库文件不可用，请重新载入原题库；已保存的生词仍可查看或导出');
+            throw new Error(rvT('rv.err.fileUnavailable', null, '原题库文件不可用，请重新载入原题库；已保存的生词仍可查看或导出'));
         }
         const response = await global.fetch(url);
-        if (!response.ok) throw new Error('原题库文件无法读取，已保存的生词仍可查看或导出');
+        if (!response.ok) throw new Error(rvT('rv.err.fileUnreadable', null, '原题库文件无法读取，已保存的生词仍可查看或导出'));
         // Parse and sanitize before the content normalizer creates any regular
         // DOM nodes: even detached images can dispatch load/error handlers.
         const template = document.createElement('template');
@@ -419,7 +427,7 @@
         const passage = template.content.querySelector('#passage, #reading-passage, .reading-passage, #left, .passage');
         const questions = template.content.querySelector('#questions, #question-panel, .questions-container, #right');
         if (!passage || !passage.textContent.trim()) {
-            throw new Error('原题库文章结构已更改或不支持，已保存的生词仍可查看或导出');
+            throw new Error(rvT('rv.err.structureChanged', null, '原题库文章结构已更改或不支持，已保存的生词仍可查看或导出'));
         }
         const assetBase = response.url || url;
         return { meta: { title: exam.title || template.content.querySelector('title')?.textContent || '', category: exam.category },
@@ -695,7 +703,7 @@
             overlay.id = 'reading-vocab-reader-overlay';
             overlay.className = 'vocab-reader-overlay is-hidden';
             overlay.setAttribute('role', 'dialog');
-            overlay.setAttribute('aria-label', '阅读生词本');
+            overlay.setAttribute('aria-label', rvT('rv.aria.overlay', null, '阅读生词本'));
             overlay.setAttribute('aria-hidden', 'true');
 
             overlay.innerHTML = `
@@ -703,14 +711,14 @@
                     <!-- 顶部吸顶导航栏 -->
                     <header class="vocab-reader-header">
                         <div class="vocab-reader-header__left">
-                            <button type="button" class="vocab-reader-back-btn" id="vocab-reader-back-btn" title="返回题库浏览">
+                            <button type="button" class="vocab-reader-back-btn" id="vocab-reader-back-btn" title="${rvT('rv.back.libraryTitle', null, '返回题库浏览')}">
                                 <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
                                     <path d="M19 12H5M12 19l-7-7 7-7"/>
                                 </svg>
-                                <span>返回</span>
+                                <span>${rvT('rv.back.label', null, '返回')}</span>
                             </button>
                             <div class="vocab-reader-title-wrap">
-                                <h2 class="vocab-reader-title" id="vocab-reader-title">阅读文章与题目</h2>
+                                <h2 class="vocab-reader-title" id="vocab-reader-title">${rvT('rv.title.default', null, '阅读文章与题目')}</h2>
                                 <div class="vocab-reader-badges" id="vocab-reader-badges"></div>
                             </div>
                         </div>
@@ -725,7 +733,7 @@
                     <!-- 沉浸式提示栏 -->
                     <div class="vocab-reader-banner">
                         <span class="vocab-banner-icon">✨</span>
-                        <span class="vocab-banner-text"><strong>划词即收录</strong>：在文章或题目中用鼠标、触屏或 Shift＋方向键选择生词或短语（最多 45 字符）。保存后以<strong>黄色高亮</strong>标注；点击高亮可移除这一处。</span>
+                        <span class="vocab-banner-text">${rvT('rv.banner.html', null, '<strong>划词即收录</strong>：在文章或题目中用鼠标、触屏或 Shift＋方向键选择生词或短语（最多 45 字符）。保存后以<strong>黄色高亮</strong>标注；点击高亮可移除这一处。')}</span>
                     </div>
 
                     <!-- 独立滚动主体区域（确保顶部 header 永远固定在视口顶部） -->
@@ -746,8 +754,8 @@
                             <!-- 题目区域 -->
                             <section class="vocab-questions-section" id="vocab-questions-section">
                                 <div class="vocab-questions-header">
-                                    <h3 class="vocab-questions-title">📝 题目与问题 (Questions)</h3>
-                                    <p class="vocab-questions-subtitle">题目中的生词同样支持划词自动收录</p>
+                                    <h3 class="vocab-questions-title">${rvT('rv.questions.title', null, '📝 题目与问题 (Questions)')}</h3>
+                                    <p class="vocab-questions-subtitle">${rvT('rv.questions.subtitle', null, '题目中的生词同样支持划词自动收录')}</p>
                                 </div>
                                 <div class="vocab-questions-content" id="vocab-questions-content">
                                     <!-- 题目内容 -->
@@ -757,9 +765,9 @@
                     </div>
 
                     <!-- 悬浮生词本 FAB 按钮 -->
-                    <div class="vocab-fab" id="vocab-fab" role="button" tabindex="0" title="打开生词本">
+                    <div class="vocab-fab" id="vocab-fab" role="button" tabindex="0" title="${rvT('rv.fab.title', null, '打开生词本')}">
                         <span class="vocab-fab-icon">📝</span>
-                        <span class="vocab-fab-label">生词本</span>
+                        <span class="vocab-fab-label">${rvT('rv.fab.label', null, '生词本')}</span>
                         <span class="vocab-fab-count" id="vocab-fab-count">0</span>
                     </div>
 
@@ -774,22 +782,22 @@
                         <div class="vocab-modal-content">
                             <div class="vocab-modal-header">
                                 <div class="vocab-modal-title-wrap">
-                                    <h3>📖 我的生词本</h3>
+                                    <h3>${rvT('rv.modal.title', null, '📖 我的生词本')}</h3>
                                     <div class="vocab-modal-tabs">
-                                        <button type="button" class="v-tab-btn active" id="v-tab-current">本篇 (<span id="v-count-current">0</span>)</button>
-                                        <button type="button" class="v-tab-btn" id="v-tab-all">全部精读生词 (<span id="v-count-all">0</span>)</button>
+                                        <button type="button" class="v-tab-btn active" id="v-tab-current">${rvT('rv.tab.current', null, '本篇')} (<span id="v-count-current">0</span>)</button>
+                                        <button type="button" class="v-tab-btn" id="v-tab-all">${rvT('rv.tab.all', null, '全部精读生词')} (<span id="v-count-all">0</span>)</button>
                                     </div>
                                 </div>
                                 <div class="vocab-modal-header-actions">
-                                    <button type="button" class="shui-glass-btn vocab-modal-bookshelf-btn" id="vocab-modal-bookshelf-btn" title="查看阅读书架">📚 书架</button>
-                                    <button type="button" class="vocab-modal-close" id="vocab-modal-close" title="关闭">✖</button>
+                                    <button type="button" class="shui-glass-btn vocab-modal-bookshelf-btn" id="vocab-modal-bookshelf-btn" title="${rvT('rv.bookshelf.title', null, '查看阅读书架')}">${rvT('rv.bookshelf.label', null, '📚 书架')}</button>
+                                    <button type="button" class="vocab-modal-close" id="vocab-modal-close" title="${rvT('common.close', null, '关闭')}">✖</button>
                                 </div>
                             </div>
 
                             <!-- 手动添加生词栏 -->
                             <div class="vocab-modal-add-row">
-                                <input type="text" id="vocab-manual-input" placeholder="手动添加生词..." maxlength="50" />
-                                <button type="button" id="vocab-manual-add-btn">收录</button>
+                                <input type="text" id="vocab-manual-input" placeholder="${rvT('rv.manual.placeholder', null, '手动添加生词...')}" maxlength="50" />
+                                <button type="button" id="vocab-manual-add-btn">${rvT('rv.manual.add', null, '收录')}</button>
                             </div>
 
                             <!-- 生词列表 -->
@@ -800,10 +808,10 @@
                             <!-- 底部操作栏 -->
                             <div class="vocab-modal-footer">
                                 <button type="button" class="v-action-btn v-export-btn" id="vocab-export-btn">
-                                    <span>⬇️ 导出本篇生词 TXT</span>
+                                    <span>${rvT('rv.export.current', null, '⬇️ 导出本篇生词 TXT')}</span>
                                 </button>
                                 <button type="button" class="v-action-btn v-clear-btn" id="vocab-clear-btn">
-                                    <span>🗑️ 清空生词</span>
+                                    <span>${rvT('rv.clear.label', null, '🗑️ 清空生词')}</span>
                                 </button>
                             </div>
                         </div>
@@ -938,16 +946,16 @@
                         const item = ReadingVocabStore.getAll().find(word => word.id === id);
                         const word = item?.word;
                         deleteButton.disabled = true;
-                        this.showToast('正在保存…');
+                        this.showToast(rvT('rv.msg.saving', null, '正在保存…'));
                         try {
                             await ReadingVocabStore.remove(id, this.modalTab === 'current' ? this.currentExamId : null, this.currentSource);
                             if (requestId !== this._openRequestId) return;
                             this.updateCounts();
                             this.renderVocabList();
                             if (word) this.removeVocabHighlightForWord(word);
-                            this.showToast('已从生词本删除');
+                            this.showToast(rvT('rv.msg.deleted', null, '已从生词本删除'));
                         } catch (error) {
-                            if (requestId === this._openRequestId) this.showSaveError(error, '删除失败，请再次点击删除重试');
+                            if (requestId === this._openRequestId) this.showSaveError(error, rvT('rv.msg.deleteFailed', null, '删除失败，请再次点击删除重试'));
                         } finally {
                             deleteButton.disabled = false;
                         }
@@ -964,7 +972,7 @@
                 if (!val) return;
                 const requestId = this._openRequestId;
                 if (manualAddBtn) manualAddBtn.disabled = true;
-                this.showToast('正在保存…');
+                this.showToast(rvT('rv.msg.saving', null, '正在保存…'));
                 try {
                     const result = await ReadingVocabStore.add(
                         val,
@@ -977,12 +985,12 @@
                         manualInput.value = '';
                         this.updateCounts();
                         this.renderVocabList();
-                        this.showToast(result.isDuplicate ? `"${val}" 已在生词本中` : `✅ "${val}" 已收录`);
+                        this.showToast(result.isDuplicate ? rvT('rv.msg.duplicate', { word: val }, '"{word}" 已在生词本中') : rvT('rv.msg.added', { word: val }, '✅ "{word}" 已收录'));
                     } else {
-                        this.showToast('未保存，请检查输入后重试');
+                        this.showToast(rvT('rv.msg.notSaved', null, '未保存，请检查输入后重试'));
                     }
                 } catch (error) {
-                    if (requestId === this._openRequestId) this.showSaveError(error, '保存失败，请再次点击收录重试');
+                    if (requestId === this._openRequestId) this.showSaveError(error, rvT('rv.msg.saveFailedAdd', null, '保存失败，请再次点击收录重试'));
                 } finally {
                     if (manualAddBtn) manualAddBtn.disabled = false;
                 }
@@ -1007,17 +1015,17 @@
                     const requestId = this._openRequestId;
                     const isCurrent = this.modalTab === 'current';
                     const examId = isCurrent ? this.currentExamId : null;
-                    const title = isCurrent ? (this.currentExam?.title || this.examData?.title || '当前文章') : '全部精读生词';
+                    const title = isCurrent ? (this.currentExam?.title || this.examData?.title || rvT('rv.title.currentArticle', null, '当前文章')) : rvT('rv.tab.all', null, '全部精读生词');
                     exportBtn.disabled = true;
                     try {
                         const result = await ReadingVocabStore.exportTxt(examId, null, title, this.currentSource);
                         if (requestId !== this._openRequestId) return;
-                        this.showToast(result ? `✅ 已导出 ${result.count} 个生词（${result.filename}）`
-                            : '⚠️ 当前生词本为空，暂无可导出内容');
+                        this.showToast(result ? rvT('rv.msg.exported', { count: result.count, file: result.filename }, '✅ 已导出 {count} 个生词（{file}）')
+                            : rvT('rv.msg.exportEmpty', null, '⚠️ 当前生词本为空，暂无可导出内容'));
                     } catch (error) {
                         if (requestId !== this._openRequestId) return;
                         this.showToast(error?.code === 'BACKEND_UNAVAILABLE'
-                            ? '⚠️ 生词读取失败，请刷新页面后重试导出' : '⚠️ 生词读取失败，请重试导出');
+                            ? rvT('rv.msg.exportReadFailedRefresh', null, '⚠️ 生词读取失败，请刷新页面后重试导出') : rvT('rv.msg.exportReadFailed', null, '⚠️ 生词读取失败，请重试导出'));
                     } finally {
                         if (requestId === this._openRequestId) exportBtn.disabled = false;
                     }
@@ -1036,12 +1044,12 @@
                         : ReadingVocabStore.getAll().length;
 
                     if (count === 0) {
-                        this.showToast('生词本已经是空的了');
+                        this.showToast(rvT('rv.msg.alreadyEmpty', null, '生词本已经是空的了'));
                         return;
                     }
 
                     clearBtn.disabled = true;
-                    this.showToast('正在保存…');
+                    this.showToast(rvT('rv.msg.saving', null, '正在保存…'));
                     try {
                         await ReadingVocabStore.clear(examId, this.currentSource);
                         if (requestId !== this._openRequestId) return;
@@ -1051,9 +1059,9 @@
                         const questionsContent = overlay.querySelector('#vocab-questions-content');
                         this.removeVocabHighlights(passageContent);
                         this.removeVocabHighlights(questionsContent);
-                        this.showToast(isCurrent ? '✅ 本篇生词已清空' : '✅ 全部生词已清空');
+                        this.showToast(isCurrent ? rvT('rv.msg.clearedCurrent', null, '✅ 本篇生词已清空') : rvT('rv.msg.clearedAll', null, '✅ 全部生词已清空'));
                     } catch (error) {
-                        if (requestId === this._openRequestId) this.showSaveError(error, '清空失败，请再次点击清空重试');
+                        if (requestId === this._openRequestId) this.showSaveError(error, rvT('rv.msg.clearFailed', null, '清空失败，请再次点击清空重试'));
                     } finally {
                         clearBtn.disabled = false;
                     }
@@ -1146,14 +1154,14 @@
             const backBtn = overlay.querySelector('#vocab-reader-back-btn');
             const backBtnText = overlay.querySelector('#vocab-reader-back-btn span');
             if (options && options.fromPractice) {
-                if (backBtnText) backBtnText.textContent = '返回练习';
-                if (backBtn) backBtn.title = '返回练习试卷';
+                if (backBtnText) backBtnText.textContent = rvT('rv.back.practice', null, '返回练习');
+                if (backBtn) backBtn.title = rvT('rv.back.practiceTitle', null, '返回练习试卷');
             } else if (options.fromView === 'bookshelf') {
-                if (backBtnText) backBtnText.textContent = '返回书架';
-                if (backBtn) backBtn.title = '返回阅读书架';
+                if (backBtnText) backBtnText.textContent = rvT('rv.back.bookshelf', null, '返回书架');
+                if (backBtn) backBtn.title = rvT('rv.back.bookshelfTitle', null, '返回阅读书架');
             } else {
-                if (backBtnText) backBtnText.textContent = '返回题库';
-                if (backBtn) backBtn.title = '返回题库浏览';
+                if (backBtnText) backBtnText.textContent = rvT('rv.back.library', null, '返回题库');
+                if (backBtn) backBtn.title = rvT('rv.back.libraryTitle', null, '返回题库浏览');
             }
 
             // 显示加载状态
@@ -1167,9 +1175,9 @@
             const passageContent = overlay.querySelector('#vocab-passage-content');
             const questionsContent = overlay.querySelector('#vocab-questions-content');
 
-            if (titleEl) titleEl.textContent = '正在加载试卷全文...';
+            if (titleEl) titleEl.textContent = rvT('rv.loading.exam', null, '正在加载试卷全文...');
             if (badgesEl) badgesEl.innerHTML = '';
-            if (passageContent) passageContent.innerHTML = '<div class="vocab-loading-spinner">正在解析文章结构与题目...</div>';
+            if (passageContent) passageContent.innerHTML = '<div class="vocab-loading-spinner">' + rvT('rv.loading.parse', null, '正在解析文章结构与题目...') + '</div>';
             if (questionsContent) questionsContent.innerHTML = '';
             ['#vocab-passage-title', '#vocab-passage-intro', '#vocab-reader-tabs'].forEach(selector => {
                 const element = overlay.querySelector(selector);
@@ -1184,8 +1192,8 @@
                     if (requestId !== this._openRequestId) return;
                     this._sourceReady = true;
                     this.currentExam = { title: '全部精读生词' };
-                    titleEl.textContent = '全部精读生词';
-                    passageContent.textContent = '查看、删除或导出全部文章的精读生词。';
+                    titleEl.textContent = rvT('rv.tab.all', null, '全部精读生词');
+                    passageContent.textContent = rvT('rv.notebook.desc', null, '查看、删除或导出全部文章的精读生词。');
                     this.modalTab = 'all';
                     overlay.querySelector('#v-tab-current').classList.remove('active');
                     overlay.querySelector('#v-tab-all').classList.add('active');
@@ -1201,7 +1209,7 @@
                 this.currentSourceLabel = source.kind === 'imported' ? `导入题库 · ${source.id}` : '内置题库';
                 const articleId = global.AppData.vocab.readingModel.articleId(source, String(examId));
                 if (options.articleId && options.articleId !== articleId) {
-                    throw new Error('文章与题库来源不匹配，请从原书架条目重新打开');
+                    throw new Error(rvT('rv.err.sourceMismatch', null, '文章与题库来源不匹配，请从原书架条目重新打开'));
                 }
                 this._sourceReady = true;
                 this.currentExam = { title: options.title || examId };
@@ -1213,27 +1221,27 @@
                 this.currentSourceLabel = resolved.sourceLabel;
                 this.currentExam = { ...this.currentExam, ...(resolved.exam || {}) };
                 this.renderIdentity();
-                if (!resolved.exam) throw new Error(resolved.unavailableReason || '原题库或文章已移除，已保存的生词仍可查看或导出');
+                if (!resolved.exam) throw new Error(resolved.unavailableReason || rvT('rv.err.removed', null, '原题库或文章已移除，已保存的生词仍可查看或导出'));
                 const contentRef = global.AppData.vocab.readingModel.contentRef(source.kind === 'builtin'
                     ? { sourceKind: 'generated-reading', dataKey: resolved.generatedKey } : resolved.exam);
                 const storedRefs = storedArticle?.contentRefs || [];
                 if (storedRefs.length > 1 || (storedRefs.length === 1 && storedRefs[0] !== contentRef)
                     || (options.contentRef && options.contentRef !== contentRef)) {
-                    throw new Error('原题库的文章文件已更改或来源记录冲突，已保存的生词仍可查看或导出');
+                    throw new Error(rvT('rv.err.fileConflict', null, '原题库的文章文件已更改或来源记录冲突，已保存的生词仍可查看或导出'));
                 }
                 this.currentContentRef = contentRef;
                 const normalizeTitle = title => String(title || '').trim().replace(/\s+/g, ' ');
                 const resolvedTitle = normalizeTitle(resolved.exam.title);
                 if (resolvedTitle && [storedArticle?.title, options.title].some(title =>
                     normalizeTitle(title) && normalizeTitle(title) !== resolvedTitle)) {
-                    throw new Error('原题库中的文章已更改，已保存的生词仍可查看或导出');
+                    throw new Error(rvT('rv.err.articleChanged', null, '原题库中的文章已更改，已保存的生词仍可查看或导出'));
                 }
                 const payload = resolved.generatedKey
                     ? await loadReadingExamPayload(resolved.generatedKey)
                     : await loadImportedReadingPayload(resolved.exam);
                 if (requestId !== this._openRequestId) return;
                 if (!payload) {
-                    throw new Error('未找到该试卷的数据文件');
+                    throw new Error(rvT('rv.err.noDataFile', null, '未找到该试卷的数据文件'));
                 }
                 this.currentPayload = payload;
                 this.currentSource = source;
@@ -1270,7 +1278,7 @@
                 if (requestId !== this._openRequestId) return;
                 const committedRefs = ReadingVocabStore._state?.snapshot.reading.articles.find(article => article.id === articleId)?.contentRefs || [];
                 if (committedRefs.length > 1 || (committedRefs.length === 1 && committedRefs[0] !== contentRef)) {
-                    throw new Error('原题库的来源记录已更改，已保存的生词仍可查看或导出');
+                    throw new Error(rvT('rv.err.sourceChanged', null, '原题库的来源记录已更改，已保存的生词仍可查看或导出'));
                 }
 
                 // 渲染界面
@@ -1279,7 +1287,7 @@
                 ['#vocab-manual-input', '#vocab-manual-add-btn', '#vocab-export-btn', '#vocab-clear-btn'].forEach(selector => {
                     overlay.querySelector(selector).disabled = false;
                 });
-                if (saveError) this.showSaveError(saveError, '书架记录保存失败，请重新打开文章重试');
+                if (saveError) this.showSaveError(saveError, rvT('rv.msg.bookshelfSaveFailed', null, '书架记录保存失败，请重新打开文章重试'));
             } catch (err) {
                 if (requestId !== this._openRequestId) return;
                 console.error('[ReadingVocabReader] 加载失败:', err);
@@ -1302,11 +1310,11 @@
                     const message = document.createElement('p');
                     errorState.setAttribute('role', 'status');
                     errorState.dataset.sourceUnavailable = 'true';
-                    message.textContent = `⚠️ 载入文章数据失败：${err.message || '请检查网络或试卷配置'}`;
+                    message.textContent = rvT('rv.msg.loadFailed', { reason: err.message || rvT('rv.msg.loadFailedHint', null, '请检查网络或试卷配置') }, '⚠️ 载入文章数据失败：{reason}');
                     const retry = document.createElement('button');
                     retry.type = 'button';
                     retry.className = 'btn btn-primary';
-                    retry.textContent = '重试';
+                    retry.textContent = rvT('rv.retry', null, '重试');
                     const handleRetry = () => {
                         if (requestId === this._openRequestId && retry.isConnected && !overlay.classList.contains('is-hidden')) {
                             this.open(examId, options);
@@ -1317,7 +1325,7 @@
                     errorState.append(message, retry);
                     const review = document.createElement('button');
                     review.type = 'button';
-                    review.textContent = '查看已保存生词';
+                    review.textContent = rvT('rv.viewSaved', null, '查看已保存生词');
                     const handleReview = () => this.openModal();
                     review.addEventListener('click', handleReview);
                     this._eventCleanups.push(() => review.removeEventListener('click', handleReview));
@@ -1356,13 +1364,13 @@
             const titleEl = overlay.querySelector('#vocab-reader-title');
             const badgesEl = overlay.querySelector('#vocab-reader-badges');
             if (titleEl) {
-                const titleText = exam.title || '阅读文章与题目';
+                const titleText = exam.title || rvT('rv.title.default', null, '阅读文章与题目');
                 titleEl.textContent = titleText;
                 titleEl.title = titleText;
             }
             if (badgesEl) {
                 badgesEl.innerHTML = `
-                    <span class="vocab-badge vocab-badge--cat">${escapeHtml(exam.category || '阅读')}</span>
+                    <span class="vocab-badge vocab-badge--cat">${escapeHtml(exam.category || rvT('rv.badge.reading', null, '阅读'))}</span>
                     <span class="vocab-badge vocab-badge--source">${escapeHtml(this.currentSourceLabel)}</span>
                     ${exam.frequency ? `<span class="vocab-badge vocab-badge--freq">${escapeHtml(exam.frequency)}</span>` : ''}
                 `;
@@ -1411,7 +1419,7 @@
             // 渲染顶部段落切换 Tabs（完全平铺展开：全文、Para A、Para B、Para C...与题目）
             const tabsContainer = overlay.querySelector('#vocab-reader-tabs');
             if (tabsContainer) {
-                let tabsHtml = `<button type="button" class="vocab-tab-btn active" data-para="all">全文</button>`;
+                let tabsHtml = `<button type="button" class="vocab-tab-btn active" data-para="all">${rvT('rv.tab.fullText', null, '全文')}</button>`;
                 blocks.forEach(b => {
                     tabsHtml += b.letter
                         ? `<button type="button" class="vocab-tab-btn" data-para="${b.id}">Para ${b.letter}</button>`
@@ -1434,8 +1442,8 @@
                                 </div>
                                 <div class="vocab-paragraph-text" data-content-id="${b.id}"></div>
                                 <div class="vocab-translation-card" id="vocab-trans-${b.id}" style="display: ${this.showTranslation ? 'block' : 'none'};">
-                                    <div class="vocab-trans-label">中文参考译文：</div>
-                                    <div class="vocab-trans-text" id="vocab-trans-text-${b.id}">加载中...</div>
+                                    <div class="vocab-trans-label">${rvT('rv.trans.label', null, '中文参考译文：')}</div>
+                                    <div class="vocab-trans-text" id="vocab-trans-text-${b.id}">${rvT('common.loading', null, '加载中...')}</div>
                                 </div>
                             </div>
                         `;
@@ -1448,7 +1456,7 @@
                     });
                 } else {
                     // 原生清洗后渲染
-                    passageContent.innerHTML = '<p class="vocab-empty-tip">本篇暂无可用正文</p>';
+                    passageContent.innerHTML = '<p class="vocab-empty-tip">' + rvT('rv.empty.passage', null, '本篇暂无可用正文') + '</p>';
                 }
             }
 
@@ -1470,7 +1478,7 @@
                     });
                     questionsContent.replaceChildren(groups);
                 } else {
-                    questionsContent.innerHTML = '<p class="vocab-empty-tip">本篇无额外题目数据</p>';
+                    questionsContent.innerHTML = '<p class="vocab-empty-tip">' + rvT('rv.empty.questions', null, '本篇无额外题目数据') + '</p>';
                 }
             }
 
@@ -1569,7 +1577,7 @@
                 pending.scopeId === captured.scopeId && captured.startOffset < pending.endOffset &&
                 captured.endOffset > pending.startOffset)) return;
             this._selectionPending.add(pendingSelection);
-            this.showToast('正在保存…');
+            this.showToast(rvT('rv.msg.saving', null, '正在保存…'));
             try {
                 const result = await ReadingVocabStore.add(captured.word, this.currentExamId,
                     this.currentExam?.title || '', captured.context, captured, this.currentSource, this.currentContentRef);
@@ -1579,9 +1587,9 @@
                 this.applyVocabHighlights();
                 this.updateCounts();
                 if (this.modalOpen) this.renderVocabList();
-                this.showToast('✅ "' + captured.word + '" 已收录并黄色高亮');
+                this.showToast(rvT('rv.msg.capturedHighlighted', { word: captured.word }, '✅ "{word}" 已收录并黄色高亮'));
             } catch (error) {
-                if (requestId === this._openRequestId) this.showSaveError(error, '保存失败，请重新划选重试');
+                if (requestId === this._openRequestId) this.showSaveError(error, rvT('rv.msg.saveFailedSelect', null, '保存失败，请重新划选重试'));
             } finally {
                 this._selectionPending.delete(pendingSelection);
             }
@@ -1607,7 +1615,7 @@
                 mark.dataset.occurrenceId = occurrenceId;
                 mark.tabIndex = 0;
                 mark.setAttribute('role', 'button');
-                mark.title = '生词本: ' + word + '（查看或移除这一处）';
+                mark.title = rvT('rv.mark.title', { word: word }, '生词本: {word}（查看或移除这一处）');
                 selected.surroundContents(mark);
             }
             return fragments.length > 0;
@@ -1642,7 +1650,7 @@
         showOccurrenceActions(mark) {
             const actions = this.ensureOverlay().querySelector('#vocab-occurrence-actions');
             actions.innerHTML = '<span>' + escapeHtml(mark.dataset.word) + '</span> <button type="button" data-action="remove-occurrence" data-occurrence-id="'
-                + escapeHtml(mark.dataset.occurrenceId) + '">移除这一处高亮</button>';
+                + escapeHtml(mark.dataset.occurrenceId) + '">' + rvT('rv.occ.removeHighlight', null, '移除这一处高亮') + '</button>';
             actions.querySelector('button').focus({ preventScroll: true });
             global.WordPronunciation?.speak(mark.dataset.word);
         },
@@ -1653,11 +1661,11 @@
             status.replaceChildren();
             if (!this.unresolvedOccurrences.length) return;
             const message = document.createElement('span');
-            message.textContent = this.unresolvedOccurrences.length + ' 处原文暂时无法定位，生词仍保留。可重试加载，或在生词本移除旧位置后重新划选。';
+            message.textContent = rvT('rv.occ.unresolved', { count: this.unresolvedOccurrences.length }, '{count} 处原文暂时无法定位，生词仍保留。可重试加载，或在生词本移除旧位置后重新划选。');
             const retry = document.createElement('button');
             retry.type = 'button';
             retry.dataset.action = 'retry-anchors';
-            retry.textContent = '重试定位';
+            retry.textContent = rvT('rv.occ.retryLocate', null, '重试定位');
             status.append(message, retry);
         },
 
@@ -1675,7 +1683,7 @@
                 occurrence: { ...occurrence }, manual: false };
             const observed = { revision: ReadingVocabStore._state.revision, generation: ReadingVocabStore._state.generation };
             this._occurrenceBusy = true;
-            this.showToast('正在保存…');
+            this.showToast(rvT('rv.msg.saving', null, '正在保存…'));
             try {
                 const result = await ReadingVocabStore.mutate('removeOccurrence', { occurrenceId }, observed);
                 if (requestId !== this._openRequestId) return;
@@ -1686,13 +1694,13 @@
                     ? { command: undo, observed: { revision: committedRevision, generation: observed.generation } } : null;
                 this.ensureOverlay().querySelector('#vocab-occurrence-actions').replaceChildren();
                 this.ensureOverlay().querySelector('#vocab-occurrence-undo').innerHTML =
-                    this._undoOccurrence ? '<span>已移除这一处高亮</span> <button type="button" data-action="undo-occurrence">撤销</button>' : '';
+                    this._undoOccurrence ? '<span>' + rvT('rv.occ.removed', null, '已移除这一处高亮') + '</span> <button type="button" data-action="undo-occurrence">' + rvT('rv.occ.undo', null, '撤销') + '</button>' : '';
                 this.applyVocabHighlights();
                 this.updateCounts();
                 if (this.modalOpen) this.renderVocabList();
-                this.showToast('已移除这一处高亮');
+                this.showToast(rvT('rv.occ.removed', null, '已移除这一处高亮'));
             } catch (error) {
-                if (requestId === this._openRequestId) this.showSaveError(error, '移除失败，请重试');
+                if (requestId === this._openRequestId) this.showSaveError(error, rvT('rv.msg.removeFailed', null, '移除失败，请重试'));
             } finally {
                 if (requestId === this._openRequestId) this._occurrenceBusy = false;
             }
@@ -1703,7 +1711,7 @@
             const requestId = this._openRequestId;
             const undo = this._undoOccurrence;
             this._occurrenceBusy = true;
-            this.showToast('正在保存…');
+            this.showToast(rvT('rv.msg.saving', null, '正在保存…'));
             try {
                 await ReadingVocabStore.mutate('collect', { ...undo.command, at: new Date().toISOString() }, undo.observed);
                 if (requestId !== this._openRequestId) return;
@@ -1712,9 +1720,9 @@
                 this.applyVocabHighlights();
                 this.updateCounts();
                 if (this.modalOpen) this.renderVocabList();
-                this.showToast('已撤销移除');
+                this.showToast(rvT('rv.msg.undone', null, '已撤销移除'));
             } catch (error) {
-                if (requestId === this._openRequestId) this.showSaveError(error, '撤销失败，数据可能已更改；可重试或重新划选');
+                if (requestId === this._openRequestId) this.showSaveError(error, rvT('rv.msg.undoFailed', null, '撤销失败，数据可能已更改；可重试或重新划选'));
             } finally {
                 if (requestId === this._openRequestId) this._occurrenceBusy = false;
             }
@@ -1839,7 +1847,7 @@
 
             const isCurrent = this.modalTab === 'current';
             const exportLabel = overlay.querySelector('#vocab-export-btn span');
-            if (exportLabel) exportLabel.textContent = isCurrent ? '⬇️ 导出本篇生词 TXT' : '⬇️ 导出全部精读生词 TXT';
+            if (exportLabel) exportLabel.textContent = isCurrent ? rvT('rv.export.current', null, '⬇️ 导出本篇生词 TXT') : rvT('rv.export.all', null, '⬇️ 导出全部精读生词 TXT');
             const list = isCurrent
                 ? (this._sourceReady ? ReadingVocabStore.getByExam(this.currentExamId, this.currentSource) : [])
                 : ReadingVocabStore.getAll();
@@ -1848,8 +1856,8 @@
                 listEl.innerHTML = `
                     <div class="vocab-empty-box">
                         <div class="vocab-empty-icon">📝</div>
-                        <p class="vocab-empty-title">生词本是空的哦~</p>
-                        <p class="vocab-empty-desc">在文章或题目中划选任意英文单词，即可自动收入此生词本。</p>
+                        <p class="vocab-empty-title">${rvT('rv.empty.title', null, '生词本是空的哦~')}</p>
+                        <p class="vocab-empty-desc">${rvT('rv.empty.desc', null, '在文章或题目中划选任意英文单词，即可自动收入此生词本。')}</p>
                     </div>
                 `;
                 return;
@@ -1869,22 +1877,22 @@
                         + (!isCurrent && owner ? '<span class="vocab-item__source">'
                             + escapeHtml(owner.article.title || owner.article.examId) + '</span>' : '')
                         + '<span>' + escapeHtml(occurrence.before + occurrence.quote + occurrence.after) + '</span>'
-                        + (status === 'unresolved' ? '<strong>原文位置无法定位，生词已保留</strong>' : '')
+                        + (status === 'unresolved' ? '<strong>' + rvT('rv.occ.unresolvedItem', null, '原文位置无法定位，生词已保留') + '</strong>' : '')
                         + '<button type="button" data-action="remove-occurrence" data-occurrence-id="' + escapeHtml(occurrence.id)
-                        + '">移除这一处</button></div>';
+                        + '">' + rvT('rv.occ.remove', null, '移除这一处') + '</button></div>';
                 }).join('');
                 html += `
                     <div class="vocab-item" data-word-id="${escapeHtml(item.id)}">
                         <div class="vocab-item__main">
                             <div class="vocab-item__header">
                                 <span class="vocab-item__word">${escapeHtml(item.word)}</span>
-                                <button type="button" class="vocab-speak-btn" data-speak-word="${escapeHtml(item.word)}" title="发音">🔊</button>
+                                <button type="button" class="vocab-speak-btn" data-speak-word="${escapeHtml(item.word)}" title="${rvT('rv.speak', null, '发音')}">🔊</button>
                             </div>
                             ${item.context ? `<p class="vocab-item__context">"${escapeHtml(item.context)}"</p>` : ''}
                             ${occurrenceRows}
                             ${!isCurrent && item.examTitle ? `<span class="vocab-item__source">${escapeHtml(item.examTitle)}</span>` : ''}
                         </div>
-                        <button type="button" class="vocab-delete-btn" data-del-id="${escapeHtml(item.id)}" title="移出生词本">删除</button>
+                        <button type="button" class="vocab-delete-btn" data-del-id="${escapeHtml(item.id)}" title="${rvT('rv.delete.title', null, '移出生词本')}">${rvT('common.delete', null, '删除')}</button>
                     </div>
                 `;
             });
@@ -1926,7 +1934,7 @@
 
         showSaveError(error, retryMessage) {
             this.showToast(error?.code === 'BACKEND_UNAVAILABLE'
-                ? '存储暂不可用，请刷新页面后重试' : retryMessage);
+                ? rvT('rv.msg.storageUnavailable', null, '存储暂不可用，请刷新页面后重试') : retryMessage);
         },
 
         showToast(msg) {
