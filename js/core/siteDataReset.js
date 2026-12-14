@@ -176,7 +176,7 @@
         if (!isSuccessfulPreparation(preparation)) {
             const rollbackErrors = await rollbackFullResetPreparation(service);
             const result = externalBackupFailure(
-                resultError(preparation, '外部备份未能在清理前完成写盘'),
+                resultError(preparation, resetT('extBackup.err.notWrittenBeforeClear', null, '外部备份未能在清理前完成写盘')),
                 resetT('reset.backupNotFlushed', null, '外部备份未能安全落盘，本次清理已取消。')
             );
             if (rollbackErrors.length) result.errors = rollbackErrors;

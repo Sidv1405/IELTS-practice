@@ -201,8 +201,8 @@
                     const preview = this._previewPages.get(row.articleId);
                     return { ...row, title: row.title || meta.title || meta.name || row.examId,
                         category: meta.category || meta.type || '雅思阅读',
-                        sourceLabel: row.source.kind === 'builtin' ? '内置题库'
-                            : `导入题库 · ${config?.name && config.name !== row.source.id ? `${config.name} (${row.source.id})` : row.source.id}`,
+                        sourceLabel: row.source.kind === 'builtin' ? shelfT('shelf.source.builtin', null, '内置题库')
+                            : shelfT('shelf.source.imported', { name: config?.name && config.name !== row.source.id ? `${config.name} (${row.source.id})` : row.source.id }, '导入题库 · {name}'),
                         sourceUnavailable: row.source.kind === 'imported' && Array.isArray(config?.index)
                             && !config.index.some(item => String(item.id || item.examId) === row.examId),
                         hasPdf: isPdfAvailable(meta),
@@ -240,8 +240,8 @@
                 );
                 return {
                     articleId: article.id, source, examId: article.examId,
-                    sourceLabel: source.kind === 'builtin' ? '内置题库'
-                        : `导入题库 · ${sourceMeta?.name && sourceMeta.name !== source.id ? `${sourceMeta.name} (${source.id})` : source.id}`,
+                    sourceLabel: source.kind === 'builtin' ? shelfT('shelf.source.builtin', null, '内置题库')
+                        : shelfT('shelf.source.imported', { name: sourceMeta?.name && sourceMeta.name !== source.id ? `${sourceMeta.name} (${source.id})` : source.id }, '导入题库 · {name}'),
                     sourceUnavailable: source.kind === 'imported' && Array.isArray(sourceMeta?.index)
                         && !sourceMeta.index.some((row) => String(row.id || row.examId) === article.examId),
                     title: article.title || meta.title || meta.name || article.examId,

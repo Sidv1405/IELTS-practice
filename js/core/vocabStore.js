@@ -830,11 +830,11 @@
 
     async function replaceProgress(words, config, listId, checkpoint) {
         if (!config || typeof config !== 'object' || Array.isArray(config)) {
-            throw new Error('进度备份缺少有效配置');
+            throw new Error(vocabListT('vocab.err.backupNoConfig', null, '进度备份缺少有效配置'));
         }
         const requestedListId = typeof listId === 'string' ? listId.trim() : '';
         if (!requestedListId || !VOCAB_LISTS[requestedListId]) {
-            throw new Error('进度备份包含未知词表');
+            throw new Error(vocabListT('vocab.err.backupUnknownList', null, '进度备份包含未知词表'));
         }
         const normalized = Array.isArray(words)
             ? words.map((word) => normalizeMutationInputWord(word, requestedListId)).filter(Boolean)

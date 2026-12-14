@@ -2104,7 +2104,7 @@
             try {
                 const committedWord = await state.store.updateWord(word.id, reviewPatch(patch), session.listId);
                 if (!committedWord) {
-                    throw new Error('词汇记录不存在');
+                    throw new Error(vocabT('vocab.err.recordMissing', null, '词汇记录不存在'));
                 }
                 session.currentWord = committedWord;
                 session.lastAnswer.quality = quality;
@@ -2155,7 +2155,7 @@
         try {
             committedWord = await state.store.updateWord(word.id, { note }, session.listId);
             if (!committedWord) {
-                throw new Error('词汇记录不存在');
+                throw new Error(vocabT('vocab.err.recordMissing', null, '词汇记录不存在'));
             }
         } catch (error) {
             if (state.elements.noteStatus) {

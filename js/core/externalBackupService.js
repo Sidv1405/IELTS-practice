@@ -461,7 +461,7 @@
             if (locks && typeof locks.request === 'function') {
                 return await locks.request('ielts-atlas-external-backup-write', { mode: 'exclusive' }, callback);
             }
-            throw new Error('当前环境缺少跨标签页安全锁，已停止本地磁盘备份操作');
+            throw new Error(backupT('extBackup.err.noLock', null, '当前环境缺少跨标签页安全锁，已停止本地磁盘备份操作'));
         } finally {
             releaseCurrent();
         }
@@ -563,7 +563,7 @@
                 // write cannot reuse a sequence after the next page load.
                 var writeSequence = state.meta.writeSequence + 1;
                 if (!Number.isSafeInteger(writeSequence) || !await persistMeta({ writeSequence }, { ...opts, requireDurable: true })) {
-                    throw new Error('无法保存本地备份写入顺序');
+                    throw new Error(backupT('extBackup.err.sequence', null, '无法保存本地备份写入顺序'));
                 }
                 snapshot = { ...snapshot, writeSequence };
                 var text = JSON.stringify(snapshot, null, 2);
@@ -581,7 +581,7 @@
                 } else {
                     generationFilename = 'ielts-atlas-backup-' + dayKey(new Date()) + '-s' + String(writeSequence).padStart(16, '0') + '.json';
                     if (await fileExists(state.directoryHandle, generationFilename)) {
-                        throw new Error('本地备份归档已存在，请先恢复已有备份');
+                        throw new Error(backupT('extBackup.err.archiveExists', null, '本地备份归档已存在，请先恢复已有备份'));
                     }
                     await writeAndVerify(state.directoryHandle, generationFilename, text, snapshot);
                     bytes = await writeAndVerify(state.directoryHandle, LATEST_FILENAME, text, snapshot);
@@ -659,10 +659,10 @@
         ensureResetCoordination();
         await ensureReady();
         var pickerEpoch = await withDiskWriteLock(async function () {
-            if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
+            if (state.suspended || state.resetPreparing) throw new Error(backupT('extBackup.err.resetting', null, '本地备份服务正在重置'));
             return readResetEpochUnlocked({ initialize: true });
         });
-        if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
+        if (state.suspended || state.resetPreparing) throw new Error(backupT('extBackup.err.resetting', null, '本地备份服务正在重置'));
         if (!supportsFileSystemAccess()) {
             throw new Error(backupT('extBackup.err.unsupported', null, '当前浏览器不支持绑定本地文件夹（请使用 Chrome/Edge 并通过 http(s) 或 localhost 打开）'));
         }
@@ -678,7 +678,7 @@
         if (afterPickerEpoch !== pickerEpoch || state.resetEpoch !== pickerEpoch) {
             throw new Error(backupT('extBackup.err.resetStarted', null, '本地备份服务刚刚开始重置，请重新选择文件夹'));
         }
-        if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
+        if (state.suspended || state.resetPreparing) throw new Error(backupT('extBackup.err.resetting', null, '本地备份服务正在重置'));
         if (!await ensurePermission(handle, true)) throw new Error(backupT('extBackup.err.noReadWrite', null, '未获得文件夹读写权限'));
 
         var existingBackupFound = false;
@@ -688,7 +688,7 @@
             if (lockedEpoch !== pickerEpoch || state.resetEpoch !== pickerEpoch) {
                 throw new Error(backupT('extBackup.err.resetStarted', null, '本地备份服务刚刚开始重置，请重新选择文件夹'));
             }
-            if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
+            if (state.suspended || state.resetPreparing) throw new Error(backupT('extBackup.err.resetting', null, '本地备份服务正在重置'));
             // An unreadable or unsupported latest file must remain protected even
             // when this version cannot restore it and no valid generation exists.
             await global.SyncFolderAdapter?.assertBackupDestination?.(handle);
@@ -757,7 +757,7 @@
         var result = {
             success: false,
             reason: reason,
-            error: error || new Error('外部备份未能在清理前完成'),
+            error: error || new Error(backupT('extBackup.err.notBeforeClear', null, '外部备份未能在清理前完成')),
             writeResult: writeResult || null,
             diskFilesPreserved: true,
             bindingCleared: false,
@@ -898,7 +898,7 @@
             return {
                 success: false,
                 reason: 'no_reset_preparation',
-                error: new Error('当前没有可提交的清理准备状态'),
+                error: new Error(backupT('extBackup.err.noPreparation', null, '当前没有可提交的清理准备状态')),
                 retryable: false
             };
         }
@@ -940,7 +940,7 @@
         if (state.resetPreparing || state.resetPreparation) {
             return resetFailure(
                 'reset_pending',
-                new Error('本地备份服务正在准备清理')
+                new Error(backupT('extBackup.err.preparing', null, '本地备份服务正在准备清理'))
             );
         }
 
@@ -1019,7 +1019,7 @@
                         return resetFailure(
                             'external_backup_write_failed',
                             (writeResult && writeResult.error)
-                                || new Error('外部备份未能在清理前完成写盘'),
+                                || new Error(backupT('extBackup.err.notWrittenBeforeClear', null, '外部备份未能在清理前完成写盘')),
                             writeResult,
                             writeRecovery.success ? null : writeRecovery.error
                         );
@@ -1064,7 +1064,7 @@
                 var changedRecovery = await rollbackFullResetPreparationUnlocked();
                 return resetFailure(
                     'external_backup_changed_during_reset',
-                    new Error('清理过程中数据发生变化，请重试以先完成外部备份'),
+                    new Error(backupT('extBackup.err.changedDuringClear', null, '清理过程中数据发生变化，请重试以先完成外部备份')),
                     null,
                     changedRecovery.success ? null : changedRecovery.error
                 );
@@ -1088,7 +1088,7 @@
             if (!recovery.success) {
                 error = new Error(
                     (error && error.message ? error.message : String(error))
-                        + '；且无法恢复本地备份绑定：'
+                        + backupT('extBackup.err.rebindFailed', null, '；且无法恢复本地备份绑定：')
                         + (recovery.error && recovery.error.message
                             ? recovery.error.message
                             : String(recovery.error))
@@ -1146,7 +1146,7 @@
             }
         }
         if (newest) return newest;
-        throw new Error('未找到有效的 v2 本地备份文件');
+        throw new Error(backupT('extBackup.err.noV2File', null, '未找到有效的 v2 本地备份文件'));
     }
 
     function summarizePreview(preview) {
@@ -1236,7 +1236,7 @@
         var restored = false;
         try {
             return await withDiskWriteLock(async function () {
-                if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
+                if (state.suspended || state.resetPreparing) throw new Error(backupT('extBackup.err.resetting', null, '本地备份服务正在重置'));
                 var result = await restorePayloadUnlocked(payload, options);
                 restored = result?.result?.committed === true;
                 if (result?.success !== true) reportTransfer('import', result?.error, 'not-committed', result?.reason === 'cancelled');
@@ -1252,10 +1252,10 @@
     async function restoreFromLatest(options) {
         var restored = false;
         try {
-            if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
+            if (state.suspended || state.resetPreparing) throw new Error(backupT('extBackup.err.resetting', null, '本地备份服务正在重置'));
             await ensureReady();
             return await withDiskWriteLock(async function () {
-                if (state.suspended || state.resetPreparing) throw new Error('本地备份服务正在重置');
+                if (state.suspended || state.resetPreparing) throw new Error(backupT('extBackup.err.resetting', null, '本地备份服务正在重置'));
                 await refreshStoredBindingForWrite();
                 var payload = await readLatestPayload(true);
                 var result = await restorePayloadUnlocked(payload, options);
