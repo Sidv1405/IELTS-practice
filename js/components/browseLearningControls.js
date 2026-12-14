@@ -1,6 +1,17 @@
 (function (global) {
     'use strict';
 
+    // UI text goes through AppI18n (js/i18n); the Chinese argument is the fallback.
+    function browseT(key, params, fallback) {
+        const i18n = global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (
+            params[name] !== undefined && params[name] !== null ? String(params[name]) : match
+        ));
+    }
+
     let selection = { learningState: 'all', favoritesOnly: false, sortMode: 'default' };
     let favorites = new Set();
     let readyPromise = null;
@@ -15,7 +26,12 @@
     let sortSelectionRevision = 0;
     let bound = false;
     let favoriteIcon = null;
-    const labels = { all: '全部状态', unattempted: '未完成', completed: '已完成', wrong: '需复习' };
+    const labels = {
+        get all() { return browseT('browse.status.all', null, '全部状态'); },
+        get unattempted() { return browseT('browse.status.incomplete', null, '未完成'); },
+        get completed() { return browseT('browse.status.done', null, '已完成'); },
+        get wrong() { return browseT('browse.status.reviewShort', null, '需复习'); }
+    };
     const sortModes = new Set(['default', 'frequency-desc', 'difficulty-desc']);
     const normalizeSortMode = (value) => sortModes.has(String(value || '').trim()) ? String(value).trim() : 'default';
     const byId = (id) => document.getElementById(id);
@@ -94,12 +110,12 @@
         });
         byId('browse-favorites-only').checked = selection.favoritesOnly;
         const active = selection.learningState !== 'all' || selection.favoritesOnly || selection.sortMode !== 'default';
-        const text = [selection.sortMode !== 'default' ? (selection.sortMode === 'frequency-desc' ? '频率高→低' : '难度高→低') : '',
+        const text = [selection.sortMode !== 'default' ? (selection.sortMode === 'frequency-desc' ? browseT('browse.sort.frequency', null, '频率高→低') : browseT('browse.sort.difficulty', null, '难度高→低')) : '',
             selection.learningState !== 'all' ? labels[selection.learningState] : '',
-            selection.favoritesOnly ? '收藏' : ''].filter(Boolean).join(' · ');
+            selection.favoritesOnly ? browseT('browse.favorite', null, '收藏') : ''].filter(Boolean).join(' · ');
         trigger.classList.toggle('active', active);
-        byId('browse-learning-label').textContent = '排序筛选';
-        trigger.setAttribute('aria-label', active ? `排序筛选：${text}` : '排序筛选');
+        byId('browse-learning-label').textContent = browseT('browse.sortFilter', null, '排序筛选');
+        trigger.setAttribute('aria-label', active ? browseT('browse.sortFilterActive', { text }, '排序筛选：{text}') : browseT('browse.sortFilter', null, '排序筛选'));
     }
 
     function close(restoreFocus = false) {
@@ -117,7 +133,7 @@
 
     function report(error) {
         console.warn('[Browse] Learning preferences could not be saved:', error);
-        if (global.showMessage) global.showMessage('筛选或收藏未能保存，请重试。', 'error');
+        if (global.showMessage) global.showMessage(browseT('browse.prefsSaveFailed', null, '筛选或收藏未能保存，请重试。'), 'error');
     }
 
     function persistSelection(patch) {
@@ -220,8 +236,8 @@
         button.dataset.browseFavorite = key;
         const selected = favorites.has(key);
         button.setAttribute('aria-pressed', selected ? 'true' : 'false');
-        button.setAttribute('aria-label', `${selected ? '取消收藏' : '收藏'}《${exam.title || exam.id}》`);
-        button.title = selected ? '取消收藏' : '收藏';
+        button.setAttribute('aria-label', browseT(selected ? 'browse.unfavoriteExam' : 'browse.favoriteExam', { title: exam.title || exam.id }, selected ? '取消收藏《{title}》' : '收藏《{title}》'));
+        button.title = selected ? browseT('browse.unfavorite', null, '取消收藏') : browseT('browse.favorite', null, '收藏');
         if (!favoriteIcon) {
             const template = document.createElement('template');
             template.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"'
