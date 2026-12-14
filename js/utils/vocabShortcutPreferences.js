@@ -1,10 +1,15 @@
 (function (global) {
     'use strict';
 
+    function shortcutT(key, fallback) {
+        const i18n = global && global.AppI18n;
+        return i18n && typeof i18n.t === 'function' ? i18n.t(key, null, fallback) : fallback;
+    }
+
     const ratings = Object.freeze({
-        easy: '简单',
-        good: '一般',
-        hard: '困难'
+        get easy() { return shortcutT('vocab.rating.easy', '简单'); },
+        get good() { return shortcutT('vocab.rating.good', '一般'); },
+        get hard() { return shortcutT('vocab.rating.hard', '困难'); }
     });
     const defaults = Object.freeze({ easy: '1', good: '2', hard: '3' });
     // F is already the shortcut for revealing the definition.
