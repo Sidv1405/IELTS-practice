@@ -4,6 +4,13 @@
  */
 
 (function patchPracticeEnhancer() {
+    function ppeT(key, params, fallback) {
+        const i18n = window && window.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        const template = String(fallback == null ? key : fallback);
+        if (!params || typeof params !== 'object') return template;
+        return template.replace(/\{(\w+)\}/g, (match, name) => (params[name] !== undefined && params[name] !== null ? String(params[name]) : match));
+    }
     const previousEnhancer = window.practicePageEnhancer;
     if (previousEnhancer && typeof previousEnhancer.cleanup === 'function') {
         try {
@@ -1536,8 +1543,8 @@
             const bar = document.createElement('div');
             bar.id = 'practice-review-nav';
             bar.innerHTML = `
-                <button type="button" data-review-nav="prev">上一题</button>
-                <button type="button" data-review-nav="next">下一题</button>
+                <button type="button" data-review-nav="prev">${ppeT('reading.review.prev', null, '上一题')}</button>
+                <button type="button" data-review-nav="next">${ppeT('reading.review.next', null, '下一题')}</button>
             `;
             bar.addEventListener('click', (event) => {
                 const button = event.target && event.target.closest
@@ -1643,15 +1650,15 @@
             }).join('');
 
             resultsEl.innerHTML = `
-                <h4>回顾结果</h4>
-                <p>得分 ${results.scoreInfo?.correct ?? 0} / ${results.scoreInfo?.total ?? 0} · ${results.scoreInfo?.percentage ?? 0}%</p>
+                <h4>${ppeT('practice.review.resultsTitle', null, '回顾结果')}</h4>
+                <p>${ppeT('reading.result.score', { correct: results.scoreInfo?.correct ?? 0, total: results.scoreInfo?.total ?? 0, percent: results.scoreInfo?.percentage ?? 0 }, '得分 {correct} / {total} · {percent}%')}</p>
                 <table class="results-table">
                     <thead>
                         <tr>
-                            <th>题号</th>
-                            <th>你的答案</th>
-                            <th>正确答案</th>
-                            <th>结果</th>
+                            <th>${ppeT('reading.result.col.number', null, '题号')}</th>
+                            <th>${ppeT('reading.result.col.yours', null, '你的答案')}</th>
+                            <th>${ppeT('reading.result.col.correct', null, '正确答案')}</th>
+                            <th>${ppeT('reading.result.col.result', null, '结果')}</th>
                         </tr>
                     </thead>
                     <tbody>${rows}</tbody>
@@ -3018,6 +3025,8 @@
                     (target.textContent.includes('Submit') ||
                         target.textContent.includes('提交') ||
                         target.textContent.includes('完成') ||
+                        target.textContent.includes('Nộp') ||
+                        target.textContent.includes('Hoàn thành') ||
                         target.textContent.includes('Check') ||
                         target.classList.contains('primary') ||
                         target.id === 'submit-btn' ||

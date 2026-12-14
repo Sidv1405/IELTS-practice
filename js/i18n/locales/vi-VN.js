@@ -831,6 +831,7 @@
         "onboarding.welcome.nextText": "Bắt đầu khám phá",
         "onboarding.welcome.title": "👋 Chào mừng bạn đến với IELTS Atlas",
         "overview.title": "Tổng quan học tập",
+        "practice.review.resultsTitle": "Kết quả xem lại",
         "practice.unanswered": "Chưa trả lời",
         "questionType.diagram-labelling": "Điền chú thích sơ đồ",
         "questionType.flow-chart": "Lưu đồ",

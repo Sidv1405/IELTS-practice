@@ -831,6 +831,7 @@
         "onboarding.welcome.nextText": "Start exploring",
         "onboarding.welcome.title": "👋 Welcome to IELTS Atlas",
         "overview.title": "Learning overview",
+        "practice.review.resultsTitle": "Review results",
         "practice.unanswered": "Not answered",
         "questionType.diagram-labelling": "Diagram labelling",
         "questionType.flow-chart": "Flow chart",
