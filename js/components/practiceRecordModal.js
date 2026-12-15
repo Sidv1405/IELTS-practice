@@ -1,3 +1,11 @@
+// Shows an exam title without the Chinese gloss outside zh-CN; the stored
+// title is unchanged because records and exams are matched on it.
+function displayExamTitle(value) {
+    const i18n = globalThis && globalThis.AppI18n;
+    if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+    return value == null ? '' : String(value);
+}
+
 function prmT(key, params, fallback) {
     const i18n = typeof window !== 'undefined' ? window.AppI18n : null;
     if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -292,7 +300,7 @@ class PracticeRecordModal {
                         <div class="record-summary">
                             <div class="record-summary-header">
                                 <h4 class="record-summary-replay-trigger" role="button" tabindex="0" aria-label="${prmT('record.replayAria', null, '打开该练习记录回放')}" title="${prmT('record.replayTitle', null, '点击打开原卷复盘（保留本次对错答案）')}">
-                                    ${this.escapeHtml(category)} - ${this.escapeHtml(frequencyLabel)} - ${this.escapeHtml(examTitle)}
+                                    ${this.escapeHtml(category)} - ${this.escapeHtml(frequencyLabel)} - ${this.escapeHtml(displayExamTitle(examTitle))}
                                 </h4>
                                 <button type="button" class="record-replay-cta-btn" data-action="modal-replay" title="${prmT('record.replayCtaTitle', null, '打开与考试一致的原卷页面，对照查看本次对错答案')}">
                                     📖 ${prmT('record.replayCta', null, '打开原卷复盘')}
@@ -529,7 +537,7 @@ class PracticeRecordModal {
 
                     return `
                         <section class="suite-entry ${record.multiSuite ? 'multi-suite-entry' : ''}">
-                            <h5>${this.escapeHtml(title)}</h5>
+                            <h5>${this.escapeHtml(displayExamTitle(title))}</h5>
                             ${scoreInfo}
                             ${content}
                         </section>

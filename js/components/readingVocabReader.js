@@ -1,6 +1,14 @@
 (function initReadingVocabReader(global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function rvT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -1364,7 +1372,7 @@
             const titleEl = overlay.querySelector('#vocab-reader-title');
             const badgesEl = overlay.querySelector('#vocab-reader-badges');
             if (titleEl) {
-                const titleText = exam.title || rvT('rv.title.default', null, '阅读文章与题目');
+                const titleText = displayExamTitle(exam.title) || rvT('rv.title.default', null, '阅读文章与题目');
                 titleEl.textContent = titleText;
                 titleEl.title = titleText;
             }
@@ -1392,7 +1400,7 @@
             // 设置文章标题
             const passageTitleEl = overlay.querySelector('#vocab-passage-title');
             if (passageTitleEl) {
-                passageTitleEl.textContent = passageTitle;
+                passageTitleEl.textContent = displayExamTitle(passageTitle);
             }
 
             // 渲染前置说明指导语（如 "You should spend about 20 minutes on questions 1 to 30..."）
@@ -1875,7 +1883,7 @@
                     return '<div class="vocab-occurrence-row" data-occurrence-id="'
                         + escapeHtml(occurrence.id) + '" data-anchor-status="' + status + '">'
                         + (!isCurrent && owner ? '<span class="vocab-item__source">'
-                            + escapeHtml(owner.article.title || owner.article.examId) + '</span>' : '')
+                            + escapeHtml(displayExamTitle(owner.article.title || owner.article.examId)) + '</span>' : '')
                         + '<span>' + escapeHtml(occurrence.before + occurrence.quote + occurrence.after) + '</span>'
                         + (status === 'unresolved' ? '<strong>' + rvT('rv.occ.unresolvedItem', null, '原文位置无法定位，生词已保留') + '</strong>' : '')
                         + '<button type="button" data-action="remove-occurrence" data-occurrence-id="' + escapeHtml(occurrence.id)
@@ -1890,7 +1898,7 @@
                             </div>
                             ${item.context ? `<p class="vocab-item__context">"${escapeHtml(item.context)}"</p>` : ''}
                             ${occurrenceRows}
-                            ${!isCurrent && item.examTitle ? `<span class="vocab-item__source">${escapeHtml(item.examTitle)}</span>` : ''}
+                            ${!isCurrent && item.examTitle ? `<span class="vocab-item__source">${escapeHtml(displayExamTitle(item.examTitle))}</span>` : ''}
                         </div>
                         <button type="button" class="vocab-delete-btn" data-del-id="${escapeHtml(item.id)}" title="${rvT('rv.delete.title', null, '移出生词本')}">${rvT('common.delete', null, '删除')}</button>
                     </div>

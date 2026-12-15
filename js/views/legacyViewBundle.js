@@ -5,6 +5,14 @@
 
     // UI text goes through AppI18n (js/i18n); the Chinese argument is the fallback
     // used when the i18n runtime is not loaded.
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function viewT(key, params, fallback) {
         var i18n = global.AppI18n;
         if (i18n && typeof i18n.t === 'function') {
@@ -2753,7 +2761,7 @@
                 className: 'practice-record-title',
                 dataset: { recordAction: 'details', recordId: recordId }
             }, [
-                createNode('strong', null, record && record.title ? record.title : viewT('records.item.untitled', null, '无标题'))
+                createNode('strong', null, record && record.title ? displayExamTitle(record.title) : viewT('records.item.untitled', null, '无标题'))
             ]),
             createNode('div', { className: 'record-meta-line' }, [
                 createNode('small', { className: 'record-date' }, record && record.date ? new Date(record.date).toLocaleString() : viewT('main.library.unknownTime', null, '未知时间')),
@@ -3255,7 +3263,7 @@
                 title.appendChild(dot);
             }
         }
-        title.appendChild(document.createTextNode(exam.title || ''));
+        title.appendChild(document.createTextNode(displayExamTitle(exam.title || '')));
         if (global.BrowseLearningControls) global.BrowseLearningControls.decorateCard(exam, title);
 
         var meta = this._createElement('div', { className: 'exam-meta' });

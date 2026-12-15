@@ -712,7 +712,11 @@
             const items = scrollEl.querySelectorAll('.exam-item');
             element = Array.from(items).find((item) => {
                 const titleNode = item.querySelector('h4');
-                return titleNode && titleNode.textContent && exam.title && titleNode.textContent.trim() === exam.title.trim();
+                if (!titleNode || !titleNode.textContent || !exam.title) return false;
+                const shown = titleNode.textContent.trim();
+                const i18n = global.AppI18n;
+                const displayed = i18n && typeof i18n.displayTitle === 'function' ? i18n.displayTitle(exam.title) : exam.title;
+                return shown === exam.title.trim() || shown === String(displayed).trim();
             }) || null;
         }
 

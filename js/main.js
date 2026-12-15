@@ -3959,7 +3959,11 @@ function createFallbackExamCard(exam, options = {}) {
     const info = document.createElement('div');
     info.className = 'exam-info';
     const title = document.createElement('h4');
-    title.textContent = (exam && exam.title) || '';
+    // Show the title without the Chinese gloss outside zh-CN; exam.title itself
+    // stays unchanged because records and exams are matched on it.
+    const rawTitle = (exam && exam.title) || '';
+    const i18n = globalThis.AppI18n;
+    title.textContent = i18n && typeof i18n.displayTitle === 'function' ? i18n.displayTitle(rawTitle) : rawTitle;
     info.appendChild(title);
 
     if (options.showMeta) {

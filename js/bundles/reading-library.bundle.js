@@ -4,6 +4,14 @@
 (function initBookshelfView(global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function shelfT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -596,7 +604,7 @@
 
                     <div class="bookshelf-card__body">
                         <h3 class="bookshelf-card__title" data-action="open-reading-vocab" data-exam-id="${this.escapeHtml(exam.examId)}" title="${shelfT('shelf.card.openTitle', null, '点击进入全文精读与生词本')}">
-                            ${this.escapeHtml(exam.title)}
+                            ${this.escapeHtml(displayExamTitle(exam.title))}
                         </h3>
                         <div class="bookshelf-card__meta">
                             <span class="bookshelf-card__time">🕒 ${formattedTime}</span>
@@ -1237,6 +1245,14 @@
 (function initReadingNotebookView(global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function nbT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -1537,7 +1553,7 @@
             const limit = this.state.visibleLimit || 100;
             return entries.slice(0, limit).map(item => {
                 const sources = this.getAssociatedArticleMetadata(item)
-                    .map(article => article.title)
+                    .map(article => displayExamTitle(article.title))
                     .filter(Boolean);
                 const sourceList = sources.slice(0, 3);
                 const extraSources = Math.max(0, sources.length - sourceList.length);

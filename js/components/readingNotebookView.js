@@ -1,6 +1,14 @@
 (function initReadingNotebookView(global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function nbT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -301,7 +309,7 @@
             const limit = this.state.visibleLimit || 100;
             return entries.slice(0, limit).map(item => {
                 const sources = this.getAssociatedArticleMetadata(item)
-                    .map(article => article.title)
+                    .map(article => displayExamTitle(article.title))
                     .filter(Boolean);
                 const sourceList = sources.slice(0, 3);
                 const extraSources = Math.max(0, sources.length - sourceList.length);

@@ -1,4 +1,12 @@
 (function (global) {
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function sessionT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') {
@@ -7001,7 +7009,7 @@
                         </div>
                     </div>
                     <div class="result-body">
-                        <h4>${exam.title}</h4>
+                        <h4>${displayExamTitle(exam.title)}</h4>
                         <div class="result-stats">
                             <div class="result-stat">
                                 <span class="stat-label">${sessionT('session.result.accuracy', null, '正确率')}</span>
@@ -7202,7 +7210,7 @@
                         </div>
                     </div>
                     <div class="result-body">
-                        <h4>${exam.title}</h4>
+                        <h4>${displayExamTitle(exam.title)}</h4>
                         <div class="result-stats">
                             <div class="result-stat">
                                 <span class="stat-label">${sessionT('session.result.accuracy', null, '正确率')}</span>
@@ -7306,7 +7314,7 @@
                 return `
                                 <div class="session-item">
                                     <div class="session-info">
-                                        <h4>${exam ? exam.title : sessionT('md.unknownTitle', null, '未知题目')}</h4>
+                                        <h4>${exam ? displayExamTitle(exam.title) : sessionT('md.unknownTitle', null, '未知题目')}</h4>
                                         <div class="session-meta">
                                             <span>${sessionT('session.active.started', { time: this.formatDate(session.startTime, 'HH:mm') }, '开始时间: {time}')}</span>
                                             <span>${sessionT('session.active.elapsed', { time: this.formatDuration(Math.floor(duration / 1000)) }, '已用时: {time}')}</span>

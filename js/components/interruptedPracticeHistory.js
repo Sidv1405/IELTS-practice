@@ -2,6 +2,14 @@
 (function (global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function iphT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -180,7 +188,7 @@
                 const recordTitle = scalarText(record.title) || scalarText(metadata.examTitle)
                     || scalarText(metadata.title) || scalarText(record.examId) || iphT('interrupted.unknownExam', null, '未知练习');
                 const rowHeader = create(document, 'div', 'interrupted-history__row-header');
-                rowHeader.appendChild(create(document, 'h4', 'interrupted-history__title', recordTitle));
+                rowHeader.appendChild(create(document, 'h4', 'interrupted-history__title', displayExamTitle(recordTitle)));
                 rowHeader.appendChild(create(document, 'span', 'interrupted-history__status', iphT('interrupted.status', null, '中断')));
                 item.appendChild(rowHeader);
 

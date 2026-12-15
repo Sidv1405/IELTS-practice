@@ -1,6 +1,14 @@
 (function initUnifiedReadingPage(global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function urpT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -3376,9 +3384,9 @@
             .join('\n');
         const questionCount = Array.isArray(dataset.questionOrder) ? dataset.questionOrder.length : 0;
 
-        document.title = dataset.meta?.title || urpT('reading.page.defaultTitle', null, 'IELTS 阅读练习');
+        document.title = displayExamTitle(dataset.meta?.title) || urpT('reading.page.defaultTitle', null, 'IELTS 阅读练习');
         if (dom.title) {
-            dom.title.textContent = dataset.meta?.title || urpT('reading.page.defaultTitle', null, 'IELTS 阅读练习');
+            dom.title.textContent = displayExamTitle(dataset.meta?.title) || urpT('reading.page.defaultTitle', null, 'IELTS 阅读练习');
         }
         if (dom.subtitle) {
             renderReadingSubtitle();

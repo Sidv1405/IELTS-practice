@@ -196,3 +196,39 @@ test('only a document that opts in gets its lang and title changed', () => {
         if (!optIn) assert.equal(document.title, 'Cambridge 18 Test 1 Reading');
     }
 });
+
+test('displayTitle() drops the Chinese gloss from exam titles outside zh-CN', () => {
+    const { AppI18n } = loadI18n();
+    const cases = [
+        ['Listening to the Ocean 海洋探测', 'Listening to the Ocean'],
+        ['What makes a musical expert_ 音乐天赋', 'What makes a musical expert?'],
+        ['How Well Do We Concentrate_  多任务处理', 'How Well Do We Concentrate?'],
+        ['（无题目）  Music Language We All Speak 音乐语言', 'Music Language We All Speak'],
+        ['The Robbers Cave Study (山洞)群体行为实验', 'The Robbers Cave Study'],
+        ['Mind Music 脑海中的音乐(心灵音乐)', 'Mind Music'],
+        ['Science and Filmmaking 电影科学(CGI)', 'Science and Filmmaking (CGI)'],
+        ['P3 (ds做出来的) - Music Language We All Speak 音乐语言', 'P3 - Music Language We All Speak'],
+        ['Tunnelling under the Thames', 'Tunnelling under the Thames'],
+        ['海洋探测', '海洋探测'],
+        ['', ''],
+        [null, '']
+    ];
+    for (const [input, expected] of cases) {
+        assert.equal(AppI18n.displayTitle(input), expected, String(input));
+        assert.equal(AppI18n.displayTitle(input, 'en-US'), expected, `${input} (en-US)`);
+    }
+});
+
+test('displayTitle() keeps the original title in zh-CN', async () => {
+    const { AppI18n } = loadI18n();
+    assert.equal(AppI18n.displayTitle('Listening to the Ocean 海洋探测', 'zh-CN'), 'Listening to the Ocean 海洋探测');
+    await AppI18n.setLocale('zh-CN', { persist: false });
+    assert.equal(AppI18n.displayTitle('Life on Mars_ 火星地球化改造'), 'Life on Mars_ 火星地球化改造');
+    assert.equal(AppI18n.displayTitle('Life on Mars_ 火星地球化改造', 'vi-VN'), 'Life on Mars?');
+});
+
+test('t() shows exam titles passed as {title} without the Chinese gloss', () => {
+    const { AppI18n } = loadI18n();
+    AppI18n.register('vi-VN', { 'test.opening': 'Đang mở: {title} ({count})' });
+    assert.equal(AppI18n.t('test.opening', { title: 'Listening to the Ocean 海洋探测', count: 2 }), 'Đang mở: Listening to the Ocean (2)');
+});

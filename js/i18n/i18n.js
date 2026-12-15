@@ -68,11 +68,14 @@
         return dictionary && typeof dictionary[key] === 'string' ? dictionary[key] : undefined;
     }
 
+    // Messages show exam titles through these parameters; see displayTitle().
+    const TITLE_PARAMS = new Set(['title', 'examTitle']);
+
     function interpolate(template, params) {
         if (!params || typeof params !== 'object') return template;
         return template.replace(/\{(\w+)\}/g, (match, name) => (
             Object.prototype.hasOwnProperty.call(params, name) && params[name] !== undefined && params[name] !== null
-                ? String(params[name])
+                ? (TITLE_PARAMS.has(name) ? displayTitle(params[name]) : String(params[name]))
                 : match
         ));
     }
@@ -235,6 +238,37 @@
         return Array.from(missingKeys).sort();
     }
 
+    // Exam titles in the upstream data pair an English title with a Chinese
+    // gloss, e.g. "Listening to the Ocean 海洋探测". Titles also identify
+    // exams and records, so the stored value never changes; only the text
+    // shown to the reader is cleaned. Outside zh-CN the Chinese gloss is
+    // dropped and a trailing "_" (a "?" that could not be used in a file
+    // name) is shown as "?". A title with no Latin letters is kept as is.
+    const CJK_RANGES = '\\u2E80-\\u2FFF\\u3000-\\u303F\\u3040-\\u30FF\\u3400-\\u4DBF'
+        + '\\u4E00-\\u9FFF\\uF900-\\uFAFF\\uFE30-\\uFE4F\\uFF00-\\uFFEF';
+    const CJK_CHAR = new RegExp('[' + CJK_RANGES + ']');
+    const CJK_RUN = new RegExp('[' + CJK_RANGES + '\\u00B7\\u30FB]+', 'g');
+    const BRACKETED = /[（(【\[][^）)】\]]*[）)】\]]/g;
+
+    function displayTitle(title, locale) {
+        if (title == null) return '';
+        const original = String(title);
+        const target = (locale && normalizeLocale(locale)) || activeLocale;
+        if (String(target).toLowerCase().startsWith('zh')) return original;
+        let text = original;
+        if (CJK_CHAR.test(text)) {
+            text = text.replace(BRACKETED, (group) => (CJK_CHAR.test(group) ? ' ' : group));
+            text = text.replace(CJK_RUN, ' ');
+        }
+        text = text
+            .replace(/_(?=\s|$)/g, '?')
+            .replace(/\s+/g, ' ')
+            .replace(/^[\s\-\u2013\u2014:|/,.;]+/, '')
+            .replace(/[\s\-\u2013\u2014:|/,;]+$/, '')
+            .trim();
+        return /[A-Za-z]/.test(text) ? text : original;
+    }
+
     global.AppI18n = Object.freeze({
         DEFAULT_LOCALE,
         SUPPORTED,
@@ -250,6 +284,7 @@
         onChange,
         formatNumber,
         formatDate,
+        displayTitle,
         getMissingKeys
     });
 

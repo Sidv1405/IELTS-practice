@@ -806,6 +806,14 @@ class VirtualScroller {
 
     // UI text goes through AppI18n (js/i18n); the Chinese argument is the fallback
     // used when the i18n runtime is not loaded.
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function viewT(key, params, fallback) {
         var i18n = global.AppI18n;
         if (i18n && typeof i18n.t === 'function') {
@@ -3554,7 +3562,7 @@ class VirtualScroller {
                 className: 'practice-record-title',
                 dataset: { recordAction: 'details', recordId: recordId }
             }, [
-                createNode('strong', null, record && record.title ? record.title : viewT('records.item.untitled', null, '无标题'))
+                createNode('strong', null, record && record.title ? displayExamTitle(record.title) : viewT('records.item.untitled', null, '无标题'))
             ]),
             createNode('div', { className: 'record-meta-line' }, [
                 createNode('small', { className: 'record-date' }, record && record.date ? new Date(record.date).toLocaleString() : viewT('main.library.unknownTime', null, '未知时间')),
@@ -4056,7 +4064,7 @@ class VirtualScroller {
                 title.appendChild(dot);
             }
         }
-        title.appendChild(document.createTextNode(exam.title || ''));
+        title.appendChild(document.createTextNode(displayExamTitle(exam.title || '')));
         if (global.BrowseLearningControls) global.BrowseLearningControls.decorateCard(exam, title);
 
         var meta = this._createElement('div', { className: 'exam-meta' });
@@ -5549,6 +5557,14 @@ class VirtualScroller {
 (function (global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function actionsT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -6197,7 +6213,7 @@ class VirtualScroller {
             return [
                 '<div class="suite-custom-selection__row' + (includeDelete ? ' suite-custom-selection__row--selected' : ' suite-custom-selection__row--pending') + '">',
                 '<div class="suite-custom-selection__row-main">',
-                '<span class="suite-custom-selection__title">' + escapeHtml(row.title) + '</span>',
+                '<span class="suite-custom-selection__title">' + escapeHtml(displayExamTitle(row.title)) + '</span>',
                 '<span class="suite-custom-selection__meta">' + escapeHtml(row.category) + '</span>',
                 '<span class="suite-custom-selection__meta">' + escapeHtml(row.frequency) + '</span>',
                 '</div>',
@@ -7236,7 +7252,7 @@ class VirtualScroller {
         info.className = 'exam-info';
         const infoContent = document.createElement('div');
         const title = document.createElement('h4');
-        title.textContent = exam.title || '';
+        title.textContent = displayExamTitle(exam.title || '');
         if (global.BrowseLearningControls) global.BrowseLearningControls.decorateCard(exam, title);
         const meta = document.createElement('div');
         meta.className = 'exam-meta';
@@ -9034,6 +9050,14 @@ class VirtualScroller {
 
 /* ===== js/app/examSessionMixin.js ===== */
 (function (global) {
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function sessionT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') {
@@ -16036,7 +16060,7 @@ class VirtualScroller {
                         </div>
                     </div>
                     <div class="result-body">
-                        <h4>${exam.title}</h4>
+                        <h4>${displayExamTitle(exam.title)}</h4>
                         <div class="result-stats">
                             <div class="result-stat">
                                 <span class="stat-label">${sessionT('session.result.accuracy', null, '正确率')}</span>
@@ -16237,7 +16261,7 @@ class VirtualScroller {
                         </div>
                     </div>
                     <div class="result-body">
-                        <h4>${exam.title}</h4>
+                        <h4>${displayExamTitle(exam.title)}</h4>
                         <div class="result-stats">
                             <div class="result-stat">
                                 <span class="stat-label">${sessionT('session.result.accuracy', null, '正确率')}</span>
@@ -16341,7 +16365,7 @@ class VirtualScroller {
                 return `
                                 <div class="session-item">
                                     <div class="session-info">
-                                        <h4>${exam ? exam.title : sessionT('md.unknownTitle', null, '未知题目')}</h4>
+                                        <h4>${exam ? displayExamTitle(exam.title) : sessionT('md.unknownTitle', null, '未知题目')}</h4>
                                         <div class="session-meta">
                                             <span>${sessionT('session.active.started', { time: this.formatDate(session.startTime, 'HH:mm') }, '开始时间: {time}')}</span>
                                             <span>${sessionT('session.active.elapsed', { time: this.formatDuration(Math.floor(duration / 1000)) }, '已用时: {time}')}</span>
@@ -19350,7 +19374,11 @@ window.BrowseStateManager = BrowseStateManager;
             const items = scrollEl.querySelectorAll('.exam-item');
             element = Array.from(items).find((item) => {
                 const titleNode = item.querySelector('h4');
-                return titleNode && titleNode.textContent && exam.title && titleNode.textContent.trim() === exam.title.trim();
+                if (!titleNode || !titleNode.textContent || !exam.title) return false;
+                const shown = titleNode.textContent.trim();
+                const i18n = global.AppI18n;
+                const displayed = i18n && typeof i18n.displayTitle === 'function' ? i18n.displayTitle(exam.title) : exam.title;
+                return shown === exam.title.trim() || shown === String(displayed).trim();
             }) || null;
         }
 
@@ -19988,6 +20016,14 @@ window.BrowseStateManager = BrowseStateManager;
 (function (global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function iphT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -20166,7 +20202,7 @@ window.BrowseStateManager = BrowseStateManager;
                 const recordTitle = scalarText(record.title) || scalarText(metadata.examTitle)
                     || scalarText(metadata.title) || scalarText(record.examId) || iphT('interrupted.unknownExam', null, '未知练习');
                 const rowHeader = create(document, 'div', 'interrupted-history__row-header');
-                rowHeader.appendChild(create(document, 'h4', 'interrupted-history__title', recordTitle));
+                rowHeader.appendChild(create(document, 'h4', 'interrupted-history__title', displayExamTitle(recordTitle)));
                 rowHeader.appendChild(create(document, 'span', 'interrupted-history__status', iphT('interrupted.status', null, '中断')));
                 item.appendChild(rowHeader);
 
@@ -24163,7 +24199,11 @@ function createFallbackExamCard(exam, options = {}) {
     const info = document.createElement('div');
     info.className = 'exam-info';
     const title = document.createElement('h4');
-    title.textContent = (exam && exam.title) || '';
+    // Show the title without the Chinese gloss outside zh-CN; exam.title itself
+    // stays unchanged because records and exams are matched on it.
+    const rawTitle = (exam && exam.title) || '';
+    const i18n = globalThis.AppI18n;
+    title.textContent = i18n && typeof i18n.displayTitle === 'function' ? i18n.displayTitle(rawTitle) : rawTitle;
     info.appendChild(title);
 
     if (options.showMeta) {

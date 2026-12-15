@@ -1,6 +1,14 @@
 (function (global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function actionsT(key, params, fallback) {
         const i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -649,7 +657,7 @@
             return [
                 '<div class="suite-custom-selection__row' + (includeDelete ? ' suite-custom-selection__row--selected' : ' suite-custom-selection__row--pending') + '">',
                 '<div class="suite-custom-selection__row-main">',
-                '<span class="suite-custom-selection__title">' + escapeHtml(row.title) + '</span>',
+                '<span class="suite-custom-selection__title">' + escapeHtml(displayExamTitle(row.title)) + '</span>',
                 '<span class="suite-custom-selection__meta">' + escapeHtml(row.category) + '</span>',
                 '<span class="suite-custom-selection__meta">' + escapeHtml(row.frequency) + '</span>',
                 '</div>',
@@ -1688,7 +1696,7 @@
         info.className = 'exam-info';
         const infoContent = document.createElement('div');
         const title = document.createElement('h4');
-        title.textContent = exam.title || '';
+        title.textContent = displayExamTitle(exam.title || '');
         if (global.BrowseLearningControls) global.BrowseLearningControls.decorateCard(exam, title);
         const meta = document.createElement('div');
         meta.className = 'exam-meta';

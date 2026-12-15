@@ -1,6 +1,14 @@
 (function initAppActions(global) {
     'use strict';
 
+    // Shows an exam title without the Chinese gloss outside zh-CN; the stored
+    // title is unchanged because records and exams are matched on it.
+    function displayExamTitle(value) {
+        const i18n = global && global.AppI18n;
+        if (i18n && typeof i18n.displayTitle === 'function') return i18n.displayTitle(value);
+        return value == null ? '' : String(value);
+    }
+
     function aaT(key, params, fallback) {
         var i18n = global && global.AppI18n;
         if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
@@ -333,7 +341,7 @@
                 }
                 var completedCount = Math.max(0, Number(candidate && candidate.completedCount) || 0);
                 var total = Math.max(0, Number(candidate && candidate.total) || 0);
-                var escapedTitle = String(candidate && candidate.title || aaT('suite.currentPassage', null, '当前篇章'))
+                var escapedTitle = String(candidate && displayExamTitle(candidate.title) || aaT('suite.currentPassage', null, '当前篇章'))
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;')
