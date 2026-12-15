@@ -42,7 +42,7 @@
         threeBackground: 'threeBackground', themePortal: 'themePortal', practiceWidget: 'practiceWidget',
         practiceDashboard: 'practiceDashboard', vocabShortcuts: 'vocabShortcuts',
         consent: 'consent', logConfig: 'logConfig', locale: 'locale',
-        grammarProgress: 'grammarProgress'
+        grammarProgress: 'grammarProgress', storagePersistence: 'storagePersistence'
     });
     const PRACTICE_ENTITY_STORES = Object.freeze(['practiceSummaries', 'practiceDetails', 'practiceAnnotations']);
     const READING_LEGACY_KEYS = Object.freeze({
@@ -4212,7 +4212,10 @@
         async getLogConfig() { return clone((await readPreferences())[PREFERENCE_FIELDS.logConfig] ?? null); }, async setLogConfig(value, options) { await ready; return writePreference(PREFERENCE_FIELDS.logConfig, asObject(value), options); },
         // Grammar lesson results keyed by lesson id: { bestScore, total, lastScore, completedAt }.
         async getGrammarProgress() { return clone(asObject((await readPreferences())[PREFERENCE_FIELDS.grammarProgress])); },
-        async patchGrammarProgress(value, options) { return patchPreference(PREFERENCE_FIELDS.grammarProgress, asObject(value), options); }
+        async patchGrammarProgress(value, options) { return patchPreference(PREFERENCE_FIELDS.grammarProgress, asObject(value), options); },
+        // Outcome of the one-time request for persistent browser storage: { askedAt, persisted }.
+        async getStoragePersistence() { return clone(asObject((await readPreferences())[PREFERENCE_FIELDS.storagePersistence])); },
+        async setStoragePersistence(value, options) { await ready; return writePreference(PREFERENCE_FIELDS.storagePersistence, asObject(value), options); }
     });
 
     const goals = Object.freeze({

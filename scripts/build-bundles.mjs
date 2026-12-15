@@ -62,6 +62,7 @@ const bundles = {
         'js/services/overviewStats.js',
         'js/views/overviewView.js',
         'js/core/grammarProgressStore.js',
+        'js/core/storagePersistence.js',
         'js/components/dailyPlanCard.js',
         'js/presentation/navigation-controller.js',
         'js/presentation/incident-center.js',
