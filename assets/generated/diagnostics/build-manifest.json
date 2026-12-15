@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "appVersion": "0.6.4",
-  "buildId": "sha256:afe77dfee50669aa16aa8ff9ecbecc0b709638940a8652bf53ebde108b1011eb",
+  "buildId": "sha256:becb8ba095215736ea2be1c176f97cfd1a8bac025de0c66960747612543c6644",
   "mappingPath": "assets/generated/diagnostics/build-manifest.json",
   "readingResources": [
     "assets/generated/reading-exams/p1-high-01.js",
@@ -698,7 +698,7 @@
     },
     {
       "path": "js/bundles/reading-page.bundle.js",
-      "sha256": "7ce6b1e475f796aa59abd7dc137dabb4974fba4eb90e2e4c83d5501eff9c310d"
+      "sha256": "efff07cb17770f97db42f69ca145e3e4f96f2be7016730e927d5702e3c184f2a"
     },
     {
       "path": "js/bundles/reading-tools.bundle.js",
@@ -706,7 +706,7 @@
     },
     {
       "path": "js/bundles/runtime-entry.bundle.js",
-      "sha256": "7032f70ad4d7eb04b5bed0ea642ab1da1eab8d0c82e639714642fd3e70f9da2f"
+      "sha256": "cb8f38e42550dbd4a83f0303d840ba03a0e5dbd77bb6f167dc5257e49f3fc76b"
     },
     {
       "path": "js/bundles/session.bundle.js",
@@ -816,19 +816,19 @@
       {
         "source": "js/utils/wordPronunciation.js",
         "startLine": 8723,
-        "endLine": 8744,
+        "endLine": 8786,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/suitePreference.js",
-        "startLine": 8748,
-        "endLine": 8986,
+        "startLine": 8790,
+        "endLine": 9028,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/app-actions.js",
-        "startLine": 8990,
-        "endLine": 10192,
+        "startLine": 9032,
+        "endLine": 10234,
         "sourceStartLine": 1
       }
     ],
@@ -1552,55 +1552,55 @@
       {
         "source": "js/utils/wordPronunciation.js",
         "startLine": 21677,
-        "endLine": 21698,
+        "endLine": 21740,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/sentenceTranslator.js",
-        "startLine": 21702,
-        "endLine": 21801,
+        "startLine": 21744,
+        "endLine": 21843,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabContent.js",
-        "startLine": 21805,
-        "endLine": 22007,
+        "startLine": 21847,
+        "endLine": 22049,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabAnchors.js",
-        "startLine": 22011,
-        "endLine": 22272,
+        "startLine": 22053,
+        "endLine": 22314,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/readingVocabReader.js",
-        "startLine": 22276,
-        "endLine": 24272,
+        "startLine": 22318,
+        "endLine": 24314,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingTimingController.js",
-        "startLine": 24276,
-        "endLine": 24642,
+        "startLine": 24318,
+        "endLine": 24684,
         "sourceStartLine": 1
       },
       {
         "source": "assets/lessons/question_tips_vi.lessons.js",
-        "startLine": 24646,
-        "endLine": 24733,
+        "startLine": 24688,
+        "endLine": 24775,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/questionTypeTips.js",
-        "startLine": 24737,
-        "endLine": 24795,
+        "startLine": 24779,
+        "endLine": 24837,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/unifiedReadingPage.js",
-        "startLine": 24799,
-        "endLine": 33895,
+        "startLine": 24841,
+        "endLine": 33937,
         "sourceStartLine": 1
       }
     ],

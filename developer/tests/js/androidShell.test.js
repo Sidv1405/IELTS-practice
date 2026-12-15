@@ -22,12 +22,16 @@ test('Capacitor config points at the staged web folder', () => {
     assert.ok(config.appName && config.appName.length <= 30);
 });
 
+// Capacitor itself and the MIT-licensed plugins the web app reaches through
+// Capacitor.Plugins. Anything else needs a licence check first.
+const ALLOWED_COMMUNITY_PLUGINS = ['@capacitor-community/text-to-speech'];
+
 test('the shell depends only on Capacitor and keeps the GPL licence', () => {
     const pkg = readJson('package.json');
     assert.strictEqual(pkg.license, 'GPL-3.0-only');
     const deps = Object.keys(Object.assign({}, pkg.dependencies, pkg.devDependencies));
     assert.ok(deps.length > 0);
-    assert.deepStrictEqual(deps.filter((name) => !name.startsWith('@capacitor/')), []);
+    assert.deepStrictEqual(deps.filter((name) => !name.startsWith('@capacitor/') && !ALLOWED_COMMUNITY_PLUGINS.includes(name)), []);
     const shellFiles = fs.readdirSync(mobileDir).filter((name) => name.endsWith('.js') || name.endsWith('.mjs'));
     assert.deepStrictEqual(shellFiles, ['stage-web.mjs'], 'no app logic lives in mobile/');
 });
