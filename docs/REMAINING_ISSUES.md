@@ -19,9 +19,9 @@ Tài liệu này liệt kê những việc chưa xong sau sáu phase, nhóm theo
 
 ### Android (bắt buộc trước khi phát hành APK)
 
-- A1. Mở đề trong khung `iframe` khi chạy trong Capacitor, để kết quả bài làm được lưu.
-- A2. Hàm lưu tệp chung, dùng `@capacitor/filesystem` và `@capacitor/share` trong app.
-- A3. Phát âm qua `@capacitor-community/text-to-speech`.
+- A1. Đã làm ở nhánh `vi/android-fixes`: trong app, đề mở trong lớp `iframe` toàn màn hình (`js/runtime/embeddedWindowHost.js`), nút Back hỏi trước khi đóng.
+- A2. Đã làm ở nhánh `vi/android-fixes`: trong app, tệp xuất và sao lưu đi qua `@capacitor/filesystem` và bảng chia sẻ `@capacitor/share` (`js/runtime/nativeFileSaver.js`). Bắt tất cả 11 chỗ dùng `<a download>`, không phải sửa từng chỗ.
+- A3. Đã làm ở nhánh `vi/android-fixes`: phát âm qua `@capacitor-community/text-to-speech` (`js/utils/wordPronunciation.js`).
 - A4. Tắt nền 3D mặc định và xử lý đề dạng PDF trong app.
 - A5. Biểu tượng, màn hình chờ, khoá ký app, rồi thử trên máy thật và máy tính bảng.
 
@@ -45,7 +45,7 @@ Tài liệu này liệt kê những việc chưa xong sau sáu phase, nhóm theo
 1. **Quyết định nội dung (Q1, Q2, Q3):** ảnh hưởng tới việc có được phát hành công khai bản web và APK hay không, nên làm trước.
 2. **Chạy test trên trình duyệt thật (Q5, T1 đến T4):** xác nhận Phase 2 đến Phase 4 chạy đúng ngoài môi trường giả lập.
 3. **Gộp nhánh (Q7):** mở pull request từ `vi/phase-6-qa` vào nhánh chính sau khi test ở bước 2 đạt.
-4. **Android (A1 đến A4):** sửa mã web cho WebView, mỗi việc một commit có test.
+4. **Android (A4):** A1 đến A3 đã xong ở nhánh `vi/android-fixes`. Còn tắt nền 3D trong app; repo hiện không có đề PDF nào.
 5. **APK thử nghiệm (Q6, A5):** biên dịch bản debug, cài lên điện thoại và máy tính bảng.
 6. **Nội dung (C1 đến C4, Q4, Q8):** làm song song từ bước 3 trở đi.
 7. **Phát hành:** bản web công khai và APK, sau khi bước 1 cho phép.

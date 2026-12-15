@@ -49,6 +49,16 @@ Các nút xuất tệp tạo `Blob` rồi bấm một thẻ `<a download>`, ở 
 
 **Cách sửa:** khi chạy trong Capacitor, dùng plugin `@capacitor-community/text-to-speech` (bản 9.0.0, MIT). Plugin này gọi bộ đọc văn bản của Android, nên vẫn đọc được khi không có mạng nếu máy đã có giọng tiếng Anh.
 
+### 1.4 Trạng thái (cập nhật 15/12/2026)
+
+Ba chỗ ở mục 1.1 đến 1.3 đã được sửa ở nhánh `vi/android-fixes`, mỗi chỗ một commit có test:
+
+- **Mở đề:** `js/runtime/embeddedWindowHost.js` thay `window.open` khi chạy trong app. Mỗi trang cùng app mở thành một lớp `iframe` toàn màn hình có nút Đóng. Trang đề nhận `opener` trỏ về trang chính và `close()` đóng lớp, giống một cửa sổ thật, nên mã gửi kết quả không đổi. Nút Back của máy (qua `@capacitor/app`) hỏi trước khi đóng lớp trên cùng.
+- **Tải tệp:** `js/runtime/nativeFileSaver.js` bắt mọi lần bấm thẻ `<a download>` trỏ tới `blob:` hoặc `data:`, nên không phải sửa riêng 11 chỗ xuất tệp (6 chỗ nêu ở mục 1.2 và 5 chỗ khác trong `examActions.js`, `diagnosticExport.js`, `markdownExporter.js`, `bootstrapCollector.js`).
+- **Phát âm:** `js/utils/wordPronunciation.js` dùng plugin đọc văn bản của máy khi chạy trong app.
+
+`npx cap sync android` đã nhận đủ bốn plugin. Chưa biên dịch được APK trên máy chủ vì mạng máy chủ chặn trang tải Android SDK của Google; cần biên dịch trên máy có Android Studio theo `mobile/README.md`.
+
 ## 2. Chạy được nhưng có giới hạn
 
 | Tính năng | Trong app Android |
