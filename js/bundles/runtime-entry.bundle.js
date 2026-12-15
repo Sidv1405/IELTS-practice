@@ -779,6 +779,9 @@
         "extBackup.tip.plaintext": "Tệp JSON trên máy không mã hoá, hãy giữ cẩn thận",
         "extBackup.tip.reminder": "Sau ba ngày kể từ lần lưu hoặc nhắc gần nhất, trang chủ hoặc trang Thêm sẽ nhắc bạn; tắt lời nhắc không có nghĩa là đã lưu",
         "extBackup.write.blockedTitle": "Đã có bản sao lưu, hãy khôi phục trước",
+        "fileSave.failed": "Không lưu được {filename}.",
+        "fileSave.shareTitle": "Lưu hoặc chia sẻ {filename}",
+        "fileSave.unavailable": "Ứng dụng chưa lưu được tệp trên thiết bị này.",
         "frequency.high": "Tần suất cao",
         "frequency.low": "Tần suất thấp",
         "frequency.medium": "Tần suất trung bình",
@@ -2909,6 +2912,9 @@
         "extBackup.tip.plaintext": "The JSON file on disk is plain text, keep it safe",
         "extBackup.tip.reminder": "Three days after the last save or reminder, the home or More page reminds you; dismissing it does not save",
         "extBackup.write.blockedTitle": "An existing backup was found, restore it first",
+        "fileSave.failed": "Could not save {filename}.",
+        "fileSave.shareTitle": "Save or share {filename}",
+        "fileSave.unavailable": "This app cannot save files on this device yet.",
         "frequency.high": "High frequency",
         "frequency.low": "Low frequency",
         "frequency.medium": "Medium frequency",
@@ -5039,6 +5045,9 @@
         "extBackup.tip.plaintext": "磁盘 JSON 为明文文件，请妥善保管",
         "extBackup.tip.reminder": "距上次保存或提醒满三天后，会在首页或更多页面提醒；关闭提醒不代表已保存",
         "extBackup.write.blockedTitle": "检测到已有备份，请先完成恢复",
+        "fileSave.failed": "无法保存 {filename}。",
+        "fileSave.shareTitle": "保存或分享 {filename}",
+        "fileSave.unavailable": "此设备上的应用暂时无法保存文件。",
         "frequency.high": "高频",
         "frequency.low": "低频",
         "frequency.medium": "中频",
@@ -6964,6 +6973,246 @@
             return top ? closeLayer(top) : false;
         },
         handleBackButton
+    });
+
+    install();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
+/* ===== js/runtime/nativeFileSaver.js ===== */
+/*
+ * File saving for the Capacitor (Android) shell.
+ *
+ * The app saves exports and backups by clicking an <a download> link that points
+ * at a blob: or data: URL. Android WebView in Capacitor ignores such downloads, so
+ * inside the native shell this module catches those clicks, writes the file to the
+ * app's cache folder with the Filesystem plugin and opens the Android share sheet
+ * (Share plugin), where the learner can save it to Files or Drive or send it on.
+ *
+ * In a normal browser this module does nothing and downloads work as before.
+ */
+(function (global) {
+    'use strict';
+
+    const EXPORT_FOLDER = 'exports';
+    const BLOB_KEEP_MS = 60000;
+
+    const blobsByUrl = new Map();
+    let installed = false;
+
+    function fsT(key, params, fallback) {
+        const i18n = global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') {
+            return i18n.t(key, params, fallback);
+        }
+        return String(fallback).replace(/\{(\w+)\}/g, (match, name) => (
+            params && params[name] != null ? String(params[name]) : match
+        ));
+    }
+
+    function isNativeShell() {
+        const capacitor = global.Capacitor;
+        if (!capacitor || typeof capacitor.isNativePlatform !== 'function') {
+            return false;
+        }
+        try {
+            return capacitor.isNativePlatform() === true;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function getPlugins() {
+        const plugins = global.Capacitor && global.Capacitor.Plugins;
+        const filesystem = plugins && plugins.Filesystem;
+        const share = plugins && plugins.Share;
+        if (!filesystem || typeof filesystem.writeFile !== 'function'
+            || !share || typeof share.share !== 'function') {
+            return null;
+        }
+        return { filesystem, share };
+    }
+
+    function notify(message, type) {
+        if (typeof global.showMessage === 'function') {
+            try {
+                global.showMessage(message, type);
+                return;
+            } catch (_) { }
+        }
+        if (global.console && typeof global.console.warn === 'function') {
+            global.console.warn('[NativeFileSaver]', message);
+        }
+    }
+
+    function safeFileName(rawName) {
+        const base = String(rawName == null ? '' : rawName)
+            .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_')
+            .replace(/\s+/g, ' ')
+            .trim();
+        return base && base !== '.' && base !== '..' ? base.slice(0, 180) : 'download';
+    }
+
+    async function blobToBase64(blob) {
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        const chunkSize = 0x8000;
+        let binary = '';
+        for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(offset, offset + chunkSize));
+        }
+        return global.btoa(binary);
+    }
+
+    function isShareCancel(error) {
+        const message = error && (error.message || error.errorMessage || String(error));
+        return typeof message === 'string' && /cancel/i.test(message);
+    }
+
+    async function save(blob, rawName) {
+        const plugins = getPlugins();
+        if (!plugins) {
+            notify(fsT('fileSave.unavailable', null, 'This app cannot save files on this device yet.'), 'error');
+            return false;
+        }
+        const filename = safeFileName(rawName);
+        try {
+            const data = await blobToBase64(blob);
+            const written = await plugins.filesystem.writeFile({
+                path: EXPORT_FOLDER + '/' + filename,
+                data,
+                directory: 'CACHE',
+                recursive: true
+            });
+            const uri = written && written.uri;
+            if (!uri) {
+                throw new Error('no_file_uri');
+            }
+            try {
+                await plugins.share.share({
+                    title: filename,
+                    files: [uri],
+                    dialogTitle: fsT('fileSave.shareTitle', { filename }, 'Save or share {filename}')
+                });
+            } catch (error) {
+                if (!isShareCancel(error)) {
+                    throw error;
+                }
+            }
+            return true;
+        } catch (error) {
+            notify(fsT('fileSave.failed', { filename }, 'Could not save {filename}.'), 'error');
+            if (global.console && typeof global.console.error === 'function') {
+                global.console.error('[NativeFileSaver]', error);
+            }
+            return false;
+        }
+    }
+
+    function isDownloadLink(anchor) {
+        if (!anchor || typeof anchor.getAttribute !== 'function') {
+            return false;
+        }
+        if (typeof anchor.hasAttribute === 'function' && !anchor.hasAttribute('download')) {
+            return false;
+        }
+        return /^(blob|data):/i.test(String(anchor.href || ''));
+    }
+
+    async function readLinkBlob(href) {
+        const known = blobsByUrl.get(href);
+        if (known) {
+            return known;
+        }
+        const response = await global.fetch(href);
+        return response.blob();
+    }
+
+    function saveFromLink(anchor) {
+        const href = String(anchor.href);
+        const name = anchor.getAttribute('download') || anchor.download || 'download';
+        return readLinkBlob(href)
+            .then((blob) => save(blob, name))
+            .catch((error) => {
+                notify(fsT('fileSave.failed', { filename: safeFileName(name) }, 'Could not save {filename}.'), 'error');
+                if (global.console && typeof global.console.error === 'function') {
+                    global.console.error('[NativeFileSaver]', error);
+                }
+                return false;
+            });
+    }
+
+    // Callers often revoke the blob URL right after click(), before an async save
+    // could read it, so keep the Blob itself for a short while.
+    function trackObjectUrls() {
+        const urlApi = global.URL;
+        if (!urlApi || typeof urlApi.createObjectURL !== 'function') {
+            return;
+        }
+        const originalCreate = urlApi.createObjectURL;
+        const originalRevoke = urlApi.revokeObjectURL;
+        urlApi.createObjectURL = function createTrackedObjectURL(object) {
+            const url = originalCreate.call(urlApi, object);
+            if (global.Blob && object instanceof global.Blob) {
+                blobsByUrl.set(url, object);
+            }
+            return url;
+        };
+        urlApi.revokeObjectURL = function revokeTrackedObjectURL(url) {
+            if (typeof originalRevoke === 'function') {
+                originalRevoke.call(urlApi, url);
+            }
+            const blob = blobsByUrl.get(url);
+            if (blob) {
+                global.setTimeout(() => {
+                    if (blobsByUrl.get(url) === blob) {
+                        blobsByUrl.delete(url);
+                    }
+                }, BLOB_KEEP_MS);
+            }
+        };
+    }
+
+    function interceptLinkClicks() {
+        const anchorProto = global.HTMLAnchorElement && global.HTMLAnchorElement.prototype;
+        if (anchorProto) {
+            const originalClick = anchorProto.click;
+            anchorProto.click = function clickDownloadAware() {
+                if (isDownloadLink(this)) {
+                    saveFromLink(this);
+                    return;
+                }
+                return originalClick.call(this);
+            };
+        }
+        if (global.document && typeof global.document.addEventListener === 'function') {
+            global.document.addEventListener('click', (event) => {
+                const target = event && event.target;
+                const anchor = target && typeof target.closest === 'function' ? target.closest('a[download]') : null;
+                if (anchor && isDownloadLink(anchor)) {
+                    event.preventDefault();
+                    saveFromLink(anchor);
+                }
+            }, true);
+        }
+    }
+
+    function install() {
+        if (installed) {
+            return true;
+        }
+        if (!isNativeShell()) {
+            return false;
+        }
+        trackObjectUrls();
+        interceptLinkClicks();
+        installed = true;
+        return true;
+    }
+
+    global.NativeFileSaver = Object.freeze({
+        install,
+        isActive: () => installed,
+        save
     });
 
     install();
@@ -9952,6 +10201,7 @@
     "js/i18n/locales/en-US.js",
     "js/i18n/locales/zh-CN.js",
     "js/runtime/embeddedWindowHost.js",
+    "js/runtime/nativeFileSaver.js",
     "js/diagnostics/operationDiagnostics.js",
     "js/presentation/threeBackground.js",
     "js/runtime/bootScreen.js",
