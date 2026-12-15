@@ -1289,6 +1289,11 @@
             var self = this;
             options = options || {};
             if (options.fromView) this.state.fromView = options.fromView;
+            if (options.lessonId) {
+                this.state.lessonId = String(options.lessonId);
+                this.state.answers = {};
+                this.state.checked = false;
+            }
             var doc = global.document;
             var view = doc && doc.querySelector(targetSelector || '#grammar-view');
             if (!view) return Promise.resolve();

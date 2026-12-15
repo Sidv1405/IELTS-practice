@@ -784,6 +784,83 @@ html {
 }
 
 
+/* Today's plan card on the overview (js/components/dailyPlanCard.js) */
+.daily-plan-card:empty {
+    display: none;
+}
+
+.daily-plan-card {
+    margin-bottom: var(--space-xl);
+    padding: var(--space-lg) var(--space-xl);
+    background: var(--shui-control-bg);
+    border: 1px solid var(--shui-panel-border);
+    border-radius: 20px;
+    box-shadow: var(--shui-panel-shadow);
+    color: var(--shui-text-strong);
+}
+
+.daily-plan-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-sm);
+}
+
+.daily-plan-title {
+    margin: 0;
+    font-size: var(--font-size-xl, 1.25rem);
+}
+
+.daily-plan-count,
+.daily-plan-empty {
+    color: var(--shui-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.daily-plan-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.daily-plan-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md, 12px);
+    padding: var(--space-sm) 0;
+    border-top: 1px solid var(--shui-panel-border);
+}
+
+.daily-plan-item:first-child {
+    border-top: none;
+}
+
+.daily-plan-check {
+    width: 1.5rem;
+    text-align: center;
+    color: var(--shui-text-muted);
+}
+
+.daily-plan-item.is-done .daily-plan-check {
+    color: var(--color-success, #2e7d32);
+}
+
+.daily-plan-item.is-done .daily-plan-label {
+    color: var(--shui-text-muted);
+}
+
+.daily-plan-label {
+    flex: 1;
+    line-height: 1.5;
+}
+
+.daily-plan-go {
+    flex-shrink: 0;
+}
+
 /* Grammar lessons (js/components/grammarLessonsView.js) */
 .grammar-view-shell {
     max-width: 880px;

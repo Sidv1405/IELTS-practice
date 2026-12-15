@@ -1372,6 +1372,9 @@ class ExamSystemApp {
         },
         refreshOverviewData() {
             this.updateOverviewStats();
+            if (window.DailyPlanCard && typeof window.DailyPlanCard.refresh === 'function') {
+                window.DailyPlanCard.refresh().catch((error) => console.warn('[App] 今日计划刷新失败:', error));
+            }
         },
         isMobile() {
             try {
