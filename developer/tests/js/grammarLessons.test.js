@@ -5,14 +5,24 @@ import vm from 'node:vm';
 
 const lessonSource = fs.readFileSync(new URL('../../../assets/lessons/grammar_vi.lessons.js', import.meta.url), 'utf8');
 const viewSource = fs.readFileSync(new URL('../../../js/components/grammarLessonsView.js', import.meta.url), 'utf8');
+const storeSource = fs.readFileSync(new URL('../../../js/core/grammarProgressStore.js', import.meta.url), 'utf8');
 
 function makeContext(locale) {
     const store = new Map();
+    const saved = {};
     const context = {
         console,
+        Promise,
         localStorage: {
             getItem: (key) => (store.has(key) ? store.get(key) : null),
-            setItem: (key, value) => store.set(key, String(value))
+            setItem: (key, value) => store.set(key, String(value)),
+            removeItem: (key) => store.delete(key)
+        },
+        AppData: {
+            preferences: {
+                getGrammarProgress: async () => JSON.parse(JSON.stringify(saved)),
+                patchGrammarProgress: async (patch) => { Object.assign(saved, JSON.parse(JSON.stringify(patch))); }
+            }
         }
     };
     context.window = context;
@@ -22,8 +32,9 @@ function makeContext(locale) {
     }
     vm.createContext(context);
     vm.runInContext(lessonSource, context);
+    vm.runInContext(storeSource, context);
     vm.runInContext(viewSource, context);
-    return { context, store };
+    return { context, store, saved };
 }
 
 test('every lesson is complete and every quiz answer points at an option', () => {
@@ -59,23 +70,23 @@ test('lessons fall back to Vietnamese content with a note for other interface la
     assert.equal(vi.translatedForLocale, true);
 });
 
-test('checking a quiz scores it, keeps the best score and shows it in the list', () => {
-    const { context, store } = makeContext('vi-VN');
+test('checking a quiz scores it, keeps the best score and shows it in the list', async () => {
+    const { context, saved } = makeContext('vi-VN');
     const view = context.GrammarLessonsView;
     view._root = { innerHTML: '' };
     view.state.loading = false;
     view.openLesson('passive-voice');
     assert.match(view._root.innerHTML, /data-grammar-action="check-quiz"/);
     view.state.answers = { 0: 1, 1: 0, 2: 0 };
-    view.checkQuiz();
-    const progress = JSON.parse(store.get(view._internals.PROGRESS_KEY));
-    assert.equal(progress['passive-voice'].lastScore, 2);
-    assert.equal(progress['passive-voice'].bestScore, 2);
+    await view.checkQuiz();
+    assert.equal(saved['passive-voice'].lastScore, 2);
+    assert.equal(saved['passive-voice'].bestScore, 2);
     assert.match(view._root.innerHTML, /vi-VN:grammar\.score/);
     assert.match(view._root.innerHTML, /is-wrong/);
     view.state.answers = {};
-    view.checkQuiz();
-    assert.equal(JSON.parse(store.get(view._internals.PROGRESS_KEY))['passive-voice'].bestScore, 2, 'a lower score keeps the best one');
+    await view.checkQuiz();
+    assert.equal(saved['passive-voice'].bestScore, 2, 'a lower score keeps the best one');
+    assert.equal(saved['passive-voice'].lastScore, 0);
     view.openLesson(null);
     assert.match(view._root.innerHTML, /vi-VN:grammar\.bestScore/);
     assert.match(view._root.innerHTML, /data-lesson-id="conditionals"/);

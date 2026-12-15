@@ -41,7 +41,8 @@
         resourceBasePrefix: 'resourceBasePrefix', onboarding: 'onboarding', readingDisplay: 'readingDisplay',
         threeBackground: 'threeBackground', themePortal: 'themePortal', practiceWidget: 'practiceWidget',
         practiceDashboard: 'practiceDashboard', vocabShortcuts: 'vocabShortcuts',
-        consent: 'consent', logConfig: 'logConfig', locale: 'locale'
+        consent: 'consent', logConfig: 'logConfig', locale: 'locale',
+        grammarProgress: 'grammarProgress'
     });
     const PRACTICE_ENTITY_STORES = Object.freeze(['practiceSummaries', 'practiceDetails', 'practiceAnnotations']);
     const READING_LEGACY_KEYS = Object.freeze({
@@ -4208,7 +4209,10 @@
             return patchPreference(PREFERENCE_FIELDS.practiceDashboard, normalizePracticeDashboardPatch(value), options);
         },
         async getConsent() { return clone((await readPreferences())[PREFERENCE_FIELDS.consent] ?? {}); }, async setConsent(value, options) { await ready; return writePreference(PREFERENCE_FIELDS.consent, asObject(value), options); },
-        async getLogConfig() { return clone((await readPreferences())[PREFERENCE_FIELDS.logConfig] ?? null); }, async setLogConfig(value, options) { await ready; return writePreference(PREFERENCE_FIELDS.logConfig, asObject(value), options); }
+        async getLogConfig() { return clone((await readPreferences())[PREFERENCE_FIELDS.logConfig] ?? null); }, async setLogConfig(value, options) { await ready; return writePreference(PREFERENCE_FIELDS.logConfig, asObject(value), options); },
+        // Grammar lesson results keyed by lesson id: { bestScore, total, lastScore, completedAt }.
+        async getGrammarProgress() { return clone(asObject((await readPreferences())[PREFERENCE_FIELDS.grammarProgress])); },
+        async patchGrammarProgress(value, options) { return patchPreference(PREFERENCE_FIELDS.grammarProgress, asObject(value), options); }
     });
 
     const goals = Object.freeze({

@@ -5,7 +5,6 @@
     // assets/lessons/grammar_vi.lessons.js (data, loaded on demand); this file
     // only renders it. Interface strings go through AppI18n.
 
-    var PROGRESS_KEY = 'ielts-vi.grammar.progress';
     var LESSON_SCRIPT = 'assets/lessons/grammar_vi.lessons.js';
     var DEFAULT_CONTENT_LOCALE = 'vi-VN';
 
@@ -33,23 +32,20 @@
         return i18n && typeof i18n.getLocale === 'function' ? String(i18n.getLocale() || '') : '';
     }
 
-    function readProgress() {
-        try {
-            var raw = global.localStorage && global.localStorage.getItem(PROGRESS_KEY);
-            var parsed = raw ? JSON.parse(raw) : {};
-            return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-        } catch (_) {
-            return {};
-        }
+    // Results live in GrammarProgressStore (AppData, part of backups). The
+    // store is in the ui-shell bundle, which always loads before this view.
+    function progressStore() {
+        return global.GrammarProgressStore || null;
     }
 
-    function writeProgress(progress) {
-        try {
-            if (global.localStorage) global.localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
-            return true;
-        } catch (_) {
-            return false;
-        }
+    function readProgress() {
+        var store = progressStore();
+        return store ? store.get() : {};
+    }
+
+    function loadProgress() {
+        var store = progressStore();
+        return store ? Promise.resolve(store.load()).catch(function () { return {}; }) : Promise.resolve({});
     }
 
     // Picks the lesson set for the interface language. Only Vietnamese lessons
@@ -167,7 +163,7 @@
             this.state.loading = true;
             this.state.error = null;
             this.render();
-            return ensureLessons().then(function () {
+            return Promise.all([ensureLessons(), loadProgress()]).then(function () {
                 self.state.loading = false;
                 self.render();
             }).catch(function (error) {
@@ -244,16 +240,11 @@
             if (!lesson) return;
             var result = scoreQuiz(lesson, this.state.answers);
             this.state.checked = true;
-            var progress = readProgress();
-            var previous = progress[lesson.id] || {};
-            progress[lesson.id] = {
-                bestScore: Math.max(Number(previous.bestScore) || 0, result.correct),
-                total: result.total,
-                lastScore: result.correct,
-                completedAt: new Date().toISOString()
-            };
-            writeProgress(progress);
+            // record() updates the in-memory copy at once and saves in the background.
+            var store = progressStore();
+            var saved = store ? store.record(lesson.id, { correct: result.correct, total: result.total }) : null;
             this.render();
+            return saved;
         },
 
         render() {
@@ -388,6 +379,6 @@
         }
     };
 
-    GrammarLessonsView._internals = { scoreQuiz: scoreQuiz, resolveLessonSet: resolveLessonSet, readProgress: readProgress, PROGRESS_KEY: PROGRESS_KEY };
+    GrammarLessonsView._internals = { scoreQuiz: scoreQuiz, resolveLessonSet: resolveLessonSet, readProgress: readProgress };
     global.GrammarLessonsView = GrammarLessonsView;
 })(typeof window !== 'undefined' ? window : globalThis);

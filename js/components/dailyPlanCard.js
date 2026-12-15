@@ -7,7 +7,6 @@
     // learning progress below the list. It schedules nothing itself: every
     // count comes from the owning module.
 
-    var GRAMMAR_PROGRESS_KEY = 'ielts-vi.grammar.progress';
     var CARD_SELECTOR = '#daily-plan-card';
 
     function dpT(key, params, fallback) {
@@ -118,13 +117,9 @@
     }
 
     function readGrammarProgress() {
-        try {
-            var raw = global.localStorage && global.localStorage.getItem(GRAMMAR_PROGRESS_KEY);
-            var parsed = raw ? JSON.parse(raw) : {};
-            return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-        } catch (_) {
-            return {};
-        }
+        var store = global.GrammarProgressStore;
+        if (!store) return Promise.resolve({});
+        return Promise.resolve(store.load()).then(function () { return store.get(); });
     }
 
     function ensureGroup(name) {
@@ -274,7 +269,9 @@
             var sets = global.__GRAMMAR_LESSONS__ || {};
             var set = sets['vi-VN'];
             if (!set || !Array.isArray(set.lessons)) return { available: false };
-            return { available: true, lessons: set.lessons, progress: readGrammarProgress() };
+            return readGrammarProgress().then(function (progress) {
+                return { available: true, lessons: set.lessons, progress: progress };
+            });
         });
     }
 

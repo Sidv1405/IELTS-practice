@@ -61,6 +61,7 @@ const bundles = {
         'js/utils/dom.js',
         'js/services/overviewStats.js',
         'js/views/overviewView.js',
+        'js/core/grammarProgressStore.js',
         'js/components/dailyPlanCard.js',
         'js/presentation/navigation-controller.js',
         'js/presentation/incident-center.js',
