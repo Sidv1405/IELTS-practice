@@ -148,3 +148,76 @@ test('the dashboard marks practice days and counts down to the test', () => {
     assert.equal(dashboard._internals.daysUntil('2027-01-10', now), 26);
     assert.equal(dashboard._internals.daysUntil('not a date', now), null);
 });
+
+test('practice records give the streak, this month\'s days and an estimated band per skill', () => {
+    const { summarizePractice } = loadDashboard()._internals;
+    const now = new Date(2026, 11, 15, 9);
+    const at = (day, hour = 10) => new Date(2026, 11, day, hour).toISOString();
+    const summary = JSON.parse(JSON.stringify(summarizePractice([
+        { type: 'reading', completedAt: at(15), totalQuestions: 40, correctAnswers: 30 },
+        { type: 'reading', completedAt: at(14), totalQuestions: 13, correctAnswers: 13 },
+        { type: 'listening-suite', completedAt: at(13), totalQuestions: 40, correctAnswers: 26 },
+        { type: 'reading', completedAt: new Date(2026, 10, 30, 10).toISOString(), totalQuestions: 40, correctAnswers: 10 },
+        { type: 'reading', completedAt: at(11), dataSource: 'demo', totalQuestions: 40, correctAnswers: 40 }
+    ], now)));
+    assert.equal(summary.streak.days, 3, '13, 14 and 15 December');
+    assert.deepEqual(summary.activeDays, ['2026-12-11', '2026-12-13', '2026-12-14', '2026-12-15'],
+        'without PracticeRecordSource loaded every record counts');
+    assert.equal(summary.skills.listening.band, 6.5, '26 of 40');
+    assert.equal(summary.skills.reading.count, 4);
+});
+
+test('the streak keeps counting until today has its first test', () => {
+    const { streakDays } = loadDashboard()._internals;
+    const now = new Date(2026, 11, 15, 9);
+    assert.equal(streakDays({ '2026-12-14': true, '2026-12-13': true }, now), 2);
+    assert.equal(streakDays({ '2026-12-13': true }, now), 0);
+    assert.equal(streakDays({}, now), 0);
+});
+
+test('band estimates follow the 40-question conversion tables', () => {
+    const { estimateBand } = loadDashboard()._internals;
+    assert.equal(estimateBand('reading', 30 / 40), 7);
+    assert.equal(estimateBand('listening', 30 / 40), 7);
+    assert.equal(estimateBand('reading', 33 / 40), 7.5);
+    assert.equal(estimateBand('listening', 33 / 40), 7.5);
+    assert.equal(estimateBand('reading', 1), 9);
+    assert.equal(estimateBand('writing', 1), null);
+});
+
+test('vocabulary words fall into the four memory buckets', () => {
+    const { summarizeVocab } = loadDashboard()._internals;
+    const now = new Date(2026, 11, 15, 9);
+    const counts = JSON.parse(JSON.stringify(summarizeVocab([
+        { word: 'a' },
+        { word: 'b', lastReviewed: '2026-12-10', correctCount: 4 },
+        { word: 'c', lastReviewed: '2026-12-14', correctCount: 1, nextReview: '2026-12-20' },
+        { word: 'd', lastReviewed: '2026-12-01', correctCount: 1, nextReview: '2026-12-05' }
+    ], now, 4)));
+    assert.deepEqual(counts, { solid: 1, fuzzy: 1, shaky: 1, fresh: 1 });
+});
+
+test('the target band and test date are kept as one AppData goal', async () => {
+    const saved = [];
+    const context = {
+        console, Intl, Date, Math, Number, String, Promise,
+        AppData: { goals: {
+            list: async () => saved.slice(),
+            save: async (goal) => { saved.splice(0, saved.length, goal); return goal; }
+        } }
+    };
+    context.window = context;
+    context.globalThis = context;
+    vm.createContext(context);
+    vm.runInContext(dashboardSource, context);
+    const { saveGoal } = context.AtlasDashboard._internals;
+    await saveGoal({ targetBand: 7 });
+    await saveGoal({ examDate: '2027-01-10' });
+    await saveGoal({ targetBand: 12 });
+    assert.equal(saved.length, 1);
+    assert.equal(saved[0].id, 'ielts-plan');
+    assert.equal(saved[0].targetBand, null, 'a band outside 4 to 9 is not kept');
+    assert.equal(saved[0].examDate, '2027-01-10');
+    const data = await context.AtlasDashboard.collect(new Date(2026, 11, 15, 9));
+    assert.equal(data.examDate, '2027-01-10');
+});

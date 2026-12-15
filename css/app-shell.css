@@ -637,3 +637,55 @@ body.app-shell .atlas-dashboard {
         transition: none;
     }
 }
+
+/* Inline editing on the target band and test date cards */
+.atlas-card__form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.atlas-card__label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.atlas-card__input {
+    min-height: 44px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1c1f2b;
+    font: inherit;
+    font-size: 16px;
+}
+
+.atlas-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.atlas-card__save {
+    min-height: 40px;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 999px;
+    background: #1c1f2b;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.atlas-card__input:focus-visible,
+.atlas-card__save:focus-visible,
+.atlas-card__link:focus-visible {
+    outline: 2px solid #1c1f2b;
+    outline-offset: 2px;
+}
