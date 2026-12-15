@@ -294,6 +294,56 @@ function testPdfAvailabilityRequiresExplicitTrueFlagAndLocator(ResourceCore) {
     });
 }
 
+function testFilePdfAvailabilityNeedsRuntimeResource(context, ResourceCore) {
+    const previousProtocol = context.window.location.protocol;
+    const previousDiscovery = context.window.LibraryDiscovery;
+    const exam = { id: 'reading-9', hasPdf: true, pdfFilename: 'ReadingPractice/PDF/9.pdf' };
+    try {
+        context.window.location.protocol = 'file:';
+        context.window.LibraryDiscovery = null;
+        assert.strictEqual(
+            ResourceCore.isPdfAvailable(exam),
+            false,
+            'over file:// a manifest PDF that no imported library provides must not be offered'
+        );
+
+        context.window.LibraryDiscovery = {
+            resolveRuntimeResource(target, kind) {
+                return target && target.id === 'reading-9' && kind === 'pdf'
+                    ? 'blob:file:///reading-9-pdf'
+                    : '';
+            }
+        };
+        assert.strictEqual(
+            ResourceCore.isPdfAvailable(exam),
+            true,
+            'over file:// a PDF from an imported library must stay available'
+        );
+        assert.strictEqual(
+            ResourceCore.isPdfAvailable({ id: 'reading-10', hasPdf: true, pdfFilename: 'x.pdf' }),
+            false,
+            'over file:// only the imported exam is available'
+        );
+
+        context.window.LibraryDiscovery = {
+            resolveRuntimeResource() { throw new Error('boom'); }
+        };
+        assert.strictEqual(ResourceCore.isPdfAvailable(exam), false, 'a failing resolver counts as unavailable');
+
+        context.window.location.protocol = 'https:';
+        context.window.LibraryDiscovery = null;
+        assert.strictEqual(
+            ResourceCore.isPdfAvailable(exam),
+            true,
+            'over http(s) the PDF stays listed and is checked when opened'
+        );
+    } finally {
+        context.window.location.protocol = previousProtocol;
+        context.window.LibraryDiscovery = previousDiscovery;
+    }
+    recordResult('ResourceCore 在 file:// 下只提供可访问的 PDF', true, {});
+}
+
 function testRuntimeResourceTakesPrecedence(context, ResourceCore) {
     ResourceCore.setBasePrefix('./');
     ResourceCore.setActivePathMap(ResourceCore.DEFAULT_PATH_MAP);
@@ -426,7 +476,9 @@ async function main() {
         testDefaultRootStillWorks(ResourceCore);
         testExplicitEmptyRootDoesNotFallback(ResourceCore);
         testListeningClassifierRecognizesCompleteLegacySignals(ResourceCore);
+        context.window.location.protocol = 'http:';
         testPdfAvailabilityRequiresExplicitTrueFlagAndLocator(ResourceCore);
+        testFilePdfAvailabilityNeedsRuntimeResource(context, ResourceCore);
         testRuntimeResourceTakesPrecedence(context, ResourceCore);
         await testBlobRuntimeResourceBypassesHttpProbe(context, ResourceCore);
         await testPathMapDerivedFromLibraryIndex(context, ResourceCore);

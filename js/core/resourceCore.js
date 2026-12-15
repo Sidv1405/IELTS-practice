@@ -322,7 +322,39 @@
             || !exam.pdfFilename.trim()) {
             return false;
         }
-        return exam.hasPdf === true;
+        if (exam.hasPdf !== true) {
+            return false;
+        }
+        // PDFs listed in the manifest are not shipped with the repository.
+        // Over file:// the browser cannot check whether a local file exists,
+        // so opening one that is missing lands on a browser error page.
+        // There, count a PDF as available only when an imported library
+        // provides it for this session. Over http(s) the PDF stays listed and
+        // resolveResource checks the file before it is opened.
+        if (!canProbeResources()) {
+            return hasRuntimePdf(exam);
+        }
+        return true;
+    }
+
+    function canProbeResources() {
+        const location = global.location;
+        const protocol = location && location.protocol
+            ? String(location.protocol).toLowerCase()
+            : '';
+        return protocol === 'http:' || protocol === 'https:';
+    }
+
+    function hasRuntimePdf(exam) {
+        const discovery = global.LibraryDiscovery;
+        if (!discovery || typeof discovery.resolveRuntimeResource !== 'function') {
+            return false;
+        }
+        try {
+            return Boolean(discovery.resolveRuntimeResource(exam, 'pdf'));
+        } catch (_) {
+            return false;
+        }
     }
 
     function stripQueryAndHash(url) {

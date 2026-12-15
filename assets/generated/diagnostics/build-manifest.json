@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "appVersion": "0.6.4",
-  "buildId": "sha256:becb8ba095215736ea2be1c176f97cfd1a8bac025de0c66960747612543c6644",
+  "buildId": "sha256:8dd534d56c7c1aff4873a8bbfe44c9b161cd6c73f78e22846a8c6861d32f2736",
   "mappingPath": "assets/generated/diagnostics/build-manifest.json",
   "readingResources": [
     "assets/generated/reading-exams/p1-high-01.js",
@@ -658,7 +658,7 @@
     },
     {
       "path": "js/bundles/core-foundation.bundle.js",
-      "sha256": "7f116667158e15ba9dda910db5d3676a072cd3c02dc19d5586404285b1470276"
+      "sha256": "ad5485862a5e38e99aaa14d81c6df83405024eff365d2e871bf64bfa4d6c04a5"
     },
     {
       "path": "js/bundles/diagnostics.bundle.js",
@@ -980,43 +980,43 @@
       {
         "source": "js/core/resourceCore.js",
         "startLine": 16641,
-        "endLine": 17357,
+        "endLine": 17389,
         "sourceStartLine": 1
       },
       {
         "source": "assets/generated/reading-exams/manifest.js",
-        "startLine": 17361,
-        "endLine": 25122,
+        "startLine": 17393,
+        "endLine": 25154,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingExamRegistry.js",
-        "startLine": 25126,
-        "endLine": 25163,
+        "startLine": 25158,
+        "endLine": 25195,
         "sourceStartLine": 1
       },
       {
         "source": "js/runtime/readingExplanationRegistry.js",
-        "startLine": 25167,
-        "endLine": 25204,
+        "startLine": 25199,
+        "endLine": 25236,
         "sourceStartLine": 1
       },
       {
         "source": "js/app/state-service.js",
-        "startLine": 25208,
-        "endLine": 25874,
+        "startLine": 25240,
+        "endLine": 25906,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/libraryDiscovery.js",
-        "startLine": 25878,
-        "endLine": 26593,
+        "startLine": 25910,
+        "endLine": 26625,
         "sourceStartLine": 1
       },
       {
         "source": "js/services/libraryManager.js",
-        "startLine": 26597,
-        "endLine": 28202,
+        "startLine": 26629,
+        "endLine": 28234,
         "sourceStartLine": 1
       }
     ],

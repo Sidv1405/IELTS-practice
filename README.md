@@ -222,7 +222,7 @@ js/bundles/
 assets/
 ```
 
-`ReadingPractice/` is an optional local resource directory and is absent from the published v0.6.4 runtime ZIP. Generated HTML reading exercises are included; opening a PDF requires the corresponding local file, and known missing PDFs have no active PDF action.
+`ReadingPractice/` is an optional local resource directory and is absent from the published v0.6.4 runtime ZIP. Generated HTML reading exercises are included; opening a PDF requires the corresponding local file, and known missing PDFs have no active PDF action. When the app is opened as a file (`file://`), the browser cannot check whether a PDF exists, so only PDFs from an imported library are offered there. To use PDFs you keep in `ReadingPractice/PDF/`, open the app through a local server (`python -m http.server 8000`); the app then checks each PDF before opening it and shows a message when the file is missing.
 
 Key source directories:
 

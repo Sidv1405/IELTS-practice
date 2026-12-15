@@ -106,7 +106,8 @@ function createSandbox() {
         console: { log() {}, warn() {}, error() {} },
         addEventListener() {},
         dispatchEvent() {},
-        location: { protocol: 'file:', href: 'file:///test/index.html' }
+        // Served over http so manifest PDFs count as available; file:// is covered in resourceCore.test.js.
+        location: { protocol: 'http:', href: 'http://localhost:8000/index.html' }
     };
     const sandbox = {
         window,
