@@ -33,7 +33,7 @@ Mọi test không cần trình duyệt đều đạt, kể cả các test chốn
 
 | File | Kiểm tra |
 | --- | --- |
-| `grammarProgressStore.test.js` (4 test) | Đọc và ghi kết quả ngữ pháp qua AppData; chuyển dữ liệu cũ từ localStorage một lần rồi xoá khoá cũ; gộp giữ điểm cao nhất và lần làm mới nhất; vẫn chạy khi không có AppData |
+| `grammarProgressStore.test.js` (4 test) | Chuyển kết quả cũ từ localStorage vào AppData một lần rồi xoá khoá cũ; giữ điểm cao nhất và lần làm mới nhất; lưu thất bại thì giữ bài làm trên máy cho lần mở sau; vẫn chạy khi không có AppData |
 | `storagePersistence.test.js` (5 test) | Không làm gì khi trình duyệt không hỗ trợ; chỉ xin một lần và nhớ kết quả; bỏ qua khi đã được giữ; chạy sau khi AppData sẵn sàng; lỗi từ trình duyệt không làm hỏng app |
 | `offlineSupport.test.js` (6 test) | Chỉ đăng ký service worker trên https và localhost, không trên `file://`, http thường hay Capacitor; cài đặt lưu khung app và xoá cache cũ; có mạng thì lấy bản mới và cập nhật cache; mất mạng thì dùng bản trong cache; bỏ qua POST, tên miền khác, âm thanh và yêu cầu theo đoạn |
 | `grammarLessons.test.js`, `dailyPlanCard.test.js` (đã có) | Cập nhật để đọc kết quả ngữ pháp qua kho mới |
