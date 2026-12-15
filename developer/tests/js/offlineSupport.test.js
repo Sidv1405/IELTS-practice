@@ -93,9 +93,11 @@ function loadWorker({ online = true, files = {} } = {}) {
         addEventListener(type, handler) { listeners[type] = handler; },
         skipWaiting() { return Promise.resolve(); },
         clients: { claim() { return Promise.resolve(); } },
-        async fetch(request) {
+        async fetch(request, init) {
             const url = keyOf(request);
             network.calls.push(url);
+            network.options = network.options || [];
+            network.options.push(init || null);
             if (!network.online) throw new TypeError('offline');
             const pathname = new URL(url).pathname;
             return new FakeResponse(files[pathname] ?? `body of ${pathname}`);
@@ -168,4 +170,12 @@ test('leaves posts, other sites, audio and range requests alone', async () => {
     ]) {
         assert.strictEqual(await worker.dispatch('fetch', request), null, request.url);
     }
+});
+
+test('every network request asks the server, so an update is never hidden by the browser cache', async () => {
+    const worker = loadWorker();
+    await worker.dispatch('fetch', new worker.Request('js/bundles/ui-shell.bundle.js'));
+    await worker.dispatch('fetch', new worker.Request('index.html', { mode: 'navigate' }));
+    assert.deepStrictEqual(worker.network.options.map((init) => init && init.cache), ['no-cache', 'no-cache']);
+    assert.strictEqual(worker.network.calls[1], 'https://app.test/index.html');
 });

@@ -50,7 +50,14 @@ self.addEventListener('activate', (event) => {
 async function networkFirst(request) {
     const cache = await caches.open(CACHE_NAME);
     try {
-        const response = await fetch(request);
+        // Ask the server every time: local servers such as python http.server
+        // send no cache headers, so the browser could otherwise reuse an old
+        // bundle after an update. An unchanged file costs a short 304.
+        // A navigation request cannot be copied with new options, so fetch
+        // its URL instead.
+        const response = request.mode === 'navigate'
+            ? await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
+            : await fetch(request, { cache: 'no-cache' });
         if (response && response.ok && response.type === 'basic') {
             cache.put(request, response.clone()).catch(() => {});
         }
