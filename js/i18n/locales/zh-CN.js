@@ -2058,6 +2058,8 @@
         "vocab.listName.spelling-errors-master": "综合错误词表",
         "vocab.listName.spelling-errors-p1": "P1 拼写错误",
         "vocab.listName.spelling-errors-p4": "P4 拼写错误",
+        "vocab.meaning.loading": "正在加载释义…",
+        "vocab.meaning.noVi": "暂无越南语释义",
         "vocab.meaningPending": "待补充释义",
         "vocab.menu.back": "返回菜单",
         "vocab.menu.export": "导出进度",

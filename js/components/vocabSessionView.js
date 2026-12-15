@@ -13,6 +13,20 @@
         ));
     }
 
+    // Meaning shown to the learner: Vietnamese from the bundled dictionaries
+    // when the stored gloss is Chinese and the interface is not zh-CN.
+    function displayMeaning(word) {
+        const helper = window.VocabMeaning;
+        return helper && typeof helper.display === 'function'
+            ? helper.display(word)
+            : String(word?.meaning || '').trim();
+    }
+
+    function ensureMeanings() {
+        const helper = window.VocabMeaning;
+        return helper && typeof helper.ensure === 'function' ? helper.ensure() : Promise.resolve(false);
+    }
+
     const DEFAULT_BATCH_SIZE = 24;
     const RETRY_DELAYS = Object.freeze({
         wrong: 60 * 1000,
@@ -1354,7 +1368,7 @@
             }
             return;
         }
-        meaning.textContent = word.meaning || '—';
+        meaning.textContent = displayMeaning(word) || '—';
         example.textContent = word.example || vocabT('vocab.noExample', null, '暂无例句');
         meta.textContent = word.source || vocabT('vocab.builtinSource', null, '内置 IELTS 核心词表');
         if (noteInput) {
@@ -1464,6 +1478,7 @@
             const haystack = [
                 word.word,
                 word.meaning,
+                displayMeaning(word),
                 word.example,
                 word.note,
                 word.source
@@ -1506,7 +1521,7 @@
                 <tr>
                     <td>${pageStart + index + 1}</td>
                     <td><strong>${escapeHtml(word.word)}</strong></td>
-                    <td>${escapeHtml(word.meaning || '-')}</td>
+                    <td>${escapeHtml(displayMeaning(word) || '-')}</td>
                     <td><span class="vocab-list-status vocab-list-status--${status.tone}">${status.label}</span></td>
                     <td>${Number(word.correctCount || 0)}</td>
                     <td>${formatDateTime(word.lastReviewed)}</td>
@@ -2295,7 +2310,7 @@
         }
         if (session.stage === 'recognition') {
             const safeWord = escapeHtml(word.word);
-            const safeMeaning = escapeHtml(word.meaning || vocabT('vocab.noMeaning', null, '暂无释义'));
+            const safeMeaning = escapeHtml(displayMeaning(word) || vocabT('vocab.noMeaning', null, '暂无释义'));
             const phonetic = normalizePhoneticValue(word.phonetic);
             const phoneticBlock = phonetic
                 ? `<div class="vocab-card__phonetic"><span class="visually-hidden">${vocabT('vocab.phoneticLabel', null, '音标：')}</span><span aria-hidden="true">/</span><span>${escapeHtml(phonetic)}</span><span aria-hidden="true">/</span></div>`
@@ -2343,7 +2358,7 @@
                 ? vocabT('vocab.spell.prompt', null, '根据释义，拼写出这个单词')
                 : vocabT('vocab.spell.retryPrompt', null, '再试一次，注意拼写细节');
             
-            const safeMeaning = escapeHtml(word.meaning || vocabT('vocab.noMeaning', null, '暂无释义'));
+            const safeMeaning = escapeHtml(displayMeaning(word) || vocabT('vocab.noMeaning', null, '暂无释义'));
             card.innerHTML = `
                 <div class="vocab-card vocab-card--spelling">
                     <div class="vocab-card__meaning" data-visible="true" style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">
@@ -2500,7 +2515,7 @@
             }
             
             const safeWord = escapeHtml(word.word);
-            const safeMeaning = escapeHtml(word.meaning || vocabT('vocab.noMeaning', null, '暂无释义'));
+            const safeMeaning = escapeHtml(displayMeaning(word) || vocabT('vocab.noMeaning', null, '暂无释义'));
             const phonetic = normalizePhoneticValue(word.phonetic);
             const phoneticDetail = phonetic
                 ? `<div><dt>${vocabT('vocab.phonetic', null, '音标')}</dt><dd class="vocab-feedback__phonetic"><span aria-hidden="true">/</span><span>${escapeHtml(phonetic)}</span><span aria-hidden="true">/</span></dd></div>`
@@ -2680,7 +2695,7 @@
         const session = resetSessionState();
         render();
         try {
-            await Promise.all([state.store.init(), shortcutPreferences.load()]);
+            await Promise.all([state.store.init(), shortcutPreferences.load(), ensureMeanings()]);
         } catch (error) {
             console.error('[VocabSessionView] 初始化失败:', error);
             if (state.session === session && state.elements.sessionCard) {

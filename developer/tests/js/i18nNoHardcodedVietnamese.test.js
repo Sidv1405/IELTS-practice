@@ -17,7 +17,15 @@ const ALLOWED = [
     { file: 'js/i18n/i18n.js', text: "label: 'Tiếng Việt'" },
     // Recognises the translated submit buttons on legacy exam pages.
     { file: 'js/practice-page-enhancer.js', text: "includes('Nộp')" },
-    { file: 'js/practice-page-enhancer.js', text: "includes('Hoàn thành')" }
+    { file: 'js/practice-page-enhancer.js', text: "includes('Hoàn thành')" },
+    // Reads the part-of-speech labels written inside the English–Vietnamese
+    // dictionary data; these are never shown to the learner.
+    { file: 'js/utils/vocabMeaning.js', text: '/danh từ|^noun/' },
+    { file: 'js/utils/vocabMeaning.js', text: '/tính từ|^adj/' },
+    { file: 'js/utils/vocabMeaning.js', text: '/động từ|^verb/' },
+    { file: 'js/utils/vocabMeaning.js', text: '/phó từ|trạng từ|^adv/' },
+    { file: 'js/utils/vocabMeaning.js', text: '/giới từ|^prep/' },
+    { file: 'js/utils/vocabMeaning.js', text: '/liên từ|^conj/' }
 ];
 
 function sourceFiles(dir) {

@@ -78,6 +78,13 @@
         manifest['reading-library'] = ['js/bundles/reading-library.bundle.js'];
         manifest['vocabulary-tools'] = ['js/bundles/vocabulary.bundle.js'];
         manifest['grammar-lessons'] = ['assets/lessons/grammar_vi.lessons.js'];
+        // English–Vietnamese meanings for the vocabulary tools. The two
+        // dictionaries are optional; the lookup service loads last.
+        manifest['vi-dictionary'] = [
+            'assets/wordlists/hnd_anhviet_reading.bundle.js',
+            'assets/wordlists/wiktionary_vi_reading.bundle.js',
+            'js/bundles/dictionary.bundle.js'
+        ];
 
         manifest['diagnostics-tools'] = [
             'js/bundles/diagnostics.bundle.js'
@@ -98,6 +105,7 @@
         dependencies['vocabulary-tools'] = ['state-core'];
         dependencies['more-tools'] = ['state-core'];
         dependencies['theme-tools'] = [];
+        dependencies['vi-dictionary'] = [];
         dependencies['diagnostics-tools'] = ['state-core'];
     }
 
@@ -364,6 +372,16 @@
         }
         if (groupName === 'theme-background' || groupName === 'christmas-visual') {
             return loadScript(list[0], { optional: true });
+        }
+        if (groupName === 'vi-dictionary') {
+            var service = list[list.length - 1];
+            return list.slice(0, -1).reduce(function chain(promise, file) {
+                return promise.then(function next() {
+                    return loadOptionalScript(file, file);
+                });
+            }, Promise.resolve()).then(function loadService() {
+                return loadScript(service);
+            });
         }
 
         if ((groupName === 'browse-runtime' || groupName === 'browse-view') && list.indexOf('js/bundles/browse.bundle.js') === -1) {

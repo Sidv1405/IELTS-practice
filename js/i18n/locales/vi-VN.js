@@ -2058,6 +2058,8 @@
         "vocab.listName.spelling-errors-master": "Tổng hợp từ viết sai",
         "vocab.listName.spelling-errors-p1": "Lỗi chính tả P1",
         "vocab.listName.spelling-errors-p4": "Lỗi chính tả P4",
+        "vocab.meaning.loading": "Đang tải nghĩa…",
+        "vocab.meaning.noVi": "Chưa có nghĩa tiếng Việt",
         "vocab.meaningPending": "Chưa có nghĩa",
         "vocab.menu.back": "Quay lại menu",
         "vocab.menu.export": "Xuất tiến độ",

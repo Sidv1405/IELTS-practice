@@ -2366,6 +2366,8 @@
         "vocab.listName.spelling-errors-master": "Tổng hợp từ viết sai",
         "vocab.listName.spelling-errors-p1": "Lỗi chính tả P1",
         "vocab.listName.spelling-errors-p4": "Lỗi chính tả P4",
+        "vocab.meaning.loading": "Đang tải nghĩa…",
+        "vocab.meaning.noVi": "Chưa có nghĩa tiếng Việt",
         "vocab.meaningPending": "Chưa có nghĩa",
         "vocab.menu.back": "Quay lại menu",
         "vocab.menu.export": "Xuất tiến độ",
@@ -4549,6 +4551,8 @@
         "vocab.listName.spelling-errors-master": "All spelling mistakes",
         "vocab.listName.spelling-errors-p1": "P1 spelling mistakes",
         "vocab.listName.spelling-errors-p4": "P4 spelling mistakes",
+        "vocab.meaning.loading": "Loading the meaning…",
+        "vocab.meaning.noVi": "No Vietnamese meaning yet",
         "vocab.meaningPending": "No meaning yet",
         "vocab.menu.back": "Back to menu",
         "vocab.menu.export": "Export progress",
@@ -6732,6 +6736,8 @@
         "vocab.listName.spelling-errors-master": "综合错误词表",
         "vocab.listName.spelling-errors-p1": "P1 拼写错误",
         "vocab.listName.spelling-errors-p4": "P4 拼写错误",
+        "vocab.meaning.loading": "正在加载释义…",
+        "vocab.meaning.noVi": "暂无越南语释义",
         "vocab.meaningPending": "待补充释义",
         "vocab.menu.back": "返回菜单",
         "vocab.menu.export": "导出进度",
@@ -8249,6 +8255,13 @@
         manifest['reading-library'] = ['js/bundles/reading-library.bundle.js'];
         manifest['vocabulary-tools'] = ['js/bundles/vocabulary.bundle.js'];
         manifest['grammar-lessons'] = ['assets/lessons/grammar_vi.lessons.js'];
+        // English–Vietnamese meanings for the vocabulary tools. The two
+        // dictionaries are optional; the lookup service loads last.
+        manifest['vi-dictionary'] = [
+            'assets/wordlists/hnd_anhviet_reading.bundle.js',
+            'assets/wordlists/wiktionary_vi_reading.bundle.js',
+            'js/bundles/dictionary.bundle.js'
+        ];
 
         manifest['diagnostics-tools'] = [
             'js/bundles/diagnostics.bundle.js'
@@ -8269,6 +8282,7 @@
         dependencies['vocabulary-tools'] = ['state-core'];
         dependencies['more-tools'] = ['state-core'];
         dependencies['theme-tools'] = [];
+        dependencies['vi-dictionary'] = [];
         dependencies['diagnostics-tools'] = ['state-core'];
     }
 
@@ -8535,6 +8549,16 @@
         }
         if (groupName === 'theme-background' || groupName === 'christmas-visual') {
             return loadScript(list[0], { optional: true });
+        }
+        if (groupName === 'vi-dictionary') {
+            var service = list[list.length - 1];
+            return list.slice(0, -1).reduce(function chain(promise, file) {
+                return promise.then(function next() {
+                    return loadOptionalScript(file, file);
+                });
+            }, Promise.resolve()).then(function loadService() {
+                return loadScript(service);
+            });
         }
 
         if ((groupName === 'browse-runtime' || groupName === 'browse-view') && list.indexOf('js/bundles/browse.bundle.js') === -1) {

@@ -2058,6 +2058,8 @@
         "vocab.listName.spelling-errors-master": "All spelling mistakes",
         "vocab.listName.spelling-errors-p1": "P1 spelling mistakes",
         "vocab.listName.spelling-errors-p4": "P4 spelling mistakes",
+        "vocab.meaning.loading": "Loading the meaning…",
+        "vocab.meaning.noVi": "No Vietnamese meaning yet",
         "vocab.meaningPending": "No meaning yet",
         "vocab.menu.back": "Back to menu",
         "vocab.menu.export": "Export progress",

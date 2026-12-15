@@ -1612,6 +1612,13 @@
         return { word: word, meaning: meaning };
     }
 
+    // The word list file carries Chinese glosses; show the Vietnamese meaning
+    // outside the zh-CN interface.
+    function vocabSparkMeaning(entry) {
+        var helper = global.VocabMeaning;
+        return helper && typeof helper.display === 'function' ? helper.display(entry) : entry.meaning;
+    }
+
     function ensureVocabSparkInputBindings() {
         if (vocabSparkInputBound) {
             return;
@@ -1664,6 +1671,10 @@
                     throw new Error(miniT('mini.lexicon.empty', null, '词汇表为空'));
                 }
 
+                if (global.VocabMeaning && typeof global.VocabMeaning.ensure === 'function'
+                    && normalized.some(function (entry) { return global.VocabMeaning.needsLocalMeaning(entry.meaning); })) {
+                    await global.VocabMeaning.ensure();
+                }
                 vocabSparkLexicon = normalized;
                 resetVocabSparkDeck();
                 return vocabSparkLexicon.slice();
@@ -1836,7 +1847,7 @@
         vocabSparkState.current = vocabSparkState.queue[0];
         vocabSparkState.phase = 'answering';
 
-        questionEl.textContent = vocabSparkState.current.meaning;
+        questionEl.textContent = vocabSparkMeaning(vocabSparkState.current);
         questionEl.classList.remove('reveal');
         inputWrapper.classList.remove('hidden');
         answerInput.disabled = false;
@@ -1939,7 +1950,7 @@
                 return;
             }
 
-            questionEl.textContent = vocabSparkState.current.meaning;
+            questionEl.textContent = vocabSparkMeaning(vocabSparkState.current);
             questionEl.classList.remove('reveal');
             answerInput.disabled = false;
             answerInput.value = '';

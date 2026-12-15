@@ -66,6 +66,7 @@ const bundles = {
         'js/core/grammarProgressStore.js',
         'js/core/storagePersistence.js',
         'js/core/offlineSupport.js',
+        'js/utils/vocabMeaning.js',
         'js/components/dailyPlanCard.js',
         'js/components/atlasDashboard.js',
         'js/presentation/navigation-controller.js',
