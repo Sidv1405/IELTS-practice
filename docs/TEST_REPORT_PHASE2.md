@@ -57,7 +57,7 @@ Mọi test không cần trình duyệt đều đạt.
 
 - **Test end-to-end** (`developer/tests/e2e/`) và các test đơn vị dùng Playwright cần chạy trên máy có Chromium, hoặc trên GitHub Actions.
 - **Ngôn ngữ khi chạy tự động:** khi trình duyệt chạy tự động, app dùng `zh-CN`, nên các test này vẫn so sánh được chữ tiếng Trung như trước.
-- **Lệnh chạy trên máy anh:**
+- **Lệnh chạy trên máy có Chromium:**
 
   ```
   cd developer
