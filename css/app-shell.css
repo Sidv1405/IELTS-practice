@@ -1,0 +1,639 @@
+/* App shell: a left sidebar with grouped navigation and a card dashboard on
+ * the overview page (Vietnamese fork, branch vi/ui-shell).
+ *
+ * Everything here is scoped under body.app-shell. Choosing "Cũ" (classic) in
+ * the sidebar footer removes that class, which puts the original top header
+ * and pill navigation back exactly as upstream ships them.
+ */
+
+body.app-shell {
+    --as-sidebar-width: 264px;
+    --as-sidebar-bg: #14161e;
+    --as-sidebar-fg: #e9eaf0;
+    --as-sidebar-muted: #8a8fa3;
+    --as-sidebar-hover: rgba(255, 255, 255, 0.06);
+    --as-sidebar-active: rgba(255, 255, 255, 0.1);
+    --as-accent: #ffd84d;
+    --as-page-bg: #f4f2ec;
+    --as-card-radius: 22px;
+    --as-yellow: #ffd84d;
+    --as-yellow-ink: #3a2f00;
+    --as-blue: #4f7cff;
+    --as-ink: #1c1f2b;
+    --as-purple: #8a6cf5;
+    --as-coral: #ff7a66;
+    --as-green: #27b26b;
+    background: var(--as-page-bg);
+}
+
+/* ---------- Classic layout: the shell-only parts stay out of the way ---------- */
+
+.app-topbar,
+.app-sidebar-scrim,
+.app-sidebar__group,
+.app-sidebar__search {
+    display: none;
+}
+
+body:not(.app-shell) .app-sidebar {
+    display: contents;
+}
+
+body:not(.app-shell) .app-sidebar__item {
+    display: none;
+}
+
+body:not(.app-shell) .app-sidebar__footer {
+    order: 99;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--shui-text-muted, #64748b);
+}
+
+/* ---------- Shell layout ---------- */
+
+body.app-shell .hero-shell {
+    max-width: none;
+    margin: 0;
+    padding: 28px clamp(16px, 3vw, 40px) 64px calc(var(--as-sidebar-width) + clamp(16px, 3vw, 40px));
+    gap: 24px;
+    min-height: 100vh;
+}
+
+body.app-shell .app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    width: var(--as-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 14px 14px;
+    background: var(--as-sidebar-bg);
+    color: var(--as-sidebar-fg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+/* Brand and the upstream attribution, compacted to fit the sidebar. */
+body.app-shell .app-sidebar .hero-header {
+    gap: 0;
+}
+
+body.app-shell .app-sidebar .hero-brand-title {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    font-size: 1rem;
+    color: var(--as-sidebar-fg);
+}
+
+body.app-shell .app-sidebar .hero-brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: none;
+    box-shadow: none;
+}
+
+body.app-shell .app-sidebar .hero-brand-text {
+    font-size: 1.2rem;
+    line-height: 1.1;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+body.app-shell .app-sidebar .hero-brand-title .inline-hover-link {
+    margin: 0 !important;
+    color: var(--as-sidebar-muted);
+}
+
+body.app-shell .app-sidebar .hero-brand-title .inline-hover-link svg {
+    width: 20px;
+    height: 20px;
+}
+
+body.app-shell .app-sidebar .hero-brand-subtitle {
+    grid-column: 1 / -1;
+    min-width: 0;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--as-sidebar-muted);
+}
+
+body.app-shell .app-sidebar .hero-badge--redbook {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-size: 0.64rem;
+    padding: 3px 10px;
+    box-shadow: none;
+}
+
+/* Search shortcut */
+body.app-shell .app-sidebar__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--as-sidebar-muted);
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+body.app-shell .app-sidebar__search:hover {
+    color: var(--as-sidebar-fg);
+    background: var(--as-sidebar-hover);
+}
+
+.app-sidebar__search-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.app-sidebar__kbd {
+    font: inherit;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--as-sidebar-muted);
+}
+
+/* Navigation list */
+body.app-shell .app-sidebar .hero-nav {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow: visible;
+}
+
+body.app-shell .app-sidebar__group {
+    display: block;
+    margin: 14px 10px 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--as-sidebar-muted);
+}
+
+body.app-shell .app-sidebar__group:first-child {
+    margin-top: 4px;
+}
+
+body.app-shell .app-sidebar .hero-nav__btn,
+body.app-shell .app-sidebar__item {
+    flex: 0 0 auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--as-sidebar-fg);
+    font: inherit;
+    font-size: 0.93rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+/* The shell marks the current item itself (aria-current), because the
+   original "active" class also lights up "Thêm" for its sub pages. */
+body.app-shell .app-sidebar .hero-nav__btn.active {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+body.app-shell .app-sidebar .hero-nav__btn:hover,
+body.app-shell .app-sidebar__item:hover {
+    color: #ffffff;
+    background: var(--as-sidebar-hover);
+}
+
+body.app-shell .app-sidebar .hero-nav [aria-current="page"] {
+    color: #ffffff;
+    background: var(--as-sidebar-active);
+    font-weight: 650;
+}
+
+body.app-shell .app-sidebar .hero-nav [aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--as-accent);
+}
+
+body.app-shell .app-sidebar .hero-nav__btn:focus-visible,
+body.app-shell .app-sidebar__item:focus-visible,
+body.app-shell .app-sidebar__search:focus-visible {
+    outline: 2px solid var(--as-accent);
+    outline-offset: -2px;
+}
+
+/* Footer: new / classic layout switch */
+.app-sidebar__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+body.app-shell .app-sidebar__footer {
+    margin-top: auto;
+    padding: 12px 10px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.82rem;
+    color: var(--as-sidebar-muted);
+}
+
+.app-sidebar__layout {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 999px;
+    background: rgba(127, 127, 127, 0.18);
+}
+
+.app-sidebar__layout-btn {
+    border: none;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.app-sidebar__layout-btn[aria-pressed="true"] {
+    background: var(--as-accent, #ffd84d);
+    color: #1c1f2b;
+    font-weight: 650;
+}
+
+/* Views fill the main column. */
+body.app-shell .hero-shell > .view {
+    border-radius: var(--as-card-radius);
+    min-width: 0;
+}
+
+/* ---------- Overview dashboard ---------- */
+
+.atlas-dashboard {
+    display: none;
+}
+
+body.app-shell .atlas-dashboard {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.atlas-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    min-height: 168px;
+    padding: 20px;
+    border-radius: var(--as-card-radius, 22px);
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.atlas-card--target { grid-column: span 4; background: var(--as-yellow); color: var(--as-yellow-ink); }
+.atlas-card--streak { grid-column: span 4; background: var(--as-blue); }
+.atlas-card--calendar { grid-column: span 4; grid-row: span 2; background: var(--as-ink); }
+.atlas-card--vocab { grid-column: span 4; background: var(--as-purple); }
+.atlas-card--exam { grid-column: span 4; background: var(--as-coral); }
+.atlas-card--skills { grid-column: span 12; background: var(--as-green); }
+
+.atlas-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.atlas-card__title {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.atlas-card__link {
+    border: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    color: inherit;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.atlas-card--target .atlas-card__link {
+    background: rgba(58, 47, 0, 0.12);
+}
+
+.atlas-card__link:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.atlas-card__value {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.atlas-card__unit {
+    font-size: 1rem;
+    font-weight: 600;
+    opacity: 0.8;
+    margin-left: 4px;
+}
+
+.atlas-card__hint {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    opacity: 0.85;
+}
+
+/* Streak: seven day dots */
+.atlas-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.atlas-week__day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    opacity: 0.85;
+}
+
+.atlas-week__dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.atlas-week__day.is-active .atlas-week__dot {
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+.atlas-week__day.is-today {
+    font-weight: 700;
+    opacity: 1;
+}
+
+/* Month calendar */
+.atlas-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.atlas-calendar__weekday {
+    padding: 4px 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.atlas-calendar__day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.atlas-calendar__day.is-blank {
+    visibility: hidden;
+}
+
+.atlas-calendar__day.is-active {
+    background: var(--as-green);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.atlas-calendar__day.is-today {
+    box-shadow: inset 0 0 0 2px var(--as-yellow);
+}
+
+/* Vocabulary buckets */
+.atlas-buckets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.atlas-buckets__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.atlas-buckets__count {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.atlas-buckets__label {
+    font-size: 0.72rem;
+    opacity: 0.9;
+}
+
+/* Skills overview */
+.atlas-skills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.atlas-skills__item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.atlas-skills__item.is-unsupported {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.atlas-skills__name {
+    font-weight: 700;
+}
+
+.atlas-skills__band {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.atlas-skills__meta {
+    font-size: 0.78rem;
+    opacity: 0.85;
+}
+
+/* ---------- Narrow screens and the Android app: the sidebar becomes a drawer ---------- */
+
+@media (max-width: 1180px) {
+    .atlas-card--target,
+    .atlas-card--streak,
+    .atlas-card--vocab,
+    .atlas-card--exam {
+        grid-column: span 6;
+    }
+
+    .atlas-card--calendar {
+        grid-column: span 12;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 960px) {
+    body.app-shell .hero-shell {
+        padding: 0 14px 48px;
+    }
+
+    body.app-shell .app-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 -14px;
+        padding: 10px 14px;
+        background: var(--as-sidebar-bg);
+        color: var(--as-sidebar-fg);
+    }
+
+    .app-topbar__menu {
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        color: inherit;
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+
+    .app-topbar__title {
+        font-weight: 700;
+    }
+
+    body.app-shell .app-sidebar {
+        width: min(300px, 86vw);
+        transform: translateX(-100%);
+        transition: transform 180ms ease-out;
+        box-shadow: none;
+    }
+
+    body.app-shell.sidebar-open .app-sidebar {
+        transform: none;
+        box-shadow: 0 0 48px rgba(0, 0, 0, 0.35);
+    }
+
+    body.app-shell.sidebar-open .app-sidebar-scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 35;
+        background: rgba(10, 12, 18, 0.45);
+    }
+}
+
+@media (max-width: 640px) {
+    .atlas-card--target,
+    .atlas-card--streak,
+    .atlas-card--vocab,
+    .atlas-card--exam {
+        grid-column: span 12;
+    }
+
+    .atlas-skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.app-shell .app-sidebar {
+        transition: none;
+    }
+}

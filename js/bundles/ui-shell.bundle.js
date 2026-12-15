@@ -1870,6 +1870,258 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
 })(typeof window !== 'undefined' ? window : globalThis);
 
 
+/* ===== js/components/atlasDashboard.js ===== */
+/* Overview dashboard: a grid of colored cards at the top of the overview page.
+ *
+ * This is the frame. render(container, data) draws every card; any part of
+ * `data` that is missing shows a placeholder, so the cards can be filled one
+ * at a time from AppData later without changing the layout.
+ *
+ * data = {
+ *   targetBand: number|null,
+ *   streak: { days: number, week: [{ key: 'YYYY-MM-DD', active: bool }] },
+ *   activeDays: ['YYYY-MM-DD', ...],          // days with a finished test
+ *   vocab: { solid, fuzzy, shaky, fresh },    // word counts by memory strength
+ *   examDate: 'YYYY-MM-DD'|null,
+ *   skills: { listening: { band, count }, reading: { band, count } }
+ * }
+ */
+(function initAtlasDashboard(global) {
+    'use strict';
+
+    var state = { lastData: null };
+
+    function atlasT(key, params, fallback) {
+        var i18n = global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        var template = String(fallback == null ? key : fallback);
+        if (!params) return template;
+        return template.replace(/\{(\w+)\}/g, function (match, name) {
+            return params[name] != null ? String(params[name]) : match;
+        });
+    }
+
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function htmlLang() {
+        var i18n = global.AppI18n;
+        try {
+            if (i18n && typeof i18n.getLocaleInfo === 'function') return i18n.getLocaleInfo().htmlLang || 'vi';
+            if (i18n && typeof i18n.getLocale === 'function') return i18n.getLocale();
+        } catch (_) { /* fall through */ }
+        return 'vi';
+    }
+
+    function pad(value) {
+        return value < 10 ? '0' + value : String(value);
+    }
+
+    function dateKey(date) {
+        return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+    }
+
+    function formatDate(date, options) {
+        try {
+            return new Intl.DateTimeFormat(htmlLang(), options).format(date);
+        } catch (_) {
+            return dateKey(date);
+        }
+    }
+
+    // Monday-first week that contains `now`.
+    function weekDays(now) {
+        var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7), 12);
+        var days = [];
+        for (var i = 0; i < 7; i += 1) {
+            days.push(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i, 12));
+        }
+        return days;
+    }
+
+    function monthCells(now) {
+        var first = new Date(now.getFullYear(), now.getMonth(), 1, 12);
+        var count = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        var lead = (first.getDay() + 6) % 7;
+        var cells = [];
+        for (var i = 0; i < lead; i += 1) cells.push(null);
+        for (var day = 1; day <= count; day += 1) cells.push(new Date(now.getFullYear(), now.getMonth(), day, 12));
+        return cells;
+    }
+
+    function daysUntil(isoDate, now) {
+        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ''));
+        if (!match) return null;
+        var target = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+        return Math.round((target - today) / 86400000);
+    }
+
+    function isNumber(value) {
+        return typeof value === 'number' && isFinite(value);
+    }
+
+    function card(kind, title, body, link) {
+        var head = '<div class="atlas-card__head"><h3 class="atlas-card__title">' + escapeHtml(title) + '</h3>'
+            + (link ? '<button type="button" class="atlas-card__link" data-shell-action="' + escapeHtml(link.action) + '">'
+                + escapeHtml(link.label) + '</button>' : '')
+            + '</div>';
+        return '<article class="atlas-card atlas-card--' + kind + '" data-atlas-card="' + kind + '">' + head + body + '</article>';
+    }
+
+    function valueHtml(value, unit) {
+        return '<div class="atlas-card__value">' + escapeHtml(value)
+            + (unit ? '<span class="atlas-card__unit">' + escapeHtml(unit) + '</span>' : '') + '</div>';
+    }
+
+    function hint(text) {
+        return '<p class="atlas-card__hint">' + escapeHtml(text) + '</p>';
+    }
+
+    function renderTarget(data) {
+        var band = isNumber(data.targetBand) ? data.targetBand.toFixed(1) : '—';
+        return card('target', atlasT('dash.target.title', null, 'Target band'),
+            valueHtml(band) + hint(isNumber(data.targetBand)
+                ? atlasT('dash.target.set', null, 'Your target for the real test.')
+                : atlasT('dash.target.empty', null, 'Not set yet. You will be able to set it here.')));
+    }
+
+    function renderStreak(data, now) {
+        var streak = data.streak || {};
+        var active = {};
+        (streak.week || []).forEach(function (day) { if (day && day.active) active[day.key] = true; });
+        var todayKey = dateKey(now);
+        var dots = weekDays(now).map(function (day) {
+            var key = dateKey(day);
+            return '<li class="atlas-week__day' + (active[key] ? ' is-active' : '') + (key === todayKey ? ' is-today' : '') + '">'
+                + '<span class="atlas-week__dot" aria-hidden="true"></span>'
+                + '<span>' + escapeHtml(formatDate(day, { weekday: 'short' })) + '</span></li>';
+        }).join('');
+        var days = isNumber(streak.days) ? streak.days : 0;
+        return card('streak', atlasT('dash.streak.title', null, 'Study streak'),
+            valueHtml(String(days), atlasT('dash.streak.unit', null, 'days'))
+            + '<ul class="atlas-week" aria-label="' + escapeHtml(atlasT('dash.streak.week', null, 'This week')) + '">' + dots + '</ul>',
+            { action: 'stats', label: atlasT('dash.link.details', null, 'Details') });
+    }
+
+    function renderCalendar(data, now) {
+        var active = {};
+        (data.activeDays || []).forEach(function (key) { active[key] = true; });
+        var todayKey = dateKey(now);
+        var head = weekDays(now).map(function (day) {
+            return '<li class="atlas-calendar__weekday" aria-hidden="true">' + escapeHtml(formatDate(day, { weekday: 'narrow' })) + '</li>';
+        }).join('');
+        var cells = monthCells(now).map(function (day) {
+            if (!day) return '<li class="atlas-calendar__day is-blank" aria-hidden="true"></li>';
+            var key = dateKey(day);
+            return '<li class="atlas-calendar__day' + (active[key] ? ' is-active' : '') + (key === todayKey ? ' is-today' : '') + '">'
+                + day.getDate() + '</li>';
+        }).join('');
+        return card('calendar', formatDate(now, { month: 'long', year: 'numeric' }),
+            '<ul class="atlas-calendar">' + head + cells + '</ul>'
+            + hint(atlasT('dash.calendar.hint', null, 'Green days are days you finished a test.')),
+            { action: 'history', label: atlasT('dash.link.history', null, 'History') });
+    }
+
+    function renderVocab(data) {
+        var vocab = data.vocab || {};
+        var buckets = [
+            ['solid', atlasT('dash.vocab.solid', null, 'Know well')],
+            ['fuzzy', atlasT('dash.vocab.fuzzy', null, 'Fairly sure')],
+            ['shaky', atlasT('dash.vocab.shaky', null, 'Unsure')],
+            ['fresh', atlasT('dash.vocab.fresh', null, 'Not learned')]
+        ].map(function (bucket) {
+            var count = isNumber(vocab[bucket[0]]) ? String(vocab[bucket[0]]) : '—';
+            return '<li class="atlas-buckets__item"><span class="atlas-buckets__count">' + escapeHtml(count) + '</span>'
+                + '<span class="atlas-buckets__label">' + escapeHtml(bucket[1]) + '</span></li>';
+        }).join('');
+        return card('vocab', atlasT('dash.vocab.title', null, 'Vocabulary'),
+            '<ul class="atlas-buckets">' + buckets + '</ul>',
+            { action: 'vocab', label: atlasT('dash.link.study', null, 'Study') });
+    }
+
+    function renderExam(data, now) {
+        var left = daysUntil(data.examDate, now);
+        var body;
+        if (left === null) {
+            body = valueHtml('—') + hint(atlasT('dash.exam.empty', null, 'No test date yet. You will be able to set it here.'));
+        } else if (left >= 0) {
+            body = valueHtml(String(left), atlasT('dash.exam.unit', null, 'days left'))
+                + hint(atlasT('dash.exam.on', { date: data.examDate }, 'Test day: {date}'));
+        } else {
+            body = valueHtml('✓') + hint(atlasT('dash.exam.past', { date: data.examDate }, 'The test on {date} has passed.'));
+        }
+        return card('exam', atlasT('dash.exam.title', null, 'Test date'), body);
+    }
+
+    function renderSkills(data) {
+        var skills = data.skills || {};
+        function supported(name, label) {
+            var info = skills[name] || {};
+            var band = isNumber(info.band) ? info.band.toFixed(1) : '—';
+            var meta = isNumber(info.count)
+                ? atlasT('dash.skills.count', { count: info.count }, '{count} tests done')
+                : atlasT('dash.skills.none', null, 'No tests yet');
+            return '<li class="atlas-skills__item" data-skill="' + name + '"><span class="atlas-skills__name">' + escapeHtml(label) + '</span>'
+                + '<span class="atlas-skills__band">' + escapeHtml(band) + '</span>'
+                + '<span class="atlas-skills__meta">' + escapeHtml(meta) + '</span></li>';
+        }
+        function unsupported(name, label) {
+            return '<li class="atlas-skills__item is-unsupported" data-skill="' + name + '"><span class="atlas-skills__name">' + escapeHtml(label) + '</span>'
+                + '<span class="atlas-skills__band">—</span>'
+                + '<span class="atlas-skills__meta">' + escapeHtml(atlasT('dash.skills.unsupported', null, 'Not in the app yet')) + '</span></li>';
+        }
+        // Skill names stay in English: they are the IELTS paper names.
+        return card('skills', atlasT('dash.skills.title', null, 'Skills overview'),
+            '<ul class="atlas-skills">'
+            + supported('listening', 'Listening') + supported('reading', 'Reading')
+            + unsupported('writing', 'Writing') + unsupported('speaking', 'Speaking')
+            + '</ul>',
+            { action: 'stats', label: atlasT('dash.link.details', null, 'Details') });
+    }
+
+    function render(container, data, now) {
+        var d = global.document;
+        var root = typeof container === 'string' ? (d && d.querySelector(container)) : container;
+        if (!root) return null;
+        data = data || {};
+        now = now || new Date();
+        root.innerHTML = renderTarget(data)
+            + renderStreak(data, now)
+            + renderCalendar(data, now)
+            + renderVocab(data)
+            + renderExam(data, now)
+            + renderSkills(data);
+        state.lastData = data;
+        return root;
+    }
+
+    function refresh() {
+        return render('#atlas-dashboard', state.lastData);
+    }
+
+    global.AtlasDashboard = {
+        render: render,
+        refresh: refresh,
+        _internals: { weekDays: weekDays, monthCells: monthCells, daysUntil: daysUntil, dateKey: dateKey }
+    };
+
+    var d = global.document;
+    if (d) {
+        var start = function () { refresh(); };
+        if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start);
+        else start();
+        d.addEventListener('app:locale-changed', start);
+    }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
 /* ===== js/presentation/navigation-controller.js ===== */
 (function (global) {
     'use strict';
@@ -1908,6 +2160,371 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
 
     global.NavigationController.ensure = ensureNavigation;
 })(typeof window !== 'undefined' ? window : this);
+
+
+/* ===== js/presentation/appShell.js ===== */
+/* App shell: sidebar navigation, mobile drawer and the new/classic layout switch.
+ *
+ * The sidebar reuses the original .main-nav buttons (overview, browse,
+ * practice, more, settings) and adds items that open features that already
+ * exist elsewhere in the app (review mode, vocabulary, grammar, bookshelf,
+ * notebook). It adds no feature of its own and removes none.
+ */
+(function initAppShell(global) {
+    'use strict';
+
+    var LAYOUT_KEY = 'atlas.shell.layout';
+    var LAYOUT_SIDEBAR = 'sidebar';
+    var LAYOUT_CLASSIC = 'classic';
+    var DRAWER_QUERY = '(max-width: 960px)';
+
+    // Which sidebar entry stands for each view when nothing more specific was chosen.
+    var VIEW_ENTRY = {
+        overview: 'view:overview',
+        browse: 'view:browse',
+        practice: 'view:practice',
+        more: 'view:more',
+        settings: 'view:settings',
+        vocab: 'action:vocab',
+        grammar: 'action:grammar',
+        bookshelf: 'action:bookshelf',
+        'reading-notebook': 'action:notebook'
+    };
+
+    // The view each shell action ends on, so a click can stay highlighted.
+    var ACTION_VIEW = {
+        roadmap: 'overview',
+        review: 'practice',
+        stats: 'practice',
+        history: 'practice',
+        vocab: 'vocab',
+        grammar: 'grammar',
+        bookshelf: 'bookshelf',
+        notebook: 'reading-notebook',
+        search: 'browse'
+    };
+
+    var ENTRY_ALIAS = { history: 'view:practice', search: 'view:browse' };
+
+    var state = { lastEntry: null, observer: null, mounted: false };
+
+    function doc() {
+        return global.document || null;
+    }
+
+    function shellT(key, params, fallback) {
+        var i18n = global.AppI18n;
+        if (i18n && typeof i18n.t === 'function') return i18n.t(key, params, fallback);
+        return fallback == null ? key : fallback;
+    }
+
+    function readLayout() {
+        try {
+            var value = global.localStorage && global.localStorage.getItem(LAYOUT_KEY);
+            return value === LAYOUT_CLASSIC ? LAYOUT_CLASSIC : LAYOUT_SIDEBAR;
+        } catch (_) {
+            return LAYOUT_SIDEBAR;
+        }
+    }
+
+    function writeLayout(layout) {
+        try {
+            if (global.localStorage) global.localStorage.setItem(LAYOUT_KEY, layout);
+        } catch (_) { /* private mode: the choice lasts for this visit only */ }
+    }
+
+    function applyLayout(layout) {
+        var d = doc();
+        if (!d || !d.body) return;
+        var sidebar = layout !== LAYOUT_CLASSIC;
+        d.body.classList.toggle('app-shell', sidebar);
+        if (!sidebar) setDrawer(false);
+        var buttons = d.querySelectorAll('[data-shell-layout]');
+        for (var i = 0; i < buttons.length; i += 1) {
+            buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-shell-layout') === layout));
+        }
+    }
+
+    function setLayout(layout) {
+        var next = layout === LAYOUT_CLASSIC ? LAYOUT_CLASSIC : LAYOUT_SIDEBAR;
+        writeLayout(next);
+        applyLayout(next);
+        return next;
+    }
+
+    function isDrawerMode() {
+        try {
+            return !!(global.matchMedia && global.matchMedia(DRAWER_QUERY).matches);
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function setDrawer(open) {
+        var d = doc();
+        if (!d || !d.body) return;
+        d.body.classList.toggle('sidebar-open', !!open);
+        var toggle = d.querySelector('[data-shell-action="toggle-sidebar"]');
+        if (toggle) toggle.setAttribute('aria-expanded', String(!!open));
+    }
+
+    function navigate(view) {
+        var app = global.app;
+        if (app && typeof app.navigateToView === 'function') {
+            app.navigateToView(view);
+            return true;
+        }
+        if (typeof global.showView === 'function') {
+            global.showView(view, false);
+            return true;
+        }
+        return false;
+    }
+
+    function ensureGroup(name) {
+        var loader = global.AppLazyLoader;
+        if (loader && typeof loader.ensureGroup === 'function') return Promise.resolve(loader.ensureGroup(name));
+        return Promise.resolve();
+    }
+
+    function currentView() {
+        var app = global.app;
+        return (app && app.currentView) || 'overview';
+    }
+
+    function scrollToElement(id) {
+        var d = doc();
+        var element = d && d.getElementById(id);
+        if (element && typeof element.scrollIntoView === 'function') {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function warn(key, fallback) {
+        var message = shellT(key, null, fallback);
+        if (typeof global.showMessage === 'function') global.showMessage(message, 'warning');
+    }
+
+    // Each action reuses the entry point that the rest of the app already uses.
+    var ACTIONS = {
+        search: function () {
+            navigate('browse');
+            var d = doc();
+            var input = d && d.getElementById('exam-search-input');
+            if (input && typeof input.focus === 'function') {
+                input.focus();
+                if (typeof input.select === 'function') input.select();
+            }
+            return Promise.resolve();
+        },
+        roadmap: function () {
+            navigate('overview');
+            scrollToElement('daily-plan-card');
+            return Promise.resolve();
+        },
+        review: function () {
+            navigate('practice');
+            if (typeof global.togglePracticeReviewMode === 'function'
+                && !(typeof global.isPracticeReviewModeEnabled === 'function' && global.isPracticeReviewModeEnabled())) {
+                global.togglePracticeReviewMode(true);
+            }
+            return Promise.resolve();
+        },
+        history: function () {
+            navigate('practice');
+            scrollToElement('history-list');
+            return Promise.resolve();
+        },
+        stats: function () {
+            navigate('practice');
+            var d = doc();
+            var stats = d && d.querySelector('#practice-view .practice-stats');
+            if (stats && typeof stats.scrollIntoView === 'function') {
+                stats.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return Promise.resolve();
+        },
+        vocab: function () {
+            return ensureGroup('vocabulary-tools').then(function () {
+                navigate('vocab');
+                if (global.VocabSessionView && typeof global.VocabSessionView.mount === 'function') {
+                    global.VocabSessionView.mount('#vocab-view');
+                }
+            });
+        },
+        grammar: function () {
+            var fromView = currentView();
+            return ensureGroup('more-tools').then(function () {
+                if (global.GrammarLessonsView && typeof global.GrammarLessonsView.open === 'function') {
+                    return global.GrammarLessonsView.open({ fromView: fromView });
+                }
+                warn('more.grammarFailed', 'Could not open the grammar lessons. Reload the page and try again.');
+                return null;
+            });
+        },
+        bookshelf: function () {
+            var fromView = currentView();
+            if (global.AppActions && typeof global.AppActions.openBookshelf === 'function') {
+                return Promise.resolve(global.AppActions.openBookshelf({ fromView: fromView }));
+            }
+            return Promise.resolve();
+        },
+        notebook: function () {
+            var fromView = currentView();
+            return ensureGroup('reading-library').then(function () {
+                return ensureGroup('exam-data');
+            }).then(function () {
+                if (global.ReadingNotebookView && typeof global.ReadingNotebookView.open === 'function') {
+                    return global.ReadingNotebookView.open({ fromView: fromView });
+                }
+                warn('shell.notebookFailed', 'Could not open the notebook. Reload the page and try again.');
+                return null;
+            });
+        }
+    };
+
+    function runAction(name) {
+        var action = ACTIONS[name];
+        if (!action) return Promise.resolve(false);
+        // Actions without a sidebar item of their own light up the item they belong to.
+        state.lastEntry = ENTRY_ALIAS[name] || ('action:' + name);
+        markCurrent();
+        return Promise.resolve().then(action).then(function () {
+            markCurrent();
+            return true;
+        }).catch(function (error) {
+            console.warn('[AppShell] action failed:', name, error);
+            warn('shell.actionFailed', 'Could not open this page. Please try again.');
+            return false;
+        });
+    }
+
+    function activeViewName() {
+        var d = doc();
+        var active = d && d.querySelector('#app > .view.active');
+        if (!active || !active.id) return null;
+        return active.id.replace(/-view$/, '');
+    }
+
+    function entryKey(element) {
+        var view = element.getAttribute('data-view');
+        if (view) return 'view:' + view;
+        var action = element.getAttribute('data-shell-action');
+        return action ? 'action:' + action : null;
+    }
+
+    function entryView(key) {
+        if (!key) return null;
+        var parts = key.split(':');
+        return parts[0] === 'view' ? parts[1] : (ACTION_VIEW[parts[1]] || null);
+    }
+
+    // Prefer the entry the learner clicked while it still matches the visible view.
+    function currentEntry(view) {
+        if (!view) return null;
+        if (state.lastEntry && entryView(state.lastEntry) === view) return state.lastEntry;
+        return VIEW_ENTRY[view] || null;
+    }
+
+    function markCurrent() {
+        var d = doc();
+        if (!d) return;
+        var current = currentEntry(activeViewName());
+        var entries = d.querySelectorAll('.main-nav .nav-btn[data-view], .main-nav [data-shell-action]');
+        for (var i = 0; i < entries.length; i += 1) {
+            if (entryKey(entries[i]) === current) {
+                entries[i].setAttribute('aria-current', 'page');
+            } else {
+                entries[i].removeAttribute('aria-current');
+            }
+        }
+    }
+
+    function handleClick(event) {
+        var target = event.target && event.target.closest
+            ? event.target.closest('[data-shell-action], [data-shell-layout], .main-nav .nav-btn[data-view]')
+            : null;
+        if (!target) return;
+
+        var layout = target.getAttribute('data-shell-layout');
+        if (layout) {
+            setLayout(layout);
+            return;
+        }
+
+        var action = target.getAttribute('data-shell-action');
+        if (action === 'toggle-sidebar') {
+            setDrawer(!doc().body.classList.contains('sidebar-open'));
+            return;
+        }
+        if (action === 'close-sidebar') {
+            setDrawer(false);
+            return;
+        }
+        if (action) {
+            event.preventDefault();
+            runAction(action);
+        } else {
+            // An original nav button: the navigation controller handles it.
+            state.lastEntry = entryKey(target);
+        }
+        if (isDrawerMode()) setDrawer(false);
+    }
+
+    function handleKeydown(event) {
+        if (!event) return;
+        if (event.key === 'Escape' && doc().body.classList.contains('sidebar-open')) {
+            setDrawer(false);
+            return;
+        }
+        var key = String(event.key || '').toLowerCase();
+        if (key === 'k' && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+            if (!doc().body.classList.contains('app-shell')) return;
+            event.preventDefault();
+            runAction('search');
+        }
+    }
+
+    function observeViews() {
+        var d = doc();
+        var root = d && d.getElementById('app');
+        if (!root || typeof global.MutationObserver !== 'function') return;
+        state.observer = new global.MutationObserver(markCurrent);
+        var views = root.querySelectorAll(':scope > .view');
+        for (var i = 0; i < views.length; i += 1) {
+            state.observer.observe(views[i], { attributes: true, attributeFilter: ['class'] });
+        }
+    }
+
+    function mount() {
+        var d = doc();
+        if (state.mounted || !d || !d.body) return false;
+        state.mounted = true;
+        applyLayout(readLayout());
+        d.addEventListener('click', handleClick);
+        d.addEventListener('keydown', handleKeydown);
+        observeViews();
+        markCurrent();
+        return true;
+    }
+
+    global.AppShell = {
+        mount: mount,
+        setLayout: setLayout,
+        getLayout: readLayout,
+        openSidebar: function () { setDrawer(true); },
+        closeSidebar: function () { setDrawer(false); },
+        runAction: runAction,
+        refresh: markCurrent,
+        _internals: { currentEntry: currentEntry, entryView: entryView, state: state, ACTIONS: ACTIONS }
+    };
+
+    var d = doc();
+    if (d) {
+        if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', mount);
+        else mount();
+    }
+})(typeof window !== 'undefined' ? window : globalThis);
 
 
 /* ===== js/presentation/incident-center.js ===== */
@@ -6492,7 +7109,9 @@ console.log('[DOM] DOM工具库已加载，统一事件委托、DOM创建和样�
     "js/core/storagePersistence.js",
     "js/core/offlineSupport.js",
     "js/components/dailyPlanCard.js",
+    "js/components/atlasDashboard.js",
     "js/presentation/navigation-controller.js",
+    "js/presentation/appShell.js",
     "js/presentation/incident-center.js",
     "js/presentation/message-center.js",
     "js/components/diagnosticSettingsPanel.js",
