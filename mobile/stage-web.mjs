@@ -1,20 +1,26 @@
 // Copies the web app into mobile/www for Capacitor. The Android app runs these
 // same files; nothing here changes or replaces the web app's logic.
 // Run from anywhere: node mobile/stage-web.mjs
+// Tests may pass --out <dir> with a folder under the system temp directory.
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const mobileDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(mobileDir, '..');
-const outDir = path.join(mobileDir, 'www');
+const outFlag = process.argv.indexOf('--out');
+const outDir = outFlag > -1 ? path.resolve(process.argv[outFlag + 1] || '') : path.join(mobileDir, 'www');
+const tempRoot = fs.realpathSync(os.tmpdir());
 
 // What the app loads at runtime, plus the licence notice.
 const ENTRIES = ['index.html', 'LICENSE', 'css', 'js', 'assets', 'templates'];
 // Folders that are never needed inside the app.
 const SKIP_DIRS = new Set(['node_modules', '.git']);
 
-if (!outDir.startsWith(mobileDir + path.sep)) throw new Error(`Refusing to write outside ${mobileDir}`);
+const insideMobile = outDir === path.join(mobileDir, 'www');
+const insideTemp = outDir.startsWith(tempRoot + path.sep) || outDir.startsWith(os.tmpdir() + path.sep);
+if (!insideMobile && !insideTemp) throw new Error(`Refusing to write to ${outDir}`);
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
