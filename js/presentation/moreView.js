@@ -77,6 +77,7 @@
         var bookshelfTrigger = moreView.querySelector('[data-action="open-bookshelf"]');
         var vocabTrigger = moreView.querySelector('[data-action="open-vocab"]');
         var memorizeTrigger = moreView.querySelector('[data-action="open-reading-memorize"]');
+        var grammarTrigger = moreView.querySelector('[data-action="open-grammar"]');
         var closeTrigger = overlay.querySelector('[data-action="close-clock"]');
         var overlayInner = overlay.querySelector('[data-clock-role="overlay-inner"]');
         var viewStack = overlay.querySelector('[data-clock-role="view-stack"]');
@@ -157,6 +158,10 @@
             memorizeTrigger.addEventListener('click', handleReadingMemorizeEntry);
         }
 
+        if (grammarTrigger) {
+            grammarTrigger.addEventListener('click', handleGrammarEntry);
+        }
+
         moreViewInteractionsConfigured = true;
     }
 
@@ -205,6 +210,22 @@
         } else if (typeof global.alert === 'function') {
             global.alert(moreT('more.bookshelfFailed', null, '未能打开阅读书架，请检查页面结构。'));
         }
+    }
+
+    function handleGrammarEntry(event) {
+        if (event && typeof event.preventDefault === 'function') {
+            event.preventDefault();
+        }
+        if (global.GrammarLessonsView && typeof global.GrammarLessonsView.open === 'function') {
+            return global.GrammarLessonsView.open({ fromView: 'more' });
+        }
+        var message = moreT('more.grammarFailed', null, '未能打开语法课程，请刷新页面后重试。');
+        if (typeof global.showMessage === 'function') {
+            global.showMessage(message, 'warning');
+        } else if (typeof global.alert === 'function') {
+            global.alert(message);
+        }
+        return null;
     }
 
     function handleReadingMemorizeEntry(event) {

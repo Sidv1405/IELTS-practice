@@ -278,6 +278,7 @@ const bundles = {
     'js/bundles/dictionary.bundle.js': ['js/core/dictionaryService.js'],
     'js/bundles/more.bundle.js': [
         'js/presentation/moreView.js',
+        'js/components/grammarLessonsView.js',
         'js/presentation/miniGames.js',
         'js/services/achievementManager.js'
     ],

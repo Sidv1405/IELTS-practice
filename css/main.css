@@ -784,6 +784,203 @@ html {
 }
 
 
+/* Grammar lessons (js/components/grammarLessonsView.js) */
+.grammar-view-shell {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-lg);
+    color: var(--shui-text-strong);
+}
+
+.grammar-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.grammar-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.grammar-title {
+    font-size: var(--font-size-2xl);
+    margin: 0;
+}
+
+.grammar-progress,
+.grammar-note,
+.grammar-status {
+    color: var(--shui-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.grammar-status--error {
+    color: var(--color-error, #c0392b);
+}
+
+.grammar-note {
+    margin-top: var(--space-xl);
+}
+
+.grammar-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-lg);
+}
+
+.grammar-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    text-align: left;
+    background: var(--shui-control-bg);
+    border: 1px solid var(--shui-panel-border);
+    border-radius: 16px;
+    color: inherit;
+    cursor: pointer;
+    transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+
+.grammar-card:hover,
+.grammar-card:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--shui-control-active-border);
+}
+
+.grammar-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-xs, 0.75rem);
+    color: var(--shui-text-muted);
+}
+
+.grammar-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--shui-panel-border);
+    font-weight: var(--font-weight-semibold);
+}
+
+.grammar-badge--done {
+    color: var(--color-success, #2e7d32);
+    border-color: currentColor;
+}
+
+.grammar-card-title {
+    font-size: var(--font-size-lg, 1.125rem);
+    font-weight: var(--font-weight-semibold);
+}
+
+.grammar-card-summary,
+.grammar-lesson-summary {
+    color: var(--shui-text-muted);
+    line-height: 1.6;
+}
+
+.grammar-lesson {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.grammar-lesson-title {
+    font-size: var(--font-size-2xl);
+    margin: 0;
+}
+
+.grammar-section {
+    padding: var(--space-lg);
+    background: var(--shui-control-bg);
+    border: 1px solid var(--shui-panel-border);
+    border-radius: 16px;
+    line-height: 1.7;
+}
+
+.grammar-section h4 {
+    margin: 0 0 var(--space-sm);
+}
+
+.grammar-examples,
+.grammar-mistakes,
+.grammar-questions {
+    margin: var(--space-md, 12px) 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.grammar-example,
+.grammar-mistake {
+    display: flex;
+    flex-direction: column;
+}
+
+.grammar-example-en,
+.grammar-mistake-right {
+    font-weight: var(--font-weight-semibold);
+}
+
+.grammar-example-vi,
+.grammar-mistake-note,
+.grammar-explain {
+    color: var(--shui-text-muted);
+}
+
+.grammar-mistake-wrong {
+    text-decoration: line-through;
+    color: var(--color-error, #c0392b);
+}
+
+.grammar-mistake-right {
+    color: var(--color-success, #2e7d32);
+}
+
+.grammar-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+}
+
+.grammar-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--shui-panel-border);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.grammar-option.is-correct {
+    border-color: var(--color-success, #2e7d32);
+    color: var(--color-success, #2e7d32);
+}
+
+.grammar-option.is-wrong {
+    border-color: var(--color-error, #c0392b);
+    color: var(--color-error, #c0392b);
+}
+
+.grammar-quiz-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+}
+
+.grammar-score {
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+}
+
 .vocab-view-shell {
     --vocab-paper: #f8f1e4;
     --vocab-paper-deep: #efe2cf;

@@ -77,6 +77,7 @@
         manifest['reading-tools'] = ['js/bundles/reading-tools.bundle.js'];
         manifest['reading-library'] = ['js/bundles/reading-library.bundle.js'];
         manifest['vocabulary-tools'] = ['js/bundles/vocabulary.bundle.js'];
+        manifest['grammar-lessons'] = ['assets/lessons/grammar_vi.lessons.js'];
 
         manifest['diagnostics-tools'] = [
             'js/bundles/diagnostics.bundle.js'

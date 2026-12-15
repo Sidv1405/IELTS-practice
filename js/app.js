@@ -659,7 +659,7 @@ class ExamSystemApp {
                 const activeNavBtn = document.querySelector(`[data-view="${viewName}"]`);
                 if (activeNavBtn) {
                     activeNavBtn.classList.add('active');
-                } else if (viewName === 'bookshelf' || viewName === 'vocab' || viewName === 'reading-notebook') {
+                } else if (viewName === 'bookshelf' || viewName === 'vocab' || viewName === 'reading-notebook' || viewName === 'grammar') {
                     const moreNavBtn = document.querySelector('.nav-btn[data-view="more"]');
                     if (moreNavBtn) {
                         moreNavBtn.classList.add('active');
@@ -886,6 +886,25 @@ class ExamSystemApp {
                         })
                         .catch((error) => {
                             console.warn('[App] 激活书架视图时加载工具模块失败:', error);
+                        });
+                    break;
+                case 'grammar':
+                    Promise.resolve()
+                        .then(() => {
+                            if (window.AppLazyLoader && typeof window.AppLazyLoader.ensureGroup === 'function') {
+                                return window.AppLazyLoader.ensureGroup('more-tools');
+                            }
+                            return null;
+                        })
+                        .then(() => {
+                            if (this.currentView !== 'grammar'
+                                || navigationIntentGeneration !== this._navigationIntentGeneration) return;
+                            if (window.GrammarLessonsView && typeof window.GrammarLessonsView.mount === 'function') {
+                                window.GrammarLessonsView.mount('#grammar-view');
+                            }
+                        })
+                        .catch((error) => {
+                            console.warn('[App] 激活语法课程视图时加载工具模块失败:', error);
                         });
                     break;
                 case 'reading-notebook':
