@@ -1,0 +1,19 @@
+{
+  "name": "ielts-atlas-vi-mobile",
+  "private": true,
+  "description": "Capacitor shell that packages the IELTS Atlas web app (Vietnamese fork) for Android. It contains no learning logic of its own.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "stage": "node stage-web.mjs",
+    "sync": "node stage-web.mjs && cap sync android",
+    "open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}
