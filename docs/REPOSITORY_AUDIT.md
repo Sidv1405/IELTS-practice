@@ -119,7 +119,7 @@ Cả ba liên quan tính năng đồng bộ OneDrive mới thêm ở v0.6.4; nhi
 
 ### Cần gì để chạy đủ test
 
-Cài Playwright (`npm ci --prefix developer`, `pip install playwright==1.56.0`, `playwright install chromium`). Đây là package do chính repo khai báo nên cần anh đồng ý trước khi cài. Sau khi cài, chạy lại toàn bộ để có baseline đầy đủ trước Phase 2.
+Cài Playwright (`npm ci --prefix developer`, `pip install playwright==1.56.0`, `playwright install chromium`). Đây là package do chính repo khai báo nên cần chủ dự án đồng ý trước khi cài. Sau khi cài, chạy lại toàn bộ để có baseline đầy đủ trước Phase 2.
 
 ## 6. Nhận xét kỹ thuật chính
 

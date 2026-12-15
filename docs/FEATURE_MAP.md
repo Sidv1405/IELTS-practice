@@ -1,6 +1,6 @@
 # Feature Map — IELTS Atlas v0.6.4 → bản tiếng Việt
 
-Bảng này nối từng tính năng hiện có với file chính, trạng thái, và việc cần làm cho bản tiếng Việt. Không tính năng nào bị xoá; mục nào đề xuất ẩn/tắt đều cần anh duyệt (theo ràng buộc "không xoá chức năng gốc khi chưa được duyệt").
+Bảng này nối từng tính năng hiện có với file chính, trạng thái, và việc cần làm cho bản tiếng Việt. Không tính năng nào bị xoá; mục nào đề xuất ẩn/tắt đều cần chủ dự án duyệt (theo ràng buộc "không xoá chức năng gốc khi chưa được duyệt").
 
 ## 1. Tính năng hiện có
 

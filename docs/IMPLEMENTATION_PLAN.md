@@ -8,7 +8,7 @@ Kế hoạch này dựa trên `REPOSITORY_AUDIT.md`, `FEATURE_MAP.md` và `LICEN
 - Commit nhỏ, mỗi commit build lại bundle bằng `node scripts/build-bundles.mjs` và qua `--check`.
 - Không sửa bundle bằng tay, không xoá tính năng gốc.
 - Không tăng số lỗi static suite so với baseline (130/139, 3 lỗi có sẵn).
-- Trước Phase 2: cài Playwright để có baseline E2E đầy đủ (cần anh đồng ý).
+- Trước Phase 2: cài Playwright để có baseline E2E đầy đủ (cần chủ dự án đồng ý).
 
 ## Phase 2 — Hệ thống i18n và giao diện tiếng Việt
 
@@ -53,7 +53,7 @@ Kế hoạch này dựa trên `REPOSITORY_AUDIT.md`, `FEATURE_MAP.md` và `LICEN
 | 1 | Từ điển Anh–Việt | Chọn nguồn có giấy phép, script build sang bundle giống ECDICT, nối vào `dictionaryService` | 3–5 ngày |
 | 2 | IPA + phát âm | IPA từ ECDICT; phát âm qua Web Speech, Android dùng plugin TTS | 1–2 ngày |
 | 3 | Giải thích + ví dụ | Mở rộng mục từ; ví dụ từ nguồn có giấy phép | 2 ngày |
-| 4 | Dịch câu | Quyết định cần anh chọn: dịch thủ công theo bài, hoặc mô hình chạy cục bộ (nặng), hoặc API tuỳ chọn (cần mạng, không bắt buộc) | 2–6 ngày |
+| 4 | Dịch câu | Quyết định cần chủ dự án chọn: dịch thủ công theo bài, hoặc mô hình chạy cục bộ (nặng), hoặc API tuỳ chọn (cần mạng, không bắt buộc) | 2–6 ngày |
 | 5 | Ngữ pháp tiếng Việt | Bộ bài ngữ pháp tự viết (Markdown → bundle) | 4–6 ngày nội dung |
 | 6 | Tự lưu từ chưa biết | Từ tra trong bài đọc tự vào danh sách "từ mới" | 1–2 ngày |
 | 7 | Ôn tập ngắt quãng | Dùng lại SM-2 trong `vocabScheduler.js` | 1 ngày |
@@ -103,8 +103,8 @@ Rủi ro đã thấy từ code:
 
 Khoảng **45–70 ngày làm việc** cho code, chưa tính biên soạn nội dung học tiếng Việt và nguồn bài đọc/nghe hợp pháp.
 
-## Quyết định cần anh chọn trước Phase 2
+## Quyết định cần chủ dự án chọn trước Phase 2
 
 1. ~~Tên repo private~~ Đã chốt 14/12/2026: dùng fork công khai `Sidv1405/IELTS-practice`.
-2. Đã duyệt cài Playwright. Package cài được, nhưng môi trường làm việc chặn tải Chromium nên E2E cần chạy trên máy anh hoặc GitHub Actions.
+2. Đã duyệt cài Playwright. Package cài được, nhưng môi trường làm việc chặn tải Chromium nên E2E cần chạy trên máy có Chromium hoặc GitHub Actions.
 3. Giữ `zh-CN` làm ngôn ngữ thứ ba trong bộ chọn, hay chỉ giữ nội bộ.
