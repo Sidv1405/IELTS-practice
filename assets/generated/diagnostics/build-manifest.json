@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "appVersion": "0.6.4",
-  "buildId": "sha256:4dd67b0632e140e1c6b125501fd16316f76e42f962610760cd4d6901ec31799a",
+  "buildId": "sha256:f4fae5e49e27a92a6a9c5170e37c65ed0a5e3a8466baf01a3a7ca9f82e669299",
   "mappingPath": "assets/generated/diagnostics/build-manifest.json",
   "readingResources": [
     "assets/generated/reading-exams/p1-high-01.js",
@@ -718,7 +718,7 @@
     },
     {
       "path": "js/bundles/ui-shell.bundle.js",
-      "sha256": "45e9b6c639202ec08dd9aba76f305903215dd6d98a8eef99b64f9b5c0a3f2cfa"
+      "sha256": "ef71410750ff969d6495b38312c690bd35b888c489bad089c971a6d8425cde31"
     },
     {
       "path": "js/bundles/vocabulary.bundle.js",
@@ -734,7 +734,7 @@
     },
     {
       "path": "scripts/build-bundles.mjs",
-      "sha256": "b93e10c32a5603318f0d8a12931a1882bcea5bae118f69f7e997470eaa7c63eb"
+      "sha256": "7bc28a0c773c092b53b16f5866fe635a8a7b3074d139fd7dae26be17b7aea159"
     },
     {
       "path": "scripts/diagnostic-build.mjs",
@@ -1046,75 +1046,81 @@
         "sourceStartLine": 1
       },
       {
-        "source": "js/components/dailyPlanCard.js",
+        "source": "js/core/offlineSupport.js",
         "startLine": 1254,
-        "endLine": 1806,
+        "endLine": 1314,
+        "sourceStartLine": 1
+      },
+      {
+        "source": "js/components/dailyPlanCard.js",
+        "startLine": 1318,
+        "endLine": 1870,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/navigation-controller.js",
-        "startLine": 1810,
-        "endLine": 1846,
+        "startLine": 1874,
+        "endLine": 1910,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/incident-center.js",
-        "startLine": 1850,
-        "endLine": 2505,
+        "startLine": 1914,
+        "endLine": 2569,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/message-center.js",
-        "startLine": 2509,
-        "endLine": 2654,
+        "startLine": 2573,
+        "endLine": 2718,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/diagnosticSettingsPanel.js",
-        "startLine": 2658,
-        "endLine": 2950,
+        "startLine": 2722,
+        "endLine": 3014,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/practiceTimerPreferences.js",
-        "startLine": 2954,
-        "endLine": 3042,
+        "startLine": 3018,
+        "endLine": 3106,
         "sourceStartLine": 1
       },
       {
         "source": "js/utils/vocabShortcutPreferences.js",
-        "startLine": 3046,
-        "endLine": 3098,
+        "startLine": 3110,
+        "endLine": 3162,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/practiceSettingsPanel.js",
-        "startLine": 3102,
-        "endLine": 3310,
+        "startLine": 3166,
+        "endLine": 3374,
         "sourceStartLine": 1
       },
       {
         "source": "js/components/libraryManagerPanel.js",
-        "startLine": 3314,
-        "endLine": 3487,
+        "startLine": 3378,
+        "endLine": 3551,
         "sourceStartLine": 1
       },
       {
         "source": "js/app/main-entry.js",
-        "startLine": 3491,
-        "endLine": 5535,
+        "startLine": 3555,
+        "endLine": 5599,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/indexInteractions.js",
-        "startLine": 5539,
-        "endLine": 6032,
+        "startLine": 5603,
+        "endLine": 6096,
         "sourceStartLine": 1
       },
       {
         "source": "js/presentation/emojiIconizer.js",
-        "startLine": 6036,
-        "endLine": 6416,
+        "startLine": 6100,
+        "endLine": 6480,
         "sourceStartLine": 1
       }
     ],
