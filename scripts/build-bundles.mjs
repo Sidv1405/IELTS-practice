@@ -159,6 +159,8 @@ const bundles = {
         'js/components/readingVocabAnchors.js',
         'js/components/readingVocabReader.js',
         'js/runtime/readingTimingController.js',
+        'assets/lessons/question_tips_vi.lessons.js',
+        'js/runtime/questionTypeTips.js',
         'js/runtime/unifiedReadingPage.js'
     ],
     'js/bundles/practice-page-enhancer.bundle.js': [

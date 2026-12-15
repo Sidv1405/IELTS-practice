@@ -3232,6 +3232,13 @@
             .reading-locator-block { display:inline-block;width:1px;height:1em;overflow:hidden;opacity:0;pointer-events:none;vertical-align:baseline; }
             .reading-passage-locator-target.is-review-jump-target { border-radius:4px;outline:2px solid rgba(37,99,235,.38);background:rgba(96,165,250,.12); }
             .results-table .question-jump-btn { border:0;padding:0;background:transparent;color:#2563eb;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px; }
+            .reading-type-tips { margin-top:16px;display:flex;flex-direction:column;gap:10px; }
+            .reading-type-tips__title { margin:0;font-size:15px; }
+            .reading-type-tip { border:1px solid rgba(148,163,184,.45);border-radius:10px;padding:10px 12px; }
+            .reading-type-tip__head { font-weight:700;margin-bottom:4px; }
+            .reading-type-tip ul { margin:0;padding-left:18px; }
+            .reading-type-tip li + li { margin-top:3px; }
+            .reading-type-tips__source { font-size:12px;color:#64748b; }
         `;
         document.head.appendChild(style);
     }
@@ -5986,6 +5993,54 @@
         });
     }
 
+    function questionTypeLabel(type) {
+        switch (type) {
+            case 'true-false-not-given': return urpT('questionType.true-false-not-given', null, '判断题');
+            case 'yes-no-not-given': return urpT('questionType.yes-no-not-given', null, '观点判断题');
+            case 'multiple-choice': return urpT('questionType.multiple-choice', null, '选择题');
+            case 'heading-matching': return urpT('questionType.heading-matching', null, '段落小标题');
+            case 'matching-information': return urpT('questionType.matching-information', null, '段落信息匹配');
+            case 'matching-features': return urpT('questionType.matching-features', null, '特征匹配');
+            case 'matching-people-ideas': return urpT('questionType.matching-people-ideas', null, '人名观点匹配');
+            case 'summary-completion': return urpT('questionType.summary-completion', null, '摘要填空');
+            case 'sentence-completion': return urpT('questionType.sentence-completion', null, '句子填空');
+            case 'short-answer': return urpT('questionType.short-answer', null, '简答题');
+            case 'table-completion': return urpT('questionType.table-completion', null, '表格填空');
+            case 'flow-chart': return urpT('questionType.flow-chart', null, '流程图');
+            case 'diagram-labelling': return urpT('questionType.diagram-labelling', null, '图表标注');
+            default: return urpT('questionType.other', null, '其他题型');
+        }
+    }
+
+    // Study tips by question type for the questions answered wrong. The tips
+    // are self-written content (assets/lessons/question_tips_vi.lessons.js),
+    // separate from the exam's own explanations.
+    function renderWrongAnswerTips(results) {
+        const tips = global.QuestionTypeTips;
+        if (!tips || typeof tips.buildTips !== 'function') return '';
+        const locale = global.AppI18n && typeof global.AppI18n.getLocale === 'function' ? global.AppI18n.getLocale() : 'zh-CN';
+        const typeMap = buildQuestionTypeMap();
+        const typeOf = (questionId) => typeMap[normalizeQuestionId(questionId)] || typeMap[String(questionId || '').trim().toLowerCase()] || 'other';
+        const groups = tips.buildTips(Object.values(results.answerComparison || {}), typeOf, locale);
+        if (!groups.length) return '';
+        ensureExplanationStyles();
+        const cards = groups.map((group) => `
+            <div class="reading-type-tip" data-tip-type="${escapeHtml(group.type)}">
+                <div class="reading-type-tip__head">${escapeHtml(urpT('reading.tips.group', { type: questionTypeLabel(group.type), questions: group.numbers.join(', ') }, '{type}：第 {questions} 题'))}</div>
+                <ul>${group.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}</ul>
+            </div>
+        `).join('');
+        const source = tips.source();
+        return `
+            <section class="reading-type-tips" aria-label="${escapeHtml(urpT('reading.tips.title', null, '错题题型提示'))}">
+                <h5 class="reading-type-tips__title">${escapeHtml(urpT('reading.tips.title', null, '错题题型提示'))}</h5>
+                ${String(locale).toLowerCase().startsWith('vi') ? '' : `<div class="reading-type-tips__source">${escapeHtml(urpT('reading.tips.languageNote', null, '提示内容为越南语。'))}</div>`}
+                ${cards}
+                ${source ? `<div class="reading-type-tips__source">${escapeHtml(urpT('reading.tips.source', { name: source.name, license: source.license }, '来源：{name} · {license}'))}</div>` : ''}
+            </section>
+        `;
+    }
+
     function renderResults(results) {
         if (!dom.results) return;
         const rows = orderResultEntries(Object.values(results.answerComparison || {})).map((entry) => {
@@ -6029,6 +6084,7 @@
                 </thead>
                 <tbody>${rows}</tbody>
             </table>
+            ${renderWrongAnswerTips(results)}
         `;
         dom.results.style.display = 'block';
         dom.results.querySelectorAll?.('[data-result-question-id]').forEach((button) => {

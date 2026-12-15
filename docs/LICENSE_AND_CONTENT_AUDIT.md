@@ -80,3 +80,16 @@ Mọi nội dung mới phải có mục trong `docs/CONTENT_SOURCES.md` (sẽ t�
 4. Thêm script build "public package" loại bỏ đề/lời giải/hình đề, và test kiểm tra gói công khai không chứa các file đó.
 5. Xác minh nguồn của `ielts_core.json`, `cet4.json`, `vocabulary.json` (hỏi upstream hoặc thay bằng nguồn có giấy phép).
 6. Chọn tên và logo riêng cho bản tiếng Việt.
+
+## 7. Nội dung đã thêm ở Phase 3
+
+| Nội dung | File | Nguồn | Giấy phép |
+| --- | --- | --- | --- |
+| Từ điển Anh–Việt Hồ Ngọc Đức | `assets/wordlists/hnd_anhviet_reading.bundle.js` | Free Vietnamese Dictionary Project, xem `docs/DICTIONARY_SOURCES.md` | GPL (phát hành theo GPL-3.0) |
+| Từ điển Wiktionary tiếng Việt | `assets/wordlists/wiktionary_vi_reading.bundle.js` | vi.wiktionary.org, trích bằng wiktextract | CC BY-SA 4.0 (`WIKTIONARY_VI_LICENSE.txt`) |
+| 10 bài ngữ pháp | `assets/lessons/grammar_vi.lessons.js` | Tự biên soạn | GPL-3.0 |
+| Mẹo theo dạng câu hỏi | `assets/lessons/question_tips_vi.lessons.js` | Tự biên soạn, không dịch từ lời giải của đề | GPL-3.0 |
+| Dịch câu | Không lưu nội dung | Trình dịch trên thiết bị của trình duyệt, hoặc Google Dịch do người học tự mở | Không phát hành bản dịch nào |
+| Phát âm | Không có file audio | Giọng đọc máy của thiết bị | Không cần giấy phép nội dung |
+
+Ứng dụng hiện nguồn ngay cạnh nội dung: popup tra từ ghi tên từ điển, bài ngữ pháp và mẹo câu hỏi ghi "tự biên soạn · GPL-3.0".
