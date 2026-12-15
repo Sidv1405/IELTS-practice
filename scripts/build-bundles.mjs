@@ -14,6 +14,7 @@ const bundles = {
         'js/i18n/locales/vi-VN.js',
         'js/i18n/locales/en-US.js',
         'js/i18n/locales/zh-CN.js',
+        'js/runtime/embeddedWindowHost.js',
         'js/diagnostics/operationDiagnostics.js',
         'js/presentation/threeBackground.js',
         'js/runtime/bootScreen.js',
