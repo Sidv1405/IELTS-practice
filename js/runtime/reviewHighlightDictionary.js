@@ -173,6 +173,31 @@
                 cursor: default;
                 opacity: 0.75;
             }
+            #${BUBBLE_ID} .vocab-translate {
+                border: 1px solid rgba(148, 163, 184, 0.55);
+                border-radius: 6px;
+                background: transparent;
+                color: inherit;
+                cursor: pointer;
+                font-size: 13px;
+                padding: 4px 10px;
+            }
+            #${BUBBLE_ID} .vocab-translate:disabled {
+                cursor: default;
+                opacity: 0.75;
+            }
+            #${BUBBLE_ID} .vocab-translate-link {
+                color: #2563eb;
+                font-size: 13px;
+            }
+            body.dark-mode #${BUBBLE_ID} .vocab-translate-link {
+                color: #93c5fd;
+            }
+            #${BUBBLE_ID} .vocab-translation .vocab-meta {
+                margin-top: 4px;
+                font-size: 12px;
+                color: #64748b;
+            }
         `;
         document.head.appendChild(style);
     }
@@ -294,6 +319,13 @@
                 global.WordPronunciation?.speak(speakButton.dataset.vocabSpeak);
                 return;
             }
+            const translateButton = event.target instanceof HTMLElement
+                ? event.target.closest('[data-vocab-translate]')
+                : null;
+            if (translateButton && !translateButton.disabled) {
+                translateActive(translateButton);
+                return;
+            }
             const addButton = event.target instanceof HTMLElement
                 ? event.target.closest('[data-vocab-add]')
                 : null;
@@ -363,6 +395,50 @@
         `;
     }
 
+    // Phrases and sentences get a translate action. The on-device translator
+    // runs only when the learner presses the button; without one, the popup
+    // shows a Google Translate link, so the text leaves the device only if the
+    // learner opens it.
+    function renderTranslateSection(text) {
+        const translator = global.SentenceTranslator;
+        if (!translator || !translator.isPhrase(text)) {
+            return '';
+        }
+        const action = translator.hasOnDevice()
+            ? `<button class="vocab-translate" type="button" data-vocab-translate>${rhdT('dict.translate', null, '翻译这句话')}</button>`
+            : translateLink(text);
+        return `
+            <div class="vocab-section vocab-translation" data-vocab-translation>
+                <div class="vocab-label">${rhdT('dict.label.translation', null, '句子翻译')}</div>
+                <div class="vocab-text" data-vocab-translation-text>${action}</div>
+            </div>
+        `;
+    }
+
+    function translateLink(text) {
+        const url = global.SentenceTranslator.googleTranslateUrl(text);
+        return `<a class="vocab-translate-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${rhdT('dict.translateOnline', null, '在 Google 翻译中打开')}</a>`;
+    }
+
+    async function translateActive(button) {
+        const popup = activePopup;
+        const holder = button.closest('[data-vocab-translation-text]');
+        if (!popup || !holder) {
+            return;
+        }
+        const text = cleanText(popup.highlight && popup.highlight.textContent);
+        button.disabled = true;
+        button.textContent = rhdT('dict.translating', null, '正在翻译…');
+        try {
+            const result = await global.SentenceTranslator.translate(text);
+            if (!isActivePopup(popup)) return;
+            holder.innerHTML = `${escapeHtml(result.text)}<div class="vocab-meta">${rhdT('dict.translationNote', null, '机器翻译，在本设备上完成，仅供参考')}</div>`;
+        } catch (error) {
+            if (!isActivePopup(popup)) return;
+            holder.innerHTML = `<div class="vocab-meta">${rhdT('dict.translateFailed', null, '本设备暂时无法翻译。')}</div>${translateLink(text)}`;
+        }
+    }
+
     function renderLookup(lookup) {
         const found = lookup && lookup.found;
         const term = cleanText((lookup && (lookup.term || lookup.requested)) || '');
@@ -408,6 +484,7 @@
                 </div>
             </div>
             ${body}
+            ${renderTranslateSection(term || lookup.requested)}
             <div class="vocab-actions">
                 <label class="vocab-autosave"><input type="checkbox" data-vocab-autosave ${isAutoSaveEnabled() ? 'checked' : ''}> ${rhdT('dict.autoSave', null, '自动加入查过的词')}</label>
                 <button class="vocab-add" type="button" data-vocab-add disabled>${rhdT('dict.reading', null, '正在读取…')}</button>

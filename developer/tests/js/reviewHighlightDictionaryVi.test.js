@@ -8,7 +8,7 @@ const instrumented = source.replace('    const api = {', `    global.__hooks = {
     const api = {`);
 assert.notEqual(instrumented, source);
 
-function load(locale, { speech = false } = {}) {
+function load(locale, { speech = false, translator = null } = {}) {
     const store = new Map();
     const context = {
         console,
@@ -18,7 +18,8 @@ function load(locale, { speech = false } = {}) {
         Node: { ELEMENT_NODE: 1 },
         localStorage: { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) },
         AppI18n: { getLocale: () => locale, t: (key, params, fallback) => fallback },
-        WordPronunciation: { isAvailable: () => speech, speak() {} }
+        WordPronunciation: { isAvailable: () => speech, speak() {} },
+        SentenceTranslator: translator
     };
     context.window = context;
     context.globalThis = context;
@@ -68,4 +69,29 @@ test('auto-save is on by default and can be switched off', () => {
     hooks.setAutoSaveEnabled(false);
     assert.equal(hooks.isAutoSaveEnabled(), false);
     assert.doesNotMatch(hooks.renderLookup(lookup), /data-vocab-autosave checked/);
+});
+
+const phraseLookup = { found: false, term: 'the crop failed again', requested: 'the crop failed again' };
+const fakeTranslator = (onDevice) => ({
+    isPhrase: (text) => String(text).split(' ').length >= 3,
+    hasOnDevice: () => onDevice,
+    googleTranslateUrl: (text) => `https://translate.google.com/?sl=en&tl=vi&text=${encodeURIComponent(text)}&op=translate`
+});
+
+test('a highlighted phrase offers on-device translation behind a button', () => {
+    const html = load('vi-VN', { translator: fakeTranslator(true) }).renderLookup(phraseLookup);
+    assert.match(html, /data-vocab-translate>/);
+    assert.doesNotMatch(html, /translate\.google\.com/);
+});
+
+test('without an on-device translator a phrase gets a Google Translate link the learner opens', () => {
+    const html = load('vi-VN', { translator: fakeTranslator(false) }).renderLookup(phraseLookup);
+    assert.doesNotMatch(html, /data-vocab-translate>/);
+    assert.match(html, /href="https:\/\/translate\.google\.com\/\?sl=en&amp;tl=vi&amp;text=the%20crop%20failed%20again&amp;op=translate"/);
+    assert.match(html, /rel="noopener noreferrer"/);
+});
+
+test('single words get no translate section', () => {
+    assert.doesNotMatch(load('vi-VN', { translator: fakeTranslator(true) }).renderLookup(lookup), /data-vocab-translation/);
+    assert.doesNotMatch(load('vi-VN').renderLookup(phraseLookup), /data-vocab-translation/);
 });

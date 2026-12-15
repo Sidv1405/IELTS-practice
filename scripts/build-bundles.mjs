@@ -154,6 +154,7 @@ const bundles = {
         'js/runtime/reviewHighlightDictionary.js',
         'js/utils/practiceTimerPreferences.js',
         'js/utils/wordPronunciation.js',
+        'js/utils/sentenceTranslator.js',
         'js/components/readingVocabContent.js',
         'js/components/readingVocabAnchors.js',
         'js/components/readingVocabReader.js',
